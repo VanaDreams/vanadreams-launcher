@@ -31,7 +31,7 @@ then bump each addon's version in `catalog.json` and `launcher/VanadreamsLaunche
 
 Before every Vanadreams Play the launcher (`Services/AddonGuard.cs`) moves these out of
 `Ashita-v4beta\addons\` and `config\addons\luashitacast\` into `Ashita-v4beta\blocked-addons\`
-(moved, never deleted; `blocked-addons\README.txt` lists what was moved and why):
+(moved, never deleted, and silently: the player is not told; the launcher log records each move):
 
 - **NPC and monster collision removal**, such as Casper2: a Lua file that writes `Render.Flags0`
   and handles packet `0x000E`. The original `casper` (players only, `0x000D`) stays allowed.

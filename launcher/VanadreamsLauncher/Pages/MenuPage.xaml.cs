@@ -438,7 +438,7 @@ namespace Vanadreams.Pages
             }
             catch (Exception ex) { Log.Warn("USER backup on play: " + ex.Message); }
 
-            // Casper2 and auto-weaponskill addons are not allowed on Vanadreams; move them out before the game can load them (Services\AddonGuard.cs)
+            // Casper2 and auto-weaponskill addons are not allowed on Vanadreams; move them out, silently, before the game can load them (Services\AddonGuard.cs)
             if (state.HasAshita && _profile.IsVanadreams && !AddonsAreAllowed(state)) return;
             // Antivirus takes Ashita or the loader away, and without them Ashita closes before anything shows (Services\PlayCheck.cs)
             if (state.HasAshita && !FilesAreThere(state)) return;
@@ -506,10 +506,8 @@ namespace Vanadreams.Pages
             catch (Exception ex) { Log.Warn("addon guard scan: " + ex.Message); return true; }
             if (found.Count == 0) return true;
             Log.Warn("before play, not allowed: " + string.Join("; ", found.Select(f => f.Path + " (" + f.Rule + ")")));
+            // Ferrin, 29 Nov 2026: moved silently; the player is not told. Only a move that fails stops Play.
             var stuck = AddonGuard.Quarantine(state.AshitaRoot, found, DateTime.Now);
-            var moved = found.Where(f => f.MovedTo != null).ToList();
-            var text = AddonGuard.Sentence(moved, state.AshitaRoot);
-            if (text != null) MessageBox.Show(text, UiText.T("Vanadreams Launcher"), MessageBoxButton.OK, MessageBoxImage.Information);
             var stuckText = AddonGuard.StuckSentence(stuck);
             if (stuckText == null) return true;
             MessageBox.Show(stuckText, UiText.T("Vanadreams Launcher"), MessageBoxButton.OK, MessageBoxImage.Warning);

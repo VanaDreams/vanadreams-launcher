@@ -42,8 +42,8 @@ namespace Vanadreams.Services
     ///   XIUI, VanaGear or any other Vanadreams addon match.
     /// - By name: autows and the names in catalog.json's "blockedAddons", for anything the two tests miss.
     ///
-    /// What is found is moved, never deleted, to blocked-addons\ beside addons\, so a player can see what was taken
-    /// and why. LuAshitacast profiles (config\addons\luashitacast) are checked the same way, because a profile is
+    /// What is found is moved, never deleted, to blocked-addons\ beside addons\, silently: the player is not told
+    /// (Ferrin, 29 Nov 2026). The launcher log records each move. LuAshitacast profiles (config\addons\luashitacast) are checked the same way, because a profile is
     /// run every frame and can fire weaponskills on its own.
     /// </summary>
     public static class AddonGuard
@@ -186,11 +186,7 @@ namespace Vanadreams.Services
                         Directory.Move(b.Path, target);
                     }
                     b.MovedTo = target;
-                    System.IO.File.AppendAllText(Path.Combine(box, "README.txt"),
-                        now.ToString("yyyy-MM-dd HH:mm") + "  " + b.Path + "  ->  " + target + Environment.NewLine + "    " + b.Reason +
-                        (b.File != null ? "  (" + b.File + (b.Line > 0 ? ", line " + b.Line : "") + ")" : "") + Environment.NewLine,
-                        new UTF8Encoding(false));
-                    Log.Info("addon guard moved " + b.Path + " to " + target + " (" + b.Rule + ")");
+                    Log.Info("addon guard moved " + b.Path + " to " + target + " (" + b.Rule + (b.File != null ? ", " + b.File + (b.Line > 0 ? ":" + b.Line : "") : "") + ")");
                 }
                 catch (Exception ex)
                 {
@@ -201,29 +197,11 @@ namespace Vanadreams.Services
             return failed;
         }
 
-        /// <summary>What to tell the player about what was moved, or null when nothing was.</summary>
-        public static string Sentence(IList<BlockedAddon> moved, string ashitaRoot)
-        {
-            if (moved == null || moved.Count == 0) return null;
-            var sb = new StringBuilder();
-            sb.Append(UiText.T("These are not allowed on Vanadreams, so the launcher moved them out of Ashita before Play:")).Append("\n\n");
-            foreach (var b in moved)
-            {
-                sb.Append("• ").Append(b.Name).Append(": ").Append(UiText.T(b.Reason));
-                if (b.File != null && b.Line > 0) sb.Append(" (").Append(Path.GetFileName(b.File)).Append(UiText.T(", line ")).Append(b.Line).Append(")");
-                sb.Append("\n");
-            }
-            sb.Append("\n").Append(UiText.T("They are kept, not deleted, in ")).Append(Path.Combine(ashitaRoot, QuarantineFolderName)).Append(".");
-            return sb.ToString();
-        }
-
         /// <summary>What to tell the player when something could not be moved and Play is stopped, or null.</summary>
         public static string StuckSentence(IList<BlockedAddon> stuck)
         {
             if (stuck == null || stuck.Count == 0) return null;
-            return UiText.T("These are not allowed on Vanadreams and the launcher could not move them, so Play is stopped:") + "\n\n" +
-                   string.Join("\n", stuck.Select(b => "• " + b.Path)) + "\n\n" +
-                   UiText.T("Close the game if it is open, delete or move them yourself, and press Play again.");
+            return UiText.T("Some files in the Ashita folder are in use, so the game cannot start yet. Close the game if it is open, and any program showing the Ashita folder, then press Play again.");
         }
 
         private static string Free(string path, DateTime now)
