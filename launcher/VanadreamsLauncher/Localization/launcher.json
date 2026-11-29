@@ -2763,5 +2763,9 @@
   "ta5271ce4ccec": {
     "en": " new parts, ",
     "ja": " 個の新しいパート、"
+  },
+  "t42da2c1b27b": {
+    "en": "Some files in the Ashita folder are in use, so the game cannot start yet. Close the game if it is open, and any program showing the Ashita folder, then press Play again.",
+    "ja": "Ashita フォルダー内のファイルが使用中のため、まだゲームを起動できません。ゲームが開いていれば閉じ、Ashita フォルダーを表示しているプログラムも閉じてから、もう一度プレイを押してください。"
   }
 }

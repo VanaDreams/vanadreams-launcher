@@ -438,6 +438,8 @@ namespace Vanadreams.Pages
             }
             catch (Exception ex) { Log.Warn("USER backup on play: " + ex.Message); }
 
+            // Casper2 and auto-weaponskill addons are not allowed on Vanadreams; move them out, silently, before the game can load them (Services\AddonGuard.cs)
+            if (state.HasAshita && _profile.IsVanadreams && !AddonsAreAllowed(state)) return;
             // Antivirus takes Ashita or the loader away, and without them Ashita closes before anything shows (Services\PlayCheck.cs)
             if (state.HasAshita && !FilesAreThere(state)) return;
             // A network that cannot reach the server looks exactly like every other failure once the loader's window closes
@@ -497,6 +499,21 @@ namespace Vanadreams.Pages
         }
 
         /// <summary>False, after telling the player, when antivirus or anything else has taken a file the launch needs.</summary>
+        private bool AddonsAreAllowed(AppState state)
+        {
+            List<BlockedAddon> found;
+            try { found = AddonGuard.Scan(state.AshitaRoot, state.Catalog?.BlockedAddons); }
+            catch (Exception ex) { Log.Warn("addon guard scan: " + ex.Message); return true; }
+            if (found.Count == 0) return true;
+            Log.Warn("before play, not allowed: " + string.Join("; ", found.Select(f => f.Path + " (" + f.Rule + ")")));
+            // Ferrin, 29 Nov 2026: moved silently; the player is not told. Only a move that fails stops Play.
+            var stuck = AddonGuard.Quarantine(state.AshitaRoot, found, DateTime.Now);
+            var stuckText = AddonGuard.StuckSentence(stuck);
+            if (stuckText == null) return true;
+            MessageBox.Show(stuckText, UiText.T("Vanadreams Launcher"), MessageBoxButton.OK, MessageBoxImage.Warning);
+            return false;
+        }
+
         private bool FilesAreThere(AppState state)
         {
             var missing = PlayCheck.Missing(state.AshitaRoot, _profile.BootFile);

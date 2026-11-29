@@ -8,6 +8,11 @@
       "100.114.52.41": "100.93.179.33"
     }
   },
+  "blockedAddons": [
+    { "name": "casper2", "reason": "Casper2 removes collision with NPCs and monsters. The original casper (players only) is still allowed." },
+    { "name": "autows", "reason": "Uses weaponskills by itself." },
+    { "name": "autoweaponskill", "reason": "Uses weaponskills by itself." }
+  ],
   "items": [
     {
       "id": "meritfix",
