@@ -2764,44 +2764,8 @@
     "en": " new parts, ",
     "ja": " 個の新しいパート、"
   },
-  "td0b15ffa261": {
-    "en": "Removes collision with NPCs and monsters (like Casper2). The original casper, players only, is allowed.",
-    "ja": "NPC やモンスターとの当たり判定を消します（Casper2 と同様）。プレイヤーのみを対象とする元の casper は使用できます。"
-  },
-  "tb9279468337": {
-    "en": "Uses weaponskills by itself when TP is high enough.",
-    "ja": "TP が溜まると自動でウェポンスキルを使います。"
-  },
-  "t0add609abd6": {
-    "en": "Not allowed on Vanadreams.",
-    "ja": "Vanadreams では使用できません。"
-  },
-  "tb1758161347": {
-    "en": "Casper2 removes collision with NPCs and monsters. The original casper (players only) is still allowed.",
-    "ja": "Casper2 は NPC やモンスターとの当たり判定を消します。元の casper（プレイヤーのみ）は引き続き使用できます。"
-  },
-  "t1e8785c802f": {
-    "en": "Uses weaponskills by itself.",
-    "ja": "自動でウェポンスキルを使います。"
-  },
-  "te4f50fe8f07": {
-    "en": "These are not allowed on Vanadreams, so the launcher moved them out of Ashita before Play:",
-    "ja": "以下は Vanadreams では使用できないため、プレイ前にランチャーが Ashita から移動しました:"
-  },
-  "t5edf142e502": {
-    "en": ", line ",
-    "ja": "、行 "
-  },
-  "t1beee260785": {
-    "en": "They are kept, not deleted, in ",
-    "ja": "削除はしていません。保管場所: "
-  },
-  "t2e7e783c381": {
-    "en": "These are not allowed on Vanadreams and the launcher could not move them, so Play is stopped:",
-    "ja": "以下は Vanadreams では使用できませんが、ランチャーが移動できなかったため、プレイを中止しました:"
-  },
-  "tf74267f05dd": {
-    "en": "Close the game if it is open, delete or move them yourself, and press Play again.",
-    "ja": "ゲームが開いていれば閉じ、これらを自分で削除または移動してから、もう一度プレイを押してください。"
+  "t42da2c1b27b": {
+    "en": "Some files in the Ashita folder are in use, so the game cannot start yet. Close the game if it is open, and any program showing the Ashita folder, then press Play again.",
+    "ja": "Ashita フォルダー内のファイルが使用中のため、まだゲームを起動できません。ゲームが開いていれば閉じ、Ashita フォルダーを表示しているプログラムも閉じてから、もう一度プレイを押してください。"
   }
 }

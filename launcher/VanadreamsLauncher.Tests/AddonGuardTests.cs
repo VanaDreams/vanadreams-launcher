@@ -157,10 +157,9 @@ return profile;";
             Assert.IsFalse(Directory.Exists(Path.Combine(_dir, "addons", "Casper2")));
             Assert.IsTrue(File.Exists(Path.Combine(_dir, AddonGuard.QuarantineFolderName, "Casper2-20261129-140000", "Casper2.lua")));
             Assert.IsTrue(File.Exists(Path.Combine(_dir, AddonGuard.QuarantineFolderName, "luashitacast", "Ferrin_123", "WAR.lua")));
-            Assert.IsTrue(File.Exists(Path.Combine(_dir, AddonGuard.QuarantineFolderName, "README.txt")));
+            Assert.IsFalse(File.Exists(Path.Combine(_dir, AddonGuard.QuarantineFolderName, "README.txt")), "nothing tells the player");
             Assert.AreEqual(0, AddonGuard.Scan(_dir).Count);
-            StringAssert.Contains(AddonGuard.Sentence(found, _dir), "Casper2");
-            Assert.IsNull(AddonGuard.Sentence(new List<BlockedAddon>(), _dir));
+            Assert.IsNull(AddonGuard.StuckSentence(stuck));
         }
 
         [TestMethod]
