@@ -36,7 +36,7 @@ namespace Vanadreams.Services
     /// - NPC collision: the file writes Render.Flags0 (the no-collide bit casper sets) and handles packet 0x000E,
     ///   the NPC and monster update. The original casper handles only 0x000D, the player update.
     /// - Auto weaponskill: the file holds a /ws or /weaponskill command, and somewhere a TP test (tp &gt;= x,
-    ///   GetTP() &gt; x) is followed within 12 lines, in the same function, by a command or packet being sent. That is AutoWS (lorand,
+    ///   GetTP() or GetMemberTP(0) &gt; x) is followed within 12 lines, in the same function, by a command or packet being sent. That is AutoWS (lorand,
     ///   Icydeath, Lygre, GTTFFXI, ChrisTitusTech), autoWeaponskill, ws, AutoChain, AutoSkillchains and AutoMe, Singer's
     ///   Mordant Rime, and the auto-WS parts of Selindrile's libs. None of Ashita's 82 own addons, LuAshitacast,
     ///   XIUI, VanaGear or any other Vanadreams addon match.
@@ -68,7 +68,7 @@ namespace Vanadreams.Services
         private static readonly Regex FlagsWrite = new Regex(@"Flags0\s*=(?!=)", RegexOptions.CultureInvariant);
         private static readonly Regex NpcPacket = new Regex(@"\b0x0*E\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
         private static readonly Regex WsCommand = new Regex(@"['""]\s*(input\s+)?/(ws|weaponskill)\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
-        private static readonly Regex TpTest = new Regex(@"((\btp\b|gettp\s*\(\s*\))\s*(>=|>))|((<=|<)\s*(\w+[.:])*(tp\b|gettp\s*\())", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+        private static readonly Regex TpTest = new Regex(@"((\btp\b|get\w*tp\s*\([^)]*\))\s*(>=|>))|((<=|<)\s*(\w+[.:])*(tp\b|get\w*tp\s*\())", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
         private static readonly Regex NewFunction = new Regex(@"\bfunction\b", RegexOptions.CultureInvariant);
         private static readonly Regex Send = new Regex(@"QueueCommand|send_command|chat\.input|AddOutgoingPacket", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
