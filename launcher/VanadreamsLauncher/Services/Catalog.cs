@@ -132,6 +132,8 @@ namespace Vanadreams.Services
         /// <summary>"servers": the server's Tailscale address now, and old address -> new one for every move (LoaderCommand.UseServers). Null: none given.</summary>
         public string TailscaleServer { get; set; }
         public Dictionary<string, string> MovedServers { get; } = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        /// <summary>"blockedAddons": addon names the launcher moves out of Ashita before a Vanadreams Play, name -> reason (AddonGuard).</summary>
+        public Dictionary<string, string> BlockedAddons { get; } = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 
         public CatalogItem Find(string id) => Items.FirstOrDefault(i => string.Equals(i.Id, id, StringComparison.OrdinalIgnoreCase));
 
@@ -171,6 +173,12 @@ namespace Vanadreams.Services
             if (moved != null)
                 foreach (var kv in moved)
                     if (kv.Value is string to) cat.MovedServers[kv.Key] = to;
+            foreach (var o in Json.List(root.ContainsKey("blockedAddons") ? root["blockedAddons"] : null))
+            {
+                var b = Json.Obj(o);
+                var name = b != null ? Json.Str(b, "name") : o as string;
+                if (!string.IsNullOrWhiteSpace(name)) cat.BlockedAddons[name.Trim()] = b != null ? Json.Str(b, "reason") : null;
+            }
             foreach (var o in Json.List(root.ContainsKey("items") ? root["items"] : null))
             {
                 var d = Json.Obj(o);
