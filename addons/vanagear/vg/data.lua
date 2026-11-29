@@ -31,6 +31,7 @@ data.Traits = function() return load('traits'); end
 data.Gifts = function() return load('gifts'); end
 data.GearSets = function() return load('gearsets'); end
 data.Latents = function() return load('latents'); end
+data.UnityRank = function() return load('unity_rank'); end
 data.WsElements = function() return load('wselements'); end
 -- the stat an enfeebling spell reads (Paralyze II -> { stat = 'MND', saboteur = true }), nil if not one
 data.Enfeeble = function(name)

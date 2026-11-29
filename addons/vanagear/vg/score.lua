@@ -137,7 +137,9 @@ local function vector(piece, slot, mode, petTypes)
         end
     end
     local s = piece.Server;
+    local unity = (vdata.UnityRank and vdata.UnityRank() or {})[piece.Id];
     add(s.mods, 'm');
+    if (unity ~= nil) then add(unity.player, 'm'); end
     if (s.inslot ~= nil) then
         add(s.inslot[slot - 1], 'm');
     end
@@ -147,6 +149,8 @@ local function vector(piece, slot, mode, petTypes)
     if (mode.HasPet) then
         for _, t in ipairs(petTypes or {}) do
             add(s.pet and s.pet[t], 'p');
+            -- Pet type 2 is the avatar channel used by SMN.
+            if (t == 2 and unity ~= nil) then add(unity.avatar, 'p'); end
             add(piece.Aug and piece.Aug.pet[t], 'p');
         end
     end
