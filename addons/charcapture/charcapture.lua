@@ -10,7 +10,7 @@
 
 addon.name    = 'charcapture';
 addon.author  = 'Vanadreams';
-addon.version = '0.1.10';
+addon.version = '0.1.11';
 addon.desc    = 'Captures a character snapshot for porting to Vanadreams.';
 addon.link    = 'https://github.com/VanaDreams/vanadreams-launcher';
 
@@ -73,6 +73,23 @@ end
 -- bits 5-7 of 0x20, the u32 at 0x34). Riding it once with charcapture loaded is enough.
 local function own_id()
     return AshitaCore:GetMemoryManager():GetParty():GetMemberServerId(0);
+end
+
+-- 0x01B Job Info: character-wide Mastery Rank at packet offset 0x66 (including
+-- the header; Lua strings are 1-based). This is not the nation rank or Master Level.
+-- Require a modern full-size packet, and bind the sample to our own character ID.
+local function read_mastery_rank(data)
+    if type(data) ~= 'string' or #data < 0x84 then return; end
+    local id = own_id();
+    if type(id) ~= 'number' or id <= 0 then return; end
+    local rank = data:byte(0x67);
+    seen.mastery_rank_owner = id;
+    seen.mastery_rank = (rank >= 1 and rank <= 10) and rank or nil;
+end
+
+local function captured_mastery_rank(id)
+    if id == seen.mastery_rank_owner then return seen.mastery_rank; end
+    return nil;
 end
 
 local function read_chocobo_sync(data)
@@ -367,6 +384,10 @@ local function capture()
                      exp = safe(function() return player:GetMasteryExp(); end, 0), needed = safe(function() return player:GetMasteryExpNeeded(); end, 0) },
         not_captured = T{ 'fame (the game never sends the number)', 'linkshells', 'mog house layout' },
     };
+    snap.character.mastery_rank = captured_mastery_rank(snap.character.server_id);
+    if snap.character.mastery_rank == nil then
+        snap.not_captured:append('Mastery Rank (zone once with charcapture loaded, then /capture again)');
+    end
     if not seen.merits_at then snap.not_captured:append('merit upgrades (open the Merit Points menu, then /capture again)'); end
     if not seen.job_points_at then snap.not_captured:append('job point upgrades (open the Job Points menu, then /capture again)'); end
     if not seen.logs_at then snap.not_captured:append('quests and missions (zone once with charcapture loaded, then /capture again)'); end
@@ -461,6 +482,8 @@ local function capture()
     local res = AshitaCore:GetResourceManager();
     local job = res:GetString('jobs.names_abbr', snap.jobs.main) or tostring(snap.jobs.main);
     last_summary = ('%s, %s%d, %d items across all bags, %d gil, %d spells, %d key items -> %s'):format(name, job, snap.jobs.main_level, item_count, snap.gil, #snap.spells, #snap.key_items, path);
+    last_summary = last_summary .. (snap.character.mastery_rank and ('; Mastery Rank %d'):format(snap.character.mastery_rank)
+        or '; Mastery Rank not captured (zone once, then /capture again)');
     say(last_summary);
     if #unsynced_worn > 0 then
         local names = T{};
@@ -484,7 +507,13 @@ ashita.events.register('command', 'charcapture_cmd', function (e)
 end);
 
 ashita.events.register('packet_in', 'charcapture_packet_in', function (e)
-    if e.id == 0x08C then pcall(read_merits, e.data);
+    -- A fresh zone/character initialization invalidates the previous sample.
+    if e.id == 0x00A and seen.mastery_rank_owner ~= own_id() then
+        seen.mastery_rank_owner = nil;
+        seen.mastery_rank = nil;
+    end
+    if e.id == 0x01B then pcall(read_mastery_rank, e.data);
+    elseif e.id == 0x08C then pcall(read_merits, e.data);
     elseif e.id == 0x08D then pcall(read_job_points, e.data);
     elseif e.id == 0x113 then pcall(read_currencies_1, e.data);
     elseif e.id == 0x118 then pcall(read_currencies_2, e.data);

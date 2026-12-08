@@ -6,7 +6,7 @@ It reads only. It sends nothing and changes nothing in the game.
 
 ## Install
 
-Copy this folder to `Ashita-v4beta\addons\charcapture\`, then in game:
+Copy this folder to `Ashita-v4beta\addons\charcapture`, then in game:
 
 ```
 /addon load charcapture
@@ -29,3 +29,5 @@ Then open the Vanadreams Launcher, go to Capture, pick the snapshot and press **
 ## What's in the file
 
 Documented in [the design](../../docs/design/2026-09-13-character-capture-design.md). Item `extra` blocks are kept whole, so augments come with the gear.
+
+**Mastery Rank** is the character-wide rank, separate from nation rank and each job's Master Level. With CharCapture loaded, zone once on the source server so the add-on can read the rank and include it as `character.mastery_rank`. The capture summary shows the recorded value or tells you if it was not captured. It is recorded for review only; current VanaDreams imports do not apply it.
