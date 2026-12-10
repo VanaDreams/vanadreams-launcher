@@ -77,7 +77,29 @@ namespace Vanadreams.Services
         public int StartX { get; set; } = -1;
         public int StartY { get; set; } = -1;
 
+        private const string InputSection = "ashita.input";
+        private const string BlockBindsDuringInput = "keyboard.blockbindsduringinput";
         public IniFile Ini { get; private set; }
+
+        // Ashita's global input block overrides even the chat-only $ modifier in /bind $^v /paste.
+        // Put this in the boot INI; removing $ would neither bypass the block nor restrict paste to chat.
+        private static bool SetChatPaste(IniFile ini)
+        {
+            if (ini.Get(InputSection, BlockBindsDuringInput) == "0") return false;
+            ini.Set(InputSection, BlockBindsDuringInput, "0");
+            return true;
+        }
+
+        public static void EnableChatPaste(string path)
+        {
+            var ini = IniFile.Load(path);
+            if (SetChatPaste(ini)) ini.Save();
+        }
+
+        public void PrepareChatPasteForLaunch()
+        {
+            if (IsVanadreams) EnableChatPaste(Path);
+        }
 
         public static Profile Load(string path)
         {
@@ -110,6 +132,7 @@ namespace Vanadreams.Services
         public void Save(string path = null)
         {
             if (Ini == null) Ini = IniFile.FromText("");
+            if (IsVanadreams) SetChatPaste(Ini);
             Ini.Set("ashita.launcher", "name", Name);
             Ini.Set("ashita.launcher", "autoclose", AutoClose ? "1" : "0");
             if (RunAsAdmin || Ini.Has("ashita.launcher", "admin")) Ini.Set("ashita.launcher", "admin", RunAsAdmin ? "1" : "0");

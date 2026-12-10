@@ -34,6 +34,90 @@ sandbox = 0
 0038 = 1080
 ";
 
+        [TestMethod]
+        public void New_vanadreams_profile_disables_the_block_inherited_from_ashita()
+        {
+            var store = new ProfileStore(_dir);
+            File.WriteAllText(store.PathFor("example-privateserver"),
+                Example + "\n[ashita.input]\nkeyboard.blockbindsduringinput = 1\nmouse.blockinput = 1\n");
+            var profile = Profile.Load(store.TemplatePath()).DuplicateTo(store.PathFor("vanadreams"), "Vanadreams");
+            profile.Command = new LoaderCommand { Server = LoaderCommand.VanadreamsServer };
+            profile.Script = "vanadreams.txt";
+            profile.Save();
+
+            var ini = IniFile.Load(profile.Path);
+            Assert.AreEqual("0", ini.Get("ashita.input", "keyboard.blockbindsduringinput"));
+            Assert.AreEqual("1", ini.Get("ashita.input", "mouse.blockinput"));
+            Assert.AreEqual("vanadreams.txt", ini.Get("ashita.boot", "script"));
+            Assert.AreEqual("1", IniFile.Load(store.TemplatePath()).Get("ashita.input", "keyboard.blockbindsduringinput"));
+            StringAssert.Contains(ScriptWriter.Build(new ScriptEntry[0], ""), "/bind $^v /paste");
+        }
+
+        [TestMethod]
+        public void Legacy_named_vanadreams_profile_is_repaired_before_each_launch()
+        {
+            var path = new ProfileStore(_dir).PathFor("Terie");
+            var legacy = Example.Replace("homepointxi.com", LoaderCommand.VanadreamsServer) +
+                "\n[ashita.input]\nkeyboard.blockbindsduringinput = 1\n";
+            File.WriteAllText(path, legacy);
+            var profile = Profile.Load(path);
+            Assert.IsTrue(profile.IsVanadreams);
+
+            profile.PrepareChatPasteForLaunch();
+            var launchIni = IniFile.Load(path);
+            Assert.AreEqual("0", launchIni.Get("ashita.input", "keyboard.blockbindsduringinput"));
+            Assert.AreEqual("default.txt", launchIni.Get("ashita.boot", "script"));
+            var first = File.ReadAllText(path);
+            profile.PrepareChatPasteForLaunch();
+            Assert.AreEqual(first, File.ReadAllText(path), "no rewrite when already fixed");
+
+            File.WriteAllText(path, legacy);
+            profile.PrepareChatPasteForLaunch();
+            Assert.AreEqual("0", IniFile.Load(path).Get("ashita.input", "keyboard.blockbindsduringinput"));
+        }
+
+        [TestMethod]
+        public void Downloaded_default_ini_gets_explicit_setting_even_when_missing_in_upstream()
+        {
+            var path = new ProfileStore(_dir).PathFor("default");
+            File.WriteAllText(path, Example);
+            Profile.EnableChatPaste(path);
+            var ini = IniFile.Load(path);
+            Assert.AreEqual("0", ini.Get("ashita.input", "keyboard.blockbindsduringinput"));
+            Assert.AreEqual("default.txt", ini.Get("ashita.boot", "script"));
+            Assert.AreEqual("--server homepointxi.com", ini.Get("ashita.boot", "command"));
+        }
+
+        [TestMethod]
+        public void Non_vanadreams_profile_keeps_its_chat_input_preference()
+        {
+            var path = new ProfileStore(_dir).PathFor("other-server");
+            var original = Example + "\n[ashita.input]\nkeyboard.blockbindsduringinput = 1\n";
+            File.WriteAllText(path, original);
+            var profile = Profile.Load(path);
+            profile.PrepareChatPasteForLaunch();
+            Assert.AreEqual(original, File.ReadAllText(path));
+            profile.Save();
+            Assert.AreEqual("1", IniFile.Load(path).Get("ashita.input", "keyboard.blockbindsduringinput"));
+        }
+
+        [TestMethod]
+        public void Old_managed_script_gets_one_paste_bind_without_changing_player_commands()
+        {
+            var path = Path.Combine(_dir, "vanadreams.txt");
+            File.WriteAllLines(path, new[] { "/load addons", ScriptWriter.YoursMarker, "/echo player settings" });
+            ScriptWriter.EnsureChatPasteBinding(path);
+            ScriptWriter.EnsureChatPasteBinding(path);
+            CollectionAssert.AreEqual(new[] { "/load addons", "/bind $^v /paste", ScriptWriter.YoursMarker, "/echo player settings" },
+                File.ReadAllLines(path));
+
+            File.AppendAllText(path, "/unbind $^v" + Environment.NewLine);
+            var optedOut = File.ReadAllText(path).Replace("/bind $^v /paste" + Environment.NewLine, "");
+            File.WriteAllText(path, optedOut);
+            ScriptWriter.EnsureChatPasteBinding(path);
+            Assert.AreEqual(optedOut, File.ReadAllText(path));
+        }
+
         private string _dir;
 
         [TestInitialize]
