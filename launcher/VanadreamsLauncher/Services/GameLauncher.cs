@@ -25,6 +25,10 @@ namespace Vanadreams.Services
                 throw new FileNotFoundException("This profile starts " + (boot.Length > 0 ? boot : "no loader at all") +
                     ", and that file is not there. Edit the profile and browse to the loader, or run Repair.", boot);
 
+            // Repair legacy profiles before either the original INI or the saved-login copy is handed to Ashita.
+            profile.PrepareChatPasteForLaunch();
+            if (profile.IsVanadreams && string.Equals(profile.Script, "vanadreams.txt", StringComparison.OrdinalIgnoreCase))
+                ScriptWriter.EnsureChatPasteBinding(Path.Combine(ashitaRoot, "scripts", "vanadreams.txt"));
             var iniName = profile.FileName;
             string temp = null;
             var savedLogin = credential != null && (!string.IsNullOrEmpty(credential.User) || !string.IsNullOrEmpty(credential.Password));

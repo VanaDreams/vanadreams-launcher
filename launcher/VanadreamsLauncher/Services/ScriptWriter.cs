@@ -24,6 +24,7 @@ namespace Vanadreams.Services
     public static class ScriptWriter
     {
         public const string YoursMarker = "# --- yours ---";
+        private const string DefaultPasteBind = "/bind $^v /paste";
         private const string YoursNote = "# Anything below this line is kept exactly as you wrote it.";
 
         public static string Build(IEnumerable<ScriptEntry> entries, string existingText)
@@ -50,7 +51,7 @@ namespace Vanadreams.Services
             // Explicit player/catalogue bindings and unbinds take precedence, including on resave.
             var commands = list.SelectMany(e => e.ConfigLines).Concat(yours.Split('\n'));
             if (!commands.Any(ControlsPasteBinding))
-                sb.AppendLine("/bind $^v /paste");
+                sb.AppendLine(DefaultPasteBind);
             foreach (var e in list)
                 foreach (var line in e.ConfigLines.Where(l => !string.IsNullOrWhiteSpace(l)))
                     sb.AppendLine(line.Trim());
@@ -59,6 +60,18 @@ namespace Vanadreams.Services
             sb.AppendLine(YoursNote);
             if (yours.Length > 0) sb.Append(yours);
             return sb.ToString();
+        }
+
+        // Upgrading the launcher does not regenerate an existing startup script until Addons is saved.
+        // Repair just this default in old managed scripts, without changing a player's own binds.
+        public static void EnsureChatPasteBinding(string path)
+        {
+            if (!File.Exists(path)) return;
+            var lines = File.ReadAllLines(path).ToList();
+            if (lines.Any(ControlsPasteBinding)) return;
+            var marker = lines.FindIndex(line => line.Trim() == YoursMarker);
+            lines.Insert(marker >= 0 ? marker : lines.Count, DefaultPasteBind);
+            File.WriteAllLines(path, lines, new UTF8Encoding(false));
         }
 
         private static bool ControlsPasteBinding(string line)

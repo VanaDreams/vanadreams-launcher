@@ -77,7 +77,11 @@ namespace Vanadreams.Pages
                     if (!File.Exists(loader)) Say(UiText.T("Profile written. No xiloader in bootloader\\ yet: press Check and update to fetch it, or browse to yours on the Profiles page."), "Warn");
                     else Say(UiText.T("Using ") + root + UiText.T(". Vanadreams profile written."), "Ok");
                 }
-                else Say(UiText.T("Using ") + root + UiText.T(". Vanadreams profile already there."), "Ok");
+                else
+                {
+                    Profile.Load(vdPath).PrepareChatPasteForLaunch();
+                    Say(UiText.T("Using ") + root + UiText.T(". Vanadreams profile already there."), "Ok");
+                }
                 state.Settings.LastProfile = "vanadreams";
                 state.Settings.SetupDone = true;
                 state.Settings.Save();
@@ -149,6 +153,7 @@ namespace Vanadreams.Pages
                     if (p.Mode == WindowMode.Registry || p.Mode == WindowMode.Fullscreen) p.Mode = WindowMode.Borderless;
                     p.Save();
                 }
+                Profile.Load(vdPath).PrepareChatPasteForLaunch();
                 state.Settings.LastProfile = "vanadreams";
                 Done(Step3);
 
@@ -223,6 +228,10 @@ namespace Vanadreams.Pages
                         if (File.Exists(target)) continue;
                     Directory.CreateDirectory(Path.GetDirectoryName(target));
                     entry.ExtractToFile(target, true);
+                    // If the download includes a literal default boot profile, make that copy work too.
+                    // The guard above still leaves a player's pre-existing default.ini alone.
+                    if (rel.Equals("config\\boot\\default.ini", StringComparison.OrdinalIgnoreCase))
+                        Profile.EnableChatPaste(target);
                 }
             }
         }
