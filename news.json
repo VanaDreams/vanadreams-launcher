@@ -2,6 +2,24 @@
   "_about": "Vana'News on the launcher's Play page. Newest first. The launcher shows the first 8 and caches the last copy it fetched.",
   "items": [
     {
+      "date": "2026-12-13",
+      "by": "Ferrin",
+      "title": "Abyssea 2.0",
+      "body": "All nine Abyssea zones now have a level 99 version with monsters from level 100 to 120. Use the same Cavernous Maws: at level 99, the Maw asks for Original or 2.0. The 2.0 zones have their own monsters, notorious monsters, Bastion, Dominion and gathering points. The original zones are still there, with missing monsters restored and Tahrongi back to its original monsters."
+    },
+    {
+      "date": "2026-12-13",
+      "by": "Ferrin",
+      "title": "Limbus weapon upgrades, from Yukki",
+      "body": "Craft any of the 16 cursed Limbus weapons, then purify it with an Auge Scintistone at the Furnace in Temenos or Apollyon. Reinforce the finished weapon there up to Rank 30, using one Auge Scintistone and that area's units for each rank. You need to have opened a coffer in the current Limbus first. Thanks, Yukki!"
+    },
+    {
+      "date": "2026-12-13",
+      "by": "Ferrin",
+      "title": "Summoner fixes, from Calvin",
+      "body": "Avatars and their damaging Blood Pacts hit much harder against monsters above their level. Blood Boon triggers more often and its pact does 1.5x damage. Avatar's Favor reaches tier 15, builds three times faster and is 1.5x stronger. Astral Flow lasts 30 seconds, adds 50 Blood Pact Damage and no longer empties your MP. Cait Sith's Level ? Holy and Eerie Eye are fixed, and Odin and Alexander leave when Astral Flow ends. Thanks, Calvin!"
+    },
+    {
       "date": "2026-11-11",
       "by": "Ferrin",
       "title": "VanaGear 0.2.9: English and Japanese",
