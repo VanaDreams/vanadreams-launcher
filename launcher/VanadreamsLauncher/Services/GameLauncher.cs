@@ -29,6 +29,9 @@ namespace Vanadreams.Services
             profile.PrepareChatPasteForLaunch();
             if (profile.IsVanadreams && string.Equals(profile.Script, "vanadreams.txt", StringComparison.OrdinalIgnoreCase))
                 ScriptWriter.EnsureChatPasteBinding(Path.Combine(ashitaRoot, "scripts", "vanadreams.txt"));
+            var clientVersion = profile.IsVanadreams && !string.IsNullOrWhiteSpace(gameRoot)
+                ? ClientVersion.ReadInstalled(ClientInstall.GameFolder(gameRoot)) : null;
+            AshitaTargetOffsets.PrepareForLaunch(ashitaRoot, profile.IsVanadreams, clientVersion);
             var iniName = profile.FileName;
             string temp = null;
             var savedLogin = credential != null && (!string.IsNullOrEmpty(credential.User) || !string.IsNullOrEmpty(credential.Password));
