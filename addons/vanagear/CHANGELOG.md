@@ -1,5 +1,10 @@
 # VanaGear changes
 
+## 0.2.10 — Trust saves survive resummons
+
+- Keep gear and action edits pending until the server confirms them.
+- Retry unconfirmed edits on the next summon of the same Trust. Existing gear profiles and saved choices are reused.
+
 ## 0.2.9 — English and Japanese display support
 
 - Auto follows Ashita's addon language; Settings and `/vg language auto|en|ja`
