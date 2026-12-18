@@ -582,6 +582,25 @@
       "category": "Gear & inventory"
     },
     {
+      "id": "vanatrust",
+      "name": "vanatrust",
+      "kind": "addon",
+      "maintainer": "Vanadreams",
+      "source": {
+        "type": "repo-folder",
+        "repo": "VanaDreams/vanadreams-launcher",
+        "path": "addons/vanatrust",
+        "branch": "main"
+      },
+      "version": "0.1.0",
+      "install": "copy-to-addons",
+      "load": "/addon load vanatrust",
+      "config": "config\\addons\\vanatrust\\",
+      "docs": "https://github.com/VanaDreams/vanadreams-launcher/tree/main/addons/vanatrust",
+      "description": "A plum-and-gold button panel for the VanaDreams Trust engage, pull, defend and leader commands. Type /vanatrust in game.",
+      "category": "VanaDreams"
+    },
+    {
       "id": "vanagear",
       "name": "vanagear",
       "kind": "addon",
