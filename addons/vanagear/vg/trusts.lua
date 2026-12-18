@@ -96,6 +96,8 @@ local built = {};           -- trust name -> { at, job, level, uses, sets = { se
 local info = {};            -- trust server id -> { Name, Job, Sub, Level, Uses = { { Name, Kind } }, Ours }
 local asked = {};           -- trust server id -> true once info was asked for
 local sendQueue, sendAt = {}, 0;
+local pending, requestSequence = {}, 0;
+local requestEpoch = tostring(os.time()) .. string.format('%05d', math.random(0, 99999));
 -- Lee, 24 Oct 2026 ("I call 5 trusts and the game stutters and lags till I can't play it"): the sets were worked out
 -- again for every trust every three seconds, each walking the pool of the trusts before it and scanning the bags by
 -- name for every slot, whether or not anything had changed. Now a trust's sets are only worked out again when one
@@ -634,11 +636,129 @@ local function sentName(t)
     return string.format('%s/%s', AshitaCore:GetMemoryManager():GetParty():GetMemberName(0) or '', t.Name);
 end
 
+-- A capable server proves which permanent Trust is behind the current summon ID.
+-- The receipt, not queuing the chat line, updates the confirmed gear cache.
+local function saveContext(t, kind)
+    local i = info[t.Id];
+    if (i == nil) or (i.TrustId == nil) then return nil; end
+    local character = AshitaCore:GetMemoryManager():GetParty():GetMemberName(0) or '';
+    if (character == '') then return nil; end
+    return '@' .. kind .. '/' .. character .. '/' .. tostring(i.TrustId);
+end
+
+local function pendingKey(context, key)
+    return context .. ':' .. key;
+end
+
+local function wantSave(context, kind, key, value, force)
+    local cacheKey = pendingKey(context, key);
+    local old = pending[cacheKey];
+    if (old == nil) or (old.Value ~= value) or (force and old.Attempts >= 3) then
+        pending[cacheKey] = { Context = context, Kind = kind, Key = key, Value = value, Attempts = 0 };
+    end
+end
+
+local function loadPendingActions(t)
+    local context = saveContext(t, 'action');
+    if (context == nil) then return; end
+    for key, value in pairs(loadSent()[context] or {}) do
+        if (value == 'on') or (value == 'off') then
+            wantSave(context, 'action', key, value);
+        end
+    end
+end
+
+local function acceptReceipt(entity, trustId, request)
+    local character = AshitaCore:GetMemoryManager():GetParty():GetMemberName(0) or '';
+    for cacheKey, job in pairs(pending) do
+        if (job.Request == request) and (job.Entity == entity) and
+           (job.Context == '@' .. job.Kind .. '/' .. character .. '/' .. tostring(trustId)) then
+            local cache = loadSent()[job.Context] or {};
+            if (job.Kind == 'gear') then
+                cache[job.Key] = job.Value;
+            else
+                cache[job.Key] = nil;
+                local i = info[entity];
+                if (i ~= nil) and (i.TrustId == trustId) then
+                    i.Off = i.Off or {};
+                    i.Off[job.Key] = (job.Value == 'off') and true or nil;
+                end
+            end
+            sentSig[job.Context] = (next(cache) ~= nil) and cache or nil;
+            pending[cacheKey] = nil;
+            saveSent();
+            return;
+        end
+    end
+end
+
+local function sendPending(now)
+    if (next(pending) == nil) or (gVana.Who == nil) or (gVana.Prefs.TrustGear == false) then return false; end
+    local active = {};
+    for _, t in ipairs(trusts.Called()) do
+        local gear = saveContext(t, 'gear');
+        if (gear ~= nil) then
+            active[gear] = t;
+            active[saveContext(t, 'action')] = t;
+        end
+    end
+    -- Only pending edits are retried, with a cap per summon. The next summon
+    -- resumes any remaining work without replaying already-confirmed saves.
+    for _, job in pairs(pending) do
+        local t = active[job.Context];
+        if (t ~= nil) then
+            if (job.Entity ~= t.Id) then
+                job.Entity, job.Attempts, job.RetryAt = t.Id, 0, nil;
+            end
+            if (job.Attempts < 3) and ((job.RetryAt == nil) or (now >= job.RetryAt)) then
+                requestSequence = requestSequence + 1;
+                job.Request = requestEpoch .. string.format('%08d', requestSequence);
+                job.Attempts = job.Attempts + 1;
+                job.RetryAt = now + 5;
+                local trustId = info[t.Id].TrustId;
+                local cmd = job.Kind == 'gear' and 'trustgear' or 'trustuse';
+                local args = job.Kind == 'gear' and (job.Key .. ' ' .. job.Value) or (job.Value .. ' ' .. job.Key);
+                AshitaCore:GetChatManager():QueueCommand(-1,
+                    string.format('/say !%s %d @%d:%s %s', cmd, t.Id, trustId, job.Request, args));
+                return true;
+            end
+        end
+    end
+    return false;
+end
+
 -- Sends what changed since the server last had this trust's sets; all of them with all = true.
 trusts.Send = function(t, all)
     trusts.WriteProfile(t);
     loadSent();
     local had = sentSig[sentName(t)] or {};
+    local context = saveContext(t, 'gear');
+    if (context ~= nil) then
+        local confirmed = sentSig[context] or {};
+        local listed = {};
+        for _, s in ipairs(trusts.Sets(t)) do
+            listed[s.Key] = true;
+            local value = trusts.Ids(t, s.Name);
+            if (all) or (confirmed[s.Key] ~= value) or (pending[pendingKey(context, s.Key)] ~= nil) then
+                wantSave(context, 'gear', s.Key, value, all);
+            end
+        end
+        for _, previous in ipairs({had, confirmed}) do
+            for key in pairs(previous) do
+                if (not listed[key]) and (confirmed[key] ~= 'clear' or pending[pendingKey(context, key)] ~= nil) then
+                    wantSave(context, 'gear', key, 'clear', all);
+                end
+            end
+        end
+        for _, job in pairs(pending) do
+            if (job.Context == context) and (not listed[job.Key]) then
+                wantSave(context, 'gear', job.Key, 'clear', all);
+            end
+        end
+        return;
+    end
+
+    -- Older server: retain the old exchange until it advertises save receipts.
     local now, changed, listed = {}, false, {};
     for _, s in ipairs(trusts.Sets(t)) do
         listed[s.Key] = true;
@@ -667,9 +787,19 @@ end
 --   [VG uses] <id>|<name>:<kind>,<name>:<kind>...
 trusts.TextIn = function(e)
     local text = e.message_modified or e.message or '';
-    local id, name, job, sub, level = string.match(text, '%[VG trust%] (%d+)|([^|]*)|(%d+)|(%d+)|(%d+)');
+    local receiptId, receiptTrust, request = string.match(text, '%[VG saved%] (%d+)|(%d+)|(%d+)');
+    if (receiptId ~= nil) then
+        acceptReceipt(tonumber(receiptId), tonumber(receiptTrust), request);
+        e.blocked = true;
+        return;
+    end
+    local id, name, job, sub, level, tail = string.match(text, '%[VG trust%] (%d+)|([^|]*)|(%d+)|(%d+)|(%d+)([^\r\n]*)');
     if (id ~= nil) then
-        info[tonumber(id)] = { Name = name, Job = tonumber(job), Sub = tonumber(sub), Level = tonumber(level), Uses = {} };
+        local stable = string.match(tail, '^|(%d+)|save1');
+        local entity = tonumber(id);
+        info[entity] = { Name = name, Job = tonumber(job), Sub = tonumber(sub), Level = tonumber(level),
+            TrustId = tonumber(stable), Uses = {} };
+        loadPendingActions({ Id = entity });
         infoVersion = infoVersion + 1;
         e.blocked = true;
         return;
@@ -743,8 +873,11 @@ local function partyPass()
     local seen = {};
     for _, t in ipairs(trusts.Called()) do
         seen[t.Id] = true;
+        if (asked[t.Id] ~= nil) and (asked[t.Id] ~= t.Name) then
+            asked[t.Id], info[t.Id], lastSig[t.Id] = nil, nil, nil;
+        end
         if (t.Level ~= nil) and (t.Level > 0) and (not asked[t.Id]) then
-            asked[t.Id] = true;
+            asked[t.Id] = t.Name;
             queue(t.Id .. ' info', string.format('/say !trustgear %d info', t.Id));
             queue(t.Id .. ' off', string.format('/say !trustuse %d info', t.Id));
         end
@@ -757,9 +890,13 @@ end
 
 trusts.Tick = function()
     local now = os.clock();
-    if (#sendQueue > 0) and (now > sendAt) then
-        AshitaCore:GetChatManager():QueueCommand(-1, table.remove(sendQueue, 1).Line);
-        sendAt = now + 1.2;
+    if (now > sendAt) then
+        if (#sendQueue > 0) then
+            AshitaCore:GetChatManager():QueueCommand(-1, table.remove(sendQueue, 1).Line);
+            sendAt = now + 1.2;
+        elseif sendPending(now) then
+            sendAt = now + 1.2;
+        end
     end
     if (partyDirty) and (gVana.Who ~= nil) and (gVana.Prefs.TrustGear ~= false) then
         partyPass();
@@ -768,8 +905,12 @@ end
 
 -- Is this action (or kind) switched off for this trust? Keys are the same as the server's: letters and digits of the name.
 trusts.IsOff = function(t, use)
+    local key = trusts.Key(use.Name);
+    local context = saveContext(t, 'action');
+    local change = context and pending[pendingKey(context, key)];
+    if (change ~= nil) then return change.Value == 'off'; end
     local i = info[t.Id];
-    return (i ~= nil) and (i.Off ~= nil) and (i.Off[trusts.Key(use.Name)] == true);
+    return (i ~= nil) and (i.Off ~= nil) and (i.Off[key] == true);
 end
 
 -- Switch an action off or on: shown at once, sent to the server as !trustuse (a newer line for the same action
@@ -777,9 +918,20 @@ end
 trusts.SetOff = function(t, use, off)
     local i = info[t.Id];
     if (i == nil) then return; end
+    local key = trusts.Key(use.Name);
+    local value = off and 'off' or 'on';
+    local context = saveContext(t, 'action');
+    if (context ~= nil) then
+        local journal = loadSent()[context] or {};
+        journal[key] = value;
+        sentSig[context] = journal;
+        wantSave(context, 'action', key, value, true);
+        saveSent();
+        return;
+    end
     i.Off = i.Off or {};
-    i.Off[trusts.Key(use.Name)] = off and true or nil;
-    queue(t.Id .. ' use ' .. use.Name, string.format('/say !trustuse %d %s %s', t.Id, off and 'off' or 'on', use.Name));
+    i.Off[key] = off and true or nil;
+    queue(t.Id .. ' use ' .. use.Name, string.format('/say !trustuse %d %s %s', t.Id, value, use.Name));
 end
 
 trusts.Say = say;
