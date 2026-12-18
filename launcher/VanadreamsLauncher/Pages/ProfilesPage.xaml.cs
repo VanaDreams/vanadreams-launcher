@@ -188,7 +188,7 @@ namespace Vanadreams.Pages
         {
             var template = App.State.Profiles.TemplatePath();
             if (template == null) { Note.Text = UiText.T("No profile to copy from; run Setup first."); return; }
-            CreateFrom(template, UiText.T("New profile"));
+            CreateFrom(template, UiText.T("New profile"), automaticBackground: true);
         }
 
         private void Retail_Click(object sender, RoutedEventArgs e)
@@ -204,7 +204,7 @@ namespace Vanadreams.Pages
             CreateFrom(Current.Path, UiText.T("Copy profile"));
         }
 
-        private void CreateFrom(string sourcePath, string title, bool retail = false)
+        private void CreateFrom(string sourcePath, string title, bool retail = false, bool automaticBackground = false)
         {
             var id = Prompt.Ask(_win, title, UiText.T("Profile name:"), "");
             if (string.IsNullOrWhiteSpace(id)) return;
@@ -239,6 +239,11 @@ namespace Vanadreams.Pages
                 copy.Command = new LoaderCommand { Server = "" };
                 copy.BootFile = Path.Combine(App.State.AshitaRoot, "bootloader", "xiloader.exe");
                 copy.Script = "vanadreams.txt";
+                copy.Save();
+            }
+            if (automaticBackground)
+            {
+                copy.BackgroundWidth = copy.BackgroundHeight = -1;
                 copy.Save();
             }
             Reload(id);

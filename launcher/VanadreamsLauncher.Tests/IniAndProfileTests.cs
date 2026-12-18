@@ -133,7 +133,7 @@ sandbox = 0
             var path = Path.Combine(_dir, "config", "boot", "vanadreams.ini");
             File.WriteAllText(path, Example);
             var p = Profile.Load(path);
-            Assert.AreEqual(-1, p.BackgroundWidth, "absent means the game's default");
+            Assert.AreEqual(-1, p.BackgroundWidth, "absent means automatic for private servers");
             Assert.AreEqual(-1, p.BackgroundHeight);
             p.BackgroundWidth = 4096; p.BackgroundHeight = 4096;
             p.Save();
@@ -143,6 +143,40 @@ sandbox = 0
             Assert.AreEqual("4096", again.Ini.Get("ffxi.registry", "0003"));
             Assert.AreEqual("4096", again.Ini.Get("ffxi.registry", "0004"));
             Assert.AreEqual(1920, again.Width, "the window size is left as it was");
+        }
+
+        [DataTestMethod]
+        [DataRow(1280, 720, 1280, 720, 2560, 1440)]
+        [DataRow(1920, 1080, 3840, 2160, 3840, 2160)]
+        [DataRow(3840, 2160, 0, 0, 4096, 2304)]
+        [DataRow(1080, 1920, 0, 0, 2160, 3840)]
+        [DataRow(-1, -1, 1600, 900, 3200, 1800)]
+        public void Private_server_background_auto_uses_the_window_then_the_display(int w, int h, int dw, int dh, int expectedW, int expectedH)
+        {
+            var p = new Profile { Width = w, Height = h };
+            var ini = IniFile.FromText(Example);
+            Assert.IsTrue(p.ApplyAutomaticBackground(ini, dw, dh));
+            Assert.AreEqual(expectedW.ToString(), ini.Get("ffxi.registry", "0003"));
+            Assert.AreEqual(expectedH.ToString(), ini.Get("ffxi.registry", "0004"));
+            Assert.AreEqual(-1, p.BackgroundWidth, "keep Auto in the saved profile");
+            Assert.AreEqual(-1, p.BackgroundHeight);
+            Assert.AreEqual("1920", ini.Get("ffxi.registry", "0001"), "leave window and UI settings alone");
+        }
+
+        [TestMethod]
+        public void Background_auto_leaves_explicit_values_and_retail_untouched()
+        {
+            var ini = IniFile.FromText("[ffxi.registry]\r\n0003=4096\r\n0004=-1\r\n");
+            var p = new Profile { Width = 1600, Height = 900, BackgroundWidth = 4096 };
+            Assert.IsTrue(p.ApplyAutomaticBackground(ini, 0, 0));
+            Assert.AreEqual("4096", ini.Get("ffxi.registry", "0003"));
+            Assert.AreEqual("1800", ini.Get("ffxi.registry", "0004"));
+            p.BackgroundHeight = 768;
+            Assert.IsFalse(p.ApplyAutomaticBackground(ini, 0, 0));
+            Assert.IsFalse(new Profile().ApplyAutomaticBackground(ini, 0, 0), "no usable size");
+            p.BackgroundHeight = -1;
+            p.BootFile = @"C:\PlayOnlineViewer\pol.exe";
+            Assert.IsFalse(p.ApplyAutomaticBackground(ini, 1920, 1080), "leave retail alone");
         }
 
         [TestMethod]

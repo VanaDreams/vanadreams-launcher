@@ -1,13 +1,14 @@
 using System;
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace Vanadreams.Services
 {
     /// <summary>
-    /// Starts Ashita for a profile. When a login is remembered it travels in a temporary copy of the
-    /// profile, named per launch, which is removed as soon as Ashita has exited or, failing that, on a
+    /// Starts Ashita for a profile. Remembered logins and automatic graphics settings use a temporary copy of
+    /// the profile, named per launch, which is removed as soon as Ashita has exited or, failing that, on a
     /// ceiling timer, on launcher exit, and by the sweep at the next start. Nothing with a password is
     /// ever left behind on purpose.
     /// </summary>
@@ -27,17 +28,39 @@ namespace Vanadreams.Services
 
             var iniName = profile.FileName;
             string temp = null;
-            if (credential != null && (!string.IsNullOrEmpty(credential.User) || !string.IsNullOrEmpty(credential.Password)))
+            var hasLogin = credential != null && (!string.IsNullOrEmpty(credential.User) || !string.IsNullOrEmpty(credential.Password));
+            var launchIni = profile.HasAutomaticBackground || hasLogin ? IniFile.Load(profile.Path) : null;
+            var automatic = false;
+            if (profile.HasAutomaticBackground)
+            {
+                var w = 0;
+                var h = 0;
+                if (profile.Width <= 0 || profile.Height <= 0)
+                {
+                    try
+                    {
+                        var monitors = Graphics.Monitors();
+                        var display = monitors.FirstOrDefault(m => string.Equals(m.Device, profile.Monitor, StringComparison.OrdinalIgnoreCase))
+                            ?? monitors.FirstOrDefault(m => m.Primary) ?? monitors.FirstOrDefault();
+                        if (display != null) { w = display.Width; h = display.Height; }
+                    }
+                    catch (Exception ex) { Log.Warn("could not read display size: " + ex.Message); }
+                }
+                automatic = profile.ApplyAutomaticBackground(launchIni, w, h);
+            }
+            if (hasLogin)
             {
                 var launchCmd = new LoaderCommand
                 {
                     Server = profile.Command.Server, Hairpin = profile.Command.Hairpin, Extra = profile.Command.Extra,
                     User = credential.User, Password = credential.Password
                 };
+                launchIni.Set("ashita.boot", "command", launchCmd.ToLaunchCommand());
+            }
+            if (automatic || hasLogin)
+            {
                 temp = Path.Combine(Path.GetDirectoryName(profile.Path), TempPrefix + profile.Id + "-" + Guid.NewGuid().ToString("N").Substring(0, 8) + ".ini");
-                var ini = IniFile.Load(profile.Path);
-                ini.Set("ashita.boot", "command", launchCmd.ToLaunchCommand());
-                ini.Save(temp);
+                launchIni.Save(temp);
                 iniName = Path.GetFileName(temp);
             }
 

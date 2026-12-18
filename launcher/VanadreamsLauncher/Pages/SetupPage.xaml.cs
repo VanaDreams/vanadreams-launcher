@@ -144,6 +144,7 @@ namespace Vanadreams.Pages
                     p.BootFile = Path.Combine(root, "bootloader", "xiloader.exe");
                     p.Script = "vanadreams.txt";
                     p.AutoClose = true;
+                    p.BackgroundWidth = p.BackgroundHeight = -1; // do not inherit Ashita's example render size
                     // a new player starts borderless at their own screen's size, never fullscreen
                     if (p.Width <= 0) { var s = ScreenSize.PrimaryPixels(); p.Width = s.Width; p.Height = s.Height; p.SetMenuScale(Profile.DefaultMenuScale(s.Height)); }
                     if (p.Mode == WindowMode.Registry || p.Mode == WindowMode.Fullscreen) p.Mode = WindowMode.Borderless;
