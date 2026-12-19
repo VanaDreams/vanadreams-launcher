@@ -2,6 +2,7 @@
 
     python addons/vanagear/tests/run_all.py            # every test
     python addons/vanagear/tests/run_all.py bands run  # only these
+    python addons/vanagear/tests/run_all.py --skip stat_names --skip trust_persistence
 
 Works on Windows, Linux and macOS (see portable.py). Needs lupa, and fontTools for
 localization_font. Set VANAGEAR_SERVER_ROOT to a vanadreams checkout for stat_names and
@@ -25,8 +26,18 @@ import portable  # noqa: E402,F401  (patches lupa before any test imports it)
 SKIP = {'portable.py', 'run_all.py'}
 
 
-def main(names):
-    scripts = sorted(p for p in HERE.glob('*.py') if p.name not in SKIP)
+def main(argv):
+    names, skip = [], set()
+    it = iter(argv)
+    for a in it:
+        if a == '--skip':
+            n = next(it)
+            skip.add(n if n.endswith('.py') else n + '.py')
+        else:
+            names.append(a)
+    scripts = sorted(p for p in HERE.glob('*.py') if p.name not in SKIP | skip)
+    for n in sorted(skip):
+        print(f'SKIP  {n}')
     if names:
         wanted = {n if n.endswith('.py') else n + '.py' for n in names}
         scripts = [p for p in scripts if p.name in wanted]
@@ -35,6 +46,7 @@ def main(names):
         out = io.StringIO()
         start = time.perf_counter()
         ok = True
+        sys.argv = [str(script)]   # tests (unittest.main, run.py) read their own argv
         try:
             with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
                 runpy.run_path(str(script), init_globals={'__builtins__': builtins}, run_name='__main__')
