@@ -1,5 +1,11 @@
 # VanaGear changes
 
+## 0.2.11 — Item stats caught up with the server
+
+- Regenerated the gear data from the server tables (vanadreams `80419c12`): 2,566 item stats
+  that were missing are now scored, across 804 items, so sets pick from the gear's real stats.
+- Ability and weaponskill gear hints refreshed from the same server tree (Jump, Shield Bash and others).
+
 ## 0.2.10 — Trust saves survive resummons
 
 - Keep gear and action edits pending until the server confirms them.
