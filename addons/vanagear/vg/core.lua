@@ -206,10 +206,20 @@ local function stepBuild(budget)
         q.same = q.same or {};
         local done = item.SameAs and q.same[item.SameAs];
         if (done == nil) then
-            local mode = score.Compile(item.Mode);
-            local built, ranks, total, totals = score.Build(mode, q.pieces, q.who, item.Slots, q.petTypes, true);
-            done = { built = built, ranks = ranks, total = total, totals = totals, mode = mode };
-            if (item.SameAs) then q.same[item.SameAs] = done; end
+            -- one bad set must not stop the rest: an error here used to leave the build stuck on the
+            -- same item every frame, so no later rebuild could start
+            local ok, mode, built, ranks, total, totals = pcall(function()
+                local m = score.Compile(item.Mode);
+                return m, score.Build(m, q.pieces, q.who, item.Slots, q.petTypes, true);
+            end);
+            if (ok) then
+                done = { built = built, ranks = ranks, total = total, totals = totals, mode = mode };
+                if (item.SameAs) then q.same[item.SameAs] = done; end
+            else
+                done = { built = {} };
+                q.failed = q.failed or {};
+                q.failed[#q.failed + 1] = tostring(item.Name) .. ': ' .. tostring(mode);
+            end
         end
         if (next(done.built) ~= nil) then
             q.sets[item.Name] = setFor(done.built);
@@ -240,6 +250,10 @@ local function stepBuild(budget)
             loud = false;
             print(chat.header('vanagear') .. chat.message(string.format('Built %d sets for %s%d/%s from your bags. /vg to see them.',
                 count, q.who.JobName, q.who.Level, q.who.SubName)));
+        end
+        if (q.failed) then
+            print(chat.header('vanagear') .. chat.error(string.format('%d set(s) could not be built and were skipped: %s',
+                #q.failed, table.concat(q.failed, '; '))));
         end
         queue = nil;
     end
