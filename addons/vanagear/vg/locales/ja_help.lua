@@ -109,4 +109,5 @@ return {
     ['the same as /vg <word>, so GearSwap macros keep working'] = '/vg <word> と同じ。GearSwap のマクロを継続使用',
     ['put on a set by its GearSwap or vanagear name'] = 'GearSwap または VanaGear のセット名で装備',
     ['choose Auto, English or Japanese for the addon display'] = 'アドオンの表示言語を自動・英語・日本語から選択',
+    ['the short window: whether your gear is swapping, and four buttons'] = 'シンプル表示：着替えの状態と4つのボタン',
 };

@@ -40,6 +40,7 @@ commands.Lines = function()
     local function line(cmd, text) lines[#lines + 1] = { cmd, text }; end
     line('/vg language ' .. locale.CommandOptions(), 'choose Auto, English or Japanese for the addon display');
     line('/vg', 'open the window: your sets, the piece in each slot and why');
+    line('/vg simple on | off', 'the short window: whether your gear is swapping, and four buttons');
     line('/vg build', 'rebuild the sets now (also happens on job change, level up and new gear)');
     line('/vg status', 'what is running, and any piece your sets name that you do not carry');
     line('/vg dt [pdt | mdt | all | off]', 'damage taken gear over everything else: physical, magic or both (also in the Settings tab)');
@@ -412,6 +413,11 @@ commands.Vg = function(args)
         p.Underlay[job()] = onOff(arg, core.Underlay());
         save();
         say('Built sets under your own profile for ' .. job() .. ': ' .. (p.Underlay[job()] and 'on' or 'off') .. '.');
+    elseif (cmd == 'simple') then
+        p.Simple = onOff(arg, p.Simple == true);
+        save();
+        say(p.Simple and 'Simple window on: /vg shows whether your gear is swapping and four buttons (/vg simple off for everything).'
+            or 'Simple window off: /vg shows everything (/vg simple on for the short one).');
     elseif (cmd == 'keys') then
         p.MoteKeys = (arg == 'mote') or ((arg ~= 'off') and (not p.MoteKeys));
         save();

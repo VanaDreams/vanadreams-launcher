@@ -260,6 +260,7 @@ local function renderSettings()
 
     imgui.Separator();
     vd.Eyebrow('How vanagear works for you');
+    v = tick('Simple window: only whether gear is swapping, and four buttons', 'simple', p.Simple); if (v ~= nil) then run({ 'simple', v and 'on' or 'off' }); end
     v = tick('Allow Main/Sub swaps from my profile (costs TP)', 'weapons', p.Weapons); if (v ~= nil) then run({ 'weapons', v and 'on' or 'off' }); end
     v = tick('Fill the slots your sets leave empty from the built sets', 'underlay', require('vg.core').Underlay()); if (v ~= nil) then run({ 'underlay', v and 'on' or 'off' }); end
     v = tick('Send your called trusts their sets', 'trusts', p.TrustGear ~= false); if (v ~= nil) then run({ 'trusts', v and 'on' or 'off' }); end
@@ -663,6 +664,14 @@ window.Render = function()
         return;
     end
     isOpen[1] = true;
+    if (gVana.Prefs.Simple) then
+        -- the simple window (vg\simple.lua); its Show everything button switches to this one for good
+        if (not require('vg.simple').Render(imgui, vd, isOpen)) then
+            require('vg.commands').Vg({ 'simple', 'off' });
+        end
+        if (not isOpen[1]) then window.Open = false; end
+        return;
+    end
     imgui.SetNextWindowSize({ 720, 480 }, ImGuiCond_FirstUseEver);
     if (vd.Begin('vanagear', isOpen)) then
         local who = gVana.Who;

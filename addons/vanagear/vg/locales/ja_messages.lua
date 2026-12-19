@@ -72,4 +72,6 @@ return {
     ['Could not find set named: '] = 'セットが見つかりません：',
     ['Profile does not exist.  Could not list sets.'] = 'プロファイルがないためセット一覧を表示できません。',
     ['Profile.Sets does not exist.  Could not list sets.'] = 'Profile.Sets がないためセット一覧を表示できません。',
+    ['Simple window on: /vg shows whether your gear is swapping and four buttons (/vg simple off for everything).'] = 'シンプル表示を有効にしました：/vg で着替えの状態と4つのボタンを表示します（すべて表示は /vg simple off）。',
+    ['Simple window off: /vg shows everything (/vg simple on for the short one).'] = 'シンプル表示を無効にしました：/vg ですべてを表示します（シンプル表示は /vg simple on）。',
 };

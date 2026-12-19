@@ -73,6 +73,10 @@ end
 
 core.LoadPrefs = function()
     local chunk = loadfile(prefsPath());
+    if (chunk == nil) then
+        -- no settings yet: a new player, who starts on the simple window (/vg simple off for the full one)
+        gVana.Prefs.Simple = true;
+    end
     if (chunk ~= nil) then
         local ok, saved = pcall(chunk);
         if (ok) and (type(saved) == 'table') then
@@ -129,6 +133,24 @@ core.Holding = function()
         return false;
     end
     return true;
+end
+
+-- Seconds left of the zone wait, for the simple window: nil when it is not running, 0 while the
+-- client has not sent a position yet (the wait starts once you stand in the zone). Changes nothing.
+core.HoldLeft = function()
+    if (not zone.Holding) then
+        return nil;
+    end
+    local now = os.clock();
+    local start = zone.InZoneAt;
+    if (start == nil) and (now - zone.EnteredAt > 60) then
+        start = zone.EnteredAt;
+    end
+    if (start == nil) then
+        return 0;
+    end
+    local left = (gVana.Prefs.ZoneWait or 10) - (now - start);
+    return (left > 0) and left or nil;
 end
 
 -- ---------------------------------------------------------------- building

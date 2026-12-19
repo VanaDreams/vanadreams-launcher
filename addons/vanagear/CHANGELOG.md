@@ -1,5 +1,15 @@
 # VanaGear changes
 
+## 0.2.12 — Simple window
+
+- New players get a short window on `/vg`: one coloured word and a sentence saying whether your gear
+  is being swapped right now, and if not why (just zoned in with a countdown, luashitacast also loaded,
+  paused, your own profile in charge, or pieces your sets want that you don't carry), the set you are
+  wearing, and four buttons: Rebuild now, Pause/Resume swapping, Fix (unloads luashitacast when that is
+  the problem) and Show everything.
+- Players who already have VanaGear settings keep the full window. `/vg simple on | off` or the Settings
+  tab switches between them. Japanese text included.
+
 ## 0.2.11 — Item stats caught up with the server
 
 - Regenerated the gear data from the server tables (vanadreams `80419c12`): 2,566 item stats

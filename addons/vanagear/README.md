@@ -8,6 +8,17 @@ vanagear is built on [LuAshitacast](https://github.com/ThornyFFXI/LuAshitacast) 
 separate luashitacast addon: tick one or the other, and the launcher keeps luashitacast out
 while vanagear is ticked.
 
+## The simple window
+
+New players see a short window on `/vg`. It says in one coloured word and a sentence whether
+vanagear is swapping your gear right now, and if not, why: you just zoned in (with a countdown),
+the luashitacast addon is loaded as well, you paused it, your own profile is in charge, or your sets
+asked for pieces you don't carry. Under it are the set you are wearing and four buttons: **Rebuild
+now**, **Pause swapping** / **Resume swapping**, **Fix** (shown only when it can fix the problem, such as
+unloading luashitacast) and **Show everything**, which opens the full window from then on.
+`/vg simple on` brings the short window back, and the Settings tab has the same switch. Players who
+already had vanagear settings start on the full window.
+
 ## Display language
 
 The Settings tab offers **Auto / 自動**, **English**, and **日本語 / Japanese**.
