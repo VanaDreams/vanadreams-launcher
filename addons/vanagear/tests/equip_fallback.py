@@ -12,7 +12,7 @@ ADDON = Path(__file__).resolve().parent.parent
 L = luajit21.LuaRuntime(unpack_returned_tuples=True)
 result = L.execute(r"""
 local addon_path = ...
-package.path = addon_path .. '\\?.lua;' .. package.path
+package.path = addon_path .. '/?.lua;' .. package.path
 bit = require('bit')
 function T(t) setmetatable(t, { __index = { append = function(self, v) self[#self + 1] = v end } }) return t end
 chat = setmetatable({}, { __index = function() return function(...) return table.concat({...}, ' ') end end })

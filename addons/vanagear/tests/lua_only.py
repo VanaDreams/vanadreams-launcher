@@ -6,6 +6,7 @@ read the memory and the lua rather than jsut the lua"; "its called lua lua shita
 
     python addons/vanagear/tests/lua_only.py
 """
+import sys
 from pathlib import Path
 
 from lupa import luajit21
@@ -70,3 +71,4 @@ out[#out + 1] = bad == 0 and 'all passed' or (bad .. ' failed')
 return table.concat(out, '\n')
 """, str(ADDON).replace('\\', '/'))
 print(result)
+sys.exit(0 if result.rstrip().endswith('all passed') else 1)

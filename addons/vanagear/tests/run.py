@@ -25,7 +25,7 @@ Empress Band|Echad Ring|Facility Ring|Vocation Ring|Tavnazian Ring|Charmer's Mer
 
 LUA_PRELUDE = r"""
 local addon_path = ...
-package.path = addon_path .. '\\?.lua;' .. package.path
+package.path = addon_path .. '/?.lua;' .. package.path
 bit = require('bit')
 function T(t) return t end
 string.trimend = function(s, c) return (s:gsub('%z+$', '')) end
@@ -67,7 +67,7 @@ local inv = {}
 for i, c in ipairs(CARRIED) do inv[i] = { Id = c.id, Count = 1, Extra = '' } end
 local equipped = { Main = 'Kumbhakarna', Sub = 'Hunahpu' }
 AshitaCore = {
-    GetInstallPath = function() return addon_path .. '\\..\\..\\' end,
+    GetInstallPath = function() return addon_path .. '/../../' end,
     GetMemoryManager = function() return {
         GetInventory = function() return {
             GetContainerItem = function(_, c, i) if c == 0 then return inv[i] end return nil end,

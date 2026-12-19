@@ -1,0 +1,473 @@
+# pld99_run49: PLD99/RUN49, 320 pieces carried, holding Main Sabebus
+
+AeolianEdge
+  Head   Volte Tiara
+  Neck   Eddy Necklace
+  Ear1   Thunder Pearl
+  Ear2   Adroit Earring
+  Body   Onca Suit
+  Hands  Wn Mittens +1
+  Ring1  Ephramads Ring
+  Ring2  Spiral Ring
+  Feet   Trust Sabatons
+
+Chivalry
+  Head   Rev. Coronet
+  Neck   Promise Badge
+  Ear1   Celestial Earring
+  Ear2   Harvest Earring
+  Body   Onca Suit
+  Hands  Hervor Mouffles
+  Ring1  Communion Ring
+  Ring2  Aqua Ring
+  Waist  Pythia Sash +1
+  Feet   Trust Sabatons
+
+Cover
+  Head   Otomi Helm
+  Neck   Promise Badge
+  Ear1   Celestial Earring
+  Ear2   Harvest Earring
+  Body   Onca Suit
+  Hands  Hervor Mouffles
+  Ring1  Spiral Ring
+  Ring2  Communion Ring
+  Back   Emico Mantle
+  Waist  Pythia Sash +1
+  Feet   Trust Sabatons
+
+Covering
+  Head   Rev. Coronet
+  Neck   Veisa Collar
+  Ear1   Alabaster Earring
+  Ear2   Apollos Earring
+  Body   Reverence Surcoat +4
+  Hands  Wn Mittens +1
+  Ring1  Carb. Ring +1
+  Ring2  Fountain Ring
+  Back   Storm Mantle
+  Waist  Flume Belt +1
+  Legs   Sulev. Cuisses +2
+  Feet   Trust Sabatons
+
+Cure
+  Head   Rev. Coronet
+  Neck   Veisa Collar
+  Ear1   Alabaster Earring
+  Ear2   Halasz Earring
+  Body   Onca Suit
+  Hands  Wn Mittens +1
+  Ring1  Communion Ring
+  Ring2  Aqua Ring
+  Back   Emico Mantle
+  Waist  Flume Belt +1
+  Feet   Trust Sabatons
+
+Cure_Precast
+  Neck   Orunmilas Torque
+  Body   Reverence Surcoat +4
+  Ring1  Prolix Ring
+  Feet   Trust Sabatons
+
+Cure_Self
+  Head   Rev. Coronet
+  Neck   Promise Badge
+  Ear1   Celestial Earring
+  Ear2   Harvest Earring
+  Body   Onca Suit
+  Hands  Hervor Mouffles
+  Ring1  Communion Ring
+  Ring2  Aqua Ring
+  Waist  Pythia Sash +1
+  Feet   Trust Sabatons
+
+Cursna
+  Head   Vlr. Coronet +1
+
+Cyclone
+  Head   Volte Tiara
+  Neck   Eddy Necklace
+  Ear1   Thunder Pearl
+  Ear2   Adroit Earring
+  Body   Onca Suit
+  Hands  Wn Mittens +1
+  Ring1  Ephramads Ring
+  Ring2  Spiral Ring
+  Feet   Trust Sabatons
+
+DancingEdge
+  Head   Volte Tiara
+  Neck   Knack Pendant
+  Ear1   Handlers Earring
+  Ear2   Thunder Pearl
+  Body   Onca Suit
+  Hands  Wn Mittens +1
+  Ring1  Ephramads Ring
+  Ring2  Carb. Ring +1
+  Back   Lyricists Gonnelle
+  Waist  Zeta Sash
+  Feet   Trust Sabatons
+
+Divine
+  Head   Rev. Coronet
+  Neck   Eddy Necklace
+  Ear1   Saxnot Earring
+  Ear2   Celestial Earring
+  Body   Reverence Surcoat +4
+  Hands  Wn Mittens +1
+  Ring1  Communion Ring
+  Ring2  Aqua Ring
+  Back   Emico Mantle
+  Waist  Twinthread Obi
+  Legs   Cab. Breeches +2
+  Feet   Trust Sabatons
+
+Doomed
+  Ring1  Eshmuns Ring
+
+Dt
+  Head   Rev. Coronet
+  Neck   Veisa Collar
+  Ear1   Alabaster Earring
+  Ear2   Apollos Earring
+  Body   Reverence Surcoat +4
+  Hands  Wn Mittens +1
+  Ring1  Carb. Ring +1
+  Ring2  Fountain Ring
+  Back   Storm Mantle
+  Waist  Flume Belt +1
+  Legs   Sulev. Cuisses +2
+  Feet   Trust Sabatons
+
+Dt_Magic
+  Head   Volte Tiara
+  Neck   Veisa Collar
+  Ear1   Alabaster Earring
+  Ear2   Apollos Earring
+  Body   Reverence Surcoat +4
+  Hands  Wn Mittens +1
+  Ring1  Carb. Ring +1
+  Ring2  Fountain Ring
+  Back   Storm Mantle
+  Waist  Flume Belt +1
+  Legs   Sulev. Cuisses +2
+  Feet   Trust Sabatons
+
+Dt_Physical
+  Head   Rev. Coronet
+  Neck   Veisa Collar
+  Ear1   Alabaster Earring
+  Ear2   Apollos Earring
+  Body   Reverence Surcoat +4
+  Hands  Wn Mittens +1
+  Ring1  Carb. Ring +1
+  Ring2  Fountain Ring
+  Back   Storm Mantle
+  Waist  Flume Belt +1
+  Legs   Sulev. Cuisses +2
+  Feet   Trust Sabatons
+
+Enhancing
+  Waist  Pythia Sash +1
+  Legs   Augury Cuisses +1
+
+Enhancing_Precast
+  Neck   Orunmilas Torque
+  Body   Reverence Surcoat +4
+  Ring1  Prolix Ring
+  Feet   Trust Sabatons
+
+Enmity
+  Head   Rev. Coronet
+  Neck   Veisa Collar
+  Ear1   Alabaster Earring
+  Ear2   Insomnia Earring
+  Body   Reverence Surcoat +4
+  Hands  Alcedo Gauntlets
+  Ring1  Petrov Ring
+  Ring2  Carb. Ring +1
+  Back   Emico Mantle
+  Waist  Flume Belt +1
+  Legs   Cab. Breeches +2
+  Feet   Calma Leggings
+
+Evisceration
+  Head   Volte Tiara
+  Neck   Knack Pendant
+  Ear1   Thunder Pearl
+  Ear2   Adroit Earring
+  Body   Onca Suit
+  Hands  Wn Mittens +1
+  Ring1  Ephramads Ring
+  Ring2  Grace Ring +1
+  Back   Lyricists Gonnelle
+  Waist  Zeta Sash
+  Feet   Trust Sabatons
+
+Exenterator
+  Head   Volte Tiara
+  Neck   Knack Pendant
+  Ear1   Suppanomimi
+  Ear2   Harvest Earring
+  Body   Onca Suit
+  Hands  Wn Mittens +1
+  Ring1  Ephramads Ring
+  Ring2  Petrov Ring
+  Back   Blithe Mantle
+  Waist  Zeta Sash
+  Feet   Trust Sabatons
+
+GustSlash
+  Head   Volte Tiara
+  Neck   Eddy Necklace
+  Ear1   Thunder Pearl
+  Ear2   Adroit Earring
+  Body   Onca Suit
+  Hands  Wn Mittens +1
+  Ring1  Ephramads Ring
+  Ring2  Spiral Ring
+  Feet   Trust Sabatons
+
+HolyWater
+  Ring1  Eshmuns Ring
+
+Idle
+  Head   Rev. Coronet
+  Neck   Veisa Collar
+  Ear1   Alabaster Earring
+  Ear2   Insomnia Earring
+  Body   Onca Suit
+  Hands  Wn Mittens +1
+  Ring1  Shneddick Ring +1
+  Ring2  Carb. Ring +1
+  Back   Emico Mantle
+  Waist  Flume Belt +1
+  Feet   Trust Sabatons
+
+Idle_Refresh
+  Head   Rev. Coronet
+  Neck   Veisa Collar
+  Ear1   Alabaster Earring
+  Body   Reverence Surcoat +4
+  Hands  Wn Mittens +1
+  Waist  Flume Belt +1
+  Legs   Sulev. Cuisses +2
+  Feet   Trust Sabatons
+
+Idle_Regen
+  Head   Rev. Coronet
+  Neck   Veisa Collar
+  Ear1   Alabaster Earring
+  Body   Reverence Surcoat +4
+  Hands  Wn Mittens +1
+  Waist  Flume Belt +1
+  Legs   Sulev. Cuisses +2
+  Feet   Trust Sabatons
+
+Interim
+  Head   Rev. Coronet
+  Neck   Veisa Collar
+  Ear1   Alabaster Earring
+  Ear2   Halasz Earring
+  Body   Reverence Surcoat +4
+  Hands  Wn Mittens +1
+  Waist  Flume Belt +1
+  Legs   Sulev. Cuisses +2
+  Feet   Trust Sabatons
+
+Lunge
+  Feet   Trust Sabatons
+
+Movement
+  Ring1  Shneddick Ring +1
+
+Phalanx
+  Ear1   Halasz Earring
+  Legs   Cab. Breeches +2
+
+Precast
+  Head   Rev. Coronet
+  Neck   Orunmilas Torque
+  Ear1   Alabaster Earring
+  Body   Reverence Surcoat +4
+  Hands  Wn Mittens +1
+  Ring1  Prolix Ring
+  Waist  Flume Belt +1
+  Legs   Sulev. Cuisses +2
+  Feet   Trust Sabatons
+
+Provoke
+  Head   Rev. Coronet
+  Body   Reverence Surcoat +4
+  Hands  Alcedo Gauntlets
+  Ring1  Petrov Ring
+  Back   Emico Mantle
+  Legs   Cab. Breeches +2
+  Feet   Calma Leggings
+
+Rampart
+  Head   Vlr. Coronet +1
+
+Resting
+  Head   Mirror Tiara
+
+Shadowstitch
+  Head   Otomi Helm
+  Neck   Knack Pendant
+  Ear1   Handlers Earring
+  Body   Onca Suit
+  Hands  Wn Mittens +1
+  Ring1  Carb. Ring +1
+  Ring2  Ephramads Ring
+  Back   Lyricists Gonnelle
+  Waist  Pendragons Belt
+  Feet   Trust Sabatons
+
+SharkBite
+  Head   Volte Tiara
+  Neck   Knack Pendant
+  Ear1   Thunder Pearl
+  Ear2   Adroit Earring
+  Body   Onca Suit
+  Hands  Wn Mittens +1
+  Ring1  Ephramads Ring
+  Ring2  Petrov Ring
+  Back   Blithe Mantle
+  Waist  Zeta Sash
+  Feet   Trust Sabatons
+
+ShieldBash
+  Hands  Valor Gauntlets
+
+SpellInterrupt
+  Head   Rev. Coronet
+  Neck   Veisa Collar
+  Ear1   Halasz Earring
+  Ear2   Alabaster Earring
+  Body   Reverence Surcoat +4
+  Hands  Wn Mittens +1
+  Ring1  Petrov Ring
+  Back   Emico Mantle
+  Waist  Flume Belt +1
+  Legs   Cab. Breeches +2
+  Feet   Trust Sabatons
+
+Stoneskin
+  Head   Rev. Coronet
+  Neck   Promise Badge
+  Ear1   Celestial Earring
+  Ear2   Harvest Earring
+  Body   Onca Suit
+  Hands  Hervor Mouffles
+  Ring1  Communion Ring
+  Ring2  Aqua Ring
+  Waist  Pythia Sash +1
+  Feet   Trust Sabatons
+
+Swipe
+  Feet   Trust Sabatons
+
+Tank_Main
+  Head   Rev. Coronet
+  Neck   Veisa Collar
+  Ear1   Alabaster Earring
+  Ear2   Insomnia Earring
+  Body   Reverence Surcoat +4
+  Hands  Wn Mittens +1
+  Ring1  Petrov Ring
+  Ring2  Carb. Ring +1
+  Back   Emico Mantle
+  Waist  Flume Belt +1
+  Legs   Sulev. Cuisses +2
+  Feet   Trust Sabatons
+
+Tank_MEVA
+  Head   Rev. Coronet
+  Neck   Veisa Collar
+  Ear1   Alabaster Earring
+  Ear2   Insomnia Earring
+  Body   Onca Suit
+  Hands  Wn Mittens +1
+  Ring1  Petrov Ring
+  Ring2  Carb. Ring +1
+  Back   Emico Mantle
+  Waist  Flume Belt +1
+  Feet   Trust Sabatons
+
+Tp_Acc
+  Head   Volte Tiara
+  Neck   Knack Pendant
+  Ear1   Thunder Pearl
+  Ear2   Alabaster Earring
+  Body   Onca Suit
+  Hands  Wn Mittens +1
+  Ring1  Ephramads Ring
+  Ring2  Oneiros Annulet
+  Back   Blithe Mantle
+  Waist  Kerygma Belt
+  Feet   Trust Sabatons
+
+Tp_Default
+  Head   Volte Tiara
+  Neck   Veisa Collar
+  Ear1   Alabaster Earring
+  Ear2   Thunder Pearl
+  Body   Onca Suit
+  Hands  Wn Mittens +1
+  Ring1  Ephramads Ring
+  Ring2  Petrov Ring
+  Back   Blithe Mantle
+  Waist  Kerygma Belt
+  Feet   Trust Sabatons
+
+Tp_Hybrid
+  Head   Volte Tiara
+  Neck   Veisa Collar
+  Ear1   Alabaster Earring
+  Ear2   Thunder Pearl
+  Body   Onca Suit
+  Hands  Wn Mittens +1
+  Ring1  Ephramads Ring
+  Ring2  Petrov Ring
+  Back   Emico Mantle
+  Waist  Flume Belt +1
+  Feet   Trust Sabatons
+
+ViperBite
+  Head   Volte Tiara
+  Neck   Knack Pendant
+  Ear1   Thunder Pearl
+  Ear2   Adroit Earring
+  Body   Onca Suit
+  Hands  Wn Mittens +1
+  Ring1  Ephramads Ring
+  Ring2  Grace Ring +1
+  Back   Lyricists Gonnelle
+  Waist  Zeta Sash
+  Feet   Trust Sabatons
+
+WaspSting
+  Head   Volte Tiara
+  Neck   Knack Pendant
+  Ear1   Thunder Pearl
+  Ear2   Adroit Earring
+  Body   Onca Suit
+  Hands  Wn Mittens +1
+  Ring1  Ephramads Ring
+  Ring2  Grace Ring +1
+  Back   Lyricists Gonnelle
+  Waist  Zeta Sash
+  Feet   Trust Sabatons
+
+Ws_Default
+  Head   Volte Tiara
+  Neck   Ire Torque +1
+  Ear1   Thunder Pearl
+  Ear2   Adroit Earring
+  Body   Onca Suit
+  Hands  Wn Mittens +1
+  Ring1  Ephramads Ring
+  Ring2  Strigoi Ring
+  Back   Lyricists Gonnelle
+  Waist  Dynamic Belt
+  Feet   Trust Sabatons

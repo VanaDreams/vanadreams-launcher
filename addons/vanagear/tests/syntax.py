@@ -2,6 +2,7 @@
 
     python addons/vanagear/tests/syntax.py
 """
+import sys
 from pathlib import Path
 
 from lupa import luajit21
@@ -17,3 +18,4 @@ for path in sorted(ADDON.rglob('*.lua')):
         bad += 1
         print('FAIL', path.relative_to(ADDON), err)
 print('all compile' if bad == 0 else f'{bad} failed')
+sys.exit(1 if bad else 0)

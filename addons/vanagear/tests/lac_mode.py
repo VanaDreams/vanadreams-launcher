@@ -5,6 +5,7 @@ more slots, and never for its own packets or for vanafish's rod and bait swaps (
 
     python addons/vanagear/tests/lac_mode.py
 """
+import sys
 from pathlib import Path
 
 from lupa import luajit21
@@ -73,3 +74,4 @@ check('two slots', core.StandingDown(), false)
 return (#out == 0) and 'PASS' or table.concat(out, '\n')
 """, str(ADDON))
 print(result)
+sys.exit(0 if result == 'PASS' else 1)

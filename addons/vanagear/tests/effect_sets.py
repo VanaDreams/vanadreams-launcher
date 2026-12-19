@@ -6,6 +6,7 @@ nothing.
 
     python addons/vanagear/tests/effect_sets.py
 """
+import sys
 from pathlib import Path
 
 from lupa import luajit21
@@ -31,7 +32,7 @@ package.loaded['vg.wsguide'] = {}
 function T(t) return t end
 package.preload['encoding'] = function() return {} end
 AshitaCore = {
-    GetInstallPath = function() return addon_path .. '\\..\\..\\' end,
+    GetInstallPath = function() return addon_path .. '/../../' end,
     GetResourceManager = function() return { GetAbilityById = function() return nil end } end,
     GetMemoryManager = function() return { GetPlayer = function() return {} end } end,
 }
@@ -106,3 +107,4 @@ return table.concat(out, '\n')
 """, str(ADDON))
 print(result)
 print('PASS' if 'FAIL' not in result else 'FAILED')
+sys.exit(1 if 'FAIL' in result else 0)

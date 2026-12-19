@@ -85,6 +85,8 @@ _OPS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, as
 def _arith(expr):
     """A number from a Lua expression after merit and job-point calls are read as 0."""
     expr = re.sub(r'player:get\w+\([^()]*(\([^()]*\))?[^()]*\)', '0', expr)
+    # helper calls such as xi.aftermath.getWsMeritLevel(player, xi.merit.RESOLUTION) are merits too
+    expr = re.sub(r'[A-Za-z_][\w.:]*\([^()]*(\([^()]*\))?[^()]*\)', '0', expr)
     expr = expr.split('--')[0].strip()
     try:
         tree = ast.parse(expr, mode='eval')
@@ -182,6 +184,14 @@ def effect_gain(server, effect):
     text = f.read_text(encoding='utf-8', errors='replace')
     m = re.search(r'effectObject\.onEffectGain.*?(?=effectObject\.on|\Z)', text, re.S)
     return m.group(0) if m else ''
+
+
+# Mods an ability's server code reads only in a special case, which gear for the ability should not chase.
+# The Jumps run job_utils.dragoon's shared hit code: MND counts only with Hebo's Spear's water damage,
+# and the ENSPELL mods only while an enspell is up.
+_JUMP_SITUATIONAL = ('MND', 'ENSPELL', 'ENSPELL_DMG', 'ENSPELL_DMG_BONUS')
+SITUATIONAL_MODS = {'jump': _JUMP_SITUATIONAL, 'high_jump': _JUMP_SITUATIONAL,
+                    'spirit_jump': _JUMP_SITUATIONAL, 'soul_jump': _JUMP_SITUATIONAL}
 
 
 def ability_mods(server, script, utils):
@@ -327,6 +337,16 @@ def main(server):
         wsc, hits, kind = weaponskill(script.read_text(encoding='utf-8')) if script.exists() else ({}, 1, 'physical')
         ws[ws_id] = {'key': snake, 'skill': skill_type, 'level': skill_level, 'element': element,
                      'wsc': wsc, 'hits': hits, 'kind': kind}
+        # a skill-level-0 weaponskill is either learned (a quest unlock: Empyrean, Mythic...) or only
+        # granted by a weapon's ADDS_WEAPONSKILL; vg/plan.lua tells them apart by this
+        unlock_id = r[15] if len(r) > 15 else 0
+        if unlock_id:
+            ws[ws_id]['unlock'] = unlock_id
+            # which jobs may use it (bit n-1 for job n) and whether only as main job, as the server checks
+            mask = sum(1 << i for i, b in enumerate(jobs) if b) if isinstance(jobs, (bytes, bytearray)) else 0
+            ws[ws_id]['jobs'] = mask
+            if main_only:
+                ws[ws_id]['mainonly'] = True
 
     # job abilities: the mods the server reads when each one goes off, so gear that raises them
     # can be worn for it
@@ -339,6 +359,7 @@ def main(server):
         if not script.exists() or job == 0:
             continue
         mods = ability_mods(server, script.read_text(encoding='utf-8', errors='replace'), utils)
+        mods = [m for m in mods if m not in SITUATIONAL_MODS.get(snake, ())]
         if mods:
             abilities[ab_id] = {'key': snake, 'job': job, 'level': level, 'mods': mods}
 
@@ -376,7 +397,7 @@ def main(server):
     write_table(OUT / 'augments.lua', ['Augment id = list of { mod, v (base value), m (multiplier), pet (pet type) }.',
                                        'Value of a worn augment, as the server works it out:',
                                        '(v > 0 and v + level or v - level) * max(m, 1).'], augments)
-    write_table(OUT / 'weaponskills.lua', ['Weaponskill id = key, skill type, element, stat modifiers (wsc), hits, kind.',
+    write_table(OUT / 'weaponskills.lua', ['Weaponskill id = key, skill type, element, stat modifiers (wsc), hits, kind; learned ones: unlock (quest id), jobs mask, mainonly.',
                                            'Adoulin weaponskill values, the server default.'], ws)
     write_table(OUT / 'abilities.lua', ['Job ability id = key, job, level, and the mods the server reads when it goes off',
                                         '(the ability script, the job_utils functions it calls and the effects it gives).'], abilities)

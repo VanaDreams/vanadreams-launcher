@@ -1,5 +1,14 @@
 # VanaGear changes
 
+## 0.2.11 — Item stats caught up with the server
+
+- Regenerated the gear data from the server tables (vanadreams `80419c12`): 2,566 item stats
+  that were missing are now scored, across 804 items, so sets pick from the gear's real stats.
+- Ability and weaponskill gear hints refreshed from the same server tree (Jump, Shield Bash and others).
+- Weaponskills only a weapon grants (Blitz and the other new skill-level-0 ones) get a set only while
+  that weapon is in the main hand (or ranged slot). Learned Empyrean, Mythic and similar weaponskills get a
+  set from level 75, for the jobs that can use them.
+
 ## 0.2.10 — Trust saves survive resummons
 
 - Keep gear and action edits pending until the server confirms them.
