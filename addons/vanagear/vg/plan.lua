@@ -316,6 +316,15 @@ plan.For = function(who, equipment, opts)
     local main = wornSkill(equipment, 'Main');
     if (main ~= nil) then skillsInHand[main] = true; end
     if (rangeSkill ~= nil) then skillsInHand[rangeSkill] = true; end
+    -- weaponskills a weapon in hand grants itself (the ADDS_WEAPONSKILL mod, 355). The server lists
+    -- these with skill level 0, so without the weapon that grants it a level-0 weaponskill is not ours.
+    local granted = {};
+    for _, slotName in ipairs({ 'Main', 'Sub', 'Range' }) do
+        local e = equipment[slotName];
+        local it = (e ~= nil) and (e.Item ~= nil) and vdata.Items()[e.Item.Id] or nil;
+        local adds = (it ~= nil) and (it.mods ~= nil) and it.mods[355] or nil;
+        if (adds ~= nil) then granted[adds] = true; end
+    end
     local resources = AshitaCore:GetResourceManager();
     local player = AshitaCore:GetMemoryManager():GetPlayer();
     local function skillOf(skillId)
@@ -325,7 +334,7 @@ plan.For = function(who, equipment, opts)
     end
     for id, ws in pairs(vdata.Weaponskills()) do
         -- only the weaponskills the weapons in hand can use at the skill the player has
-        if (skillsInHand[ws.skill]) and (next(ws.wsc) ~= nil) and (ws.level <= skillOf(ws.skill)) then
+        if (skillsInHand[ws.skill]) and (next(ws.wsc) ~= nil) and (ws.level <= skillOf(ws.skill)) and ((ws.level > 0) or granted[id]) then
             local res = resources:GetAbilityById(id);
             local display = (res ~= nil) and res.Name[1] or ws.key;
             local m = wsMode(ws, display);

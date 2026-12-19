@@ -17,20 +17,6 @@ AvalancheAxe
   Legs   Agoge Cuisses +3
   Feet   Revelation Sabatons
 
-Blitz
-  Head   Blistering Sallet +1
-  Neck   Caro Necklace
-  Ear1   Belatz Pearl
-  Ear2   Delta Earring
-  Body   Agoge Lorica +4
-  Hands  Lustr. Mittens +1
-  Ring1  Tyrants Ring
-  Ring2  Cacoethic Ring +1
-  Back   Argocham. Mantle
-  Waist  Engraved Belt
-  Legs   Agoge Cuisses +3
-  Feet   Revelation Sabatons
-
 BloodRage
   Body   Rvg. Lorica +1
 
@@ -60,20 +46,6 @@ Calamity
   Back   Argocham. Mantle
   Waist  Engraved Belt
   Legs   Agoge Cuisses +3
-  Feet   Revelation Sabatons
-
-Cloudsplitter
-  Head   Shabti Armet
-  Neck   Caro Necklace
-  Ear1   Hecates Earring
-  Ear2   Gwati Earring
-  Body   Agoge Lorica +4
-  Hands  Emicho Gauntlets
-  Ring1  Medadas Ring
-  Ring2  Rufescent Ring
-  Back   Argocham. Mantle
-  Waist  Engraved Belt
-  Legs   Cs Slacks +1
   Feet   Revelation Sabatons
 
 Decimation
@@ -203,37 +175,6 @@ MistralAxe
 Movement
   Feet   Hermes Sandals
 
-Obi_Ice
-  Waist  Hyorin Obi
-
-Onslaught
-  Head   Blistering Sallet +1
-  Neck   Caro Necklace
-  Ear1   Belatz Pearl
-  Ear2   Delta Earring
-  Body   Agoge Lorica +4
-  Hands  Lustr. Mittens +1
-  Ring1  Adroit Ring +1
-  Ring2  Tyrants Ring
-  Back   Argocham. Mantle
-  Waist  Engraved Belt
-  Legs   Cs Slacks +1
-  Feet   Revelation Sabatons
-
-PrimalRend
-  Head   Blistering Sallet +1
-  Neck   Caro Necklace
-  Ear1   Hecates Earring
-  Ear2   Gwati Earring
-  Body   Agoge Lorica +4
-  Hands  Emicho Gauntlets
-  Ring1  Medadas Ring
-  Ring2  Light Ring
-  Back   Argocham. Mantle
-  Waist  Czars Belt
-  Legs   Cs Slacks +1
-  Feet   Revelation Sabatons
-
 RagingAxe
   Head   Souv. Schaller +1
   Neck   Caro Necklace
@@ -264,6 +205,20 @@ Rampage
 
 Resting
   Ring1  Feral Ring
+
+Ruinator
+  Head   Souv. Schaller +1
+  Neck   Caro Necklace
+  Ear1   Belatz Pearl
+  Ear2   Beetle Earring
+  Body   Agoge Lorica +4
+  Hands  Lustr. Mittens +1
+  Ring1  Rufescent Ring
+  Ring2  Kshama Ring No.8
+  Back   Argocham. Mantle
+  Waist  Engraved Belt
+  Legs   Agoge Cuisses +3
+  Feet   Revelation Sabatons
 
 Seigan
   Head   Souv. Schaller +1

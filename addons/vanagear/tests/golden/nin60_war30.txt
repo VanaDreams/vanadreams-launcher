@@ -1,18 +1,5 @@
 # nin60_war30: NIN60/WAR30, 320 pieces carried, holding Main Bone Patas
 
-AsceticsFury
-  Head   Akinji Khud
-  Neck   Tiger Stole
-  Ear1   Bone Earring +1
-  Body   Byrnie +1
-  Hands  Ochiudos Kote
-  Ring1  Vigor Ring +1
-  Ring2  Verve Ring +1
-  Back   Exactitude Mantle
-  Waist  Warriors Belt
-  Legs   Savage Loincloth
-  Feet   Power Sandals
-
 AsuranFists
   Head   Akinji Khud
   Neck   Tiger Stole
@@ -48,18 +35,6 @@ Burst
   Feet   Elders Sandals
 
 Combo
-  Head   Akinji Khud
-  Neck   Tiger Stole
-  Ear1   Bone Earring +1
-  Body   Byrnie +1
-  Hands  Ochiudos Kote
-  Ring1  Grace Ring
-  Ring2  Deft Ring
-  Back   Exactitude Mantle
-  Waist  R.K. Belt +2
-  Feet   Hikazu Sune-Ate
-
-DragonBlow
   Head   Akinji Khud
   Neck   Tiger Stole
   Ear1   Bone Earring +1
@@ -124,32 +99,6 @@ Dt_Physical
   Legs   Vir Subligar
   Feet   Sollerets
 
-FinalHeaven
-  Head   Akinji Khud
-  Neck   Tiger Stole
-  Ear1   Bone Earring +1
-  Body   Byrnie +1
-  Hands  Ochiudos Kote
-  Ring1  Vigor Ring +1
-  Ring2  Verve Ring +1
-  Back   Exactitude Mantle
-  Waist  Warriors Belt
-  Legs   Savage Loincloth
-  Feet   Power Sandals
-
-FinalParadise
-  Head   Akinji Khud
-  Neck   Tiger Stole
-  Ear1   Bone Earring +1
-  Body   Byrnie +1
-  Hands  Ochiudos Kote
-  Ring1  Vigor Ring +1
-  Ring2  Verve Ring +1
-  Back   Exactitude Mantle
-  Waist  Warriors Belt
-  Legs   Savage Loincloth
-  Feet   Power Sandals
-
 HowlingFist
   Head   Akinji Khud
   Neck   Tiger Stole
@@ -196,18 +145,6 @@ Macc
   Waist  Ocean Stone
   Legs   Savage Loincloth
   Feet   Elders Sandals
-
-MaruKala
-  Head   Akinji Khud
-  Neck   Tiger Stole
-  Ear1   Bone Earring +1
-  Body   Byrnie +1
-  Hands  Ochiudos Kote
-  Ring1  Grace Ring
-  Ring2  Deft Ring
-  Back   Exactitude Mantle
-  Waist  R.K. Belt +2
-  Feet   Hikazu Sune-Ate
 
 Midshot
   Head   Dobson Bandana
@@ -273,6 +210,18 @@ Resting
   Neck   Rep. Silver Medal
   Feet   Nomads Boots
 
+ShijinSpiral
+  Head   Akinji Khud
+  Neck   Tiger Stole
+  Ear1   Bone Earring +1
+  Body   Byrnie +1
+  Hands  Ochiudos Kote
+  Ring1  Grace Ring
+  Ring2  Deft Ring
+  Back   Exactitude Mantle
+  Waist  R.K. Belt +2
+  Feet   Hikazu Sune-Ate
+
 ShoulderTackle
   Head   Akinji Khud
   Neck   Tiger Stole
@@ -296,19 +245,6 @@ SpinningAttack
   Back   Exactitude Mantle
   Waist  R.K. Belt +2
   Feet   Hikazu Sune-Ate
-
-StringingPummel
-  Head   Akinji Khud
-  Neck   Tiger Stole
-  Ear1   Bone Earring +1
-  Body   Byrnie +1
-  Hands  Ochiudos Kote
-  Ring1  Vigor Ring +1
-  Ring2  Verve Ring +1
-  Back   Exactitude Mantle
-  Waist  Warriors Belt
-  Legs   Savage Loincloth
-  Feet   Power Sandals
 
 TornadoKick
   Head   Akinji Khud
@@ -358,17 +294,6 @@ Tp_Hybrid
   Waist  R.K. Belt +2
   Legs   Kingdom Trousers
   Feet   Fuma Kyahan
-
-VictorySmite
-  Head   Mrc. Hachimaki
-  Neck   Tiger Stole
-  Ear1   Bone Earring +1
-  Body   Byrnie +1
-  Hands  Ochiudos Kote
-  Ring1  Woodsman Ring
-  Back   Exactitude Mantle
-  Waist  R.K. Belt +2
-  Feet   Hikazu Sune-Ate
 
 Ws_Default
   Head   Akinji Khud

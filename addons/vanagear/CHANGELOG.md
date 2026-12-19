@@ -5,6 +5,8 @@
 - Regenerated the gear data from the server tables (vanadreams `80419c12`): 2,566 item stats
   that were missing are now scored, across 804 items, so sets pick from the gear's real stats.
 - Ability and weaponskill gear hints refreshed from the same server tree (Jump, Shield Bash and others).
+- Weaponskills a weapon grants itself (Cloudsplitter, Primal Rend, Blitz...) only get a set while that
+  weapon is in hand.
 
 ## 0.2.10 — Trust saves survive resummons
 

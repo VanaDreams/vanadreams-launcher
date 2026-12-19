@@ -45,6 +45,15 @@ FIXTURES = [
     ('nin60_war30', 'NIN', 60, 'WAR', 30, 'sample', None),
     ('thf30_war15', 'THF', 30, 'WAR', 15, 'sample', None),
 ]
+# sets that must be built: a missing one fails even after --update, so a regression that drops a set
+# (an empty stat list in the data, a gate that is too strict) can't be accepted as the new golden
+EXPECT = {
+    'bst99_dnc49': ['Idle', 'Dt', 'Tp_Default', 'Ruinator', 'Decimation', 'PetTP'],
+}
+# sets that must not be built: weaponskills the fixture's weapons don't grant
+FORBID = {
+    'bst99_dnc49': ['Blitz', 'Cloudsplitter', 'PrimalRend'],
+}
 SAMPLE_SIZE = 320   # about a full set of bags and wardrobes
 SLOT_MAIN, SLOT_SUB = 1, 2
 
@@ -194,16 +203,20 @@ def build(fixture, items):
             e = s[slot]
             if e is not None:
                 lines.append(f'  {slot:6} {e.Name}')
-    return '\n'.join(lines) + '\n', secs, len(carried)
+    names = set(sets.keys())
+    problems = [f'{name}: {n} not built' for n in EXPECT.get(name, []) if n not in names]
+    problems += [f'{name}: {n} built but should not be' for n in FORBID.get(name, []) if n in names]
+    return '\n'.join(lines) + '\n', secs, len(carried), problems
 
 
 def main(update):
     items = load_items()
     GOLDEN.mkdir(exist_ok=True)
-    changed = []
+    changed, problems = [], []
     for fixture in FIXTURES:
         name = fixture[0]
-        text, secs, count = build(fixture, items)
+        text, secs, count, wrong = build(fixture, items)
+        problems += wrong
         path = GOLDEN / f'{name}.txt'
         print(f'{name:<14} {count:4} pieces  build {secs:5.2f}s', end='  ')
         if update or not path.exists():
@@ -218,6 +231,10 @@ def main(update):
         changed.append(name)
         sys.stdout.writelines(difflib.unified_diff(old.splitlines(True), text.splitlines(True),
                                                    f'golden/{name}.txt', 'now', n=2))
+    for p in problems:
+        print('MISSING/UNEXPECTED SET: ' + p)
+    if problems:
+        return 1
     if changed:
         print(f'\n{len(changed)} fixture(s) changed: {", ".join(changed)}. '
               'If that is intended, run with --update and commit tests/golden/.')
