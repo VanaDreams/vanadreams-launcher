@@ -1,0 +1,38 @@
+# Trust gear protocol (version 1)
+
+VanaGear talks to the server's Trust commands through chat, because an Ashita addon has no other
+way to reach the server. The server half is `scripts/commands/trustgear.lua`, `trustuse.lua` and
+`modules/vanadreams/lua/trust_use.lua` in the server repo. The client half is `vg/trusts.lua`
+(`trusts.TextIn` reads the replies, `trusts.Tick` sends). Change one side, change the other, and
+raise `trusts.PROTOCOL`.
+
+## Client to server (sent as `/say`, one line every 1.2 s)
+
+| Line | Meaning |
+|---|---|
+| `!trustgear <entity> info` | Ask about a Trust you called. |
+| `!trustuse <entity> info` | Ask which actions you switched off for it. |
+| `!trustgear <entity> <set> <16 item ids>` | Save a set (slot order Main 0 to Back 15). |
+| `!trustgear <entity> <set> clear` | Delete a set. |
+| `!trustuse <entity> on\|off <action>` | Switch an action on or off. |
+| `!trustgear <entity> @<trust id>:<request> <set> <ids>` | A save with a request id, so the server can confirm it. |
+
+## Server to client (hidden from chat by the client)
+
+| Line | Meaning |
+|---|---|
+| `[VG trust] <entity>\|<name>\|<job>\|<sub>\|<level>\|<trust id>\|save1` | Who the Trust is. `\|<trust id>\|save1` is protocol 1: it says the server confirms saves. |
+| `[VG uses] <entity>\|<action>:<kind>,...` | What the Trust uses. |
+| `[VG off] <entity>\|<key>,...` | Actions you switched off. |
+| `[VG saved] <entity>\|<trust id>\|<request>` | A save with that request id was kept. |
+
+## Rules
+
+- A server whose `[VG trust]` line has no `save1` is older. The client still sends sets, says so in chat
+  once, and cannot tell whether they arrived.
+- A save is retried up to 3 times, 5 s apart, until its `[VG saved]` receipt arrives. After the third
+  try the client says so in chat once; changing the set or pressing Send in the Trust tab tries again.
+- Add new fields at the end of a line, and a new token after `save1`. Never reorder existing ones.
+
+`tests/trusts.py` checks the version and the older-server case; `tests/trust_persistence.py` checks saves
+against the server half.

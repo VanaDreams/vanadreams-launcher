@@ -96,6 +96,11 @@ local built = {};           -- trust name -> { at, job, level, uses, sets = { se
 local info = {};            -- trust server id -> { Name, Job, Sub, Level, Uses = { { Name, Kind } }, Ours }
 local asked = {};           -- trust server id -> true once info was asked for
 local sendQueue, sendAt = {}, 0;
+-- The chat protocol with the server's trust commands, written down in docs\TRUST-PROTOCOL.md. 1 = saves are
+-- confirmed with a [VG saved] receipt and the info line carries |<stable id>|save1. A server that sends
+-- no save1 is older: sets are still sent, but nothing says they arrived.
+trusts.PROTOCOL = 1;
+local serverOlder, warnedOlder, warnedUnconfirmed = false, false, false;
 local pending, requestSequence = {}, 0;
 local requestEpoch = tostring(os.time()) .. string.format('%05d', math.random(0, 99999));
 -- Lee, 24 Oct 2026 ("I call 5 trusts and the game stutters and lags till I can't play it"): the sets were worked out
@@ -710,6 +715,10 @@ local function sendPending(now)
             if (job.Entity ~= t.Id) then
                 job.Entity, job.Attempts, job.RetryAt = t.Id, 0, nil;
             end
+            if (job.Attempts >= 3) and (now >= (job.RetryAt or 0)) and (not warnedUnconfirmed) then
+                warnedUnconfirmed = true;
+                print(chat.header('vanagear') .. chat.error('The server did not confirm a Trust save after 3 tries. Change the set again, or press Send in the Trust tab, to try again.'));
+            end
             if (job.Attempts < 3) and ((job.RetryAt == nil) or (now >= job.RetryAt)) then
                 requestSequence = requestSequence + 1;
                 job.Request = requestEpoch .. string.format('%08d', requestSequence);
@@ -799,6 +808,11 @@ trusts.TextIn = function(e)
         local entity = tonumber(id);
         info[entity] = { Name = name, Job = tonumber(job), Sub = tonumber(sub), Level = tonumber(level),
             TrustId = tonumber(stable), Uses = {} };
+        serverOlder = (stable == nil);
+        if (serverOlder) and (not warnedOlder) then
+            warnedOlder = true;
+            print(chat.header('vanagear') .. chat.message('The server is older than this vanagear: Trust sets are still sent, but it does not confirm that it saved them.'));
+        end
         loadPendingActions({ Id = entity });
         infoVersion = infoVersion + 1;
         e.blocked = true;
@@ -932,6 +946,15 @@ trusts.SetOff = function(t, use, off)
     i.Off = i.Off or {};
     i.Off[key] = off and true or nil;
     queue(t.Id .. ' use ' .. use.Name, string.format('/say !trustuse %d %s %s', t.Id, value, use.Name));
+end
+
+-- What the Trust tab can say about the server: whether it confirms saves, and how many saves it has not.
+trusts.Health = function()
+    local unconfirmed = 0;
+    for _, job in pairs(pending) do
+        if (job.Attempts >= 3) then unconfirmed = unconfirmed + 1; end
+    end
+    return { Protocol = trusts.PROTOCOL, ServerOlder = serverOlder, Unconfirmed = unconfirmed };
 end
 
 trusts.Say = say;
