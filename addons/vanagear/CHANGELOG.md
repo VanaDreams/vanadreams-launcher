@@ -1,6 +1,6 @@
 # VanaGear changes
 
-## 0.2.12 — Simple window
+## 0.2.12 — Simple window, no token idle swaps
 
 - New players get a short window on `/vg`: one coloured word and a sentence saying whether your gear
   is being swapped right now, and if not why (just zoned in with a countdown, luashitacast also loaded,
@@ -9,6 +9,9 @@
   the problem) and Show everything.
 - Players who already have VanaGear settings keep the full window. `/vg simple on | off` or the Settings
   tab switches between them. Japanese text included.
+- Idle sets no longer swap in a piece that adds next to nothing (a level-1 ring's HP+3 over the Rajas
+  Ring you fought in): the slot keeps what you were wearing. Fighting and damage-taken sets still take
+  every point.
 
 ## 0.2.11 — Item stats caught up with the server
 

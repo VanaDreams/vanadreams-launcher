@@ -205,6 +205,17 @@ end
 -- Builds one set over the given slots. Returns { [slot] = piece }, the ranked candidates per
 -- slot from the last round (for /vg why), the set's score and its stat totals.
 -- withSub: the support job's gear counts too (Vanadreams lets you and your trusts wear it).
+-- The least a piece must add to a standing-still set to be worn in it (in the mode's own units: 0.1 is
+-- about 10 HP in idle). Below it the set leaves the slot alone, so what you fought in stays on. Only the
+-- idle sets: there a swap is seen every time you stop, and a damage-taken or fighting set wants every
+-- point it can get.
+score.MinGain = 0.1;
+local function minGain(mode)
+    if (mode.MinGain ~= nil) then return mode.MinGain; end
+    local name = tostring(mode.Name or '');
+    return (name == 'Idle' or name:match('^Idle_') ~= nil) and score.MinGain or 0;
+end
+
 score.Build = function(mode, pieces, who, slots, petTypes, withSub)
     mode.Who = who;   -- for latent stats that depend on the player (job, level, zone)
     local cands = {};
@@ -325,6 +336,20 @@ score.Build = function(mode, pieces, who, slots, petTypes, withSub)
         return improved;
     end
     if (trySets()) then rounds(); end
+
+    -- A piece that adds next to nothing is left out, so the slot keeps what you wore before instead of
+    -- swapping for a token gain: a level-1 ring's HP+3 put on for idle over the Rajas Ring you fought in
+    -- (Discord, 19 Nov and 7 Dec 2026: "obsesses over the Bastokan Ring"; Seeder VG-19).
+    local floor = minGain(mode);
+    for slot, c in pairs(choice) do
+        apply(totals, c.v, -1);
+        local without = total(mode, totals);
+        apply(totals, c.v, 1);
+        if (floor > 0) and (total(mode, totals) - without < floor) then
+            apply(totals, c.v, -1);
+            choice[slot] = nil;
+        end
+    end
 
     local set = {};
     for slot, c in pairs(choice) do
