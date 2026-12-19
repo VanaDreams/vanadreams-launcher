@@ -226,6 +226,12 @@ for _, p in ipairs(pool) do counts[p.Name]=(counts[p.Name] or 0)+1 end
 assert(counts['Player ammo']==1 and counts['Spare ammo']==nil)
 before = trusts.Signature(exc); worn.Range=nil
 assert(trusts.Signature(exc) ~= before)
+-- the protocol: a server that sends no |<id>|save1 on its info line is older, and says so once; one that does is not
+local h = trusts.Health()
+out[#out + 1] = 'protocol ' .. trusts.PROTOCOL .. ' older ' .. tostring(h.ServerOlder) .. ' unconfirmed ' .. h.Unconfirmed
+trusts.TextIn({ message = '[VG trust] 16818177|Excenmille|7|1|99|77|save1' })
+h = trusts.Health()
+out[#out + 1] = 'after save1: older ' .. tostring(h.ServerOlder)
 return table.concat(out, '\n')
 """, str(ADDON), TMP)
 print(result)
@@ -265,6 +271,8 @@ expect = [
     'both taken: Kupipi cure rings 0',
     'earlier trust holds one: Kupipi cure rings 0',
     'over-promised: none',
+    'protocol 1 older true unconfirmed 0',
+    'after save1: older false',
 ]
 assert lines == expect, '\n'.join(f'{a!r} vs {b!r}' for a, b in zip(lines, expect) if a != b)
 print('PASS')

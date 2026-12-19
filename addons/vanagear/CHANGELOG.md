@@ -2,6 +2,7 @@
 
 ## 0.2.13 — A bad set no longer stops the rebuild
 
+- Trust gear: the chat protocol with the server is written down (docs/TRUST-PROTOCOL.md) and numbered. An older server is named in chat once, and a save the server never confirms after 3 tries is reported instead of dropped silently.
 - If one set fails to build, the rest still build and chat lists what was skipped. Before, the build stuck on that set every frame and never rebuilt again until a reload.
 
 ## 0.2.12 — Simple window, no token idle swaps
