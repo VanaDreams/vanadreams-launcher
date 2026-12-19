@@ -108,11 +108,9 @@ Idle
   Head   Sol Cap
   Neck   Green Gorget
   Ear1   Shield Earring
-  Ear2   Crg. Earring +1
   Body   Healing Vest
   Hands  Judges Gauntlets
   Ring1  San Dorian Ring
-  Ring2  Leather Ring
   Back   Lizard Mantle +1
   Waist  Lizard Belt +1
   Legs   Judges Cuisses

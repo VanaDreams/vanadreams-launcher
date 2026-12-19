@@ -92,7 +92,7 @@ score.Compile = function(mode)
         if (#mods > 0) then
             local members = {};
             for _, itemId in ipairs(s.items) do members[itemId] = true; end
-            c.sets[#c.sets + 1] = { id = setId, min = s.min or 2, max = s.max or 17, req = s.req, mods = mods, members = members };
+            c.sets[#c.sets + 1] = { id = setId, key = 's' .. setId, reqKey = 'q' .. setId, min = s.min or 2, max = s.max or 17, req = s.req, mods = mods, members = members };
             for _, itemId in ipairs(s.items) do
                 c.setOf[itemId] = c.setOf[itemId] or {};
                 table.insert(c.setOf[itemId], c.sets[#c.sets]);
@@ -102,6 +102,8 @@ score.Compile = function(mode)
     c.Drawn = mode.Drawn;
     return c;
 end
+
+local none = {};   -- shared, so a piece with no latents or set bonuses allocates nothing
 
 -- A latent stat holds for this set and this player when its condition is one a set can be built
 -- for and is true now (data\latents.lua): job, level, zone, Dynamis, weapon drawn or sheathed.
@@ -151,13 +153,14 @@ local function vector(piece, slot, mode, petTypes)
         end
     end
     -- latent stats whose condition holds for this set
-    for _, l in ipairs(((vdata.Latents ~= nil) and vdata.Latents() or {})[piece.Id] or {}) do
+    local latents = (vdata.Latents ~= nil) and vdata.Latents() or nil;
+    for _, l in ipairs((latents ~= nil and latents[piece.Id]) or none) do
         if (latentHolds(l, mode, mode.Who)) then add({ [l.mod] = l.v }, 'm'); end
     end
     -- membership of a set whose bonus this set values, and the item a set may require
-    for _, st in ipairs((mode.setOf ~= nil) and mode.setOf[piece.Id] or {}) do
-        v['s' .. st.id] = 1;
-        if (st.req == piece.Id) then v['q' .. st.id] = 1; end
+    for _, st in ipairs((mode.setOf ~= nil and mode.setOf[piece.Id]) or none) do
+        v[st.key] = 1;
+        if (st.req == piece.Id) then v[st.reqKey] = 1; end
     end
     return v;
 end
@@ -167,8 +170,8 @@ local function total(mode, totals)
     -- set bonuses for the pieces worn, added to their stats before the caps
     local all = totals;
     for _, st in ipairs(mode.sets or {}) do
-        local count = totals['s' .. st.id] or 0;
-        if (count >= st.min) and ((st.req == nil) or ((totals['q' .. st.id] or 0) > 0)) then
+        local count = totals[st.key] or 0;
+        if (count >= st.min) and ((st.req == nil) or ((totals[st.reqKey] or 0) > 0)) then
             local tier = math.min(count, st.max) - st.min;
             if (all == totals) then
                 all = {};
@@ -205,6 +208,17 @@ end
 -- Builds one set over the given slots. Returns { [slot] = piece }, the ranked candidates per
 -- slot from the last round (for /vg why), the set's score and its stat totals.
 -- withSub: the support job's gear counts too (Vanadreams lets you and your trusts wear it).
+-- The least a piece must add to a standing-still set to be worn in it (in the mode's own units: 0.1 is
+-- about 10 HP in idle). Below it the set leaves the slot alone, so what you fought in stays on. Only the
+-- idle sets: there a swap is seen every time you stop, and a damage-taken or fighting set wants every
+-- point it can get.
+score.MinGain = 0.1;
+local function minGain(mode)
+    if (mode.MinGain ~= nil) then return mode.MinGain; end
+    local name = tostring(mode.Name or '');
+    return (name == 'Idle' or name:match('^Idle_') ~= nil) and score.MinGain or 0;
+end
+
 score.Build = function(mode, pieces, who, slots, petTypes, withSub)
     mode.Who = who;   -- for latent stats that depend on the player (job, level, zone)
     local cands = {};
@@ -325,6 +339,28 @@ score.Build = function(mode, pieces, who, slots, petTypes, withSub)
         return improved;
     end
     if (trySets()) then rounds(); end
+
+    -- A piece that adds next to nothing is left out, so the slot keeps what you wore before instead of
+    -- swapping for a token gain: a level-1 ring's HP+3 put on for idle over the Rajas Ring you fought in
+    -- (Discord, 19 Nov and 7 Dec 2026: "obsesses over the Bastokan Ring"; Seeder VG-19).
+    -- Each piece is measured against the whole set, then the token ones go together, so the result
+    -- does not depend on the order the slots are visited; a gain right at the floor (10 HP) stays.
+    local floor = minGain(mode);
+    if (floor > 0) then
+        local full, drop = total(mode, totals), {};
+        for _, slot in ipairs(slots) do
+            local c = choice[slot];
+            if (c ~= nil) then
+                apply(totals, c.v, -1);
+                if (full - total(mode, totals) < floor - 1e-6) then drop[#drop + 1] = slot; end
+                apply(totals, c.v, 1);
+            end
+        end
+        for _, slot in ipairs(drop) do
+            apply(totals, choice[slot].v, -1);
+            choice[slot] = nil;
+        end
+    end
 
     local set = {};
     for slot, c in pairs(choice) do

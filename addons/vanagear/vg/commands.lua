@@ -40,6 +40,7 @@ commands.Lines = function()
     local function line(cmd, text) lines[#lines + 1] = { cmd, text }; end
     line('/vg language ' .. locale.CommandOptions(), 'choose Auto, English or Japanese for the addon display');
     line('/vg', 'open the window: your sets, the piece in each slot and why');
+    line('/vg simple on | off', 'the short window: whether your gear is swapping, and four buttons');
     line('/vg build', 'rebuild the sets now (also happens on job change, level up and new gear)');
     line('/vg status', 'what is running, and any piece your sets name that you do not carry');
     line('/vg dt [pdt | mdt | all | off]', 'damage taken gear over everything else: physical, magic or both (also in the Settings tab)');
@@ -47,9 +48,9 @@ commands.Lines = function()
     if (s.TH ~= nil) then line('/vg th', 'treasure hunter gear over everything else, on or off'); end
     if (s.Tp_Default ~= nil) then line('/vg tp default | hybrid | acc | proc', 'which fighting set you wear (proc: your low-damage Tp_Proc and Ws_Proc)'); end
     if (s.Idle_Refresh ~= nil) then
-        line('/vg idle auto | regen | refresh | speed', 'standing still: auto puts regen on below 60% HP and refresh below 70% MP');
+        line('/vg idle auto | regen | refresh | speed | plain', 'standing still: auto puts regen on below 60% HP and refresh below 70% MP; plain never swaps for either');
     else
-        line('/vg idle auto | regen | speed', 'standing still: auto puts regen on below 60% HP');
+        line('/vg idle auto | regen | speed | plain', 'standing still: auto puts regen on below 60% HP; plain never swaps for it');
     end
     if (s.Nuke ~= nil) or (s.Enfeebling ~= nil) then line('/vg nuke power | acc', 'damage or accuracy for nukes and enfeebles'); end
     if (s.Burst ~= nil) then line('/vg burst', 'magic burst gear on nukes, on or off'); end
@@ -371,7 +372,7 @@ commands.Vg = function(args)
         end
         say('Fighting set: Tp_' .. t.Tp .. '.');
     elseif (cmd == 'idle') then
-        local modes = { auto = true, regen = true, refresh = true, speed = true };
+        local modes = { auto = true, regen = true, refresh = true, speed = true, plain = true };
         t.Idle = modes[arg] and arg or 'auto';
         say('Idle: ' .. t.Idle .. '.');
     elseif (cmd == 'nuke') then
@@ -412,6 +413,11 @@ commands.Vg = function(args)
         p.Underlay[job()] = onOff(arg, core.Underlay());
         save();
         say('Built sets under your own profile for ' .. job() .. ': ' .. (p.Underlay[job()] and 'on' or 'off') .. '.');
+    elseif (cmd == 'simple') then
+        p.Simple = onOff(arg, p.Simple == true);
+        save();
+        say(p.Simple and 'Simple window on: /vg shows whether your gear is swapping and four buttons (/vg simple off for everything).'
+            or 'Simple window off: /vg shows everything (/vg simple on for the short one).');
     elseif (cmd == 'keys') then
         p.MoteKeys = (arg == 'mote') or ((arg ~= 'off') and (not p.MoteKeys));
         save();

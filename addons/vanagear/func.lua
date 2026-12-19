@@ -300,6 +300,7 @@ end
 
 local EquipSet = function(set)
     local order = nextEquipOrder();
+    if (gVana ~= nil) then gVana.LastSet = set; end   -- for the simple window's "Wearing now"
     if (type(set) == 'string') then
         if (gProfile == nil) then
             print(chat.header('vanagear') .. chat.error('You must have a profile loaded to use EquipSet(string).'));

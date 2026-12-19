@@ -113,16 +113,12 @@ HowlingFist
   Feet   Power Sandals
 
 Idle
-  Head   Republic Cap
   Ear1   Insomnia Earring
-  Ear2   Enhancing Earring
   Body   Kupo Suit
   Hands  Ogygoss Brc.
   Ring1  Patronus Ring
   Ring2  Dasras Ring
   Back   Storm Mantle
-  Waist  Warriors Belt
-  Feet   Republic Leggings
 
 Idle_Refresh
   Ring1  Patronus Ring

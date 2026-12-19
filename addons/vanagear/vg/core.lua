@@ -73,6 +73,10 @@ end
 
 core.LoadPrefs = function()
     local chunk = loadfile(prefsPath());
+    if (chunk == nil) then
+        -- no settings yet: a new player, who starts on the simple window (/vg simple off for the full one)
+        gVana.Prefs.Simple = true;
+    end
     if (chunk ~= nil) then
         local ok, saved = pcall(chunk);
         if (ok) and (type(saved) == 'table') then
@@ -131,10 +135,29 @@ core.Holding = function()
     return true;
 end
 
+-- Seconds left of the zone wait, for the simple window: nil when it is not running, 0 while the
+-- client has not sent a position yet (the wait starts once you stand in the zone). Changes nothing.
+core.HoldLeft = function()
+    if (not zone.Holding) then
+        return nil;
+    end
+    local now = os.clock();
+    local start = zone.InZoneAt;
+    if (start == nil) and (now - zone.EnteredAt > 60) then
+        start = zone.EnteredAt;
+    end
+    if (start == nil) then
+        return 0;
+    end
+    local left = (gVana.Prefs.ZoneWait or 10) - (now - start);
+    return (left > 0) and left or nil;
+end
+
 -- ---------------------------------------------------------------- building
 
 local queue = nil;   -- the rebuild in progress: { items = plan, i = next index, ... }
 local wanted = false;
+local bagsSeen = nil;   -- bags.Fingerprint() as of the last build started
 local loud = false;
 
 -- loud: say in chat when the build is done (only for /vg build; every other rebuild is silent,
@@ -159,6 +182,8 @@ local function startBuild()
     end
     local equipment = gData.GetEquipment();
     local items, held = plan.For(who, equipment, { Weapons = gVana.Prefs.Weapons, Locked = gVana.Prefs.Locked[who.JobName] });
+    local fp_ok, fp = pcall(bags.Fingerprint);
+    bagsSeen = fp_ok and fp or nil;
     queue = {
         who = who,
         items = items,
@@ -311,8 +336,14 @@ core.Tick = function()
     require('vg.trusts').Tick();
 end
 
+-- The zone wait is over. A zone alone is no reason to rebuild (Ferrin 19 Dec 2026: "rebuild when the
+-- wardrobes themselves change"): the sets are rebuilt when what is in the bags is not what the last
+-- build saw, or when nothing has been built yet.
 core.OnSettled = function()
-    wanted = true;
+    local ok, print_ = pcall(bags.Fingerprint);
+    if (not ok) or (gVana.Built == nil) or (next(gVana.Sets or {}) == nil) or (print_ ~= bagsSeen) then
+        wanted = true;
+    end
 end
 
 -- Called from the packets that change the job, level or weapons (0x1B, 0x61, 0x50, 0x51): a rebuild is

@@ -206,7 +206,6 @@ HexaStrike
 
 Idle
   Head   Sol Cap
-  Neck   Guarding Torque
   Ear1   Colossuss Earring
   Ear2   Bloodbead Earring
   Body   Clr. Bliaut +1

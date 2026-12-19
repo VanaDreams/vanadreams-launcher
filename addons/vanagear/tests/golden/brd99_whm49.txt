@@ -1,0 +1,699 @@
+# brd99_whm49: BRD99/WHM49, 320 pieces carried, holding Main Vourukasha I
+
+Ballad
+  Head   Azimuth Turban
+  Neck   Null Loop
+  Ear1   Incubus Earring
+  Ear2   Melody Earring
+  Body   Fili Hongreline +1
+  Hands  Bihu Cuffs +4
+  Ring1  Stikini Ring
+  Ring2  Inyanga Ring
+  Back   Bards Cape
+  Waist  Bougonia Rope
+  Legs   Bihu Cannions +3
+  Feet   Perfection Sabatons
+
+Carol
+  Head   Azimuth Turban
+  Neck   Null Loop
+  Ear1   Incubus Earring
+  Ear2   Melody Earring
+  Body   Fili Hongreline +1
+  Hands  Bihu Cuffs +4
+  Ring1  Stikini Ring
+  Ring2  Inyanga Ring
+  Back   Bards Cape
+  Waist  Bougonia Rope
+  Legs   Bihu Cannions +3
+  Feet   Perfection Sabatons
+
+Cataclysm
+  Head   Azimuth Turban
+  Neck   Null Loop
+  Ear1   Bushinomimi
+  Ear2   Incubus Earring
+  Body   Gyve Doublet
+  Hands  Mg Gloves +1
+  Ring1  Fenrir Ring +1
+  Ring2  Mephitass Ring +1
+  Back   Murky Mantle
+  Waist  Beir Belt +1
+  Legs   Bunzis Pants
+  Feet   Perfection Sabatons
+
+Cure
+  Head   Inyanga Tiara +1
+  Neck   Fylgja Torque
+  Ear1   Puissant Pearl
+  Ear2   Genmei Earring
+  Body   Suit Of Adamantite Armor
+  Hands  Reveal. Mitts +1
+  Ring1  Stikini Ring
+  Ring2  Tamas Ring
+  Back   Tempered Cape
+  Waist  Bougonia Rope
+  Legs   Bunzis Pants
+  Feet   Fili Cothurnes +1
+
+Cure_Precast
+  Head   Reveal. Crown +1
+  Neck   Voltsurge Torque
+  Body   Inyanga Jubbah +2
+  Waist  Capricornian Rope
+
+Cure_Self
+  Head   Inyanga Tiara +1
+  Neck   Fylgja Torque
+  Body   Suit Of Adamantite Armor
+  Hands  Reveal. Mitts +1
+  Ring1  Tjukurrpa Annulet
+  Ring2  Tamas Ring
+  Back   Tempered Cape
+  Legs   Bihu Cannions +3
+  Feet   Fili Cothurnes +1
+
+Cure_Solace
+  Head   Inyanga Tiara +1
+  Neck   Fylgja Torque
+  Body   Suit Of Adamantite Armor
+  Hands  Reveal. Mitts +1
+  Ring1  Tjukurrpa Annulet
+  Ring2  Tamas Ring
+  Back   Tempered Cape
+  Legs   Bihu Cannions +3
+  Feet   Fili Cothurnes +1
+
+Cursna
+  Neck   Malison Medallion
+  Ring1  Stikini Ring
+  Back   Tempered Cape
+  Legs   Druids Slops
+
+Divine
+  Head   Aya. Zucchetto +2
+  Neck   Null Loop
+  Ear1   Incubus Earring
+  Body   Suit Of Adamantite Armor
+  Hands  Mg Gloves +1
+  Ring1  Stikini Ring
+  Ring2  Inyanga Ring
+  Back   Hecates Cape
+  Waist  Bougonia Rope
+  Legs   Bunzis Pants
+  Feet   Perfection Sabatons
+
+Doomed
+  Ring1  Eshmuns Ring
+
+Dt
+  Head   Genmei Kabuto
+  Neck   Null Loop
+  Ear1   Genmei Earring
+  Ear2   Coral Earring
+  Body   Suit Of Adamantite Armor
+  Hands  Mg Gloves +1
+  Ring1  Inyanga Ring
+  Ring2  Meridian Ring
+  Back   Feline Mantle
+  Waist  Lieutenants Sash
+  Legs   Bunzis Pants
+  Feet   Perfection Sabatons
+
+Dt_Magic
+  Head   Aya. Zucchetto +2
+  Neck   Null Loop
+  Ear1   Coral Earring
+  Ear2   Genmei Earring
+  Body   Suit Of Adamantite Armor
+  Hands  Mg Gloves +1
+  Ring1  Meridian Ring
+  Ring2  Lacertilian Ring
+  Back   Feline Mantle
+  Waist  Lieutenants Sash
+  Legs   Bunzis Pants
+  Feet   Perfection Sabatons
+
+Dt_Physical
+  Head   Aya. Zucchetto +2
+  Neck   Null Loop
+  Ear1   Genmei Earring
+  Ear2   Coral Earring
+  Body   Suit Of Adamantite Armor
+  Hands  Mg Gloves +1
+  Ring1  Meridian Ring
+  Ring2  Horizon Ring
+  Back   Feline Mantle
+  Waist  Lieutenants Sash
+  Legs   Bunzis Pants
+  Feet   Perfection Sabatons
+
+EarthCrusher
+  Head   Azimuth Turban
+  Neck   Null Loop
+  Ear1   Bushinomimi
+  Ear2   Incubus Earring
+  Body   Gyve Doublet
+  Hands  Mg Gloves +1
+  Ring1  Fenrir Ring +1
+  Ring2  Mephitass Ring +1
+  Back   Murky Mantle
+  Waist  Beir Belt +1
+  Legs   Bunzis Pants
+  Feet   Perfection Sabatons
+
+Elegy
+  Head   Azimuth Turban
+  Neck   Null Loop
+  Ear1   Incubus Earring
+  Ear2   Melody Earring
+  Body   Inyanga Jubbah +2
+  Hands  Bihu Cuffs +4
+  Ring1  Stikini Ring
+  Ring2  Inyanga Ring
+  Back   Eratos Cape
+  Waist  Bougonia Rope
+  Legs   Bihu Cannions +3
+  Feet   Perfection Sabatons
+
+Enfeebling
+  Head   Inyanga Tiara +1
+  Neck   Null Loop
+  Ear1   Incubus Earring
+  Body   Inyanga Jubbah +2
+  Hands  Bihu Cuffs +4
+  Ring1  Stikini Ring
+  Ring2  Inyanga Ring
+  Back   Hecates Cape
+  Waist  Bougonia Rope
+  Legs   Bihu Cannions +3
+  Feet   Perfection Sabatons
+
+Enhancing
+  Head   Cobra Cloche
+  Body   Gyve Doublet
+  Hands  Haruspex Cuffs
+  Ring1  Stikini Ring
+  Waist  Olympus Sash
+  Legs   Reveal. Pants +1
+
+Enhancing_Precast
+  Head   Reveal. Crown +1
+  Neck   Voltsurge Torque
+  Body   Inyanga Jubbah +2
+
+Enhancing_Self
+  Ring1  Stikini Ring
+  Waist  Olympus Sash
+
+Enhancing_Skill
+  Ring1  Stikini Ring
+  Waist  Olympus Sash
+
+Etude
+  Head   Azimuth Turban
+  Neck   Null Loop
+  Ear1   Incubus Earring
+  Ear2   Melody Earring
+  Body   Fili Hongreline +1
+  Hands  Bihu Cuffs +4
+  Ring1  Stikini Ring
+  Ring2  Inyanga Ring
+  Back   Bards Cape
+  Waist  Bougonia Rope
+  Legs   Bihu Cannions +3
+  Feet   Perfection Sabatons
+
+Finale
+  Head   Azimuth Turban
+  Neck   Null Loop
+  Ear1   Incubus Earring
+  Ear2   Melody Earring
+  Body   Inyanga Jubbah +2
+  Hands  Bihu Cuffs +4
+  Ring1  Stikini Ring
+  Ring2  Inyanga Ring
+  Back   Eratos Cape
+  Waist  Bougonia Rope
+  Legs   Bihu Cannions +3
+  Feet   Perfection Sabatons
+
+FullSwing
+  Head   Azimuth Turban
+  Neck   Null Loop
+  Ear1   Coral Earring
+  Ear2   Bushinomimi
+  Body   Suit Of Adamantite Armor
+  Hands  Bihu Cuffs +4
+  Ring1  Pyrosoul Ring
+  Ring2  Gaiardas Ring
+  Back   Enuma Mantle
+  Waist  Grunfeld Rope
+  Legs   Bihu Cannions +3
+  Feet   Perfection Sabatons
+
+HeavySwing
+  Head   Azimuth Turban
+  Neck   Null Loop
+  Ear1   Bushinomimi
+  Ear2   Coral Earring
+  Body   Suit Of Adamantite Armor
+  Hands  Bihu Cuffs +4
+  Ring1  Pyrosoul Ring
+  Ring2  Gaiardas Ring
+  Back   Enuma Mantle
+  Waist  Grunfeld Rope
+  Legs   Bihu Cannions +3
+  Feet   Perfection Sabatons
+
+HolyWater
+  Ring1  Eshmuns Ring
+
+Hymnus
+  Head   Azimuth Turban
+  Neck   Null Loop
+  Ear1   Incubus Earring
+  Ear2   Melody Earring
+  Body   Fili Hongreline +1
+  Hands  Bihu Cuffs +4
+  Ring1  Stikini Ring
+  Ring2  Inyanga Ring
+  Back   Bards Cape
+  Waist  Bougonia Rope
+  Legs   Bihu Cannions +3
+  Feet   Perfection Sabatons
+
+Idle
+  Head   Genmei Kabuto
+  Neck   Null Loop
+  Ear1   Genmei Earring
+  Ear2   Coral Earring
+  Body   Suit Of Adamantite Armor
+  Hands  Mg Gloves +1
+  Ring1  Meridian Ring
+  Ring2  Inyanga Ring
+  Back   Feline Mantle
+  Waist  Lieutenants Sash
+  Legs   Bunzis Pants
+  Feet   Perfection Sabatons
+
+Idle_Refresh
+  Head   Genmei Kabuto
+  Neck   Null Loop
+  Ear1   Genmei Earring
+  Body   Marduks Jubbah +1
+  Hands  Mg Gloves +1
+  Legs   Bunzis Pants
+  Feet   Perfection Sabatons
+
+Idle_Regen
+  Head   Genmei Kabuto
+  Neck   Null Loop
+  Ear1   Genmei Earring
+  Body   Suit Of Adamantite Armor
+  Hands  Mg Gloves +1
+  Legs   Bunzis Pants
+  Feet   Fili Cothurnes +1
+
+Interim
+  Head   Aya. Zucchetto +2
+  Neck   Null Loop
+  Ear1   Genmei Earring
+  Ear2   Coral Earring
+  Body   Suit Of Adamantite Armor
+  Hands  Mg Gloves +1
+  Waist  Lieutenants Sash
+  Legs   Bunzis Pants
+  Feet   Perfection Sabatons
+
+Lullaby
+  Head   Azimuth Turban
+  Neck   Null Loop
+  Ear1   Incubus Earring
+  Ear2   Melody Earring
+  Body   Inyanga Jubbah +2
+  Hands  Bihu Cuffs +4
+  Ring1  Stikini Ring
+  Ring2  Inyanga Ring
+  Back   Eratos Cape
+  Waist  Bougonia Rope
+  Legs   Bihu Cannions +3
+  Feet   Perfection Sabatons
+
+Macc
+  Head   Aya. Zucchetto +2
+  Neck   Null Loop
+  Ear1   Incubus Earring
+  Body   Inyanga Jubbah +2
+  Hands  Bihu Cuffs +4
+  Ring1  Stikini Ring
+  Ring2  Inyanga Ring
+  Back   Hecates Cape
+  Waist  Bougonia Rope
+  Legs   Bihu Cannions +3
+  Feet   Perfection Sabatons
+
+Madrigal
+  Head   Azimuth Turban
+  Neck   Null Loop
+  Ear1   Incubus Earring
+  Ear2   Melody Earring
+  Body   Fili Hongreline +1
+  Hands  Bihu Cuffs +4
+  Ring1  Stikini Ring
+  Ring2  Inyanga Ring
+  Back   Bards Cape
+  Waist  Bougonia Rope
+  Legs   Bihu Cannions +3
+  Feet   Perfection Sabatons
+
+March
+  Head   Azimuth Turban
+  Neck   Null Loop
+  Ear1   Incubus Earring
+  Ear2   Melody Earring
+  Body   Fili Hongreline +1
+  Hands  Bihu Cuffs +4
+  Ring1  Stikini Ring
+  Ring2  Inyanga Ring
+  Back   Bards Cape
+  Waist  Bougonia Rope
+  Legs   Bihu Cannions +3
+  Feet   Perfection Sabatons
+
+Mazurka
+  Head   Azimuth Turban
+  Neck   Null Loop
+  Ear1   Incubus Earring
+  Ear2   Melody Earring
+  Body   Fili Hongreline +1
+  Hands  Bihu Cuffs +4
+  Ring1  Stikini Ring
+  Ring2  Inyanga Ring
+  Back   Bards Cape
+  Waist  Bougonia Rope
+  Legs   Bihu Cannions +3
+  Feet   Perfection Sabatons
+
+Minne
+  Head   Azimuth Turban
+  Neck   Null Loop
+  Ear1   Incubus Earring
+  Ear2   Melody Earring
+  Body   Fili Hongreline +1
+  Hands  Bihu Cuffs +4
+  Ring1  Stikini Ring
+  Ring2  Inyanga Ring
+  Back   Bards Cape
+  Waist  Bougonia Rope
+  Legs   Bihu Cannions +3
+  Feet   Perfection Sabatons
+
+Minuet
+  Head   Azimuth Turban
+  Neck   Null Loop
+  Ear1   Incubus Earring
+  Ear2   Melody Earring
+  Body   Fili Hongreline +1
+  Hands  Bihu Cuffs +4
+  Ring1  Stikini Ring
+  Ring2  Inyanga Ring
+  Back   Bards Cape
+  Waist  Bougonia Rope
+  Legs   Bihu Cannions +3
+  Feet   Perfection Sabatons
+
+Movement
+  Feet   Fili Cothurnes +1
+
+Obi_Light
+  Waist  Korin Obi
+
+Paeon
+  Head   Azimuth Turban
+  Neck   Null Loop
+  Ear1   Incubus Earring
+  Ear2   Melody Earring
+  Body   Fili Hongreline +1
+  Hands  Bihu Cuffs +4
+  Ring1  Stikini Ring
+  Ring2  Inyanga Ring
+  Back   Bards Cape
+  Waist  Bougonia Rope
+  Legs   Bihu Cannions +3
+  Feet   Perfection Sabatons
+
+Phalanx
+  Ring1  Stikini Ring
+  Waist  Olympus Sash
+
+Precast
+  Head   Reveal. Crown +1
+  Neck   Voltsurge Torque
+  Ear1   Genmei Earring
+  Body   Inyanga Jubbah +2
+  Hands  Mg Gloves +1
+  Legs   Bunzis Pants
+  Feet   Perfection Sabatons
+
+Prelude
+  Head   Azimuth Turban
+  Neck   Null Loop
+  Ear1   Incubus Earring
+  Ear2   Melody Earring
+  Body   Fili Hongreline +1
+  Hands  Bihu Cuffs +4
+  Ring1  Stikini Ring
+  Ring2  Inyanga Ring
+  Back   Bards Cape
+  Waist  Bougonia Rope
+  Legs   Bihu Cannions +3
+  Feet   Perfection Sabatons
+
+Refresh
+  Ring1  Stikini Ring
+  Waist  Olympus Sash
+
+Regen
+  Ring1  Stikini Ring
+  Waist  Olympus Sash
+
+Requiem
+  Head   Azimuth Turban
+  Neck   Null Loop
+  Ear1   Incubus Earring
+  Ear2   Melody Earring
+  Body   Inyanga Jubbah +2
+  Hands  Bihu Cuffs +4
+  Ring1  Stikini Ring
+  Ring2  Inyanga Ring
+  Back   Eratos Cape
+  Waist  Bougonia Rope
+  Legs   Bihu Cannions +3
+  Feet   Perfection Sabatons
+
+Resting
+  Head   Hydra Beret
+  Neck   Eidolon Pendant
+  Ring1  Star Ring
+  Waist  Marid Belt +1
+
+Retribution
+  Head   Azimuth Turban
+  Neck   Null Loop
+  Ear1   Coral Earring
+  Ear2   Bushinomimi
+  Body   Suit Of Adamantite Armor
+  Hands  Bihu Cuffs +4
+  Ring1  Tjukurrpa Annulet
+  Ring2  Tamas Ring
+  Back   Enuma Mantle
+  Waist  Grunfeld Rope
+  Legs   Bihu Cannions +3
+  Feet   Perfection Sabatons
+
+RockCrusher
+  Head   Azimuth Turban
+  Neck   Null Loop
+  Ear1   Bushinomimi
+  Ear2   Incubus Earring
+  Body   Gyve Doublet
+  Hands  Mg Gloves +1
+  Ring1  Fenrir Ring +1
+  Ring2  Mephitass Ring +1
+  Back   Murky Mantle
+  Waist  Beir Belt +1
+  Legs   Bunzis Pants
+  Feet   Perfection Sabatons
+
+Scherzo
+  Head   Azimuth Turban
+  Neck   Null Loop
+  Ear1   Incubus Earring
+  Ear2   Melody Earring
+  Body   Fili Hongreline +1
+  Hands  Bihu Cuffs +4
+  Ring1  Stikini Ring
+  Ring2  Inyanga Ring
+  Back   Bards Cape
+  Waist  Bougonia Rope
+  Legs   Bihu Cannions +3
+  Feet   Perfection Sabatons
+
+Shattersoul
+  Head   Azimuth Turban
+  Neck   Null Loop
+  Ear1   Coral Earring
+  Body   Suit Of Adamantite Armor
+  Hands  Bihu Cuffs +4
+  Ring1  Tamas Ring
+  Ring2  Genius Ring +1
+  Back   Enuma Mantle
+  Waist  Grunfeld Rope
+  Legs   Bihu Cannions +3
+  Feet   Perfection Sabatons
+
+ShellCrusher
+  Head   Azimuth Turban
+  Neck   Null Loop
+  Ear1   Bushinomimi
+  Ear2   Coral Earring
+  Body   Suit Of Adamantite Armor
+  Hands  Bihu Cuffs +4
+  Ring1  Pyrosoul Ring
+  Ring2  Gaiardas Ring
+  Back   Enuma Mantle
+  Waist  Grunfeld Rope
+  Legs   Bihu Cannions +3
+  Feet   Perfection Sabatons
+
+Song
+  Head   Inyanga Tiara +1
+  Neck   Unmoving Collar +1
+  Ear1   Genmei Earring
+  Ear2   Melody Earring
+  Body   Fili Hongreline +1
+  Hands  Bihu Cuffs +4
+  Ring1  Stikini Ring
+  Ring2  Inyanga Ring
+  Back   Bards Cape
+  Waist  Koenigs Belt
+  Legs   Bihu Cannions +3
+  Feet   Fili Cothurnes +1
+
+Song_Precast
+  Head   Reveal. Crown +1
+  Neck   Voltsurge Torque
+  Ear1   Genmei Earring
+  Body   Inyanga Jubbah +2
+  Hands  Aneirins Gloves
+  Legs   Bunzis Pants
+  Feet   Perfection Sabatons
+
+SongDebuff
+  Head   Azimuth Turban
+  Neck   Null Loop
+  Ear1   Incubus Earring
+  Ear2   Melody Earring
+  Body   Inyanga Jubbah +2
+  Hands  Bihu Cuffs +4
+  Ring1  Stikini Ring
+  Ring2  Inyanga Ring
+  Back   Hecates Cape
+  Waist  Bougonia Rope
+  Legs   Bihu Cannions +3
+  Feet   Perfection Sabatons
+
+SpiritTaker
+  Head   Azimuth Turban
+  Neck   Null Loop
+  Ear1   Coral Earring
+  Body   Suit Of Adamantite Armor
+  Hands  Bihu Cuffs +4
+  Ring1  Tamas Ring
+  Ring2  Tjukurrpa Annulet
+  Back   Enuma Mantle
+  Waist  Grunfeld Rope
+  Legs   Bihu Cannions +3
+  Feet   Perfection Sabatons
+
+Starburst
+  Head   Azimuth Turban
+  Neck   Null Loop
+  Ear1   Bushinomimi
+  Ear2   Incubus Earring
+  Body   Gyve Doublet
+  Hands  Mg Gloves +1
+  Ring1  Fenrir Ring +1
+  Ring2  Stikini Ring
+  Back   Murky Mantle
+  Waist  Beir Belt +1
+  Legs   Bunzis Pants
+  Feet   Perfection Sabatons
+
+Stoneskin
+  Head   Inyanga Tiara +1
+  Neck   Enlightened Chain
+  Body   Suit Of Adamantite Armor
+  Hands  Bihu Cuffs +4
+  Ring1  Stikini Ring
+  Ring2  Tjukurrpa Annulet
+  Waist  Olympus Sash
+  Legs   Bihu Cannions +3
+  Feet   Fili Cothurnes +1
+
+Sunburst
+  Head   Azimuth Turban
+  Neck   Null Loop
+  Ear1   Bushinomimi
+  Ear2   Incubus Earring
+  Body   Gyve Doublet
+  Hands  Mg Gloves +1
+  Ring1  Fenrir Ring +1
+  Ring2  Stikini Ring
+  Back   Murky Mantle
+  Waist  Beir Belt +1
+  Legs   Bunzis Pants
+  Feet   Perfection Sabatons
+
+Threnody
+  Head   Azimuth Turban
+  Neck   Null Loop
+  Ear1   Incubus Earring
+  Ear2   Melody Earring
+  Body   Inyanga Jubbah +2
+  Hands  Bihu Cuffs +4
+  Ring1  Stikini Ring
+  Ring2  Inyanga Ring
+  Back   Eratos Cape
+  Waist  Bougonia Rope
+  Legs   Bihu Cannions +3
+  Feet   Perfection Sabatons
+
+Tp_Default
+  Head   Azimuth Turban
+  Neck   Null Loop
+  Ear1   Coral Earring
+  Ear2   Minuet Earring
+  Body   Suit Of Adamantite Armor
+  Hands  Bihu Cuffs +4
+  Ring1  Snipers Ring
+  Ring2  Pyrosoul Ring
+  Back   Enuma Mantle
+  Waist  Grunfeld Rope
+  Legs   Bihu Cannions +3
+  Feet   Perfection Sabatons
+
+Ws_Default
+  Head   Azimuth Turban
+  Neck   Null Loop
+  Ear1   Coral Earring
+  Ear2   Bushinomimi
+  Body   Suit Of Adamantite Armor
+  Hands  Bihu Cuffs +4
+  Ring1  Pyrosoul Ring
+  Ring2  Gaiardas Ring
+  Back   Enuma Mantle
+  Waist  Grunfeld Rope
+  Legs   Bihu Cannions +3
+  Feet   Perfection Sabatons
