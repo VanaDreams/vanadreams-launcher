@@ -176,6 +176,20 @@ Enhancing_Skill
   Ear1   Augment. Earring
   Body   Blessed Bliaut
 
+Exudation
+  Head   Antica Band
+  Neck   Ancient Torque
+  Ear1   Spike Earring
+  Ear2   Morion Earring +1
+  Body   Errant Hpl.
+  Hands  Hlr. Mitts +1
+  Ring1  Eremites Ring +1
+  Ring2  Assailants Ring
+  Back   Gleemans Cape
+  Waist  Clerics Belt
+  Legs   Mahatma Slops
+  Feet   River Gaiters
+
 FlashNova
   Head   Carline Ribbon
   Neck   Ire Torque
@@ -257,6 +271,20 @@ Macc
   Waist  Clerics Belt
   Legs   Mahatma Slops
   Feet   Valkyries Clogs
+
+MysticBoon
+  Head   Antica Band
+  Neck   Ancient Torque
+  Ear1   Ryakhos Earring
+  Ear2   Static Earring
+  Body   Errant Hpl.
+  Hands  Hlr. Mitts +1
+  Ring1  Assailants Ring
+  Ring2  Rajas Ring
+  Back   Ryl. Army Mantle
+  Waist  Clerics Belt
+  Legs   Mahatma Slops
+  Feet   Mahatma Pigaches
 
 Nuke
   Head   Carline Ribbon

@@ -48,6 +48,17 @@ Charm
   Legs   Nyame Flanchard
   Feet   Nyame Sollerets
 
+Cloudsplitter
+  Head   Nyame Helm
+  Neck   Sanctity Necklace
+  Body   Nyame Mail
+  Hands  Nyame Gauntlets
+  Ring1  Spiral Ring
+  Back   Pastoralist's Mantle
+  Waist  Crudelis Belt
+  Legs   Nyame Flanchard
+  Feet   Nyame Sollerets
+
 CuringWaltz
   Head   Nyame Helm
   Neck   Ferine Necklace
@@ -223,6 +234,15 @@ PetTP
   Ring1  Varar Ring
   Back   Pastoralist's Mantle
   Waist  Incarnation Sash
+  Legs   Nyame Flanchard
+  Feet   Nyame Sollerets
+
+PrimalRend
+  Head   Nyame Helm
+  Neck   Sanctity Necklace
+  Body   Nyame Mail
+  Hands  Nyame Gauntlets
+  Ring1  Angel's Ring
   Legs   Nyame Flanchard
   Feet   Nyame Sollerets
 

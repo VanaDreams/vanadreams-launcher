@@ -48,11 +48,11 @@ FIXTURES = [
 # sets that must be built: a missing one fails even after --update, so a regression that drops a set
 # (an empty stat list in the data, a gate that is too strict) can't be accepted as the new golden
 EXPECT = {
-    'bst99_dnc49': ['Idle', 'Dt', 'Tp_Default', 'Ruinator', 'Decimation', 'PetTP'],
+    'bst99_dnc49': ['Idle', 'Dt', 'Tp_Default', 'Ruinator', 'Decimation', 'Cloudsplitter', 'PrimalRend', 'PetTP'],
 }
-# sets that must not be built: weaponskills the fixture's weapons don't grant
+# sets that must not be built: weapon-only weaponskills the fixture's weapons don't grant
 FORBID = {
-    'bst99_dnc49': ['Blitz', 'Cloudsplitter', 'PrimalRend'],
+    'bst99_dnc49': ['Blitz'],
 }
 SAMPLE_SIZE = 320   # about a full set of bags and wardrobes
 SLOT_MAIN, SLOT_SUB = 1, 2

@@ -121,10 +121,54 @@ Idle
 Idle_Regen
   Head   Sol Cap
 
+MandalicStab
+  Head   Empress Hairpin
+  Neck   Rabbit Charm
+  Ear1   Beetle Earring +1
+  Body   Mrc.Cpt. Doublet
+  Hands  Combat Mittens +1
+  Ring1  Balance Ring
+  Ring2  Rajas Ring
+  Legs   Bastokan Subligar
+  Feet   Winged Boots +1
+
+MordantRime
+  Head   Empress Hairpin
+  Neck   Bird Whistle
+  Ear1   Beetle Earring +1
+  Body   Mrc.Cpt. Doublet
+  Hands  Combat Mittens +1
+  Ring1  Balance Ring
+  Ring2  Rajas Ring
+  Legs   Bastokan Subligar
+  Feet   Savage Gaiters
+
+PyrrhicKleos
+  Head   Empress Hairpin
+  Neck   Rabbit Charm
+  Ear1   Beetle Earring +1
+  Body   Mrc.Cpt. Doublet
+  Hands  Wonder Mitts
+  Ring1  Rajas Ring
+  Ring2  Balance Ring
+  Legs   Bastokan Subligar
+  Feet   Savage Gaiters
+
 Resting
   Head   Sol Cap
   Body   Vgd. Tunica
   Hands  Vgd. Gloves
+
+RudrasStorm
+  Head   Empress Hairpin
+  Neck   Rabbit Charm
+  Ear1   Beetle Earring +1
+  Body   Mrc.Cpt. Doublet
+  Hands  Combat Mittens +1
+  Ring1  Balance Ring
+  Ring2  Rajas Ring
+  Legs   Noct Brais
+  Feet   Winged Boots +1
 
 Shadowstitch
   Neck   Bird Whistle

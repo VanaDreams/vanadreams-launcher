@@ -5,8 +5,8 @@
 - Regenerated the gear data from the server tables (vanadreams `80419c12`): 2,566 item stats
   that were missing are now scored, across 804 items, so sets pick from the gear's real stats.
 - Ability and weaponskill gear hints refreshed from the same server tree (Jump, Shield Bash and others).
-- Weaponskills a weapon grants itself (Cloudsplitter, Primal Rend, Blitz...) only get a set while that
-  weapon is in hand.
+- Weaponskills only a weapon grants (Blitz and the other new skill-level-0 ones) get a set only while
+  that weapon is in the main hand (or ranged slot); learned Empyrean and Mythic weaponskills keep theirs.
 
 ## 0.2.10 — Trust saves survive resummons
 

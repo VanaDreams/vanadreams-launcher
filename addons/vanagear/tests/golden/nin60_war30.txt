@@ -1,5 +1,18 @@
 # nin60_war30: NIN60/WAR30, 320 pieces carried, holding Main Bone Patas
 
+AsceticsFury
+  Head   Akinji Khud
+  Neck   Tiger Stole
+  Ear1   Bone Earring +1
+  Body   Byrnie +1
+  Hands  Ochiudos Kote
+  Ring1  Vigor Ring +1
+  Ring2  Verve Ring +1
+  Back   Exactitude Mantle
+  Waist  Warriors Belt
+  Legs   Savage Loincloth
+  Feet   Power Sandals
+
 AsuranFists
   Head   Akinji Khud
   Neck   Tiger Stole
@@ -246,6 +259,19 @@ SpinningAttack
   Waist  R.K. Belt +2
   Feet   Hikazu Sune-Ate
 
+StringingPummel
+  Head   Akinji Khud
+  Neck   Tiger Stole
+  Ear1   Bone Earring +1
+  Body   Byrnie +1
+  Hands  Ochiudos Kote
+  Ring1  Vigor Ring +1
+  Ring2  Verve Ring +1
+  Back   Exactitude Mantle
+  Waist  Warriors Belt
+  Legs   Savage Loincloth
+  Feet   Power Sandals
+
 TornadoKick
   Head   Akinji Khud
   Neck   Tiger Stole
@@ -294,6 +320,17 @@ Tp_Hybrid
   Waist  R.K. Belt +2
   Legs   Kingdom Trousers
   Feet   Fuma Kyahan
+
+VictorySmite
+  Head   Mrc. Hachimaki
+  Neck   Tiger Stole
+  Ear1   Bone Earring +1
+  Body   Byrnie +1
+  Hands  Ochiudos Kote
+  Ring1  Woodsman Ring
+  Back   Exactitude Mantle
+  Waist  R.K. Belt +2
+  Feet   Hikazu Sune-Ate
 
 Ws_Default
   Head   Akinji Khud

@@ -317,9 +317,11 @@ plan.For = function(who, equipment, opts)
     if (main ~= nil) then skillsInHand[main] = true; end
     if (rangeSkill ~= nil) then skillsInHand[rangeSkill] = true; end
     -- weaponskills a weapon in hand grants itself (the ADDS_WEAPONSKILL mod, 355). The server lists
-    -- these with skill level 0, so without the weapon that grants it a level-0 weaponskill is not ours.
+    -- these with skill level 0 and no unlock, and lets only the weapon in the slot the weaponskill
+    -- resolves to grant it (main hand, or the ranged slot for archery and marksmanship). Level-0
+    -- weaponskills with an unlock (Empyrean, Mythic... learned by quest) keep their sets as before.
     local granted = {};
-    for _, slotName in ipairs({ 'Main', 'Sub', 'Range' }) do
+    for _, slotName in ipairs({ 'Main', 'Range' }) do
         local e = equipment[slotName];
         local it = (e ~= nil) and (e.Item ~= nil) and vdata.Items()[e.Item.Id] or nil;
         local adds = (it ~= nil) and (it.mods ~= nil) and it.mods[355] or nil;
@@ -334,7 +336,7 @@ plan.For = function(who, equipment, opts)
     end
     for id, ws in pairs(vdata.Weaponskills()) do
         -- only the weaponskills the weapons in hand can use at the skill the player has
-        if (skillsInHand[ws.skill]) and (next(ws.wsc) ~= nil) and (ws.level <= skillOf(ws.skill)) and ((ws.level > 0) or granted[id]) then
+        if (skillsInHand[ws.skill]) and (next(ws.wsc) ~= nil) and (ws.level <= skillOf(ws.skill)) and ((ws.level > 0) or (ws.unlock ~= nil) or granted[id]) then
             local res = resources:GetAbilityById(id);
             local display = (res ~= nil) and res.Name[1] or ws.key;
             local m = wsMode(ws, display);

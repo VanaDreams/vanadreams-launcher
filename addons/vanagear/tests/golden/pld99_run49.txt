@@ -278,6 +278,32 @@ Interim
 Lunge
   Feet   Trust Sabatons
 
+MandalicStab
+  Head   Volte Tiara
+  Neck   Knack Pendant
+  Ear1   Thunder Pearl
+  Ear2   Adroit Earring
+  Body   Onca Suit
+  Hands  Wn Mittens +1
+  Ring1  Ephramads Ring
+  Ring2  Grace Ring +1
+  Back   Lyricists Gonnelle
+  Waist  Zeta Sash
+  Feet   Trust Sabatons
+
+MordantRime
+  Head   Volte Tiara
+  Neck   Knack Pendant
+  Ear1   Handlers Earring
+  Ear2   Thunder Pearl
+  Body   Onca Suit
+  Hands  Wn Mittens +1
+  Ring1  Ephramads Ring
+  Ring2  Carb. Ring +1
+  Back   Lyricists Gonnelle
+  Waist  Zeta Sash
+  Feet   Trust Sabatons
+
 Movement
   Ring1  Shneddick Ring +1
 
@@ -305,11 +331,37 @@ Provoke
   Legs   Cab. Breeches +2
   Feet   Calma Leggings
 
+PyrrhicKleos
+  Head   Volte Tiara
+  Neck   Ire Torque +1
+  Ear1   Thunder Pearl
+  Ear2   Adroit Earring
+  Body   Onca Suit
+  Hands  Wn Mittens +1
+  Ring1  Ephramads Ring
+  Ring2  Strigoi Ring
+  Back   Lyricists Gonnelle
+  Waist  Dynamic Belt
+  Feet   Trust Sabatons
+
 Rampart
   Head   Vlr. Coronet +1
 
 Resting
   Head   Mirror Tiara
+
+RudrasStorm
+  Head   Volte Tiara
+  Neck   Knack Pendant
+  Ear1   Thunder Pearl
+  Ear2   Adroit Earring
+  Body   Onca Suit
+  Hands  Wn Mittens +1
+  Ring1  Ephramads Ring
+  Ring2  Grace Ring +1
+  Back   Lyricists Gonnelle
+  Waist  Zeta Sash
+  Feet   Trust Sabatons
 
 Shadowstitch
   Head   Otomi Helm

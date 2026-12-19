@@ -337,6 +337,11 @@ def main(server):
         wsc, hits, kind = weaponskill(script.read_text(encoding='utf-8')) if script.exists() else ({}, 1, 'physical')
         ws[ws_id] = {'key': snake, 'skill': skill_type, 'level': skill_level, 'element': element,
                      'wsc': wsc, 'hits': hits, 'kind': kind}
+        # a skill-level-0 weaponskill is either learned (a quest unlock: Empyrean, Mythic...) or only
+        # granted by a weapon's ADDS_WEAPONSKILL; vg/plan.lua tells them apart by this
+        unlock_id = r[15] if len(r) > 15 else 0
+        if unlock_id:
+            ws[ws_id]['unlock'] = unlock_id
 
     # job abilities: the mods the server reads when each one goes off, so gear that raises them
     # can be worn for it
@@ -387,7 +392,7 @@ def main(server):
     write_table(OUT / 'augments.lua', ['Augment id = list of { mod, v (base value), m (multiplier), pet (pet type) }.',
                                        'Value of a worn augment, as the server works it out:',
                                        '(v > 0 and v + level or v - level) * max(m, 1).'], augments)
-    write_table(OUT / 'weaponskills.lua', ['Weaponskill id = key, skill type, element, stat modifiers (wsc), hits, kind.',
+    write_table(OUT / 'weaponskills.lua', ['Weaponskill id = key, skill type, element, stat modifiers (wsc), hits, kind, unlock (quest unlock id, when learned).',
                                            'Adoulin weaponskill values, the server default.'], ws)
     write_table(OUT / 'abilities.lua', ['Job ability id = key, job, level, and the mods the server reads when it goes off',
                                         '(the ability script, the job_utils functions it calls and the effects it gives).'], abilities)
