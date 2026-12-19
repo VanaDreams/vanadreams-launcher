@@ -36,9 +36,6 @@ profile.Path = function(job)
     return string.format('%s\\%s.lua', base(), job);
 end
 
-profile.TrustPath = function(name)
-    return string.format('%s\\trusts\\%s.lua', base(), (string.gsub(name or '', '[^%w_]', '')));
-end
 
 -- Is this file one of vanagear's profiles (anything under config\addons\vanagear\profiles)?
 profile.IsOurs = function(path)
@@ -122,23 +119,6 @@ profile.JobTemplate = function(name, job)
     return table.concat(out, '\n') .. '\n';
 end
 
-local function trustTemplate(name)
-    return table.concat({
-        string.format('-- vanagear profile for the trust %s.', name),
-        '-- What the server is sent for it (!trustgear) is sets over built; it gets the stats of the pieces',
-        '-- while you carry them.',
-        '-- Built by vanagear from your bags with the trust\'s job template (the band for its level); rewritten',
-        '-- when it changes.',
-        'local built = {',
-        '};',
-        '',
-        '-- Yours, from the trust\'s tab in the /vg window ("remove" = nothing in that slot).',
-        'local sets = {',
-        '};',
-        '',
-        'return { Built = built, Sets = sets };',
-    }, '\n') .. '\n';
-end
 
 -- ---------------------------------------------------------------- writing one table whole
 
@@ -714,50 +694,6 @@ end
 
 profile.WriteCommands = function(path, words)
     return replaceTable(path, 'commands', commandsText(words), 'Commands', commandsHead);
-end
-
--- ---------------------------------------------------------------- trusts
-
-local function ensureTrust(name)
-    local path = profile.TrustPath(name);
-    if (ashita.fs.exists(path)) or (write(path, trustTemplate(name))) then
-        return path;
-    end
-    return nil;
-end
-
--- A trust's sets of yours as its file holds them, or nil when it has no file yet.
-profile.ReadTrustSets = function(name)
-    local p = run(profile.TrustPath(name));
-    return p and (type(p.Sets) == 'table') and p.Sets or nil;
-end
-
--- A trust's sets of yours into its file, the whole table: a set no longer there comes out.
-profile.WriteTrustSets = function(name, sets)
-    local path = ensureTrust(name);
-    if (path == nil) then return false; end
-    backup(path);
-    return replaceTable(path, 'sets', setsText('sets', sets), 'Sets');
-end
-
--- A trust's built sets into its file; then the file read back and merged, yours over built: what is sent.
-profile.WriteTrust = function(name, built)
-    local path = ensureTrust(name);
-    if (path == nil) then return nil; end
-    if (built ~= nil) and (not replaceTable(path, 'built', setsText('built', built), 'Built')) then
-        return nil;
-    end
-    local p = run(path);
-    if (p == nil) then return nil; end
-    local out = {};
-    for setName, set in pairs((type(p.Built) == 'table') and p.Built or {}) do out[setName] = copy(set); end
-    for setName, set in pairs((type(p.Sets) == 'table') and p.Sets or {}) do
-        out[setName] = out[setName] or {};
-        for slot, piece in pairs(set) do
-            if (piece == 'remove') then out[setName][slot] = nil; else out[setName][slot] = piece; end
-        end
-    end
-    return out;
 end
 
 return profile;

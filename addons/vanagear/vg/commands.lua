@@ -76,7 +76,6 @@ commands.Lines = function()
     line('/vg lockstyle <set>, /vg naked', 'the engine\'s look lock and strip');
     line('/vg gear, /vg packvalidate, /vg pack|unpack', 'Packer: fetch, check and put away the gear your profile names');
     line('/vg config, /vg debug, /vg exec <lua>', 'the engine\'s settings window, debug output, run a line of Lua');
-    line('/vg trusts on | off', 'give your called trusts the stats of a set from your bags (a tab each in /vg); off stops sending');
     for word, p in pairs(use.Words()) do
         line('/vg ' .. word, 'equip ' .. p.Name .. ', wait it out, use it, give the slot back');
     end
@@ -385,9 +384,6 @@ commands.Vg = function(args)
     elseif (cmd == 'weapons') then
         p.Weapons = onOff(arg, p.Weapons); save(); core.Request();
         say('Main/Sub profile swaps ' .. (p.Weapons and 'allowed' or 'protected') .. '. Weapons/ammo are never chosen automatically.');
-    elseif (cmd == 'trusts') then
-        p.TrustGear = onOff(arg, p.TrustGear ~= false); save();
-        say('Trust gear: ' .. (p.TrustGear and 'your called trusts get their sets' or 'nothing is sent to your trusts') .. '.');
     elseif (cmd == 'weapon') then
         local slotName = ({ main = 'Main', sub = 'Sub', range = 'Range' })[arg];
         local piece = table.concat(args, ' ', 3);

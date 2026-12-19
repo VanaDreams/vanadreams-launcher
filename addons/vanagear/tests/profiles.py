@@ -8,7 +8,6 @@ itself and never have to touch lac"):
 - a drop-down changes only its own slot (a list of pieces by level in another slot stays), takes a slot out,
   and a set comes out whole; /vg addset (the engine's SaveSet) writes your sets table, not built;
 - commands go in the profile's commands table; a new profile from the template loads;
-- a trust's file has built and sets, and what is sent is sets over built.
 
     python addons/vanagear/tests/profiles.py
 """
@@ -217,15 +216,6 @@ os.rename(install .. 'addons\\vanagear\\templates\\WAR.lua', install .. 'addons\
 local s2, why2 = profile.Retemplate('WAR')
 check('no template: nothing done, file as it was', s2 == nil and why2:find('no template', 1, true) ~= nil and readAll(warPath) == untouched)
 os.rename(install .. 'addons\\vanagear\\templates\\WAR.lua.off', install .. 'addons\\vanagear\\templates\\WAR.lua')
-
--- trusts
-check('trust sets written', profile.WriteTrustSets('Shantotto II', { Idle = { Head = 'remove', Feet = 'Tandava Crackows' } }))
-local sent = profile.WriteTrust('Shantotto II', { Idle = { Head = 'Nyame Helm', Body = 'Nyame Mail' }, Cure = { Hands = 'Nyame Gauntlets' } })
-check('trust file at profiles\\Ferrin_6971\\trusts\\ShantottoII.lua', io.open(vgDir .. '\\profiles\\Ferrin_6971\\trusts\\ShantottoII.lua') ~= nil)
-check('sent: yours over built', sent and sent.Idle.Feet == 'Tandava Crackows' and sent.Idle.Body == 'Nyame Mail' and sent.Idle.Head == nil and sent.Cure.Hands == 'Nyame Gauntlets')
-check('trust sets read back', profile.ReadTrustSets('Shantotto II').Idle.Head == 'remove')
-sent = profile.WriteTrust('Shantotto II', { Idle = { Head = 'Glory Crown' } })
-check('trust built rewritten whole', sent.Cure == nil and sent.Idle.Feet == 'Tandava Crackows')
 
 return table.concat(out, '\n')
 """, str(ADDON), install, STARTER)

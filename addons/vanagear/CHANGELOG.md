@@ -1,5 +1,9 @@
 # VanaGear changes
 
+## 0.3.0 — Trust gear moves to the server and the vanatrust addon
+
+- Trust gear is no longer VanaGear's job. The Trust tabs, the `/vg trusts` command and everything that sent Trust sets over chat are gone. The server now picks Trust gear itself from what you carry and are not wearing (`!trustgear auto on|off`), and the vanatrust addon (0.2.0) lists what each Trust uses with a switch each. Sets already saved on the server stay as they were. VanaGear is back to being the gear swapper for your own character.
+
 ## 0.2.13 — A bad set no longer stops the rebuild
 
 - Trust gear: the chat protocol with the server is written down (docs/TRUST-PROTOCOL.md) and numbered. An older server is named in chat once, and a save the server never confirms after 3 tries is reported instead of dropped silently.

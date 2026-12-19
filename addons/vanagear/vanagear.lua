@@ -9,7 +9,7 @@
 
 addon.name      = 'vanagear';
 addon.author    = 'Vanadreams, on LuAshitacast by Thorny';
-addon.version   = '0.2.13';
+addon.version   = '0.3.0';
 addon.desc      = 'Gear sets built from your own bags for your job and level, written into a profile for each job.';
 addon.link      = 'https://github.com/VanaDreams/vanadreams-launcher/tree/main/addons/vanagear';
 
@@ -106,19 +106,6 @@ end);
 
 ashita.events.register('packet_out', 'vanagear_packet_out_cb', function (e)
     guard('outgoing packet', gPacketHandlers.HandleOutgoingPacket, e);
-end);
-
--- the server's answers about your trusts, for their tabs (hidden from chat)
-ashita.events.register('text_in', 'vanagear_text_in_cb', function (e)
-    -- the echo of the commands Vanagear sends for your trusts (Lee, 23 Oct 2026: keep them out of the chat box)
-    local msg = e.message or '';
-    if (string.find(msg, '!trustgear ', 1, true) ~= nil) or (string.find(msg, '!trustuse ', 1, true) ~= nil) then
-        e.blocked = true;
-        return;
-    end
-    if (string.find(msg, '[VG ', 1, true) ~= nil) then
-        guard('trust info', require('vg.trusts').TextIn, e);
-    end
 end);
 
 ashita.events.register('command', 'vanagear_command_cb', function (e)

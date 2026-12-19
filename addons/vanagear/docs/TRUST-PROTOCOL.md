@@ -1,10 +1,8 @@
-# Trust gear protocol (version 1)
+# Trust chat protocol (version 1)
 
-VanaGear talks to the server's Trust commands through chat, because an Ashita addon has no other
+The vanatrust addon (addons/vanatrust) talks to the server's Trust commands through chat, because an Ashita addon has no other
 way to reach the server. The server half is `scripts/commands/trustgear.lua`, `trustuse.lua` and
-`modules/vanadreams/lua/trust_use.lua` in the server repo. The client half is `vg/trusts.lua`
-(`trusts.TextIn` reads the replies, `trusts.Tick` sends). Change one side, change the other, and
-raise `trusts.PROTOCOL`.
+`modules/vanadreams/lua/trust_use.lua` in the server repo. The client half is `addons/vanatrust/vanatrust.lua` (VanaGear's old `vg/trusts.lua`, which sent sets, was removed in 0.3.0). Change one side, change the other.
 
 ## Client to server (sent as `/say`, one line every 1.2 s)
 
