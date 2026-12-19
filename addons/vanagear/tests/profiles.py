@@ -14,6 +14,7 @@ itself and never have to touch lac"):
 """
 import shutil
 import tempfile
+import sys
 from pathlib import Path
 
 from lupa import luajit21
@@ -230,5 +231,7 @@ return table.concat(out, '\n')
 """, str(ADDON), install, STARTER)
     print(result)
     print('all passed' if 'FAIL' not in result else 'FAILED')
+    failed = 'FAIL' in result
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
+sys.exit(1 if failed else 0)

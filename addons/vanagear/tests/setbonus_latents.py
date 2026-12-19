@@ -7,6 +7,7 @@ r"""Off-game test of set bonuses and latent stats in vg\score.lua:
 
     python addons/vanagear/tests/setbonus_latents.py
 """
+import sys
 from pathlib import Path
 
 from lupa import luajit21
@@ -75,3 +76,4 @@ return table.concat(out, '\n')
 """, str(ADDON))
 print(result)
 print('PASS' if 'FAIL' not in result else 'FAILED')
+sys.exit(1 if 'FAIL' in result else 0)

@@ -4,6 +4,7 @@
 """
 import os
 import re
+import sys
 from pathlib import Path
 
 ADDON = Path(__file__).resolve().parent.parent
@@ -23,3 +24,4 @@ for f in [ADDON / 'vg' / 'roles.lua', ADDON / 'vg' / 'wsguide.lua', *sorted((ADD
             bad += 1
             print(f'{f.name}: {word}')
 print('all stat names known' if bad == 0 else f'{bad} unknown')
+sys.exit(1 if bad else 0)

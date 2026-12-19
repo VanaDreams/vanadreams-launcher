@@ -4,6 +4,7 @@ index adds 256, damage taken is in hundredths, the pet ones go to every pet.
 
     python addons/vanagear/tests/mezzotint.py
 """
+import sys
 from pathlib import Path
 
 from lupa import luajit21
@@ -40,3 +41,4 @@ return table.concat(out, '\n')
 """, str(ADDON))
 print(result)
 print('PASS' if 'FAIL' not in result else 'FAILED')
+sys.exit(1 if 'FAIL' in result else 0)

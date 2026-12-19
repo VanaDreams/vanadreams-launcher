@@ -224,7 +224,11 @@ def main(update):
         problems += wrong
         path = GOLDEN / f'{name}.txt'
         print(f'{name:<14} {count:4} pieces  build {secs:5.2f}s', end='  ')
-        if update or not path.exists():
+        if not update and not path.exists():
+            print('NO GOLDEN FILE')
+            changed.append(name)
+            continue
+        if update:
             path.write_text(text, encoding='utf-8', newline='\n')
             print('written')
             continue

@@ -13,6 +13,7 @@ Exits 1 if any test fails.
 import builtins
 import contextlib
 import io
+import re
 import runpy
 import sys
 import time
@@ -24,6 +25,8 @@ sys.path.insert(0, str(HERE))
 import portable  # noqa: E402,F401  (patches lupa before any test imports it)
 
 SKIP = {'portable.py', 'run_all.py'}
+# a test that prints one of these failed, even if it forgot to exit non-zero
+FAIL_LINE = re.compile(r'^\s*(FAIL\b|FAILED\b|\d+ (failed|unknown)$|MISSING/UNEXPECTED SET)', re.M)
 
 
 def main(argv):
@@ -55,6 +58,8 @@ def main(argv):
         except BaseException:
             ok = False
             out.write(traceback.format_exc())
+        if ok and FAIL_LINE.search(out.getvalue()):
+            ok = False
         secs = time.perf_counter() - start
         print(f"{'PASS' if ok else 'FAIL'}  {script.name:<28} {secs:5.1f}s")
         if not ok:

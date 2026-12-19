@@ -6,6 +6,7 @@ nothing.
 
     python addons/vanagear/tests/effect_sets.py
 """
+import sys
 from pathlib import Path
 
 from lupa import luajit21
@@ -106,3 +107,4 @@ return table.concat(out, '\n')
 """, str(ADDON))
 print(result)
 print('PASS' if 'FAIL' not in result else 'FAILED')
+sys.exit(1 if 'FAIL' in result else 0)
