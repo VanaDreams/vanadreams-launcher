@@ -340,13 +340,21 @@ score.Build = function(mode, pieces, who, slots, petTypes, withSub)
     -- A piece that adds next to nothing is left out, so the slot keeps what you wore before instead of
     -- swapping for a token gain: a level-1 ring's HP+3 put on for idle over the Rajas Ring you fought in
     -- (Discord, 19 Nov and 7 Dec 2026: "obsesses over the Bastokan Ring"; Seeder VG-19).
+    -- Each piece is measured against the whole set, then the token ones go together, so the result
+    -- does not depend on the order the slots are visited; a gain right at the floor (10 HP) stays.
     local floor = minGain(mode);
-    for slot, c in pairs(choice) do
-        apply(totals, c.v, -1);
-        local without = total(mode, totals);
-        apply(totals, c.v, 1);
-        if (floor > 0) and (total(mode, totals) - without < floor) then
-            apply(totals, c.v, -1);
+    if (floor > 0) then
+        local full, drop = total(mode, totals), {};
+        for _, slot in ipairs(slots) do
+            local c = choice[slot];
+            if (c ~= nil) then
+                apply(totals, c.v, -1);
+                if (full - total(mode, totals) < floor - 1e-6) then drop[#drop + 1] = slot; end
+                apply(totals, c.v, 1);
+            end
+        end
+        for _, slot in ipairs(drop) do
+            apply(totals, choice[slot].v, -1);
             choice[slot] = nil;
         end
     end

@@ -155,6 +155,7 @@ Idle
   Head   Souv. Schaller +1
   Neck   Elite Royal Collar
   Ear1   Cryptic Earring
+  Ear2   Shield Earring
   Body   Agoge Lorica +4
   Hands  Emicho Gauntlets
   Ring1  Bloodbead Ring

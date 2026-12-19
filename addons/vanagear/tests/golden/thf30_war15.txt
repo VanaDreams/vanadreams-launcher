@@ -107,8 +107,10 @@ GustSlash
 Idle
   Head   Sol Cap
   Neck   Green Gorget
+  Ear1   Shield Earring
   Body   Healing Vest
   Hands  Judges Gauntlets
+  Ring1  San Dorian Ring
   Back   Lizard Mantle +1
   Waist  Lizard Belt +1
   Legs   Judges Cuisses
