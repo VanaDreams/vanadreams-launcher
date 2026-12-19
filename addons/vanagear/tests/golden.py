@@ -184,10 +184,15 @@ def gear_for(fixture, items):
     return carried, held
 
 
+LAST_RUNTIME = None   # the Lua state of the last build, for bench/bench.py to time more calls in it
+
+
 def build(fixture, items):
+    global LAST_RUNTIME
     name, job, level, sub, sublevel, _, _ = fixture
     carried, held = gear_for(fixture, items)
     L = luajit21.LuaRuntime(unpack_returned_tuples=True)
+    LAST_RUNTIME = L
     L.execute(PRELUDE, str(ADDON))
     g = L.globals()
     g.JOBNAMES = L.table_from({i + 1: j for i, j in enumerate(JOBS)})

@@ -92,7 +92,7 @@ score.Compile = function(mode)
         if (#mods > 0) then
             local members = {};
             for _, itemId in ipairs(s.items) do members[itemId] = true; end
-            c.sets[#c.sets + 1] = { id = setId, min = s.min or 2, max = s.max or 17, req = s.req, mods = mods, members = members };
+            c.sets[#c.sets + 1] = { id = setId, key = 's' .. setId, reqKey = 'q' .. setId, min = s.min or 2, max = s.max or 17, req = s.req, mods = mods, members = members };
             for _, itemId in ipairs(s.items) do
                 c.setOf[itemId] = c.setOf[itemId] or {};
                 table.insert(c.setOf[itemId], c.sets[#c.sets]);
@@ -102,6 +102,8 @@ score.Compile = function(mode)
     c.Drawn = mode.Drawn;
     return c;
 end
+
+local none = {};   -- shared, so a piece with no latents or set bonuses allocates nothing
 
 -- A latent stat holds for this set and this player when its condition is one a set can be built
 -- for and is true now (data\latents.lua): job, level, zone, Dynamis, weapon drawn or sheathed.
@@ -151,13 +153,14 @@ local function vector(piece, slot, mode, petTypes)
         end
     end
     -- latent stats whose condition holds for this set
-    for _, l in ipairs(((vdata.Latents ~= nil) and vdata.Latents() or {})[piece.Id] or {}) do
+    local latents = (vdata.Latents ~= nil) and vdata.Latents() or nil;
+    for _, l in ipairs((latents ~= nil and latents[piece.Id]) or none) do
         if (latentHolds(l, mode, mode.Who)) then add({ [l.mod] = l.v }, 'm'); end
     end
     -- membership of a set whose bonus this set values, and the item a set may require
-    for _, st in ipairs((mode.setOf ~= nil) and mode.setOf[piece.Id] or {}) do
-        v['s' .. st.id] = 1;
-        if (st.req == piece.Id) then v['q' .. st.id] = 1; end
+    for _, st in ipairs((mode.setOf ~= nil and mode.setOf[piece.Id]) or none) do
+        v[st.key] = 1;
+        if (st.req == piece.Id) then v[st.reqKey] = 1; end
     end
     return v;
 end
@@ -167,8 +170,8 @@ local function total(mode, totals)
     -- set bonuses for the pieces worn, added to their stats before the caps
     local all = totals;
     for _, st in ipairs(mode.sets or {}) do
-        local count = totals['s' .. st.id] or 0;
-        if (count >= st.min) and ((st.req == nil) or ((totals['q' .. st.id] or 0) > 0)) then
+        local count = totals[st.key] or 0;
+        if (count >= st.min) and ((st.req == nil) or ((totals[st.reqKey] or 0) > 0)) then
             local tier = math.min(count, st.max) - st.min;
             if (all == totals) then
                 all = {};
