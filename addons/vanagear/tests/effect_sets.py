@@ -31,7 +31,7 @@ package.loaded['vg.wsguide'] = {}
 function T(t) return t end
 package.preload['encoding'] = function() return {} end
 AshitaCore = {
-    GetInstallPath = function() return addon_path .. '\\..\\..\\' end,
+    GetInstallPath = function() return addon_path .. '/../../' end,
     GetResourceManager = function() return { GetAbilityById = function() return nil end } end,
     GetMemoryManager = function() return { GetPlayer = function() return {} end } end,
 }
