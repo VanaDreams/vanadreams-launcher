@@ -192,20 +192,6 @@ Movement
 Obi_Ice
   Waist  Hyorin Obi
 
-PrimalRend
-  Head   Blistering Sallet +1
-  Neck   Caro Necklace
-  Ear1   Hecates Earring
-  Ear2   Gwati Earring
-  Body   Agoge Lorica +4
-  Hands  Emicho Gauntlets
-  Ring1  Medadas Ring
-  Ring2  Light Ring
-  Back   Argocham. Mantle
-  Waist  Czars Belt
-  Legs   Cs Slacks +1
-  Feet   Revelation Sabatons
-
 RagingAxe
   Head   Souv. Schaller +1
   Neck   Caro Necklace

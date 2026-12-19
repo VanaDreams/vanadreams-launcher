@@ -176,20 +176,6 @@ Enhancing_Skill
   Ear1   Augment. Earring
   Body   Blessed Bliaut
 
-Exudation
-  Head   Antica Band
-  Neck   Ancient Torque
-  Ear1   Spike Earring
-  Ear2   Morion Earring +1
-  Body   Errant Hpl.
-  Hands  Hlr. Mitts +1
-  Ring1  Eremites Ring +1
-  Ring2  Assailants Ring
-  Back   Gleemans Cape
-  Waist  Clerics Belt
-  Legs   Mahatma Slops
-  Feet   River Gaiters
-
 FlashNova
   Head   Carline Ribbon
   Neck   Ire Torque

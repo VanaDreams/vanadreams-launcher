@@ -53,6 +53,11 @@ EXPECT = {
 # sets that must not be built: weapon-only weaponskills the fixture's weapons don't grant
 FORBID = {
     'bst99_dnc49': ['Blitz'],
+    # learned weaponskills of other jobs, and any learned level-0 one below level 75
+    'war99_sam49': ['PrimalRend'],
+    'pld99_run49': ['MandalicStab', 'RudrasStorm'],
+    'thf30_war15': ['MandalicStab', 'RudrasStorm'],
+    'nin60_war30': ['AsceticsFury', 'VictorySmite'],
 }
 SAMPLE_SIZE = 320   # about a full set of bags and wardrobes
 SLOT_MAIN, SLOT_SUB = 1, 2

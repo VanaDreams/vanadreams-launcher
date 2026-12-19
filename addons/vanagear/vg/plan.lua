@@ -327,6 +327,15 @@ plan.For = function(who, equipment, opts)
         local adds = (it ~= nil) and (it.mods ~= nil) and it.mods[355] or nil;
         if (adds ~= nil) then granted[adds] = true; end
     end
+    -- a learned level-0 weaponskill (Empyrean, Mythic...): the server allows it from level 75 on, for the
+    -- jobs it lists, as a support job too unless it is main-job only. Whether the quest is done is not
+    -- known here, so a player who has not learned it still gets the set.
+    local function learnedUsable(ws)
+        if ((who.Level or 0) < 75) then return false; end
+        local mask = ws.jobs or 0;
+        local function has(job) return (job ~= nil) and (job > 0) and (bit.band(mask, bit.lshift(1, job - 1)) ~= 0); end
+        return has(who.Job) or ((not ws.mainonly) and has(who.Sub));
+    end
     local resources = AshitaCore:GetResourceManager();
     local player = AshitaCore:GetMemoryManager():GetPlayer();
     local function skillOf(skillId)
@@ -336,7 +345,7 @@ plan.For = function(who, equipment, opts)
     end
     for id, ws in pairs(vdata.Weaponskills()) do
         -- only the weaponskills the weapons in hand can use at the skill the player has
-        if (skillsInHand[ws.skill]) and (next(ws.wsc) ~= nil) and (ws.level <= skillOf(ws.skill)) and ((ws.level > 0) or (ws.unlock ~= nil) or granted[id]) then
+        if (skillsInHand[ws.skill]) and (next(ws.wsc) ~= nil) and (ws.level <= skillOf(ws.skill)) and ((ws.level > 0) or granted[id] or ((ws.unlock ~= nil) and learnedUsable(ws))) then
             local res = resources:GetAbilityById(id);
             local display = (res ~= nil) and res.Name[1] or ws.key;
             local m = wsMode(ws, display);
