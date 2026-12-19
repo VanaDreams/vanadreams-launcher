@@ -1,0 +1,427 @@
+# whm75_blm37: WHM75/BLM37, 320 pieces carried, holding Main Star Rod
+
+BlackHalo
+  Head   Antica Band
+  Neck   Ancient Torque
+  Ear1   Ryakhos Earring
+  Ear2   Static Earring
+  Body   Errant Hpl.
+  Hands  Hlr. Mitts +1
+  Ring1  Assailants Ring
+  Ring2  Rajas Ring
+  Back   Ryl. Army Mantle
+  Waist  Clerics Belt
+  Legs   Mahatma Slops
+  Feet   Mahatma Pigaches
+
+Brainshaker
+  Head   Antica Band
+  Neck   Ire Torque
+  Ear1   Spike Earring
+  Hands  Hlr. Mitts +1
+  Ring1  Rajas Ring
+  Ring2  Assailants Ring
+  Back   Ryl. Army Mantle
+  Waist  Buccaneers Belt
+  Legs   Princes Slops
+
+Burst
+  Head   Carline Ribbon
+  Neck   Solon Torque
+  Ear1   Static Earring
+  Ear2   Morion Earring +1
+  Body   Oracles Robe
+  Ring1  Eremites Ring +1
+  Back   Gleemans Cape
+  Waist  Bitter Corset
+  Legs   Mahatma Slops
+  Feet   River Gaiters
+
+Cure
+  Head   Crow Beret
+  Neck   Torque
+  Ear1   Ryakhos Earring
+  Ear2   Static Earring
+  Body   Errant Hpl.
+  Hands  Hlr. Mitts +1
+  Ring1  Peace Ring
+  Back   Amity Cape
+  Waist  Clerics Belt
+  Legs   Mahatma Slops
+  Feet   Mahatma Pigaches
+
+Cure_Self
+  Head   Magi Hat
+  Neck   Torque
+  Ear1   Ryakhos Earring
+  Ear2   Static Earring
+  Body   Errant Hpl.
+  Hands  Hlr. Mitts +1
+  Back   Ryl. Army Mantle
+  Waist  Clerics Belt
+  Legs   Mahatma Slops
+  Feet   Mahatma Pigaches
+
+Cure_Solace
+  Head   Magi Hat
+  Neck   Torque
+  Ear1   Ryakhos Earring
+  Ear2   Static Earring
+  Body   Errant Hpl.
+  Hands  Hlr. Mitts +1
+  Back   Ryl. Army Mantle
+  Waist  Clerics Belt
+  Legs   Mahatma Slops
+  Feet   Mahatma Pigaches
+
+Cursna
+  Hands  Healers Mitts
+  Back   Altruistic Cape
+
+Dagda
+  Head   Antica Band
+  Neck   Justice Torque
+  Ear1   Spike Earring
+  Ear2   Ryakhos Earring
+  Body   Royal Redingote
+  Hands  Hlr. Mitts +1
+  Ring1  Rajas Ring
+  Ring2  Assailants Ring
+  Back   Ryl. Army Mantle
+  Waist  Clerics Belt
+  Legs   Princes Slops
+  Feet   Mahatma Pigaches
+
+Dark
+  Head   Carline Ribbon
+  Neck   Solon Torque
+  Ear1   Abyssal Earring
+  Ear2   Morion Earring +1
+  Body   Valkyries Coat
+  Ring1  Eremites Ring +1
+  Back   Gleemans Cape
+  Waist  Druids Rope
+  Legs   Mahatma Slops
+  Feet   Valkyries Clogs
+
+Divine
+  Head   Carline Ribbon
+  Neck   Solon Torque
+  Ear1   Ryakhos Earring
+  Ear2   Static Earring
+  Body   Oracles Robe
+  Hands  Hlr. Mitts +1
+  Back   Altruistic Cape
+  Waist  Clerics Belt
+  Legs   Mahatma Slops
+  Feet   Valkyries Clogs
+
+Drain
+  Head   Carline Ribbon
+  Ear1   Abyssal Earring
+  Body   Valkyries Coat
+  Feet   Valkyries Clogs
+
+Dt
+  Head   Magi Hat
+  Neck   Judges Gorget
+  Ear1   Colossuss Earring
+  Ear2   Bloodbead Earring
+  Body   Custom Vest
+  Hands  Furia Gages
+  Ring1  Mermans Ring
+  Ring2  Light Ring
+  Back   Gleemans Cape
+  Waist  Forest Sash
+  Legs   Princes Slops
+  Feet   Magi Pigaches
+
+Dt_Magic
+  Head   Magi Hat
+  Neck   Guarding Torque
+  Ear1   Colossuss Earring
+  Ear2   Bloodbead Earring
+  Body   Valkyries Coat
+  Hands  Custom M Gloves
+  Ring1  Mermans Ring
+  Ring2  Light Ring
+  Back   Gleemans Cape
+  Waist  Forest Sash
+  Legs   Princes Slops
+  Feet   Magi Pigaches
+
+Dt_Physical
+  Head   Judges Helm
+  Neck   Judges Gorget
+  Ear1   Colossuss Earring
+  Ear2   Bloodbead Earring
+  Body   Oracles Robe
+  Hands  Furia Gages
+  Ring1  Mermans Ring
+  Ring2  Light Ring
+  Back   Gleemans Cape
+  Waist  Forest Sash
+  Legs   Princes Slops
+  Feet   Magi Pigaches
+
+Enfeebling
+  Head   Carline Ribbon
+  Neck   Solon Torque
+  Ear1   Morion Earring +1
+  Ear2   Abyssal Earring
+  Body   Valkyries Coat
+  Hands  Hlr. Mitts +1
+  Ring1  Eremites Ring +1
+  Back   Altruistic Cape
+  Waist  Clerics Belt
+  Legs   Mahatma Slops
+  Feet   Valkyries Clogs
+
+Enhancing
+  Neck   Yinyang Lorgnette
+  Ear1   Augment. Earring
+
+Enhancing_Self
+  Neck   Yinyang Lorgnette
+  Ear1   Augment. Earring
+
+Enhancing_Skill
+  Neck   Yinyang Lorgnette
+  Ear1   Augment. Earring
+  Body   Blessed Bliaut
+
+Exudation
+  Head   Antica Band
+  Neck   Ancient Torque
+  Ear1   Spike Earring
+  Ear2   Morion Earring +1
+  Body   Errant Hpl.
+  Hands  Hlr. Mitts +1
+  Ring1  Eremites Ring +1
+  Ring2  Assailants Ring
+  Back   Gleemans Cape
+  Waist  Clerics Belt
+  Legs   Mahatma Slops
+  Feet   River Gaiters
+
+FlashNova
+  Head   Carline Ribbon
+  Neck   Ire Torque
+  Ear1   Ryakhos Earring
+  Ear2   Static Earring
+  Body   Oracles Robe
+  Hands  Hlr. Mitts +1
+  Ring1  Rajas Ring
+  Ring2  Sardonyx Ring
+  Back   Ryl. Army Mantle
+  Waist  Clerics Belt
+  Legs   Princes Slops
+  Feet   Valkyries Clogs
+
+HexaStrike
+  Head   Antica Band
+  Neck   Ancient Torque
+  Ear1   Spike Earring
+  Ear2   Ryakhos Earring
+  Body   Royal Redingote
+  Hands  Hlr. Mitts +1
+  Ring1  Assailants Ring
+  Ring2  Rajas Ring
+  Back   Ryl. Army Mantle
+  Waist  Clerics Belt
+  Legs   Princes Slops
+  Feet   Mahatma Pigaches
+
+Idle
+  Head   Sol Cap
+  Neck   Guarding Torque
+  Ear1   Colossuss Earring
+  Ear2   Bloodbead Earring
+  Body   Clr. Bliaut +1
+  Hands  Custom M Gloves
+  Ring1  Mermans Ring
+  Ring2  Light Ring
+  Back   Gleemans Cape
+  Waist  Forest Sash
+  Legs   Princes Slops
+  Feet   Magi Pigaches
+
+Idle_Refresh
+  Ear1   Colossuss Earring
+  Body   Clr. Bliaut +1
+
+Idle_Regen
+  Head   Sol Cap
+  Ear1   Colossuss Earring
+
+Interim
+  Ear1   Colossuss Earring
+  Ring1  Mermans Ring
+  Waist  Druids Rope
+
+Judgment
+  Head   Antica Band
+  Neck   Justice Torque
+  Ear1   Spike Earring
+  Ear2   Ryakhos Earring
+  Body   Royal Redingote
+  Hands  Hlr. Mitts +1
+  Ring1  Rajas Ring
+  Ring2  Assailants Ring
+  Back   Ryl. Army Mantle
+  Waist  Clerics Belt
+  Legs   Princes Slops
+  Feet   Mahatma Pigaches
+
+Macc
+  Head   Carline Ribbon
+  Neck   Yinyang Lorgnette
+  Ear1   Morion Earring +1
+  Ear2   Abyssal Earring
+  Body   Valkyries Coat
+  Hands  Hlr. Mitts +1
+  Ring1  Eremites Ring +1
+  Back   Altruistic Cape
+  Waist  Clerics Belt
+  Legs   Mahatma Slops
+  Feet   Valkyries Clogs
+
+MysticBoon
+  Head   Antica Band
+  Neck   Ancient Torque
+  Ear1   Ryakhos Earring
+  Ear2   Static Earring
+  Body   Errant Hpl.
+  Hands  Hlr. Mitts +1
+  Ring1  Assailants Ring
+  Ring2  Rajas Ring
+  Back   Ryl. Army Mantle
+  Waist  Clerics Belt
+  Legs   Mahatma Slops
+  Feet   Mahatma Pigaches
+
+Nuke
+  Head   Carline Ribbon
+  Neck   Solon Torque
+  Ear1   Morion Earring +1
+  Ear2   Abyssal Earring
+  Body   Oracles Robe
+  Ring1  Eremites Ring +1
+  Back   Gleemans Cape
+  Waist  Bitter Corset
+  Legs   Mahatma Slops
+  Feet   River Gaiters
+
+NukeACC
+  Head   Carline Ribbon
+  Neck   Solon Torque
+  Ear1   Morion Earring +1
+  Ear2   Abyssal Earring
+  Body   Valkyries Coat
+  Ring1  Eremites Ring +1
+  Back   Gleemans Cape
+  Waist  Druids Rope
+  Legs   Mahatma Slops
+  Feet   Valkyries Clogs
+
+Obi_Thunder
+  Waist  Rairin Obi
+
+Phalanx
+  Neck   Yinyang Lorgnette
+  Ear1   Augment. Earring
+
+Precast
+  Ear1   Colossuss Earring
+
+Randgrith
+  Head   Antica Band
+  Neck   Justice Torque
+  Ear1   Spike Earring
+  Ear2   Ryakhos Earring
+  Body   Royal Redingote
+  Hands  Hlr. Mitts +1
+  Ring1  Rajas Ring
+  Ring2  Assailants Ring
+  Back   Ryl. Army Mantle
+  Waist  Clerics Belt
+  Legs   Princes Slops
+  Feet   Mahatma Pigaches
+
+Refresh
+  Neck   Yinyang Lorgnette
+  Ear1   Augment. Earring
+
+Regen
+  Neck   Yinyang Lorgnette
+  Ear1   Augment. Earring
+
+Resting
+  Head   Sol Cap
+  Neck   Beak Necklace
+  Ear1   Boroka Earring
+  Body   Oracles Robe
+  Waist  Clerics Belt
+  Feet   Numerist Pumps
+
+SeraphStrike
+  Head   Carline Ribbon
+  Neck   Ire Torque
+  Ear1   Ryakhos Earring
+  Ear2   Static Earring
+  Body   Oracles Robe
+  Hands  Hlr. Mitts +1
+  Ring1  Rajas Ring
+  Ring2  Sardonyx Ring
+  Back   Ryl. Army Mantle
+  Waist  Clerics Belt
+  Legs   Princes Slops
+  Feet   Valkyries Clogs
+
+ShiningStrike
+  Head   Carline Ribbon
+  Neck   Ire Torque
+  Ear1   Ryakhos Earring
+  Ear2   Static Earring
+  Body   Oracles Robe
+  Hands  Hlr. Mitts +1
+  Ring1  Rajas Ring
+  Ring2  Sardonyx Ring
+  Back   Ryl. Army Mantle
+  Waist  Clerics Belt
+  Legs   Princes Slops
+  Feet   Valkyries Clogs
+
+Skullbreaker
+  Head   Antica Band
+  Neck   Ire Torque
+  Ear1   Spike Earring
+  Hands  Hlr. Mitts +1
+  Ring1  Rajas Ring
+  Ring2  Assailants Ring
+  Back   Ryl. Army Mantle
+  Waist  Buccaneers Belt
+  Legs   Princes Slops
+
+Stoneskin
+  Head   Magi Hat
+  Neck   Yinyang Lorgnette
+  Ear1   Augment. Earring
+  Ear2   Ryakhos Earring
+  Body   Errant Hpl.
+  Hands  Hlr. Mitts +1
+  Back   Ryl. Army Mantle
+  Waist  Clerics Belt
+  Legs   Mahatma Slops
+  Feet   Mahatma Pigaches
+
+TrueStrike
+  Head   Antica Band
+  Neck   Ire Torque
+  Ear1   Spike Earring
+  Hands  Hlr. Mitts +1
+  Ring1  Rajas Ring
+  Ring2  Assailants Ring
+  Back   Ryl. Army Mantle
+  Waist  Buccaneers Belt
+  Legs   Princes Slops

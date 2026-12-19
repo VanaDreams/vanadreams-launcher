@@ -1,0 +1,388 @@
+# bst99_dnc49: BST99/DNC49, 40 pieces carried, holding Main Kumbhakarna, Sub Hunahpu
+
+AvalancheAxe
+  Head   Nyame Helm
+  Neck   Sanctity Necklace
+  Body   Nyame Mail
+  Hands  Ankusa Gloves +2
+  Ring1  Spiral Ring
+  Ring2  Keen Ring
+  Back   Pastoralist's Mantle
+  Waist  Dynamic Belt
+  Legs   Nyame Flanchard
+  Feet   Nyame Sollerets
+
+Blitz
+  Head   Nyame Helm
+  Neck   Sanctity Necklace
+  Body   Nyame Mail
+  Hands  Ankusa Gloves +2
+  Ring1  Keen Ring
+  Ring2  Spiral Ring
+  Back   Pastoralist's Mantle
+  Waist  Dynamic Belt
+  Legs   Nyame Flanchard
+  Feet   Nyame Sollerets
+
+BoraAxe
+  Head   Nyame Helm
+  Neck   Sanctity Necklace
+  Body   Nyame Mail
+  Hands  Ankusa Gloves +2
+  Ring1  Keen Ring
+  Ring2  Varar Ring
+  Back   Pastoralist's Mantle
+  Waist  Dynamic Belt
+  Legs   Nyame Flanchard
+  Feet   Nyame Sollerets
+
+Calamity
+  Head   Nyame Helm
+  Neck   Sanctity Necklace
+  Body   Nyame Mail
+  Hands  Ankusa Gloves +2
+  Ring1  Spiral Ring
+  Ring2  Keen Ring
+  Back   Pastoralist's Mantle
+  Waist  Dynamic Belt
+  Legs   Nyame Flanchard
+  Feet   Nyame Sollerets
+
+Call
+  Hands  Ankusa Gloves +2
+
+Charm
+  Head   Totemic Helm +1
+  Neck   Ferine Necklace
+  Body   Nyame Mail
+  Hands  Ankusa Gloves +2
+  Ring1  Angel's Ring
+  Legs   Nyame Flanchard
+  Feet   Nyame Sollerets
+
+Cloudsplitter
+  Head   Nyame Helm
+  Neck   Sanctity Necklace
+  Body   Nyame Mail
+  Hands  Nyame Gauntlets
+  Ring1  Spiral Ring
+  Back   Pastoralist's Mantle
+  Waist  Crudelis Belt
+  Legs   Nyame Flanchard
+  Feet   Nyame Sollerets
+
+CuringWaltz
+  Head   Nyame Helm
+  Neck   Ferine Necklace
+  Body   Nyame Mail
+  Hands  Nyame Gauntlets
+  Ring1  Angel's Ring
+  Legs   Nyame Flanchard
+  Feet   Nyame Sollerets
+
+CuringWaltzIi
+  Head   Nyame Helm
+  Neck   Ferine Necklace
+  Body   Nyame Mail
+  Hands  Nyame Gauntlets
+  Ring1  Angel's Ring
+  Legs   Nyame Flanchard
+  Feet   Nyame Sollerets
+
+CuringWaltzIii
+  Head   Nyame Helm
+  Neck   Ferine Necklace
+  Body   Nyame Mail
+  Hands  Nyame Gauntlets
+  Ring1  Angel's Ring
+  Legs   Nyame Flanchard
+  Feet   Nyame Sollerets
+
+Decimation
+  Head   Nyame Helm
+  Neck   Sanctity Necklace
+  Body   Nyame Mail
+  Hands  Ankusa Gloves +2
+  Ring1  Spiral Ring
+  Ring2  Keen Ring
+  Back   Pastoralist's Mantle
+  Waist  Dynamic Belt
+  Legs   Nyame Flanchard
+  Feet   Nyame Sollerets
+
+DivineWaltz
+  Head   Nyame Helm
+  Neck   Ferine Necklace
+  Body   Nyame Mail
+  Hands  Nyame Gauntlets
+  Ring1  Angel's Ring
+  Legs   Nyame Flanchard
+  Feet   Nyame Sollerets
+
+Dt
+  Head   Nyame Helm
+  Neck   Sanctity Necklace
+  Ear1   Eabani Earring
+  Body   Nyame Mail
+  Hands  Nyame Gauntlets
+  Ring1  Spiral Ring
+  Back   Artio's Mantle
+  Waist  Incarnation Sash
+  Legs   Nyame Flanchard
+  Feet   Nyame Sollerets
+
+Dt_Magic
+  Head   Nyame Helm
+  Neck   Sanctity Necklace
+  Ear1   Eabani Earring
+  Body   Nyame Mail
+  Hands  Nyame Gauntlets
+  Legs   Nyame Flanchard
+  Feet   Nyame Sollerets
+
+Dt_Physical
+  Head   Nyame Helm
+  Neck   Sanctity Necklace
+  Ear1   Eabani Earring
+  Body   Nyame Mail
+  Hands  Nyame Gauntlets
+  Ring1  Spiral Ring
+  Back   Artio's Mantle
+  Waist  Incarnation Sash
+  Legs   Nyame Flanchard
+  Feet   Nyame Sollerets
+
+GaleAxe
+  Head   Nyame Helm
+  Neck   Sanctity Necklace
+  Body   Nyame Mail
+  Hands  Ankusa Gloves +2
+  Ring1  Spiral Ring
+  Ring2  Keen Ring
+  Back   Pastoralist's Mantle
+  Waist  Crudelis Belt
+  Legs   Nyame Flanchard
+  Feet   Nyame Sollerets
+
+Gauge
+  Head   Nyame Helm
+  Neck   Ferine Necklace
+  Body   Nyame Mail
+  Hands  Nyame Gauntlets
+  Ring1  Angel's Ring
+  Legs   Nyame Flanchard
+  Feet   Nyame Sollerets
+
+Idle
+  Head   Nyame Helm
+  Neck   Sanctity Necklace
+  Ear1   Eabani Earring
+  Body   Nyame Mail
+  Hands  Nyame Gauntlets
+  Legs   Nyame Flanchard
+  Feet   Nyame Sollerets
+
+Idle_Regen
+  Head   Nyame Helm
+  Neck   Sanctity Necklace
+  Body   Nyame Mail
+  Hands  Nyame Gauntlets
+  Legs   Nyame Flanchard
+  Feet   Nyame Sollerets
+
+MistralAxe
+  Head   Nyame Helm
+  Neck   Sanctity Necklace
+  Body   Nyame Mail
+  Hands  Ankusa Gloves +2
+  Ring1  Spiral Ring
+  Ring2  Keen Ring
+  Back   Pastoralist's Mantle
+  Waist  Dynamic Belt
+  Legs   Nyame Flanchard
+  Feet   Nyame Sollerets
+
+Onslaught
+  Head   Nyame Helm
+  Neck   Sanctity Necklace
+  Body   Nyame Mail
+  Hands  Ankusa Gloves +2
+  Ring1  Keen Ring
+  Ring2  Varar Ring
+  Back   Pastoralist's Mantle
+  Waist  Dynamic Belt
+  Legs   Nyame Flanchard
+  Feet   Nyame Sollerets
+
+PetAcc
+  Head   Nyame Helm
+  Body   Nyame Mail
+  Hands  Nyame Gauntlets
+  Ring1  Varar Ring
+  Back   Pastoralist's Mantle
+  Waist  Incarnation Sash
+  Legs   Nyame Flanchard
+  Feet   Nyame Sollerets
+
+PetAtk
+  Head   Nyame Helm
+  Neck   Ferine Necklace
+  Body   Nyame Mail
+  Hands  Nyame Gauntlets
+  Ring1  Varar Ring
+  Back   Pastoralist's Mantle
+  Waist  Incarnation Sash
+  Legs   Nyame Flanchard
+  Feet   Nyame Sollerets
+
+PetDT
+  Head   Nyame Helm
+  Body   Nyame Mail
+  Hands  Ankusa Gloves +2
+  Legs   Nyame Flanchard
+  Feet   Nyame Sollerets
+
+PetMab
+  Head   Nyame Helm
+  Body   Nyame Mail
+  Hands  Nyame Gauntlets
+  Waist  Incarnation Sash
+  Legs   Nyame Flanchard
+  Feet   Nyame Sollerets
+
+PetTP
+  Head   Nyame Helm
+  Neck   Ferine Necklace
+  Body   Nyame Mail
+  Hands  Nyame Gauntlets
+  Ring1  Varar Ring
+  Back   Pastoralist's Mantle
+  Waist  Incarnation Sash
+  Legs   Nyame Flanchard
+  Feet   Nyame Sollerets
+
+PrimalRend
+  Head   Nyame Helm
+  Neck   Sanctity Necklace
+  Body   Nyame Mail
+  Hands  Nyame Gauntlets
+  Ring1  Angel's Ring
+  Legs   Nyame Flanchard
+  Feet   Nyame Sollerets
+
+RagingAxe
+  Head   Nyame Helm
+  Neck   Sanctity Necklace
+  Body   Nyame Mail
+  Hands  Ankusa Gloves +2
+  Ring1  Spiral Ring
+  Ring2  Keen Ring
+  Back   Pastoralist's Mantle
+  Waist  Dynamic Belt
+  Legs   Nyame Flanchard
+  Feet   Nyame Sollerets
+
+Rampage
+  Head   Nyame Helm
+  Neck   Sanctity Necklace
+  Body   Nyame Mail
+  Hands  Ankusa Gloves +2
+  Ring1  Spiral Ring
+  Ring2  Keen Ring
+  Back   Pastoralist's Mantle
+  Waist  Dynamic Belt
+  Legs   Nyame Flanchard
+  Feet   Nyame Sollerets
+
+Reward
+  Head   Nyame Helm
+  Body   Nyame Mail
+  Hands  Nyame Gauntlets
+  Back   Artio's Mantle
+  Waist  Crudelis Belt
+  Legs   Nyame Flanchard
+  Feet   Nyame Sollerets
+
+SmashAxe
+  Head   Nyame Helm
+  Neck   Sanctity Necklace
+  Body   Nyame Mail
+  Hands  Ankusa Gloves +2
+  Ring1  Spiral Ring
+  Ring2  Keen Ring
+  Back   Pastoralist's Mantle
+  Waist  Crudelis Belt
+  Legs   Nyame Flanchard
+  Feet   Nyame Sollerets
+
+SpinningAxe
+  Head   Nyame Helm
+  Neck   Sanctity Necklace
+  Body   Nyame Mail
+  Hands  Ankusa Gloves +2
+  Ring1  Spiral Ring
+  Ring2  Keen Ring
+  Back   Pastoralist's Mantle
+  Waist  Dynamic Belt
+  Legs   Nyame Flanchard
+  Feet   Nyame Sollerets
+
+Spur
+  Back   Artio's Mantle
+
+Tame
+  Head   Totemic Helm +1
+
+Tp_Acc
+  Head   Nyame Helm
+  Neck   Sanctity Necklace
+  Ear1   Suppanomimi
+  Ear2   Eabani Earring
+  Body   Nyame Mail
+  Hands  Nyame Gauntlets
+  Ring1  Varar Ring
+  Ring2  Keen Ring
+  Back   Pastoralist's Mantle
+  Waist  Dynamic Belt
+  Legs   Nyame Flanchard
+  Feet   Nyame Sollerets
+
+Tp_Default
+  Head   Nyame Helm
+  Neck   Sanctity Necklace
+  Ear1   Suppanomimi
+  Ear2   Eabani Earring
+  Body   Nyame Mail
+  Hands  Nyame Gauntlets
+  Ring1  Varar Ring
+  Ring2  Keen Ring
+  Back   Pastoralist's Mantle
+  Waist  Dynamic Belt
+  Legs   Nyame Flanchard
+  Feet   Nyame Sollerets
+
+Tp_Hybrid
+  Head   Nyame Helm
+  Neck   Sanctity Necklace
+  Ear1   Suppanomimi
+  Ear2   Eabani Earring
+  Body   Nyame Mail
+  Hands  Nyame Gauntlets
+  Ring1  Varar Ring
+  Ring2  Keen Ring
+  Back   Pastoralist's Mantle
+  Waist  Dynamic Belt
+  Legs   Nyame Flanchard
+  Feet   Nyame Sollerets
+
+Ws_Default
+  Head   Nyame Helm
+  Neck   Sanctity Necklace
+  Body   Nyame Mail
+  Hands  Ankusa Gloves +2
+  Ring1  Spiral Ring
+  Ring2  Keen Ring
+  Back   Pastoralist's Mantle
+  Waist  Dynamic Belt
+  Legs   Nyame Flanchard
+  Feet   Nyame Sollerets

@@ -1,0 +1,361 @@
+# war99_sam49: WAR99/SAM49, 320 pieces carried, holding Main Aytanri
+
+Aggressor
+  Body   Agoge Lorica +4
+
+AvalancheAxe
+  Head   Souv. Schaller +1
+  Neck   Caro Necklace
+  Ear1   Belatz Pearl
+  Ear2   Beetle Earring
+  Body   Agoge Lorica +4
+  Hands  Lustr. Mittens +1
+  Ring1  Rufescent Ring
+  Ring2  Kshama Ring No.8
+  Back   Argocham. Mantle
+  Waist  Engraved Belt
+  Legs   Agoge Cuisses +3
+  Feet   Revelation Sabatons
+
+Blitz
+  Head   Blistering Sallet +1
+  Neck   Caro Necklace
+  Ear1   Belatz Pearl
+  Ear2   Delta Earring
+  Body   Agoge Lorica +4
+  Hands  Lustr. Mittens +1
+  Ring1  Tyrants Ring
+  Ring2  Cacoethic Ring +1
+  Back   Argocham. Mantle
+  Waist  Engraved Belt
+  Legs   Agoge Cuisses +3
+  Feet   Revelation Sabatons
+
+BloodRage
+  Body   Rvg. Lorica +1
+
+BoraAxe
+  Head   Blistering Sallet +1
+  Neck   Caro Necklace
+  Ear1   Belatz Pearl
+  Ear2   Delta Earring
+  Body   Agoge Lorica +4
+  Hands  Lustr. Mittens +1
+  Ring1  Adroit Ring +1
+  Ring2  Tyrants Ring
+  Back   Argocham. Mantle
+  Waist  Engraved Belt
+  Legs   Cs Slacks +1
+  Feet   Revelation Sabatons
+
+Calamity
+  Head   Souv. Schaller +1
+  Neck   Caro Necklace
+  Ear1   Belatz Pearl
+  Ear2   Beetle Earring
+  Body   Agoge Lorica +4
+  Hands  Emicho Gauntlets
+  Ring1  Corneus Ring
+  Ring2  Rufescent Ring
+  Back   Argocham. Mantle
+  Waist  Engraved Belt
+  Legs   Agoge Cuisses +3
+  Feet   Revelation Sabatons
+
+Cloudsplitter
+  Head   Shabti Armet
+  Neck   Caro Necklace
+  Ear1   Hecates Earring
+  Ear2   Gwati Earring
+  Body   Agoge Lorica +4
+  Hands  Emicho Gauntlets
+  Ring1  Medadas Ring
+  Ring2  Rufescent Ring
+  Back   Argocham. Mantle
+  Waist  Engraved Belt
+  Legs   Cs Slacks +1
+  Feet   Revelation Sabatons
+
+Decimation
+  Head   Blistering Sallet +1
+  Neck   Caro Necklace
+  Ear1   Belatz Pearl
+  Ear2   Beetle Earring
+  Body   Agoge Lorica +4
+  Hands  Lustr. Mittens +1
+  Ring1  Rufescent Ring
+  Ring2  Kshama Ring No.8
+  Back   Argocham. Mantle
+  Waist  Engraved Belt
+  Legs   Agoge Cuisses +3
+  Feet   Revelation Sabatons
+
+Doomed
+  Ring1  Eshmuns Ring
+
+Dt
+  Head   Souv. Schaller +1
+  Neck   Elite Royal Collar
+  Ear1   Cryptic Earring
+  Ear2   Shield Earring
+  Body   Agoge Lorica +4
+  Hands  Emicho Gauntlets
+  Ring1  Bloodbead Ring
+  Ring2  Light Ring
+  Back   Testudo Mantle
+  Waist  Flume Belt
+  Legs   Cs Slacks +1
+  Feet   Revelation Sabatons
+
+Dt_Magic
+  Head   Souv. Schaller +1
+  Neck   Elite Royal Collar
+  Ear1   Cryptic Earring
+  Ear2   Shield Earring
+  Body   Agoge Lorica +4
+  Hands  Emicho Gauntlets
+  Ring1  Bloodbead Ring
+  Ring2  Light Ring
+  Waist  Flume Belt
+  Legs   Cs Slacks +1
+  Feet   Revelation Sabatons
+
+Dt_Physical
+  Head   Souv. Schaller +1
+  Neck   Elite Royal Collar
+  Ear1   Cryptic Earring
+  Ear2   Njordr Earring
+  Body   Eschite Breast.
+  Hands  Emicho Gauntlets
+  Ring1  Bloodbead Ring
+  Ring2  Light Ring
+  Back   Testudo Mantle
+  Waist  Flume Belt
+  Legs   Cs Slacks +1
+  Feet   Revelation Sabatons
+
+GaleAxe
+  Head   Souv. Schaller +1
+  Neck   Caro Necklace
+  Ear1   Belatz Pearl
+  Ear2   Beetle Earring
+  Body   Agoge Lorica +4
+  Hands  Lustr. Mittens +1
+  Ring1  Rufescent Ring
+  Ring2  Kshama Ring No.8
+  Back   Argocham. Mantle
+  Waist  Engraved Belt
+  Legs   Agoge Cuisses +3
+  Feet   Revelation Sabatons
+
+Hasso
+  Head   Blistering Sallet +1
+  Neck   Mujin Necklace
+  Ear1   Belatz Pearl
+  Ear2   Delta Earring
+  Body   Agoge Lorica +4
+  Hands  Emicho Gauntlets
+  Ring1  Tyrants Ring
+  Ring2  Cacoethic Ring +1
+  Back   Argocham. Mantle
+  Waist  Engraved Belt
+  Legs   Agoge Cuisses +3
+  Feet   Revelation Sabatons
+
+HolyWater
+  Ring1  Eshmuns Ring
+
+Idle
+  Head   Souv. Schaller +1
+  Neck   Elite Royal Collar
+  Ear1   Cryptic Earring
+  Ear2   Shield Earring
+  Body   Agoge Lorica +4
+  Hands  Emicho Gauntlets
+  Ring1  Bloodbead Ring
+  Ring2  Light Ring
+  Waist  Flume Belt
+  Legs   Cs Slacks +1
+  Feet   Revelation Sabatons
+
+Idle_Regen
+  Head   Souv. Schaller +1
+  Neck   Elite Royal Collar
+  Body   Dusk Jerkin +1
+  Waist  Flume Belt
+  Legs   Cs Slacks +1
+  Feet   Revelation Sabatons
+
+MistralAxe
+  Head   Souv. Schaller +1
+  Neck   Caro Necklace
+  Ear1   Belatz Pearl
+  Ear2   Beetle Earring
+  Body   Agoge Lorica +4
+  Hands  Lustr. Mittens +1
+  Ring1  Rufescent Ring
+  Ring2  Kshama Ring No.8
+  Back   Argocham. Mantle
+  Waist  Engraved Belt
+  Legs   Agoge Cuisses +3
+  Feet   Revelation Sabatons
+
+Movement
+  Feet   Hermes Sandals
+
+Obi_Ice
+  Waist  Hyorin Obi
+
+Onslaught
+  Head   Blistering Sallet +1
+  Neck   Caro Necklace
+  Ear1   Belatz Pearl
+  Ear2   Delta Earring
+  Body   Agoge Lorica +4
+  Hands  Lustr. Mittens +1
+  Ring1  Adroit Ring +1
+  Ring2  Tyrants Ring
+  Back   Argocham. Mantle
+  Waist  Engraved Belt
+  Legs   Cs Slacks +1
+  Feet   Revelation Sabatons
+
+PrimalRend
+  Head   Blistering Sallet +1
+  Neck   Caro Necklace
+  Ear1   Hecates Earring
+  Ear2   Gwati Earring
+  Body   Agoge Lorica +4
+  Hands  Emicho Gauntlets
+  Ring1  Medadas Ring
+  Ring2  Light Ring
+  Back   Argocham. Mantle
+  Waist  Czars Belt
+  Legs   Cs Slacks +1
+  Feet   Revelation Sabatons
+
+RagingAxe
+  Head   Souv. Schaller +1
+  Neck   Caro Necklace
+  Ear1   Belatz Pearl
+  Ear2   Beetle Earring
+  Body   Agoge Lorica +4
+  Hands  Lustr. Mittens +1
+  Ring1  Rufescent Ring
+  Ring2  Kshama Ring No.8
+  Back   Argocham. Mantle
+  Waist  Engraved Belt
+  Legs   Agoge Cuisses +3
+  Feet   Revelation Sabatons
+
+Rampage
+  Head   Blistering Sallet +1
+  Neck   Caro Necklace
+  Ear1   Belatz Pearl
+  Ear2   Beetle Earring
+  Body   Agoge Lorica +4
+  Hands  Lustr. Mittens +1
+  Ring1  Rufescent Ring
+  Ring2  Kshama Ring No.8
+  Back   Argocham. Mantle
+  Waist  Engraved Belt
+  Legs   Agoge Cuisses +3
+  Feet   Revelation Sabatons
+
+Resting
+  Ring1  Feral Ring
+
+Seigan
+  Head   Souv. Schaller +1
+  Neck   Elite Royal Collar
+  Ear1   Belatz Pearl
+  Body   Agoge Lorica +4
+  Hands  Emicho Gauntlets
+  Ring1  Cacoethic Ring +1
+  Ring2  Tyrants Ring
+  Waist  Flume Belt
+  Legs   Cs Slacks +1
+  Feet   Revelation Sabatons
+
+SmashAxe
+  Head   Souv. Schaller +1
+  Neck   Caro Necklace
+  Ear1   Belatz Pearl
+  Ear2   Beetle Earring
+  Body   Agoge Lorica +4
+  Hands  Lustr. Mittens +1
+  Ring1  Rufescent Ring
+  Ring2  Kshama Ring No.8
+  Back   Argocham. Mantle
+  Waist  Engraved Belt
+  Legs   Agoge Cuisses +3
+  Feet   Revelation Sabatons
+
+SpinningAxe
+  Head   Souv. Schaller +1
+  Neck   Caro Necklace
+  Ear1   Belatz Pearl
+  Ear2   Beetle Earring
+  Body   Agoge Lorica +4
+  Hands  Lustr. Mittens +1
+  Ring1  Rufescent Ring
+  Ring2  Kshama Ring No.8
+  Back   Argocham. Mantle
+  Waist  Engraved Belt
+  Legs   Agoge Cuisses +3
+  Feet   Revelation Sabatons
+
+Tp_Acc
+  Head   Blistering Sallet +1
+  Neck   Ancient Torque
+  Ear1   Belatz Pearl
+  Ear2   Delta Earring
+  Body   Agoge Lorica +4
+  Hands  Emicho Gauntlets
+  Ring1  Cacoethic Ring +1
+  Ring2  Tyrants Ring
+  Waist  Engraved Belt
+  Legs   Cs Slacks +1
+  Feet   Revelation Sabatons
+
+Tp_Default
+  Head   Blistering Sallet +1
+  Neck   Ancient Torque
+  Ear1   Belatz Pearl
+  Ear2   Delta Earring
+  Body   Agoge Lorica +4
+  Hands  Emicho Gauntlets
+  Ring1  Tyrants Ring
+  Ring2  Cacoethic Ring +1
+  Back   Argocham. Mantle
+  Waist  Engraved Belt
+  Legs   Agoge Cuisses +3
+  Feet   Revelation Sabatons
+
+Tp_Hybrid
+  Head   Souv. Schaller +1
+  Neck   Elite Royal Collar
+  Ear1   Belatz Pearl
+  Ear2   Delta Earring
+  Body   Agoge Lorica +4
+  Hands  Emicho Gauntlets
+  Ring1  Tyrants Ring
+  Ring2  Cacoethic Ring +1
+  Back   Argocham. Mantle
+  Waist  Flume Belt
+  Legs   Cs Slacks +1
+  Feet   Revelation Sabatons
+
+Ws_Default
+  Head   Souv. Schaller +1
+  Neck   Caro Necklace
+  Ear1   Belatz Pearl
+  Ear2   Beetle Earring
+  Body   Agoge Lorica +4
+  Hands  Lustr. Mittens +1
+  Ring1  Rufescent Ring
+  Ring2  Kshama Ring No.8
+  Back   Argocham. Mantle
+  Waist  Engraved Belt
+  Legs   Agoge Cuisses +3
+  Feet   Revelation Sabatons

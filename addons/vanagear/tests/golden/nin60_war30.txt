@@ -1,0 +1,383 @@
+# nin60_war30: NIN60/WAR30, 320 pieces carried, holding Main Bone Patas
+
+AsceticsFury
+  Head   Akinji Khud
+  Neck   Tiger Stole
+  Ear1   Bone Earring +1
+  Body   Byrnie +1
+  Hands  Ochiudos Kote
+  Ring1  Vigor Ring +1
+  Ring2  Verve Ring +1
+  Back   Exactitude Mantle
+  Waist  Warriors Belt
+  Legs   Savage Loincloth
+  Feet   Power Sandals
+
+AsuranFists
+  Head   Akinji Khud
+  Neck   Tiger Stole
+  Ear1   Bone Earring +1
+  Body   Byrnie +1
+  Hands  Ochiudos Kote
+  Ring1  Woodsman Ring
+  Ring2  Vigor Ring +1
+  Back   Exactitude Mantle
+  Waist  Warriors Belt
+  Legs   Savage Loincloth
+  Feet   Power Sandals
+
+BackhandBlow
+  Head   Akinji Khud
+  Neck   Tiger Stole
+  Ear1   Bone Earring +1
+  Body   Byrnie +1
+  Hands  Ochiudos Kote
+  Ring1  Grace Ring
+  Ring2  Deft Ring
+  Back   Exactitude Mantle
+  Waist  R.K. Belt +2
+  Feet   Hikazu Sune-Ate
+
+Burst
+  Head   Republic Cap
+  Neck   Intellect Torque
+  Ear1   Phtm. Earring +1
+  Ear2   Gayanjs Earring
+  Ring1  Hermits Ring
+  Waist  Ocean Stone
+  Feet   Elders Sandals
+
+Combo
+  Head   Akinji Khud
+  Neck   Tiger Stole
+  Ear1   Bone Earring +1
+  Body   Byrnie +1
+  Hands  Ochiudos Kote
+  Ring1  Grace Ring
+  Ring2  Deft Ring
+  Back   Exactitude Mantle
+  Waist  R.K. Belt +2
+  Feet   Hikazu Sune-Ate
+
+DragonBlow
+  Head   Akinji Khud
+  Neck   Tiger Stole
+  Ear1   Bone Earring +1
+  Body   Byrnie +1
+  Hands  Ochiudos Kote
+  Ring1  Grace Ring
+  Ring2  Deft Ring
+  Back   Exactitude Mantle
+  Waist  R.K. Belt +2
+  Feet   Hikazu Sune-Ate
+
+DragonKick
+  Head   Akinji Khud
+  Neck   Tiger Stole
+  Ear1   Bone Earring +1
+  Body   Byrnie +1
+  Hands  Ochiudos Kote
+  Ring1  Vigor Ring +1
+  Ring2  Verve Ring +1
+  Back   Exactitude Mantle
+  Waist  Warriors Belt
+  Legs   Savage Loincloth
+  Feet   Power Sandals
+
+Dt
+  Head   Silk Headband
+  Neck   Spirit Torque
+  Ear1   Silver Earring +1
+  Ear2   Insomnia Earring
+  Body   Byrnie +1
+  Hands  Ogygoss Brc.
+  Ring1  Patronus Ring
+  Ring2  Dasras Ring
+  Back   Storm Mantle
+  Waist  R.K. Belt +2
+  Legs   Jaridah Salvars
+  Feet   Sollerets
+
+Dt_Magic
+  Head   Republic Cap
+  Ear1   Insomnia Earring
+  Ear2   Enhancing Earring
+  Body   Savage Separates
+  Hands  Ogygoss Brc.
+  Ring1  Dasras Ring
+  Ring2  Patronus Ring
+  Back   Storm Mantle
+  Waist  Warriors Belt
+  Feet   Republic Leggings
+
+Dt_Physical
+  Head   Bascinet
+  Neck   T.K. Army Collar
+  Ear1   Insomnia Earring
+  Ear2   Enhancing Earring
+  Body   Byrnie +1
+  Hands  Ogygoss Brc.
+  Ring1  Patronus Ring
+  Ring2  Dasras Ring
+  Back   Storm Mantle
+  Waist  R.K. Belt +2
+  Legs   Vir Subligar
+  Feet   Sollerets
+
+FinalHeaven
+  Head   Akinji Khud
+  Neck   Tiger Stole
+  Ear1   Bone Earring +1
+  Body   Byrnie +1
+  Hands  Ochiudos Kote
+  Ring1  Vigor Ring +1
+  Ring2  Verve Ring +1
+  Back   Exactitude Mantle
+  Waist  Warriors Belt
+  Legs   Savage Loincloth
+  Feet   Power Sandals
+
+FinalParadise
+  Head   Akinji Khud
+  Neck   Tiger Stole
+  Ear1   Bone Earring +1
+  Body   Byrnie +1
+  Hands  Ochiudos Kote
+  Ring1  Vigor Ring +1
+  Ring2  Verve Ring +1
+  Back   Exactitude Mantle
+  Waist  Warriors Belt
+  Legs   Savage Loincloth
+  Feet   Power Sandals
+
+HowlingFist
+  Head   Akinji Khud
+  Neck   Tiger Stole
+  Ear1   Bone Earring +1
+  Body   Byrnie +1
+  Hands  Ochiudos Kote
+  Ring1  Vigor Ring +1
+  Ring2  Verve Ring +1
+  Back   Exactitude Mantle
+  Waist  Warriors Belt
+  Legs   Savage Loincloth
+  Feet   Power Sandals
+
+Idle
+  Head   Republic Cap
+  Ear1   Insomnia Earring
+  Ear2   Enhancing Earring
+  Body   Kupo Suit
+  Hands  Ogygoss Brc.
+  Ring1  Patronus Ring
+  Ring2  Dasras Ring
+  Back   Storm Mantle
+  Waist  Warriors Belt
+  Feet   Republic Leggings
+
+Idle_Refresh
+  Ring1  Patronus Ring
+
+Idle_Regen
+  Ring1  Patronus Ring
+
+Interim
+  Ring1  Patronus Ring
+  Ring2  Dasras Ring
+  Waist  Druids Rope
+
+Macc
+  Head   Republic Cap
+  Neck   Justice Badge
+  Ear1   Phtm. Earring +1
+  Ear2   Quantzs Earring
+  Hands  Savage Gauntlets
+  Ring1  Hermits Ring
+  Waist  Ocean Stone
+  Legs   Savage Loincloth
+  Feet   Elders Sandals
+
+MaruKala
+  Head   Akinji Khud
+  Neck   Tiger Stole
+  Ear1   Bone Earring +1
+  Body   Byrnie +1
+  Hands  Ochiudos Kote
+  Ring1  Grace Ring
+  Ring2  Deft Ring
+  Back   Exactitude Mantle
+  Waist  R.K. Belt +2
+  Feet   Hikazu Sune-Ate
+
+Midshot
+  Head   Dobson Bandana
+  Ear1   Wing Earring
+  Ring1  Woodsman Ring
+  Ring2  Bowyer Ring
+  Back   Fourth Mantle
+  Waist  Bronze Bandolier
+  Legs   Jaridah Salvars
+  Feet   Hikazu Sune-Ate
+
+Midshot_Acc
+  Head   Dobson Bandana
+  Ear1   Wing Earring
+  Ring1  Woodsman Ring
+  Ring2  Bowyer Ring
+  Back   Fourth Mantle
+  Waist  Bronze Bandolier
+  Legs   Jaridah Salvars
+  Feet   Elders Sandals
+
+Movement
+  Body   Kupo Suit
+
+Ninjutsu
+  Head   Republic Cap
+  Neck   Intellect Torque
+  Ear1   Ninjutsu Earring
+  Ear2   Phtm. Earring +1
+  Ring1  Hermits Ring
+  Waist  Ocean Stone
+  Feet   Elders Sandals
+
+OneInchPunch
+  Head   Akinji Khud
+  Neck   Tiger Stole
+  Ear1   Bone Earring +1
+  Body   Byrnie +1
+  Hands  Ochiudos Kote
+  Ring1  Vigor Ring +1
+  Ring2  Verve Ring +1
+  Back   Exactitude Mantle
+  Waist  Warriors Belt
+  Legs   Savage Loincloth
+  Feet   Power Sandals
+
+Precast
+  Ring1  Patronus Ring
+
+RagingFists
+  Head   Akinji Khud
+  Neck   Tiger Stole
+  Ear1   Bone Earring +1
+  Body   Byrnie +1
+  Hands  Ochiudos Kote
+  Ring1  Grace Ring
+  Ring2  Deft Ring
+  Back   Exactitude Mantle
+  Waist  R.K. Belt +2
+  Feet   Hikazu Sune-Ate
+
+Resting
+  Neck   Rep. Silver Medal
+  Feet   Nomads Boots
+
+ShoulderTackle
+  Head   Akinji Khud
+  Neck   Tiger Stole
+  Ear1   Bone Earring +1
+  Body   Byrnie +1
+  Hands  Ochiudos Kote
+  Ring1  Vigor Ring +1
+  Ring2  Verve Ring +1
+  Back   Exactitude Mantle
+  Waist  Warriors Belt
+  Legs   Savage Loincloth
+  Feet   Power Sandals
+
+SpinningAttack
+  Head   Mrc. Hachimaki
+  Neck   Tiger Stole
+  Ear1   Bone Earring +1
+  Body   Byrnie +1
+  Hands  Ochiudos Kote
+  Ring1  Woodsman Ring
+  Back   Exactitude Mantle
+  Waist  R.K. Belt +2
+  Feet   Hikazu Sune-Ate
+
+StringingPummel
+  Head   Akinji Khud
+  Neck   Tiger Stole
+  Ear1   Bone Earring +1
+  Body   Byrnie +1
+  Hands  Ochiudos Kote
+  Ring1  Vigor Ring +1
+  Ring2  Verve Ring +1
+  Back   Exactitude Mantle
+  Waist  Warriors Belt
+  Legs   Savage Loincloth
+  Feet   Power Sandals
+
+TornadoKick
+  Head   Akinji Khud
+  Neck   Tiger Stole
+  Ear1   Bone Earring +1
+  Body   Byrnie +1
+  Hands  Ochiudos Kote
+  Ring1  Vigor Ring +1
+  Ring2  Verve Ring +1
+  Back   Exactitude Mantle
+  Waist  Warriors Belt
+  Legs   Savage Loincloth
+  Feet   Power Sandals
+
+Tp_Acc
+  Head   Dobson Bandana
+  Ear1   Wing Earring
+  Hands  Luisant Moufles
+  Ring1  Woodsman Ring
+  Ring2  Grace Ring
+  Back   Fourth Mantle
+  Waist  R.K. Belt +2
+  Feet   Fuma Kyahan
+
+Tp_Default
+  Head   Silk Headband
+  Neck   Tiger Stole
+  Ear1   Bone Earring +1
+  Body   Byrnie +1
+  Hands  Ochiudos Kote
+  Ring1  Patronus Ring
+  Ring2  Woodsman Ring
+  Back   Fourth Mantle
+  Waist  R.K. Belt +2
+  Legs   Kingdom Trousers
+  Feet   Fuma Kyahan
+
+Tp_Hybrid
+  Head   Silk Headband
+  Neck   Tiger Stole
+  Ear1   Bone Earring +1
+  Body   Byrnie +1
+  Hands  Ochiudos Kote
+  Ring1  Patronus Ring
+  Ring2  Woodsman Ring
+  Back   Fourth Mantle
+  Waist  R.K. Belt +2
+  Legs   Kingdom Trousers
+  Feet   Fuma Kyahan
+
+VictorySmite
+  Head   Mrc. Hachimaki
+  Neck   Tiger Stole
+  Ear1   Bone Earring +1
+  Body   Byrnie +1
+  Hands  Ochiudos Kote
+  Ring1  Woodsman Ring
+  Back   Exactitude Mantle
+  Waist  R.K. Belt +2
+  Feet   Hikazu Sune-Ate
+
+Ws_Default
+  Head   Akinji Khud
+  Neck   Tiger Stole
+  Ear1   Bone Earring +1
+  Body   Byrnie +1
+  Hands  Ochiudos Kote
+  Ring1  Woodsman Ring
+  Ring2  Grace Ring
+  Back   Exactitude Mantle
+  Waist  R.K. Belt +2
+  Feet   Hikazu Sune-Ate

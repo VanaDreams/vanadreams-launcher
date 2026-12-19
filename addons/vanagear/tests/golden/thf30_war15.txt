@@ -1,0 +1,292 @@
+# thf30_war15: THF30/WAR15, 320 pieces carried, holding Main Mrc.Cpt. Kukri
+
+AeolianEdge
+  Head   Empress Hairpin
+  Neck   Rabbit Charm
+  Ear1   Cunning Earring
+  Body   Mrc.Cpt. Doublet
+  Hands  Garrison Gloves
+  Ring1  Eremites Ring +1
+  Ring2  Balance Ring
+  Legs   Noct Brais
+  Feet   Winged Boots +1
+
+Cyclone
+  Head   Empress Hairpin
+  Neck   Rabbit Charm
+  Ear1   Cunning Earring
+  Body   Mrc.Cpt. Doublet
+  Hands  Garrison Gloves
+  Ring1  Eremites Ring +1
+  Ring2  Balance Ring
+  Legs   Noct Brais
+  Feet   Winged Boots +1
+
+DancingEdge
+  Head   Empress Hairpin
+  Neck   Bird Whistle
+  Ear1   Beetle Earring +1
+  Body   Mrc.Cpt. Doublet
+  Hands  Combat Mittens +1
+  Ring1  Balance Ring
+  Ring2  Rajas Ring
+  Legs   Bastokan Subligar
+  Feet   Winged Boots +1
+
+Dt
+  Head   Kingdom Bandana
+  Neck   Bird Whistle
+  Ear1   Shield Earring
+  Ear2   Opal Earring
+  Body   Healing Vest
+  Hands  Judges Gauntlets
+  Ring1  Silver Ring +1
+  Ring2  Copper Ring
+  Back   Lizard Mantle +1
+  Waist  Blood Stone +1
+  Legs   Judges Cuisses
+  Feet   Savage Gaiters
+
+Dt_Magic
+  Head   Kingdom Bandana
+  Neck   Bird Whistle
+  Ear1   Shield Earring
+  Ear2   Opal Earring
+  Body   I.R. Jack Coat
+  Hands  Wonder Mitts
+  Ring1  Silver Ring +1
+  Ring2  Copper Ring
+  Waist  Blood Stone +1
+  Feet   Savage Gaiters
+
+Dt_Physical
+  Head   Kingdom Bandana
+  Neck   Bird Whistle
+  Ear1   Shield Earring
+  Ear2   Opal Earring
+  Body   Healing Vest
+  Hands  Judges Gauntlets
+  Ring1  Silver Ring +1
+  Ring2  San Dorian Ring
+  Back   Lizard Mantle +1
+  Waist  Blood Stone +1
+  Legs   Judges Cuisses
+  Feet   Savage Gaiters
+
+Evisceration
+  Head   Empress Hairpin
+  Neck   Rabbit Charm
+  Ear1   Beetle Earring +1
+  Body   Mrc.Cpt. Doublet
+  Hands  Combat Mittens +1
+  Ring1  Balance Ring
+  Ring2  Rajas Ring
+  Legs   Bastokan Subligar
+  Feet   Winged Boots +1
+
+GustSlash
+  Head   Empress Hairpin
+  Neck   Rabbit Charm
+  Ear1   Cunning Earring
+  Body   Mrc.Cpt. Doublet
+  Hands  Garrison Gloves
+  Ring1  Eremites Ring +1
+  Ring2  Balance Ring
+  Legs   Noct Brais
+  Feet   Winged Boots +1
+
+Idle
+  Head   Sol Cap
+  Neck   Green Gorget
+  Ear1   Shield Earring
+  Ear2   Crg. Earring +1
+  Body   Healing Vest
+  Hands  Judges Gauntlets
+  Ring1  San Dorian Ring
+  Ring2  Leather Ring
+  Back   Lizard Mantle +1
+  Waist  Lizard Belt +1
+  Legs   Judges Cuisses
+  Feet   Ramblers Gaiters
+
+Idle_Regen
+  Head   Sol Cap
+
+MandalicStab
+  Head   Empress Hairpin
+  Neck   Rabbit Charm
+  Ear1   Beetle Earring +1
+  Body   Mrc.Cpt. Doublet
+  Hands  Combat Mittens +1
+  Ring1  Balance Ring
+  Ring2  Rajas Ring
+  Legs   Bastokan Subligar
+  Feet   Winged Boots +1
+
+MercyStroke
+  Neck   Focus Collar
+  Ear1   Beetle Earring +1
+  Hands  Wonder Mitts
+  Ring1  Courage Ring +1
+  Ring2  Rajas Ring
+  Legs   Bastokan Subligar
+  Feet   Savage Gaiters
+
+MordantRime
+  Head   Empress Hairpin
+  Neck   Bird Whistle
+  Ear1   Beetle Earring +1
+  Body   Mrc.Cpt. Doublet
+  Hands  Combat Mittens +1
+  Ring1  Balance Ring
+  Ring2  Rajas Ring
+  Legs   Bastokan Subligar
+  Feet   Savage Gaiters
+
+PyrrhicKleos
+  Head   Empress Hairpin
+  Neck   Rabbit Charm
+  Ear1   Beetle Earring +1
+  Body   Mrc.Cpt. Doublet
+  Hands  Wonder Mitts
+  Ring1  Rajas Ring
+  Ring2  Balance Ring
+  Legs   Bastokan Subligar
+  Feet   Savage Gaiters
+
+Resting
+  Head   Sol Cap
+  Body   Vgd. Tunica
+  Hands  Vgd. Gloves
+
+RudrasStorm
+  Head   Empress Hairpin
+  Neck   Rabbit Charm
+  Ear1   Beetle Earring +1
+  Body   Mrc.Cpt. Doublet
+  Hands  Combat Mittens +1
+  Ring1  Balance Ring
+  Ring2  Rajas Ring
+  Legs   Noct Brais
+  Feet   Winged Boots +1
+
+RuthlessStroke
+  Head   Empress Hairpin
+  Neck   Rabbit Charm
+  Ear1   Beetle Earring +1
+  Body   Mrc.Cpt. Doublet
+  Hands  Combat Mittens +1
+  Ring1  Balance Ring
+  Ring2  Rajas Ring
+  Legs   Bastokan Subligar
+  Feet   Winged Boots +1
+
+Shadowstitch
+  Neck   Bird Whistle
+  Ear1   Beetle Earring +1
+  Hands  Combat Mittens +1
+  Legs   Bastokan Subligar
+  Feet   Savage Gaiters
+
+SharkBite
+  Head   Empress Hairpin
+  Neck   Rabbit Charm
+  Ear1   Beetle Earring +1
+  Body   Mrc.Cpt. Doublet
+  Hands  Combat Mittens +1
+  Ring1  Balance Ring
+  Ring2  Rajas Ring
+  Legs   Bastokan Subligar
+  Feet   Winged Boots +1
+
+SneakAttack
+  Head   Empress Hairpin
+  Neck   Rabbit Charm
+  Body   Mrc.Cpt. Doublet
+  Ring1  Balance Ring
+  Ring2  Rajas Ring
+  Legs   Noct Brais
+  Feet   Winged Boots +1
+
+SneakTrickAttack
+  Head   Empress Hairpin
+  Neck   Rabbit Charm
+  Body   Mrc.Cpt. Doublet
+  Ring1  Balance Ring
+  Ring2  Rajas Ring
+  Legs   Noct Brais
+  Feet   Winged Boots +1
+
+Steal
+  Neck   Rabbit Charm
+
+Tp_Acc
+  Head   Empress Hairpin
+  Neck   Focus Collar
+  Body   Mrc.Cpt. Doublet
+  Hands  Combat Mittens +1
+  Ring1  Rajas Ring
+  Ring2  Balance Ring
+  Legs   Noct Brais
+  Feet   Prishes Boots +1
+
+Tp_Default
+  Head   Empress Hairpin
+  Neck   Focus Collar
+  Ear1   Beetle Earring +1
+  Body   Mrc.Cpt. Doublet
+  Hands  Combat Mittens +1
+  Ring1  Rajas Ring
+  Ring2  Balance Ring
+  Legs   Bastokan Subligar
+  Feet   Prishes Boots +1
+
+Tp_Hybrid
+  Head   Empress Hairpin
+  Neck   Focus Collar
+  Ear1   Beetle Earring +1
+  Body   Mrc.Cpt. Doublet
+  Hands  Combat Mittens +1
+  Ring1  Rajas Ring
+  Ring2  Balance Ring
+  Legs   Bastokan Subligar
+  Feet   Prishes Boots +1
+
+TrickAttack
+  Head   Empress Hairpin
+  Neck   Rabbit Charm
+  Body   Mrc.Cpt. Doublet
+  Feet   Custom M Boots
+
+ViperBite
+  Head   Empress Hairpin
+  Neck   Rabbit Charm
+  Ear1   Beetle Earring +1
+  Body   Mrc.Cpt. Doublet
+  Hands  Combat Mittens +1
+  Ring1  Balance Ring
+  Ring2  Rajas Ring
+  Legs   Noct Brais
+  Feet   Winged Boots +1
+
+WaspSting
+  Head   Empress Hairpin
+  Neck   Rabbit Charm
+  Ear1   Beetle Earring +1
+  Body   Mrc.Cpt. Doublet
+  Hands  Combat Mittens +1
+  Ring1  Balance Ring
+  Ring2  Rajas Ring
+  Legs   Noct Brais
+  Feet   Winged Boots +1
+
+Ws_Default
+  Head   Empress Hairpin
+  Neck   Focus Collar
+  Ear1   Beetle Earring +1
+  Body   Mrc.Cpt. Doublet
+  Hands  Wonder Mitts
+  Ring1  Rajas Ring
+  Ring2  Courage Ring +1
+  Legs   Bastokan Subligar
+  Feet   Savage Gaiters
