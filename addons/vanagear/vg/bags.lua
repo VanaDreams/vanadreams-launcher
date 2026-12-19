@@ -138,6 +138,30 @@ local function read(container, into, equippable)
     end
 end
 
+-- A cheap number for what the equippable bags hold right now (item ids, counts and augment data),
+-- so a zone only rebuilds the sets when the wardrobes actually changed.
+bags.Fingerprint = function()
+    local inventory = AshitaCore:GetMemoryManager():GetInventory();
+    local h, n = 5381, 0;
+    for _, container in ipairs(gSettings.EquipBags) do
+        if (gData.GetContainerAvailable(container)) then
+            for index = 1, gData.GetContainerMax(container) do
+                local item = inventory:GetContainerItem(container, index);
+                if (item ~= nil) and (item.Id > 0) and (item.Id ~= 65535) and (item.Count > 0) then
+                    local x = container * 4099 + item.Id * 31 + item.Count;
+                    local extra = item.Extra;
+                    if (type(extra) == 'string') then
+                        for i = 1, #extra do x = (x * 33 + extra:byte(i)) % 4294967291; end
+                    end
+                    h = (h * 33 + x) % 4294967291;
+                    n = n + 1;
+                end
+            end
+        end
+    end
+    return h .. ':' .. n;
+end
+
 -- Everything equippable the player carries in a bag they can equip from.
 bags.Read = function()
     local pieces = {};

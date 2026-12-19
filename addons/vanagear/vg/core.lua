@@ -157,6 +157,7 @@ end
 
 local queue = nil;   -- the rebuild in progress: { items = plan, i = next index, ... }
 local wanted = false;
+local bagsSeen = nil;   -- bags.Fingerprint() as of the last build started
 local loud = false;
 
 -- loud: say in chat when the build is done (only for /vg build; every other rebuild is silent,
@@ -181,6 +182,8 @@ local function startBuild()
     end
     local equipment = gData.GetEquipment();
     local items, held = plan.For(who, equipment, { Weapons = gVana.Prefs.Weapons, Locked = gVana.Prefs.Locked[who.JobName] });
+    local fp_ok, fp = pcall(bags.Fingerprint);
+    bagsSeen = fp_ok and fp or nil;
     queue = {
         who = who,
         items = items,
@@ -333,8 +336,14 @@ core.Tick = function()
     require('vg.trusts').Tick();
 end
 
+-- The zone wait is over. A zone alone is no reason to rebuild (Ferrin 19 Dec 2026: "rebuild when the
+-- wardrobes themselves change"): the sets are rebuilt when what is in the bags is not what the last
+-- build saw, or when nothing has been built yet.
 core.OnSettled = function()
-    wanted = true;
+    local ok, print_ = pcall(bags.Fingerprint);
+    if (not ok) or (gVana.Built == nil) or (next(gVana.Sets or {}) == nil) or (print_ ~= bagsSeen) then
+        wanted = true;
+    end
 end
 
 -- Called from the packets that change the job, level or weapons (0x1B, 0x61, 0x50, 0x51): a rebuild is

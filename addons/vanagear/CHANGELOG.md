@@ -2,6 +2,7 @@
 
 ## 0.2.12 — Simple window, no token idle swaps
 
+- Zoning no longer rebuilds the sets by itself: after the zone wait it rebuilds only if the wardrobes/bags changed since the last build (or nothing is built yet). Job, level and weapon changes and `/vg build` still rebuild.
 - New players get a short window on `/vg`: one coloured word and a sentence saying whether your gear
   is being swapped right now, and if not why (just zoned in with a countdown, luashitacast also loaded,
   paused, your own profile in charge, or pieces your sets want that you don't carry), the set you are
