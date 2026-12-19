@@ -1,6 +1,6 @@
 # Runs VanaGear's off-game tests on every pull request that touches the addon or its tools (Seeder VG-7).
 # Same command as on a developer's machine: python addons/vanagear/tests/run_all.py
-# stat_names and trust_persistence read the private server repo, which this runner can't check out, so
+# stat_names reads the private server repo, which this runner can't check out, so
 # they are skipped here; run them locally with VANAGEAR_SERVER_ROOT set.
 name: VanaGear tests
 
@@ -38,4 +38,4 @@ jobs:
       - name: Install test packages
         run: python -m pip install --disable-pip-version-check lupa fonttools
       - name: Run tests
-        run: python addons/vanagear/tests/run_all.py --skip stat_names --skip trust_persistence
+        run: python addons/vanagear/tests/run_all.py --skip stat_names

@@ -241,7 +241,6 @@ local function stepBuild(budget)
         gVana.BuiltAt = os.time();
         core.ApplyOwn();
         core.ApplyLook();
-        require('vg.trusts').OnRebuilt();   -- your trusts' luas are built from the same bags, once, now
         local fc = vdata.ModId('FASTCAST');
         gVana.FastCast = (q.totals.Precast and fc) and (q.totals.Precast['m' .. fc] or 0) or 0;
         local count = 0;
@@ -347,7 +346,6 @@ core.Tick = function()
     if (queue ~= nil) then
         stepBuild(2);
     end
-    require('vg.trusts').Tick();
 end
 
 -- The zone wait is over. A zone alone is no reason to rebuild (Ferrin 19 Dec 2026: "rebuild when the

@@ -2,12 +2,10 @@
 
     python addons/vanagear/tests/run_all.py            # every test
     python addons/vanagear/tests/run_all.py bands run  # only these
-    python addons/vanagear/tests/run_all.py --skip stat_names --skip trust_persistence
+    python addons/vanagear/tests/run_all.py --skip stat_names
 
 Works on Windows, Linux and macOS (see portable.py). Needs lupa, and fontTools for
-localization_font. Set VANAGEAR_SERVER_ROOT to a vanadreams checkout for stat_names and
-trust_persistence; trust_persistence needs a tree that has the Trust-persistence server half
-(branch merge/vanagear-trust-persistence-20261218 until it is merged, Seeder VG-1).
+localization_font. Set VANAGEAR_SERVER_ROOT to a vanadreams checkout for stat_names.
 Exits 1 if any test fails.
 """
 import builtins
