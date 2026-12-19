@@ -69,8 +69,8 @@ return {
     ['movement gear over everything else, on or off'] = '移動速度装備の優先を切り替え',
     ['treasure hunter gear over everything else, on or off'] = 'トレジャーハンター装備の優先を切り替え',
     ['which fighting set you wear (proc: your low-damage Tp_Proc and Ws_Proc)'] = '戦闘セットを選択（proc は低ダメージ用 Tp_Proc / Ws_Proc）',
-    ['standing still: auto puts regen on below 60% HP and refresh below 70% MP'] = '待機装備。auto は HP 60% 未満でリジェネ、MP 70% 未満でリフレシュを使用',
-    ['standing still: auto puts regen on below 60% HP'] = '待機装備。auto は HP 60% 未満でリジェネを使用',
+    ['standing still: auto puts regen on below 60% HP and refresh below 70% MP; plain never swaps for either'] = '待機装備。auto は HP 60% 未満でリジェネ、MP 70% 未満でリフレシュを使用。plain はどちらにも切り替えません',
+    ['standing still: auto puts regen on below 60% HP; plain never swaps for it'] = '待機装備。auto は HP 60% 未満でリジェネを使用。plain は切り替えません',
     ['damage or accuracy for nukes and enfeebles'] = '精霊・弱体魔法の威力または命中を優先',
     ['magic burst gear on nukes, on or off'] = '精霊魔法のマジックバースト装備を切り替え',
     ['precast, then safety gear while casting, then midcast gear just before the spell lands'] = '詠唱前→詠唱中の防御装備→発動直前の魔法装備を使用',
@@ -110,4 +110,5 @@ return {
     ['put on a set by its GearSwap or vanagear name'] = 'GearSwap または VanaGear のセット名で装備',
     ['choose Auto, English or Japanese for the addon display'] = 'アドオンの表示言語を自動・英語・日本語から選択',
     ['the short window: whether your gear is swapping, and four buttons'] = 'シンプル表示：着替えの状態と4つのボタン',
+    ['BRD: Nightingale, Troubadour, then four songs, each as soon as the one before has finished. Change the songs to yours.'] = '吟遊詩人：ナイチンゲール、トルバドゥールの後に4曲を、前の行動が終わり次第続けて使用します。曲は自分のものに変更してください。',
 };

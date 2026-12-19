@@ -12,6 +12,10 @@
 - Idle sets no longer swap in a piece that adds next to nothing (a level-1 ring's HP+3 over the Rajas
   Ring you fought in): the slot keeps what you were wearing. Fighting and damage-taken sets still take
   every point.
+- Bard: Your commands has a `foursong` example (Nightingale, Troubadour, then four songs, each as soon as
+  the one before finishes, no hand-tuned waits). Fill it from the Use button and change the songs.
+- `/vg idle plain` (and Plain in the Settings tab) never swaps to the regen or refresh idle by itself,
+  for a bard with MP who doesn't want refresh gear on whenever it dips. Movement still goes on while moving.
 
 ## 0.2.11 — Item stats caught up with the server
 

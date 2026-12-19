@@ -37,6 +37,8 @@ local examples = {
       what = 'BST: wear your set called lizard (the jug) and use Bestial Loyalty.' },
     { word = 'chain', lines = '/pet "Brain Crush" <t>\nthen /pet "Tail Blow" <t>\nthen /ws "Cloudsplitter" <t>\nburst /pet "Fireball" <t>', every = false,
       what = 'BST skillchain: each step goes when the one before has landed; the burst goes at once.' },
+    { word = 'foursong', lines = '/ja "Nightingale" <me>\nthen /ja "Troubadour" <me>\nthen /ma "Victory March" <me>\nthen /ma "Advancing March" <me>\nthen /ma "Blade Madrigal" <me>\nthen /ma "Valor Minuet IV" <me>', every = false,
+      what = 'BRD: Nightingale, Troubadour, then four songs, each as soon as the one before has finished. Change the songs to yours.' },
     { word = 'sc', lines = '/ws "Savage Blade" <t>\nthen /ws "Savage Blade" <t>', every = true,
       what = 'Two weaponskills, the second as soon as the first has finished and the link gap has passed.' },
 };
@@ -243,6 +245,7 @@ local function renderSettings()
     local idle = { { 'auto', 'Auto' }, { 'regen', 'Regen' } };
     if (s.Idle_Refresh ~= nil) then idle[#idle + 1] = { 'refresh', 'Refresh' }; end
     idle[#idle + 1] = { 'speed', 'Speed' };
+    idle[#idle + 1] = { 'plain', 'Plain (no regen or refresh swaps)' };
     v = choice('Standing', 'idle', t.Idle or 'auto', idle);
     if (v ~= nil) then run({ 'idle', v }); end
     if (s.Nuke ~= nil) or (s.Enfeebling ~= nil) then

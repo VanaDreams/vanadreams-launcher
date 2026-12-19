@@ -160,4 +160,5 @@ return {
     ['Fix'] = '修正',
     ['Show everything'] = 'すべて表示',
     ['Simple window: only whether gear is swapping, and four buttons'] = 'シンプル表示：着替えの状態と4つのボタンのみ',
+    ['Plain (no regen or refresh swaps)'] = '通常（リジェネ・リフレシュに切り替えない）',
 };

@@ -44,11 +44,14 @@ FIXTURES = [
     ('whm75_blm37', 'WHM', 75, 'BLM', 37, 'sample', None),
     ('nin60_war30', 'NIN', 60, 'WAR', 30, 'sample', None),
     ('thf30_war15', 'THF', 30, 'WAR', 15, 'sample', None),
+    ('brd99_whm49', 'BRD', 99, 'WHM', 49, 'sample', None),
 ]
 # sets that must be built: a missing one fails even after --update, so a regression that drops a set
 # (an empty stat list in the data, a gate that is too strict) can't be accepted as the new golden
 EXPECT = {
     'bst99_dnc49': ['Idle', 'Dt', 'Tp_Default', 'Ruinator', 'Decimation', 'Cloudsplitter', 'PrimalRend', 'PetTP'],
+    # a bard's songs: buff songs, the ones that must land, the precast, and a few of the kinds
+    'brd99_whm49': ['Idle', 'Dt', 'Song', 'SongDebuff', 'Song_Precast', 'March', 'Ballad', 'Elegy', 'Lullaby', 'Finale'],
 }
 # sets that must not be built: weapon-only weaponskills the fixture's weapons don't grant
 FORBID = {

@@ -48,9 +48,9 @@ commands.Lines = function()
     if (s.TH ~= nil) then line('/vg th', 'treasure hunter gear over everything else, on or off'); end
     if (s.Tp_Default ~= nil) then line('/vg tp default | hybrid | acc | proc', 'which fighting set you wear (proc: your low-damage Tp_Proc and Ws_Proc)'); end
     if (s.Idle_Refresh ~= nil) then
-        line('/vg idle auto | regen | refresh | speed', 'standing still: auto puts regen on below 60% HP and refresh below 70% MP');
+        line('/vg idle auto | regen | refresh | speed | plain', 'standing still: auto puts regen on below 60% HP and refresh below 70% MP; plain never swaps for either');
     else
-        line('/vg idle auto | regen | speed', 'standing still: auto puts regen on below 60% HP');
+        line('/vg idle auto | regen | speed | plain', 'standing still: auto puts regen on below 60% HP; plain never swaps for it');
     end
     if (s.Nuke ~= nil) or (s.Enfeebling ~= nil) then line('/vg nuke power | acc', 'damage or accuracy for nukes and enfeebles'); end
     if (s.Burst ~= nil) then line('/vg burst', 'magic burst gear on nukes, on or off'); end
@@ -372,7 +372,7 @@ commands.Vg = function(args)
         end
         say('Fighting set: Tp_' .. t.Tp .. '.');
     elseif (cmd == 'idle') then
-        local modes = { auto = true, regen = true, refresh = true, speed = true };
+        local modes = { auto = true, regen = true, refresh = true, speed = true, plain = true };
         t.Idle = modes[arg] and arg or 'auto';
         say('Idle: ' .. t.Idle .. '.');
     elseif (cmd == 'nuke') then
