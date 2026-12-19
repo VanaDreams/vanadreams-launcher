@@ -11,11 +11,19 @@ lua.globals().command_path = str(server / 'scripts' / 'commands') + '/'
 lua.execute("""
 addon, events, sent, buttons = {}, {}, {}, {}
 local picked, viewable, inGame = nil, true, true
+local fakeNow = 100
+os.clock = function() return fakeNow end
 local begins, ends = 0, 0
 package.preload.common = function() return {} end
 package.preload.imgui = function()
     local noop = function() end
-    return { TextWrapped = noop, TextUnformatted = noop, SameLine = noop, Separator = noop, SetNextWindowSize = noop }
+    return { TextWrapped = noop, TextUnformatted = noop, SameLine = noop, Separator = noop, SetNextWindowSize = noop,
+        TextDisabled = noop,
+        Checkbox = function(label, on)
+            buttons[label] = true
+            if picked == label then on[1] = not on[1]; return true end
+            return false
+        end }
 end
 package.preload.vdstyle = function()
     return {
@@ -128,9 +136,45 @@ for i, case in ipairs(cases) do
     if i == 10 then assert(vars.TrustAggroLeader == 0) end
     if i >= 11 then assert(vars.TrustAggroLeader == 16777728) end
 end
+-- Trust abilities: the panel asks each of your Trusts once (one line per 1.2 s), reads the hidden answers,
+-- lists what it uses with a switch each, and sends !trustuse when one is clicked
+local before = #sent
+events.d3d_present()
+assert(#sent == before)                      -- nothing goes out inside the 1.2 s gap
+fakeNow = fakeNow + 1.3
+events.d3d_present()
+assert(sent[before + 1] == '/say !trustgear 16777728 info')
+fakeNow = fakeNow + 1.3
+events.d3d_present()
+assert(sent[before + 2] == '/say !trustuse 16777728 info')
+fakeNow = fakeNow + 1.3
+events.d3d_present()
+assert(sent[before + 3] == '/say !trustgear 16777729 info')   -- the other Trust is asked too (the server answers only for yours)
+local function reply(text)
+    local e = { message = text }
+    events.text_in(e)
+    return e.blocked
+end
+assert(reply('[VG trust] 16777728|Amchuchu|7|1|99|20|save1'))
+assert(reply('[VG uses] 16777728|flash:ability,cure_iv:cure,savage_blade:weaponskill'))
+assert(reply('[VG off] 16777728|savageblade'))
+assert(not reply('Somebody: hello'))
+events.d3d_present()
+assert(buttons['flash##use16777728_flash'] and buttons['cure iv##use16777728_cure_iv'])
+local n = #sent
+picked = 'flash##use16777728_flash'
+events.d3d_present()
+picked = nil
+for _ = 1, 5 do          -- the asks still waiting go first, one line per 1.2 s
+    fakeNow = fakeNow + 1.3
+    events.d3d_present()
+end
+local found = false
+for k = n + 1, #sent do if sent[k] == '/say !trustuse 16777728 off flash' then found = true end end
+assert(found, 'unticking flash sends !trustuse off')
 assert(cmd('/vanatrust hide'))
 events.d3d_present()
-assert(#sent == #cases and begins == ends)
+assert(begins == ends)
 """)
 assert (addon_dir / "vdstyle.lua").read_bytes() == (addon_dir.parent / "_shared" / "vdstyle.lua").read_bytes()
 print("VanaTrust: 12 button routes, server-side ownership, manual-only dispatch and exact shared theme passed.")

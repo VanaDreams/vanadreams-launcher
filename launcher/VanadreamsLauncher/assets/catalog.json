@@ -592,7 +592,7 @@
         "path": "addons/vanatrust",
         "branch": "main"
       },
-      "version": "0.1.0",
+      "version": "0.2.0",
       "install": "copy-to-addons",
       "load": "/addon load vanatrust",
       "config": "config\\addons\\vanatrust\\",
