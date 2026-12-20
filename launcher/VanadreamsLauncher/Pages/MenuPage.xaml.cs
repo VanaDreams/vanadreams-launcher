@@ -50,7 +50,10 @@ namespace Vanadreams.Pages
         }
 
         private readonly Action _onChanged;
-        private void OnStateChanged() => Dispatcher.BeginInvoke(new Action(LoadProfile));
+        private void OnStateChanged() => Dispatcher.BeginInvoke(new Action(() =>
+        {
+            if (IsLoaded) LoadProfile();
+        }));
 
         private void ShowNews(List<NewsItem> items)
         {
@@ -60,6 +63,9 @@ namespace Vanadreams.Pages
 
         private void LoadProfile()
         {
+            // Play awaits catalogue and runtime refreshes that raise Changed. Keep the
+            // selected profile instance stable until the launch attempt finishes.
+            if (_playing) return;
             var state = App.State;
             var all = state.Profiles.LoadAll();
             _profile = all.FirstOrDefault(p => string.Equals(p.Id, state.Settings.LastProfile, StringComparison.OrdinalIgnoreCase))
@@ -201,7 +207,7 @@ namespace Vanadreams.Pages
         /// <summary>Patch while an update waits; Play once there is none.</summary>
         private void Play_Click(object sender, RoutedEventArgs e)
         {
-            if (_profile == null || _patching != null) return;
+            if (_profile == null || _patching != null || _playing) return;
             if (PatchFirst) { Patch(); return; }
             Play();
         }
@@ -258,8 +264,26 @@ namespace Vanadreams.Pages
         {
             if (_profile == null || _playing) return;
             _playing = true;
-            try { await PlayCoreAsync(); }
-            finally { _playing = false; }
+            PlayButton.IsEnabled = false;
+            try
+            {
+                await PlayCoreAsync();
+            }
+            catch (Exception ex)
+            {
+                Log.Error("prepare launch failed", ex);
+                if (IsLoaded)
+                    MessageBox.Show(ex.Message, UiText.T("Vanadreams Launcher"), MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            finally
+            {
+                _playing = false;
+                if (IsLoaded)
+                {
+                    PlayNote.Visibility = Visibility.Collapsed;
+                    LoadProfile();
+                }
+            }
         }
 
         private async System.Threading.Tasks.Task PlayCoreAsync()
@@ -271,8 +295,8 @@ namespace Vanadreams.Pages
             if (LoaderCommand.MovedTo(_profile.Command.Server) != null && File.Exists(_profile.Path)) _profile = Profile.Load(_profile.Path);
             var launchProfile = _profile;
             // what the facts panel used to show beside Play is said when Play is pressed
-            PlayNote.Visibility = login == null ? Visibility.Visible : Visibility.Collapsed;
-            PlayNote.Text = login == null ? UiText.T("No login typed: the loader's window will ask for your username and password.") : "";
+            PlayNote.Visibility = Visibility.Visible;
+            PlayNote.Text = login == null ? UiText.T("No login typed: the loader's window will ask for your username and password.") : UiText.T("Preparing to launch…");
             if (_profile.IsRetail && !File.Exists(_profile.BootFile))
             {
                 MessageBox.Show(UiText.T("This profile plays retail through PlayOnline Viewer, and PlayOnline Viewer is not on this PC") +
@@ -324,7 +348,7 @@ namespace Vanadreams.Pages
                     PlayNote.Visibility = Visibility.Visible;
                     var repaired = await EffectsRepair.TryAsync(state.AshitaRoot, state.Status.ClientVer,
                         state.PendingClientUpdate?.Manifest, null, TimeSpan.FromSeconds(7));
-                    if (_profile != requested) return;
+                    if (!IsLoaded || _profile != requested) return;
                     PlayNote.Text = repaired.HasValue
                         ? repaired.Value > 0 ? UiText.T("Restored missing ReShade files.") : previousNote
                         : UiText.T("Could not restore missing ReShade files. You can still play.");
@@ -341,7 +365,7 @@ namespace Vanadreams.Pages
             // prompt, and only on the launch after it drifted or when they switch between servers.
             // 26 Sept 2026: a player installed twice, to C: and then to D:, and the registration stayed on
             // the first. He spent an hour on it and nothing anywhere said why.
-            if (_profile != launchProfile) return;
+            if (!IsLoaded || _profile != launchProfile) return;
             var lang = _profile.Command.Lang;
             var reg = GameRegistration.Read(lang);
             var pinned = GameRegistration.RootOf(state.Settings.FfxiFolderOverride);
@@ -358,7 +382,7 @@ namespace Vanadreams.Pages
                 PlayNote.Text = UiText.T("Checking the retail game folder…");
                 PlayNote.Visibility = Visibility.Visible;
                 var valid = await System.Threading.Tasks.Task.Run(() => RetailClientIsolation.TryResolveProfile(launchProfile, state.Settings, out root, out error, true));
-                if (_profile != launchProfile) return;
+                if (!IsLoaded || _profile != launchProfile) return;
                 PlayNote.Visibility = Visibility.Collapsed;
                 if (!valid)
                 {
@@ -426,7 +450,7 @@ namespace Vanadreams.Pages
             // Hairpin profiles play from the server's own network, where the public address may not loop back, so they skip it
             if (_profile.IsVanadreams && !_profile.Command.Hairpin && !await ServerAnswers(state)) return;
 
-            if (_profile != launchProfile) return;
+            if (!IsLoaded || _profile != launchProfile) return;
             var loaderName = PlayCheck.LoaderProcessName(_profile.BootFile);
             var before = PlayCheck.RunningIds(loaderName);
             var launchedAt = DateTime.UtcNow;
@@ -448,10 +472,9 @@ namespace Vanadreams.Pages
                     state.Settings.LastProfile = _profile.Id;
                     state.Settings.LastPlayed[_profile.Id] = DateTime.Now.ToString("o");
                     state.Settings.Save();
-                    if (!_profile.AutoClose) LoadProfile();
                     // the launcher waits to close until the game is open, so it can still say why if it never opens
-                    var autoClose = _profile.AutoClose;
-                    var opened = await WatchLaunch(state, _profile, loaderName, before, launchedAt, root, lang);
+                    var autoClose = launchProfile.AutoClose;
+                    var opened = await WatchLaunch(state, launchProfile, loaderName, before, launchedAt, root, lang);
                     if (autoClose && opened && !_win.HideToTray()) Application.Current.Shutdown();
                 }
                 finally
