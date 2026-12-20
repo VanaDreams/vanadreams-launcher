@@ -16,6 +16,14 @@ namespace Vanadreams.Services
     {
         private const string TempPrefix = ".launch-";
 
+        public static void ConfigureRetail(IniFile ini, string root, string command)
+        {
+            ini.Set("ashita.boot", "file", Profile.EscapePath(Path.Combine(ClientInstall.ViewerFolder(root), "pol.exe")));
+            ini.Set("ashita.boot", "command", command ?? "");
+            ini.Set("ashita.polplugins", "pivot", "0");
+            ini.Set("ashita.polplugins", "pivot_chapter_i", "0");
+        }
+
         public static Process Launch(string ashitaRoot, Profile profile, Credential credential, bool asAdmin, string gameRoot = null)
         {
             var cli = Path.Combine(ashitaRoot, "Ashita-cli.exe");
@@ -35,9 +43,11 @@ namespace Vanadreams.Services
             AshitaTargetOffsets.PrepareForLaunch(ashitaRoot, profile.IsVanadreams, clientVersion);
             var iniName = profile.FileName;
             string temp = null;
-            var hasLogin = credential != null && (!string.IsNullOrEmpty(credential.User) || !string.IsNullOrEmpty(credential.Password));
+            var otherScript = !profile.IsRetail && !profile.IsVanadreams &&
+                string.Equals(profile.Script, "vanadreams.txt", StringComparison.OrdinalIgnoreCase);
+            var hasLogin = !profile.IsRetail && credential != null && (!string.IsNullOrEmpty(credential.User) || !string.IsNullOrEmpty(credential.Password));
             var mayHaveChapter = profile.IsVanadreams && !string.IsNullOrWhiteSpace(gameRoot);
-            var launchIni = profile.HasAutomaticBackground || hasLogin || mayHaveChapter ? IniFile.Load(profile.Path) : null;
+            var launchIni = profile.HasAutomaticBackground || hasLogin || mayHaveChapter || profile.IsRetail || otherScript ? IniFile.Load(profile.Path) : null;
             var chapter = mayHaveChapter && ChapterOnePatch.ConfigureLaunch(ashitaRoot, ClientInstall.GameFolder(gameRoot), launchIni);
             var automatic = false;
             if (profile.HasAutomaticBackground)
@@ -66,7 +76,18 @@ namespace Vanadreams.Services
                 };
                 launchIni.Set("ashita.boot", "command", launchCmd.ToLaunchCommand());
             }
-            if (automatic || hasLogin || chapter)
+            if (profile.IsRetail)
+            {
+                if (!RetailClientIsolation.TryResolveProfile(profile, App.State.Settings, out var selected, out var error))
+                    throw new InvalidOperationException(error);
+                if (!GameRegistration.SameFolder(gameRoot, selected) ||
+                    !RetailClientIsolation.RegistrationMatches(GameRegistration.Read(profile.Command.Lang, exactVendor: true), selected))
+                    throw new InvalidOperationException(RetailClientIsolation.WrongRegistration);
+                ConfigureRetail(launchIni, selected, profile.Command.Extra);
+                ScriptWriter.PrepareRetail(launchIni, ashitaRoot);
+            }
+            if (otherScript) launchIni.Set("ashita.polplugins", "pivot_chapter_i", "0");
+            if (automatic || hasLogin || chapter || profile.IsRetail || otherScript)
             {
                 temp = Path.Combine(Path.GetDirectoryName(profile.Path), TempPrefix + profile.Id + "-" + Guid.NewGuid().ToString("N").Substring(0, 8) + ".ini");
                 launchIni.Save(temp);

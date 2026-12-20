@@ -25,6 +25,16 @@ namespace Vanadreams.Services
 
         public static string BackupFolder => Path.Combine(LauncherSettings.DataFolder, "user-backups");
 
+        // Keep the existing VanaDreams archive path. Other installations have independent
+        // change detection and retention, even for character IDs with identical timestamps.
+        public static string FolderFor(string backupRoot, string gameFolder, bool vanadreams)
+        {
+            if (vanadreams || string.IsNullOrWhiteSpace(gameFolder)) return backupRoot;
+            var path = Path.GetFullPath(gameFolder).TrimEnd('\\', '/').ToUpperInvariant();
+            using (var sha = System.Security.Cryptography.SHA256.Create())
+                return Path.Combine(backupRoot, "client-" + BitConverter.ToString(sha.ComputeHash(Encoding.UTF8.GetBytes(path)), 0, 8).Replace("-", ""));
+        }
+
         /// <summary>
         /// Zips gameFolder\USER into backupFolder unless nothing in it changed since the last copy, then keeps only the
         /// newest Keep copies. Returns the new zip's path, or null when there was nothing new to keep.

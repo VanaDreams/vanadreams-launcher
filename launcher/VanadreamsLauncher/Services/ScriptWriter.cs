@@ -27,6 +27,31 @@ namespace Vanadreams.Services
         private const string DefaultPasteBind = "/bind $^v /paste";
         private const string YoursNote = "# Anything below this line is kept exactly as you wrote it.";
 
+        // Only replace the shared launcher default in the temporary boot INI.
+        // Custom startup scripts and the player's saved profile are left intact.
+        public static void PrepareRetail(IniFile ini, string ashitaRoot)
+        {
+            if (!string.Equals(ini.Get("ashita.boot", "script", ""), "vanadreams.txt", StringComparison.OrdinalIgnoreCase)) return;
+            var scripts = Path.Combine(ashitaRoot, "scripts");
+            var shared = Path.Combine(scripts, "vanadreams.txt");
+            var capture = File.Exists(shared) && File.ReadLines(shared).Any(line =>
+                string.Equals(line.Trim(), "/addon load charcapture", StringComparison.OrdinalIgnoreCase));
+            var name = capture ? "vd-retail-capture.txt" : "vd-retail.txt";
+            Directory.CreateDirectory(scripts);
+            var path = Path.Combine(scripts, name);
+            // Create once. Never overwrite a player's edits or an existing file.
+            if (!File.Exists(path))
+            {
+                using (var file = new FileStream(path, FileMode.CreateNew, FileAccess.Write))
+                using (var writer = new StreamWriter(file, new UTF8Encoding(false)))
+                {
+                    writer.WriteLine("/load addons");
+                    if (capture) writer.WriteLine("/addon load charcapture");
+                }
+            }
+            ini.Set("ashita.boot", "script", name);
+        }
+
         public static string Build(IEnumerable<ScriptEntry> entries, string existingText)
         {
             var list = entries.ToList();
