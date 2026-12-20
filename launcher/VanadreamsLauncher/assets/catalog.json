@@ -44,12 +44,12 @@
         "path": "addons/vanafish",
         "branch": "main"
       },
-      "version": "0.1.4",
+      "version": "0.1.5",
       "install": "copy-to-addons",
       "load": "/addon load vanafish",
       "config": "config\\vanafish\\",
       "docs": "https://github.com/VanaDreams/vanadreams-launcher/tree/main/addons/vanafish",
-      "description": "The Vanadreams fishing bot. Casts, reads the bite, decides catch or release by your rules, ends the fight the way the server judges it, stops itself when something is off. Works on any server.",
+      "description": "Fishing with automatic rod and bait recovery. Checks Range and Ammo before casting. With VanaGear 0.3.1, save a Fishing set to equip armor on start and restore your gear on stop. Use /vanafish gear off for standalone fishing.",
       "category": "VanaDreams"
     },
     {
