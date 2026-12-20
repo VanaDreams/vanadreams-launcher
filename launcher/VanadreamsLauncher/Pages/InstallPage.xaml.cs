@@ -19,6 +19,7 @@ namespace Vanadreams.Pages
         private string _root = string.IsNullOrWhiteSpace(App.State.Settings.GameInstallRoot)
             ? ClientInstall.DefaultRoot
             : App.State.Settings.GameInstallRoot;
+        private string _externalUpdateRoot;
         private ClientManifest _manifest;
         private CancellationTokenSource _cancel;
 
@@ -30,6 +31,10 @@ namespace Vanadreams.Pages
             InitializeComponent();
             _win = win;
             _asNewPlayer = asNewPlayer;
+            var update = App.State.PendingClientUpdate;
+            if (!asNewPlayer && update?.ChapterOnlyExternal == true &&
+                GameRegistration.SameFolder(update.Root, App.State.VanadreamsGameRoot()))
+                _externalUpdateRoot = _root = update.Root;
             Loaded += async (s, e) => { Refresh(); await LoadManifestAsync(); };
         }
 
@@ -113,6 +118,15 @@ namespace Vanadreams.Pages
             if (_manifest?.Version != Expected) _manifest = null;
             if (_manifest == null) { await LoadManifestAsync(); if (_manifest == null) { ProgressText.Text = UiText.T("The game download isn't available right now. Try again in a while."); return; } }
 
+            var play = App.State.VanadreamsGameRoot();
+            if (_externalUpdateRoot != null && (Pending?.ChapterOnlyExternal != true || !GameRegistration.SameFolder(_externalUpdateRoot, play)))
+            {
+                ProgressText.Text = UiText.T("The game folder changed. Refresh the update before patching.");
+                return;
+            }
+            if (ProfileClient.Different(play, _root) &&
+                MessageBox.Show(UiText.F("Play uses {0}.\nInstall game will write to {1}.\nContinue with this destination?", play, _root),
+                    UiText.T("Install game"), MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) != MessageBoxResult.Yes) return;
             var drive = new DriveInfo(Path.GetPathRoot(_root));
             var todo = ClientInstall.Remaining(_manifest, ClientInstall.Done(_root, _manifest.Version, AshitaFolder));
             var chapterOnly = Pending?.ChapterOnlyExternal == true;
@@ -160,6 +174,12 @@ namespace Vanadreams.Pages
                                            : UiText.T("The permission prompt was refused, so the game isn't registered yet. Press Install game again to finish; nothing downloads twice.");
                 }
                 await state.CheckClientUpdateAsync();
+                if (chapterOnly)
+                {
+                    _externalUpdateRoot = null;
+                    _root = state.GameInstallTarget;
+                    ShowSize();
+                }
                 state.CheckVersion();
                 state.Notify();
             }
@@ -183,6 +203,7 @@ namespace Vanadreams.Pages
             var error = App.State.CheckInstallTarget(d.SelectedPath);
             if (error != null) { ProgressText.Text = error; return; }
             _root = GameRegistration.RootOf(d.SelectedPath);
+            _externalUpdateRoot = null;
             ProgressText.Text = "";
             Refresh();
             if (_manifest != null) ShowSize();

@@ -214,7 +214,7 @@ namespace Vanadreams.Pages
         private void Retail_Click(object sender, RoutedEventArgs e)
         {
             var retail = App.State.Profiles.PathFor("example-retail");
-            if (!File.Exists(retail)) { Note.Text = UiText.T("Ashita's retail example is missing; run Repair."); return; }
+            if (!File.Exists(retail)) { Note.Text = UiText.T("Ashita's retail example is missing. Open Ashita setup and choose Check and update."); return; }
             CreateFrom(retail, UiText.T("New retail profile"), retail: true);
         }
 
