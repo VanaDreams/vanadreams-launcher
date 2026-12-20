@@ -1,22 +1,74 @@
 # VanaTrust for Ashita v4
 
-Copy the whole **vanatrust** folder to Ashita's **addons** folder. In FFXI on VanaDreams, use
-`/addon load vanatrust`, then `/vanatrust` to open or close the panel.
+Install the vanatrust folder in Ashita\\addons, then use `/addon load vanatrust` in game.
 
-- **Current lineup:** view the Trusts currently in your party. Pick one as lead or reset to **First called**.
-  The server accepts only your own summoned Trust as leader.
-- **Pull:** Low, Farm, High, or NM. **Defend:** you or a player in your party in the same zone.
-- **Engage:** **Trust leads** turns on the custom Trust-led mode. **Normal** restores standard
-  engagement; it does not dismiss or forcibly disengage a Trust. **Ask** prints the current setting in chat.
+## Trust controls and gambits
 
-- **Trust abilities:** each of your Trusts lists what it uses (spells, weaponskills, job abilities) with a
-  tick box; untick one and the Trust stops using it (`!trustuse`). **Auto gear on/off** sets whether the server
-  picks the Trusts' gear (`!trustgear auto on|off`). The first time the panel sees a Trust it asks the server
-  what it uses, one chat line every 1.2 s, and hides the answer.
+**Version:** VanaTrust 0.4.0. Gambit editing requires Trust roster protocol v1 with gambit1.
 
-Every button sends one existing VanaDreams chat command. The addon shows what it sent; the
-server message is authoritative. No combat loop, background commands, or server changes.
-This first version controls the current lineup; it does not save or summon lineups or replace VanaGear.
+**Where:** In game on VanaDreams, through the VanaTrust Ashita addon.
 
-The plum-and-gold theme is the shared `vdstyle.lua` used by Gramps Shop. Offline test:
-`python addons/vanatrust/tests/controls.py /path/to/vanadreams-server` (Python with Lupa).
+**How:** Type /vanatrust to open or close the panel. You can also use /vanatrust show and /vanatrust hide. Summon a Trust first to see its available controls.
+
+## Your lineup
+
+The panel shows your own active summons when the server supports protocol v1, along with the Trust's effective level, your unrestricted job level, role, gear source and current orders. A Classic restriction or independent Trust cap can change the effective Trust level. Choose **Lead** beside one of your summons, or **First called** for the default leader.
+
+## Orders
+
+- **Follow** – standard engagement while your party travels.
+- **Assist** – Trusts react when you engage.
+- **Defend** – respond to threats against the selected player without initiating free pulls.
+- **Hunt** – the chosen Trust leads eligible fights and others follow.
+- **Camp** – defend from the party's camp behavior.
+- **Hold** – hold position/order.
+- **Retreat** – disengage and withdraw.
+- **Reset** – restore standard engagement and clear the saved leader and pull/defend selections.
+
+Choose the pull difficulty while hunting. Low accepts Easy Prey through ordinary Even Match. Farm also accepts Too Weak. High accepts high Even Match and tougher enemies. NM uses the impossible-to-gauge classification. Defend can target you or a same-zone party member. New autonomous pulls pause during serious injury, when the selected protected player is unavailable, or when the explicitly selected leader disappears. Choose a new leader or First called to resume once conditions permit. Sleeping enemies are avoided during autonomous target acquisition.
+
+Corresponding chat commands include:
+
+- !trustorder follow|assist|defend|hunt|camp|hold|retreat|reset
+- !trustlead <Trust name or ID|first>
+- !trustaggro <low|farm|high|nm|defend> [protected party member ID]
+- !trustengage off|on (saved numeric 1 is legacy assist)
+
+## Gambits and actions
+
+Use the category and individual action checkboxes to enable or disable existing Trust spells, abilities and weapon skills. Choices apply to that Trust identity and persist when you dismiss and summon it again. A disabled category can prevent an individual action in that category even if its individual switch is on. **Reset abilities** restores all switches.
+
+Equivalent chat commands:
+
+- !trustuse <Trust> – list disabled actions
+- !trustuse <Trust> off <action or category>
+- !trustuse <Trust> on <action or category>
+- !trustuse <Trust> reset
+
+Supported categories include cure, nuke, enfeebling, enhancing, dark, divine, song, ninjutsu, bluemagic, geomancy, summoning, magic, ability and weaponskill.
+
+### Gambit editor
+
+Choose **Edit gambits** beside your Trust. The server lists that Trust's editable, ordinary single-action spells and abilities. Select a rule to change its condition (always, HP/MP percentage, TP, or missing HP), condition value, target and priority. A lower priority number acts sooner. Party-targeted templates may be narrowed to the owner or the Trust itself; enemy and self-targeted templates retain their original target.
+
+Use **Save rule** to persist the changes. An editable base rule can have one extra copy, which gives it a different condition or priority while retaining the same underlying action. The checkbox enables or disables that rule; the action and category switches above still apply. **Restore default** removes a base-rule override, **Remove copy** deletes an extra rule and **Reset gambits** restores the Trust's templates. Changes persist by Trust identity through dismissal and resummoning. Multi-condition, scripted and special mechanics are not offered for editing. The editor does not create arbitrary actions or Lua scripts.
+
+The panel waits for server confirmation before showing the updated rules. If an older server lacks the gambit editor feature, the existing action switches remain available.
+
+## Gear and coordination
+
+Use !trustgear auto on or !trustgear auto off to select automatic gear behavior. Manual sets retain their existing priority. Gear remains subject to inventory availability and eligible equipment rules.
+
+Use !trustcoord on or !trustcoord off for the optional skillchain and burst coordination. The coordination feature yields to urgent survival actions.
+
+## Diagnostics and reporting
+
+Enable diagnostics with !truststatus on. Use !truststatus or !truststatus <Trust name or ID> to inspect your own summons. Disable them with !truststatus off. If a Trust behaves unexpectedly, use !report to include the available owner-scoped decision history with your report.
+
+## Compatibility
+
+Protocol v1 provides the server-confirmed roster and tagged save replies. The gambit1 capability is required to show the gambit editor. The addon waits for confirmation of action changes on compatible servers and refreshes the displayed state if confirmation times out. Older servers can expose the legacy ability controls using their existing owner checks, while newer category, order, coordination and diagnostics features require the matching server update. Summoning restrictions, pet orders and battlefield-specific eligibility remain governed by their respective game mechanics.
+
+## Valaineral and balance
+
+Valaineral retains Uriel Blade, which requires earned TP and excludes sleeping, neutral and unrelated claimed secondary targets. Sanguine Blade becomes available when he meets the underlying Sword skill requirement. Lower-level Trusts cannot use the high-level weapon skill early. These restrictions apply to his automatic combat decisions.

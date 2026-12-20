@@ -592,12 +592,12 @@
         "path": "addons/vanatrust",
         "branch": "main"
       },
-      "version": "0.2.0",
+      "version": "0.4.0",
       "install": "copy-to-addons",
       "load": "/addon load vanatrust",
       "config": "config\\addons\\vanatrust\\",
       "docs": "https://github.com/VanaDreams/vanadreams-launcher/tree/main/addons/vanatrust",
-      "description": "A plum-and-gold button panel for the VanaDreams Trust engage, pull, defend and leader commands. Type /vanatrust in game.",
+      "description": "Control your Trust lineup, orders, actions and supported gambits. Type /vanatrust in game. Gambit editing requires a compatible VanaDreams server.",
       "category": "VanaDreams"
     },
     {
