@@ -23,7 +23,7 @@ package.path = addon_path .. '/?.lua;' .. package.path
 chat = setmetatable({}, { __index = function() return function(...) return table.concat({...}, ' ') end end })
 ashita = { fs = { exists = function() return true end, create_directory = function() end } }
 package.loaded['vg.data'] = { ModId = function() return nil end, SlotBit = {}, Items = function() return {} end, PetTypes = {} }
-package.preload['encoding'] = function() return { ShiftJIS_To_UTF8 = function(_, s) return s end } end
+package.preload['lac.encoding'] = function() return { ShiftJIS_To_UTF8 = function(_, s) return s end } end
 local sent, locked = {}, {}
 AshitaCore = {
     GetInstallPath = function() return tmp .. '/' end,

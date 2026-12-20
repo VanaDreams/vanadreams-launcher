@@ -20,6 +20,19 @@ needed = {ord(c) for value in catalog.values() for c in value if ord(c) > 127}
 missing = needed - glyphs.keys()
 assert not missing, f'Japanese font lacks: {sorted(missing)}'
 print(f'PASS: bundled font covers all {len(needed)} non-ASCII catalog characters')
+# Measure the Japanese footer with the bundled font at its 16px default.
+# Reserve margins and a scrollbar from the initial 720px window width.
+def advance(text):
+    return sum(font["hmtx"][glyphs[ord(c)]][0] for c in text) * 16 / font["head"].unitsPerEm
+
+
+hint = advance(catalog["Type a missing set name to see why. New set saves your worn gear."])
+available = 720 - 48
+assert hint <= available
+for labels in (("Rebuild now", "Pause swapping", "Fix"), ("Rebuild now", "Resume swapping", "Fix")):
+    assert sum(advance(catalog[k]) + 32 for k in labels) <= 440 - 48
+print(f'PASS: Japanese footer hint {hint:.0f}px on its own row with {available}px available')
+
 if os.name == 'nt':
     result = L.execute(r'''
         gVana = { Prefs = { Language = 'ja' } }

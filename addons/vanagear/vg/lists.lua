@@ -40,6 +40,9 @@ lists.BluePhysical = set({
     'Benthic Typhoon', 'Quad. Continuum', 'Empty Thrash', 'Delta Thrust', 'Heavy Strike', 'Quadrastrike', 'Tourbillion',
     'Amorphic Spikes', 'Barbed Crescent', 'Bilgestorm', 'Bloodrake', 'Glutinous Dart', 'Paralyzing Triad',
     'Thrashing Assault', 'Sinker Drill', 'Sweeping Gouge', 'Saurian Slide',
+    -- Physical hits with additional effects also appear in BlueDebuff. That set takes
+    -- priority for accuracy, while Chain Affinity still recognizes the physical hit.
+    'Head Butt', 'Frypan', 'Tail Slap', 'Sub-zero Smash', 'Sudden Lunge',
 });
 
 -- The other blue spells by what they need (GetAwayCoxn's gcinclude.lua lists): the ones that have to

@@ -1,3 +1,4 @@
+local ctx = require('vg.context');
 --[[
     vanagear: the rules that put the built sets on.
 
@@ -16,16 +17,16 @@ local stock = {};
 -- The sets come out of the running profile file (vg\profile.lua), where vanagear writes them;
 -- from memory only when no vanagear profile could be made.
 local function sets()
-    if (gProfile ~= nil) and (type(gProfile.Sets) == 'table') then
-        return gProfile.Sets;
+    if (ctx.profile ~= nil) and (type(ctx.profile.Sets) == 'table') then
+        return ctx.profile.Sets;
     end
-    return gVana.Sets;
+    return ctx.vana.Sets;
 end
 
 local function wear(name)
     local set = sets()[name];
     if (set ~= nil) then
-        gFunc.EquipSet(set);
+        ctx.func.EquipSet(set);
         return true;
     end
     return false;
@@ -60,7 +61,7 @@ local skillSet = {
 };
 
 local function overlays()
-    local t = gVana.Toggles;
+    local t = ctx.vana.Toggles;
     if (t.DT == 'pdt') then wear('Dt_Physical'); elseif (t.DT == 'mdt') then wear('Dt_Magic'); elseif (t.DT) then wear('Dt'); end
     if (t.Kite) then wear('Movement'); end
     if (t.TH) then wear('TH'); end
@@ -72,18 +73,18 @@ end
 -- 2026: "i can see it putting on movement gear underneath instead of the drop down i chose".
 -- An overlay the player asked for by a toggle (/vg idle speed, /vg kite) is not touched here.
 local function holdOwn(name, overlaysWorn)
-    local own = gVana.Own and gVana.Own[name];
+    local own = ctx.vana.Own and ctx.vana.Own[name];
     local set = sets()[name];
     if (own == nil) or (set == nil) then return; end
     local keep = {};
     for slot in pairs(own) do
         local pickedInOverlay = false;
         for _, o in ipairs(overlaysWorn) do
-            if (gVana.Own[o] ~= nil) and (gVana.Own[o][slot]) then pickedInOverlay = true; end
+            if (ctx.vana.Own[o] ~= nil) and (ctx.vana.Own[o][slot]) then pickedInOverlay = true; end
         end
         if (not pickedInOverlay) and (set[slot] ~= nil) then keep[slot] = set[slot]; end
     end
-    if (next(keep) ~= nil) then gFunc.EquipSet(keep); end
+    if (next(keep) ~= nil) then ctx.func.EquipSet(keep); end
 end
 
 stock.HoldOwn = holdOwn;   -- the job templates' shared checks use it too (vg\include.lua)
@@ -99,10 +100,10 @@ local function wearOver(narrow, broad)
 end
 
 stock.HandleDefault = function()
-    local t = gVana.Toggles;
-    local player = gData.GetPlayer();
-    local pet = gData.GetPet();
-    local petAction = gData.GetPetAction();
+    local t = ctx.vana.Toggles;
+    local player = ctx.data.GetPlayer();
+    local pet = ctx.data.GetPet();
+    local petAction = ctx.data.GetPetAction();
 
     if (petAction ~= nil) and (sets().BPWard ~= nil) then
         -- a summoner's avatar: the blood pact decides the set
@@ -150,7 +151,7 @@ local quickDraw = { ['Fire Shot'] = 1, ['Ice Shot'] = 1, ['Wind Shot'] = 1, ['Ea
     ['Water Shot'] = 1, ['Light Shot'] = 2, ['Dark Shot'] = 2 };
 
 stock.HandleAbility = function()
-    local action = gData.GetAction();
+    local action = ctx.data.GetAction();
     local name = action.Name or '';
     -- a set built for this very ability (jobs\<JOB>.lua Abilities) comes first
     if (wear((string.gsub(name, '[^%w]', '')))) then
@@ -162,7 +163,7 @@ stock.HandleAbility = function()
         wear('PhantomRoll');
     elseif (quickDraw[name] ~= nil) then
         -- Light Shot sleeps and Dark Shot dispels: they only need to land
-        wear((quickDraw[name] == 2 or gVana.Toggles.Nuke == 'acc') and 'QuickDrawAcc' or 'QuickDraw');
+        wear((quickDraw[name] == 2 or ctx.vana.Toggles.Nuke == 'acc') and 'QuickDrawAcc' or 'QuickDraw');
     elseif (action.Type == 'Ready') or (name == 'Sic') then
         wear('ReadyPrecast');
     elseif (name == 'Reward') then
@@ -178,28 +179,28 @@ stock.HandleItem = function()
 end
 
 stock.HandlePrecast = function()
-    local spell = gData.GetAction();
+    local spell = ctx.data.GetAction();
     wear('Precast');
     if (spell.Skill == 'Healing Magic') and (string.find(spell.Name or '', '^Cur')) then
         wear('Cure_Precast');
     elseif (spell.Skill == 'Singing') then
         wear('Song_Precast');
     end
-    if (gVana.Toggles.Stage) and (spell.CastTime ~= nil) and (sets().Interim ~= nil) then
+    if (ctx.vana.Toggles.Stage) and (spell.CastTime ~= nil) and (sets().Interim ~= nil) then
         -- the built Precast set's fast cast; a low guess would land the midcast gear late
-        local fastCast = math.min(0.8, (gVana.FastCast or 0) / 100);
+        local fastCast = math.min(0.8, (ctx.vana.FastCast or 0) / 100);
         local delay = ((spell.CastTime * (1 - fastCast)) / 1000) - 0.1;
         if (delay >= 0.4) then
-            gFunc.SetMidDelay(delay);
+            ctx.func.SetMidDelay(delay);
         end
     end
 end
 
 stock.HandleMidcast = function()
-    local t = gVana.Toggles;
-    local spell = gData.GetAction();
+    local t = ctx.vana.Toggles;
+    local spell = ctx.data.GetAction();
     if (t.Stage) and (sets().Interim ~= nil) then
-        gFunc.InterimEquipSet(sets().Interim);
+        ctx.func.InterimEquipSet(sets().Interim);
     end
     if (spell.Skill == 'Blue Magic') then
         wear(lists.BluePhysical[spell.Name or ''] and 'BluePhysical' or 'BlueMagical');
@@ -209,14 +210,14 @@ stock.HandleMidcast = function()
     -- the set built for this very spell, under the toggles (burst, accuracy, obi) laid on next;
     -- a set of your own for it goes on last, over everything
     local spellSet = (string.gsub(spell.Name or '', '[^%w]', ''));
-    local yours = (gVana.Own ~= nil) and (gVana.Own[spellSet] ~= nil) and (next(gVana.Own[spellSet]) ~= nil);
+    local yours = (ctx.vana.Own ~= nil) and (ctx.vana.Own[spellSet] ~= nil) and (next(ctx.vana.Own[spellSet]) ~= nil);
     if (not yours) then wear(spellSet); end
     if (spell.Skill == 'Elemental Magic') then
         if (t.Nuke == 'acc') then wear('NukeACC'); end
         if (t.Burst) then wear('Burst'); end
-        local env = gData.GetEnvironment();
+        local env = ctx.data.GetEnvironment();
         if (spell.Element == env.WeatherElement) or (spell.Element == env.DayElement) then
-            if (gVana.Carries('Hachirin-no-Obi')) then gFunc.Equip('Waist', 'Hachirin-no-Obi'); end
+            if (ctx.vana.Carries('Hachirin-no-Obi')) then ctx.func.Equip('Waist', 'Hachirin-no-Obi'); end
         end
     elseif (spell.Skill == 'Enfeebling Magic') and (t.Nuke == 'acc') then
         wear('Macc');
@@ -233,11 +234,11 @@ end
 
 stock.HandleMidshot = function()
     wear('Midshot');
-    if (gVana.Toggles.TH) then wear('TH'); end
+    if (ctx.vana.Toggles.TH) then wear('TH'); end
 end
 
 stock.HandleWeaponskill = function()
-    local ws = gData.GetAction();
+    local ws = ctx.data.GetAction();
     if (not wear((string.gsub(ws.Name or '', '[^%w]', '')))) then
         wear('Ws_Default');
     end

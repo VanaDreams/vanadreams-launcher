@@ -1,0 +1,498 @@
+# whm99_sch49: WHM99/SCH49, 320 pieces carried, holding Main Melisseus Staff
+
+Burst
+  Head   Prestige Crown
+  Neck   Null Loop
+  Ear1   Strophadic Earring
+  Ear2   Crep. Earring
+  Body   Wayfarer Robe
+  Hands  Sv Gauntlets +1
+  Ring1  Shiva Ring +1
+  Ring2  Persis Ring
+  Back   Aurists Cape +1
+  Waist  Acuity Belt
+  Legs   Nyame Flanchard
+  Feet   Inspirited Boots
+
+Cataclysm
+  Head   Prestige Crown
+  Neck   Null Loop
+  Ear1   Strophadic Earring
+  Ear2   Crep. Earring
+  Body   Wayfarer Robe
+  Hands  Sv Gauntlets +1
+  Ring1  Shiva Ring +1
+  Ring2  Persis Ring
+  Back   Aurists Cape +1
+  Waist  Acuity Belt
+  Legs   Nyame Flanchard
+  Feet   Inspirited Boots
+
+Cure
+  Head   Pinga Crown
+  Neck   Lasaia Pendant
+  Ear1   Glorious Earring
+  Ear2   Pensee Earring
+  Body   Vrikodara Jupon
+  Hands  Kaykaus Cuffs +1
+  Ring1  Jann. Ring +1
+  Ring2  Persis Ring
+  Back   Aurists Cape +1
+  Waist  Luminary Sash
+  Legs   Piety Pantaln. +3
+  Feet   Inspirited Boots
+
+Cure_Precast
+  Head   Pinga Crown
+  Ear1   Loquac. Earring
+  Body   Vrikodara Jupon
+  Hands  Gende. Gages +1
+  Legs   Orvail Pants +1
+
+Cure_Self
+  Head   Pinga Crown
+  Neck   Imbodla Necklace
+  Ear1   Pensee Earring
+  Body   Vrikodara Jupon
+  Hands  Kaykaus Cuffs +1
+  Ring1  Persis Ring
+  Ring2  Solace Ring
+  Back   Aurists Cape +1
+  Waist  Luminary Sash
+  Legs   Piety Pantaln. +3
+  Feet   Inspirited Boots
+
+Cure_Solace
+  Head   Pinga Crown
+  Neck   Imbodla Necklace
+  Ear1   Pensee Earring
+  Body   Ebers Bliaut
+  Hands  Kaykaus Cuffs +1
+  Ring1  Persis Ring
+  Ring2  Solace Ring
+  Back   Aurists Cape +1
+  Waist  Luminary Sash
+  Legs   Piety Pantaln. +3
+  Feet   Inspirited Boots
+
+Cursna
+  Head   Kaykaus Mitra
+  Body   Ebers Bliaut
+  Legs   Th. Pantaloons +2
+
+Dark
+  Head   Prestige Crown
+  Neck   Null Loop
+  Ear1   Crep. Earring
+  Ear2   Pensee Earring
+  Body   Tethyan Saio +3
+  Hands  Sv Gauntlets +1
+  Ring1  Maquette Ring
+  Ring2  Shiva Ring +1
+  Back   Aurists Cape +1
+  Waist  Luminary Sash
+  Legs   Nyame Flanchard
+  Feet   Haru. Pigaches
+
+Divine
+  Head   Prestige Crown
+  Neck   Null Loop
+  Ear1   Crep. Earring
+  Ear2   Pensee Earring
+  Body   Wayfarer Robe
+  Hands  Sv Gauntlets +1
+  Ring1  Persis Ring
+  Ring2  Maquette Ring
+  Back   Aurists Cape +1
+  Waist  Luminary Sash
+  Legs   Nyame Flanchard
+  Feet   Inspirited Boots
+
+Drain
+  Head   Prestige Crown
+  Neck   Null Loop
+  Ear1   Crep. Earring
+  Ear2   Pensee Earring
+  Body   Tethyan Saio +3
+  Hands  Sv Gauntlets +1
+  Ring1  Maquette Ring
+  Back   Aurists Cape +1
+  Waist  Luminary Sash
+  Legs   Nyame Flanchard
+  Feet   Haru. Pigaches
+
+Dt
+  Head   Prestige Crown
+  Neck   Null Loop
+  Ear1   Genmei Earring
+  Ear2   Pigeon Earring +1
+  Body   Vrikodara Jupon
+  Hands  Sv Gauntlets +1
+  Ring1  Defending Ring
+  Ring2  Persis Ring
+  Back   Cheviot Cape
+  Waist  Ocean Sash
+  Legs   Nyame Flanchard
+  Feet   Inspirited Boots
+
+Dt_Magic
+  Head   Prestige Crown
+  Neck   Null Loop
+  Ear1   Genmei Earring
+  Ear2   Pigeon Earring +1
+  Body   Vrikodara Jupon
+  Hands  Sv Gauntlets +1
+  Ring1  Defending Ring
+  Ring2  Persis Ring
+  Back   Colossuss Mantle
+  Waist  Ocean Sash
+  Legs   Nyame Flanchard
+  Feet   Inspirited Boots
+
+Dt_Physical
+  Head   Prestige Crown
+  Neck   Null Loop
+  Ear1   Genmei Earring
+  Ear2   Pigeon Earring +1
+  Body   Vrikodara Jupon
+  Hands  Sv Gauntlets +1
+  Ring1  Defending Ring
+  Ring2  Persis Ring
+  Back   Cheviot Cape
+  Waist  Ocean Sash
+  Legs   Nyame Flanchard
+  Feet   Inspirited Boots
+
+EarthCrusher
+  Head   Prestige Crown
+  Neck   Null Loop
+  Ear1   Strophadic Earring
+  Ear2   Crep. Earring
+  Body   Wayfarer Robe
+  Hands  Sv Gauntlets +1
+  Ring1  Shiva Ring +1
+  Ring2  Persis Ring
+  Back   Aurists Cape +1
+  Waist  Acuity Belt
+  Legs   Nyame Flanchard
+  Feet   Inspirited Boots
+
+Enfeebling
+  Neck   Null Loop
+  Ear1   Crep. Earring
+  Ear2   Vor Earring
+  Body   Cohort Cloak +1
+  Hands  Kaykaus Cuffs +1
+  Ring1  Persis Ring
+  Ring2  Maquette Ring
+  Back   Aurists Cape +1
+  Waist  Luminary Sash
+  Legs   Piety Pantaln. +3
+  Feet   Inspirited Boots
+
+Enhancing
+  Head   Befouled Crown
+  Ear1   Augment. Earring
+  Back   Perimede Cape
+  Waist  Luminary Sash
+  Legs   Piety Pantaln. +3
+
+Enhancing_Precast
+  Head   Pinga Crown
+  Ear1   Loquac. Earring
+  Body   Vrikodara Jupon
+  Hands  Gende. Gages +1
+  Legs   Orvail Pants +1
+
+Enhancing_Self
+  Head   Befouled Crown
+  Ear1   Augment. Earring
+  Back   Perimede Cape
+  Legs   Piety Pantaln. +3
+
+Enhancing_Skill
+  Head   Befouled Crown
+  Ear1   Augment. Earring
+  Back   Perimede Cape
+  Legs   Piety Pantaln. +3
+
+FullSwing
+  Head   Prestige Crown
+  Neck   Null Loop
+  Ear1   Crep. Earring
+  Ear2   Storm Loop
+  Body   Vrikodara Jupon
+  Hands  Sv Gauntlets +1
+  Ring1  Petrov Ring
+  Ring2  Sun Ring
+  Back   Aurists Cape +1
+  Waist  Beir Belt +1
+  Legs   Piety Pantaln. +3
+  Feet   Inspirited Boots
+
+HeavySwing
+  Head   Prestige Crown
+  Neck   Null Loop
+  Ear1   Crep. Earring
+  Ear2   Storm Loop
+  Body   Vrikodara Jupon
+  Hands  Sv Gauntlets +1
+  Ring1  Petrov Ring
+  Ring2  Sun Ring
+  Back   Aurists Cape +1
+  Waist  Beir Belt +1
+  Legs   Piety Pantaln. +3
+  Feet   Inspirited Boots
+
+Idle
+  Head   Prestige Crown
+  Neck   Null Loop
+  Ear1   Genmei Earring
+  Ear2   Pigeon Earring +1
+  Body   Vrikodara Jupon
+  Hands  Sv Gauntlets +1
+  Ring1  Defending Ring
+  Ring2  Persis Ring
+  Back   Cheviot Cape
+  Waist  Ocean Sash
+  Legs   Nyame Flanchard
+  Feet   Inspirited Boots
+
+Idle_Refresh
+  Head   Befouled Crown
+  Neck   Wiglen Gorget
+  Ear1   Genmei Earring
+  Body   Vrikodara Jupon
+  Hands  Sv Gauntlets +1
+  Ring1  Defending Ring
+  Back   Cheviot Cape
+  Legs   Nyame Flanchard
+
+Idle_Regen
+  Head   Prestige Crown
+  Neck   Wiglen Gorget
+  Ear1   Genmei Earring
+  Body   Vrikodara Jupon
+  Hands  Sv Gauntlets +1
+  Ring1  Defending Ring
+  Back   Cheviot Cape
+  Legs   Nyame Flanchard
+
+Interim
+  Head   Prestige Crown
+  Neck   Null Loop
+  Ear1   Genmei Earring
+  Body   Vrikodara Jupon
+  Hands  Sv Gauntlets +1
+  Ring1  Defending Ring
+  Ring2  Persis Ring
+  Back   Cheviot Cape
+  Waist  Heko Obi +1
+  Legs   Nyame Flanchard
+
+Macc
+  Head   Prestige Crown
+  Neck   Null Loop
+  Ear1   Crep. Earring
+  Ear2   Vor Earring
+  Body   Tethyan Saio +3
+  Hands  Kaykaus Cuffs +1
+  Ring1  Maquette Ring
+  Ring2  Persis Ring
+  Back   Aurists Cape +1
+  Waist  Luminary Sash
+  Legs   Nyame Flanchard
+  Feet   Haru. Pigaches
+
+Movement
+  Body   Kupo Suit
+
+Nuke
+  Head   Prestige Crown
+  Neck   Null Loop
+  Ear1   Strophadic Earring
+  Ear2   Crep. Earring
+  Body   Wayfarer Robe
+  Hands  Sv Gauntlets +1
+  Ring1  Shiva Ring +1
+  Ring2  Persis Ring
+  Back   Aurists Cape +1
+  Waist  Acuity Belt
+  Legs   Nyame Flanchard
+  Feet   Inspirited Boots
+
+NukeACC
+  Head   Prestige Crown
+  Neck   Null Loop
+  Ear1   Crep. Earring
+  Ear2   Strophadic Earring
+  Body   Tethyan Saio +3
+  Hands  Sv Gauntlets +1
+  Ring1  Shiva Ring +1
+  Ring2  Maquette Ring
+  Back   Aurists Cape +1
+  Waist  Luminary Sash
+  Legs   Nyame Flanchard
+  Feet   Inspirited Boots
+
+Phalanx
+  Head   Befouled Crown
+  Ear1   Augment. Earring
+  Back   Perimede Cape
+  Legs   Piety Pantaln. +3
+
+Precast
+  Head   Pinga Crown
+  Neck   Wiglen Gorget
+  Ear1   Loquac. Earring
+  Ear2   Genmei Earring
+  Body   Vrikodara Jupon
+  Hands  Gende. Gages +1
+  Ring1  Defending Ring
+  Back   Cheviot Cape
+  Legs   Orvail Pants +1
+
+Refresh
+  Head   Befouled Crown
+  Ear1   Augment. Earring
+  Back   Perimede Cape
+  Legs   Piety Pantaln. +3
+
+Regen
+  Head   Befouled Crown
+  Ear1   Augment. Earring
+  Back   Perimede Cape
+  Legs   Th. Pantaloons +2
+
+Resting
+  Head   Curates Hat
+  Neck   Eidolon Pendant +1
+  Body   Lore Robe
+  Hands  Tethyan Cuffs +3
+  Feet   Arborist Nails
+
+Retribution
+  Head   Prestige Crown
+  Neck   Null Loop
+  Ear1   Crep. Earring
+  Ear2   Pensee Earring
+  Body   Vrikodara Jupon
+  Hands  Sv Gauntlets +1
+  Ring1  Persis Ring
+  Ring2  Solace Ring
+  Back   Aurists Cape +1
+  Waist  Luminary Sash
+  Legs   Piety Pantaln. +3
+  Feet   Inspirited Boots
+
+RockCrusher
+  Head   Prestige Crown
+  Neck   Null Loop
+  Ear1   Strophadic Earring
+  Ear2   Crep. Earring
+  Body   Wayfarer Robe
+  Hands  Sv Gauntlets +1
+  Ring1  Shiva Ring +1
+  Ring2  Persis Ring
+  Back   Aurists Cape +1
+  Waist  Acuity Belt
+  Legs   Nyame Flanchard
+  Feet   Inspirited Boots
+
+Shattersoul
+  Head   Prestige Crown
+  Neck   Null Loop
+  Ear1   Strophadic Earring
+  Ear2   Crep. Earring
+  Body   Vrikodara Jupon
+  Hands  Sv Gauntlets +1
+  Ring1  Shiva Ring +1
+  Ring2  Persis Ring
+  Back   Aurists Cape +1
+  Waist  Acuity Belt
+  Legs   Piety Pantaln. +3
+  Feet   Inspirited Boots
+
+ShellCrusher
+  Head   Prestige Crown
+  Neck   Null Loop
+  Ear1   Crep. Earring
+  Ear2   Storm Loop
+  Body   Vrikodara Jupon
+  Hands  Sv Gauntlets +1
+  Ring1  Petrov Ring
+  Ring2  Sun Ring
+  Back   Aurists Cape +1
+  Waist  Beir Belt +1
+  Legs   Piety Pantaln. +3
+  Feet   Inspirited Boots
+
+SpiritTaker
+  Head   Prestige Crown
+  Neck   Null Loop
+  Ear1   Crep. Earring
+  Ear2   Strophadic Earring
+  Body   Vrikodara Jupon
+  Hands  Sv Gauntlets +1
+  Ring1  Persis Ring
+  Ring2  Shiva Ring +1
+  Back   Aurists Cape +1
+  Waist  Acuity Belt
+  Legs   Piety Pantaln. +3
+  Feet   Inspirited Boots
+
+Starburst
+  Head   Prestige Crown
+  Neck   Null Loop
+  Ear1   Strophadic Earring
+  Ear2   Crep. Earring
+  Body   Wayfarer Robe
+  Hands  Sv Gauntlets +1
+  Ring1  Shiva Ring +1
+  Ring2  Persis Ring
+  Back   Aurists Cape +1
+  Waist  Luminary Sash
+  Legs   Nyame Flanchard
+  Feet   Inspirited Boots
+
+Stoneskin
+  Head   Befouled Crown
+  Neck   Imbodla Necklace
+  Ear1   Augment. Earring
+  Ear2   Pensee Earring
+  Body   Vrikodara Jupon
+  Hands  Kaykaus Cuffs +1
+  Ring1  Persis Ring
+  Ring2  Solace Ring
+  Back   Perimede Cape
+  Waist  Luminary Sash
+  Legs   Piety Pantaln. +3
+  Feet   Inspirited Boots
+
+Sunburst
+  Head   Prestige Crown
+  Neck   Null Loop
+  Ear1   Strophadic Earring
+  Ear2   Crep. Earring
+  Body   Wayfarer Robe
+  Hands  Sv Gauntlets +1
+  Ring1  Shiva Ring +1
+  Ring2  Persis Ring
+  Back   Aurists Cape +1
+  Waist  Luminary Sash
+  Legs   Nyame Flanchard
+  Feet   Inspirited Boots
+
+Tp_Default
+  Head   Azimuth Turban
+  Neck   Null Loop
+  Ear1   Crep. Earring
+  Ear2   Storm Loop
+  Body   Vrikodara Jupon
+  Hands  Sv Gauntlets +1
+  Ring1  Petrov Ring
+  Ring2  Defending Ring
+  Back   Blithe Mantle
+  Waist  Virtuoso Belt
+  Legs   Piety Pantaln. +3
+  Feet   Inspirited Boots

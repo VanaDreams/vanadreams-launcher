@@ -1,13 +1,23 @@
 local chat = require('vg.i18n').Chat(chat);
 -- From LuAshitacast 2.14 by ThornyFFXI (https://github.com/ThornyFFXI/LuAshitacast), MIT licence,
 -- Copyright (c) 2021 ThornyFFXI; see LICENSE-LuAshitacast. Lines marked "vanagear:" are Vanadreams changes.
-local encoding = require('encoding');
+local encoding = require('lac.encoding');
 local ffi = require("ffi");
 ffi.cdef[[
     int32_t memcmp(const void* buff1, const void* buff2, size_t count);
 ]];
 
 local packethandlers = {};
+
+-- vanagear: server song timing. An instant Nightingale proc is only known on completion.
+local function castSeconds(resource)
+    local seconds = resource.CastTime * 0.25 * (100 - gSettings.FastCast) / 100;
+    if resource.Skill == 41 then
+        if gData.GetBuffCount(347) > 0 then seconds = seconds * 0.5; end
+        if gData.GetBuffCount(348) > 0 then seconds = seconds * 1.5; end
+    end
+    return seconds;
+end
 
 packethandlers.HandleIncoming0x0A = function(e)
     local id = struct.unpack('L', e.data, 0x04 + 1);
@@ -155,8 +165,7 @@ packethandlers.HandleActionPacket = function(packet, resend)
         gState.PlayerAction.Target = targetIndex;
         gState.PlayerAction.Type = 'Spell';
         gState.PlayerAction.Resource = AshitaCore:GetResourceManager():GetSpellById(actionId);
-        local baseCast = gState.PlayerAction.Resource.CastTime * 0.25;
-        baseCast = (baseCast * (100 - gSettings.FastCast)) / 100;
+        local baseCast = castSeconds(gState.PlayerAction.Resource);
         gState.PlayerAction.Completion = os.clock() + baseCast + gSettings.SpellOffset;
         gState.HandleEquipEvent('HandlePrecast', 'set');
     elseif (category == 0x07) then
@@ -198,8 +207,7 @@ packethandlers.HandleActionPacket = function(packet, resend)
     end
 
     if (gState.PlayerAction.Type == 'Spell') then
-        local baseCast = gState.PlayerAction.Resource.CastTime * 0.25;
-        baseCast = (baseCast * (100 - gSettings.FastCast)) / 100;
+        local baseCast = castSeconds(gState.PlayerAction.Resource);
         gState.PlayerAction.Completion = os.clock() + baseCast + gSettings.SpellOffset;
         gState.HandleEquipEvent('HandleMidcast', 'single');
     elseif (gState.PlayerAction.Type == 'Ranged') then

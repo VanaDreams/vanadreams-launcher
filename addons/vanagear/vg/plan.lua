@@ -1,3 +1,6 @@
+local stats = require('vg.stats');
+local L = require('vg.lists');
+local guide = require('vg.wsguide');
 --[[
     vanagear: which sets to build for the job the player is on, and what each one values.
 ]]--
@@ -14,12 +17,33 @@ local function copy(t)
     return c;
 end
 
+-- Stance variants retain the selected TP mode and add the stats the stance makes useful.
+local stanceVariants = {};
+for _, stance in ipairs({ 'Hasso', 'Seigan', 'FootworkTP' }) do
+    for _, tier in ipairs({ 'Acc', 'Hybrid' }) do
+        stanceVariants[stance .. '_' .. tier] = { base = 'Tp_' .. tier, stance = stance };
+    end
+end
+local stanceStats = {
+    Hasso = { 'ZANSHIN', 'ZANSHIN_DOUBLE_DAMAGE' },
+    Seigan = { 'THIRD_EYE_COUNTER_RATE', 'THIRD_EYE_RETENTION_RATE', 'ZANSHIN', 'PDT', 'MDT' },
+    FootworkTP = { 'KICK_DMG', 'KICK_ATTACK_RATE', 'EXTRA_KICK_ATTACK' },
+};
+
 -- roles.lua's mode with the job file's tweaks laid over it, stat by stat
 local function mode(name, tweaks)
+    local variant = stanceVariants[name];
+    if (variant ~= nil) then
+        local m, stance = mode(variant.base, tweaks), mode(variant.stance, tweaks);
+        m.Name = name;
+        for _, stat in ipairs(stanceStats[variant.stance]) do m.Stats[stat] = stance.Stats[stat]; end
+        return m;
+    end
     local m = copy(roles.Modes[name]) or {};
     m.Name = name;
     local t = tweaks and tweaks[name];
     if (t ~= nil) then
+        if (t.MinGain ~= nil) then m.MinGain = t.MinGain; end
         for _, part in ipairs({ 'Stats', 'Caps', 'Pet', 'PetCaps' }) do
             if (t[part] ~= nil) then
                 m[part] = m[part] or {};
@@ -106,6 +130,7 @@ local function bandTweaks(job, level)
     local out = copy(job.Tweaks or {});
     for modeName, t in pairs(band.Tweaks) do
         out[modeName] = out[modeName] or {};
+        if (t.MinGain ~= nil) then out[modeName].MinGain = t.MinGain; end
         for _, part in ipairs({ 'Stats', 'Caps', 'Pet', 'PetCaps' }) do
             if (t[part] ~= nil) then
                 out[modeName][part] = out[modeName][part] or {};
@@ -154,12 +179,11 @@ end
 -- the server's.
 local function lowerCaps(m, bonus)
     if (m.Caps == nil) then return; end
-    local score = require('vg.score');
     local caps = {};
     for stat, cap in pairs(m.Caps) do
         local have = bonus[stat] or 0;
-        for _, part in ipairs(score.Virtual[stat] or {}) do have = have + (bonus[part] or 0); end
-        have = have / (score.Unit[stat] or 1);
+        for _, part in ipairs(stats.Virtual[stat] or {}) do have = have + (bonus[part] or 0); end
+        have = have / (stats.Unit[stat] or 1);
         if (cap < 0) then caps[stat] = math.min(0, cap + have); else caps[stat] = math.max(0, cap - have); end
     end
     m.Caps = caps;
@@ -186,6 +210,8 @@ plan.EffectSets = {
     { set = 'Tank_Main', job = 'RUN', level = 1, mainOnly = true },
     { set = 'Tank_MEVA', job = 'RUN', level = 1, mainOnly = true },
     { set = 'FootworkTP', job = 'MNK', level = 65, mainOnly = true },
+    { set = 'FootworkTP_Acc', job = 'MNK', level = 65, mainOnly = true },
+    { set = 'FootworkTP_Hybrid', job = 'MNK', level = 65, mainOnly = true },
     { set = 'Futae', job = 'NIN', level = 77, mainOnly = true },
     { set = 'Breath', job = 'DRG', level = 1, mainOnly = true },
     { set = 'ChainAffinity', job = 'BLU', level = 40 },
@@ -199,10 +225,16 @@ plan.EffectSets = {
     { set = 'ThirdEye', job = 'SAM', level = 15 },
     { set = 'Hasso', job = 'SAM', level = 25 },
     { set = 'Seigan', job = 'SAM', level = 35 },
+    { set = 'Hasso_Acc', job = 'SAM', level = 25, mainOnly = true },
+    { set = 'Hasso_Hybrid', job = 'SAM', level = 25, mainOnly = true },
+    { set = 'Seigan_Acc', job = 'SAM', level = 35, mainOnly = true },
+    { set = 'Seigan_Hybrid', job = 'SAM', level = 35, mainOnly = true },
     { set = 'Sengikori', job = 'SAM', level = 77, mainOnly = true },
     { set = 'Barrage', job = 'RNG', level = 30 },
     { set = 'Velocity', job = 'RNG', level = 45 },
     { set = 'Velocity_Preshot', job = 'RNG', level = 45 },
+    { set = 'Velocity_Preshot_Flurry', job = 'RNG', level = 45 },
+    { set = 'Velocity_Preshot_FlurryII', job = 'RNG', level = 45 },
     { set = 'TrueShot', job = 'RNG', level = 78, mainOnly = true },
     { set = 'DoubleShot', job = 'RNG', level = 79, mainOnly = true },
 };
@@ -306,7 +338,9 @@ plan.For = function(who, equipment, opts)
         byName[ability] = m;
     end
     for ability, m in pairs(byName) do
-        if (next(m.Stats) ~= nil) or (m.Pet ~= nil) then
+        -- A named mode such as Reward already has a job-specific score. Keep it when an
+        -- ability normalizes to the same set name, instead of replacing it with generic mods.
+        if (not seen[m.Name]) and ((next(m.Stats) ~= nil) or (m.Pet ~= nil)) then
             out[#out + 1] = { Name = m.Name, Mode = m, Slots = slots, Ability = ability };
         end
     end
@@ -351,7 +385,7 @@ plan.For = function(who, equipment, opts)
             local m = wsMode(ws, display);
             -- what the wiki weaponskill pages add (vg\wsguide.lua), then the job file's Weaponskills
             -- and the band's, each laid over the script-derived stats, stat by stat (M401, M402)
-            local wiki = require('vg.wsguide')[display];
+            local wiki = guide[display];
             if (wiki ~= nil) then
                 for k, v in pairs(wiki) do m.Stats[k] = v; end
             end
@@ -520,7 +554,6 @@ plan.SpellMode = function(skill, name)
         return 'Song';
     elseif (skill == 'Blue Magic') then
         -- by what the spell needs, as GetAwayCoxn's BLU.lua sorts them
-        local L = require('vg.lists');
         if (name == 'White Wind') then return 'WhiteWind'; end
         if (L.BlueCure[name]) then return 'Cure'; end
         if (L.BlueSkill[name]) then return 'BlueSkill'; end

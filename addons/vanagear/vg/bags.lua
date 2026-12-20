@@ -1,3 +1,4 @@
+local ctx = require('vg.context');
 --[[
     vanagear: what the player carries.
 
@@ -7,10 +8,14 @@
     never put in a set, because it cannot be equipped from there.
 ]]--
 
-local encoding = require('encoding');
+local encoding = require('lac.encoding');
 local vdata = require('vg.data');
 
 local bags = {};
+
+bags.ItemName = function(resource)
+    return encoding:ShiftJIS_To_UTF8(resource.Name[1]);
+end
 
 -- Bags that can only be looked at, never equipped from.
 local storageBags = { 1, 2, 4, 5, 6, 7, 9 };
@@ -94,7 +99,7 @@ end
 -- How a set names this piece so LuAshitacast puts on exactly this one: by name, pinned to its
 -- bag, with its augments when it has any.
 local function equipEntry(piece)
-    local augment = gData.GetAugment(piece.Item);
+    local augment = ctx.data.GetAugment(piece.Item);
     local entry = { Name = piece.Name, Bag = piece.Bag };
     if (augment.Path ~= nil) then
         entry.AugPath = augment.Path;
@@ -114,7 +119,7 @@ local function read(container, into, equippable)
     local inventory = AshitaCore:GetMemoryManager():GetInventory();
     local resources = AshitaCore:GetResourceManager();
     local items = vdata.Items();
-    for index = 1, gData.GetContainerMax(container) do
+    for index = 1, ctx.data.GetContainerMax(container) do
         local item = inventory:GetContainerItem(container, index);
         if (item ~= nil) and (item.Id > 0) and (item.Id ~= 65535) and (item.Count > 0) then
             local server = items[item.Id];
@@ -122,7 +127,7 @@ local function read(container, into, equippable)
             if (server ~= nil) and (res ~= nil) then
                 local piece = {
                     Id = item.Id,
-                    Name = encoding:ShiftJIS_To_UTF8(res.Name[1]),
+                    Name = bags.ItemName(res),
                     Bag = container,
                     Index = index,
                     Item = item,
@@ -143,9 +148,9 @@ end
 bags.Fingerprint = function()
     local inventory = AshitaCore:GetMemoryManager():GetInventory();
     local h, n = 5381, 0;
-    for _, container in ipairs(gSettings.EquipBags) do
-        if (gData.GetContainerAvailable(container)) then
-            for index = 1, gData.GetContainerMax(container) do
+    for _, container in ipairs(ctx.settings.EquipBags) do
+        if (ctx.data.GetContainerAvailable(container)) then
+            for index = 1, ctx.data.GetContainerMax(container) do
                 local item = inventory:GetContainerItem(container, index);
                 if (item ~= nil) and (item.Id > 0) and (item.Id ~= 65535) and (item.Count > 0) then
                     local x = container * 4099 + item.Id * 31 + item.Count;
@@ -165,8 +170,8 @@ end
 -- Everything equippable the player carries in a bag they can equip from.
 bags.Read = function()
     local pieces = {};
-    for _, container in ipairs(gSettings.EquipBags) do
-        if (gData.GetContainerAvailable(container)) then
+    for _, container in ipairs(ctx.settings.EquipBags) do
+        if (ctx.data.GetContainerAvailable(container)) then
             read(container, pieces, true);
         end
     end
@@ -190,18 +195,18 @@ end
 bags.CanWear = function(piece, slot, who, withSub)
     local s = piece.Server;
     if (bit.band(s.slot, vdata.SlotBit[slot]) == 0) then
-        return false;
+        return false, 'slot';
     end
     if (bit.band(s.jobs, bit.lshift(1, who.Job - 1)) == 0) and
        (not withSub or (who.Sub or 0) == 0 or bit.band(s.jobs, bit.lshift(1, who.Sub - 1)) == 0) then
-        return false;
+        return false, 'job';
     end
     if (s.level > who.Level) then
-        return false;
+        return false, 'level';
     end
     local races = piece.Races or 0;
     if (races ~= 0) and (who.Race > 0) and (bit.band(races, bit.lshift(1, who.Race)) == 0) then
-        return false;
+        return false, 'race';
     end
     return true;
 end
@@ -232,4 +237,5 @@ bags.Who = function()
     };
 end
 
+bags.EquipEntry = equipEntry;
 return bags;

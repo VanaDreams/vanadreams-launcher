@@ -3,8 +3,8 @@
 
     Which kinds of sets this job gets, and any weight that differs from vg\roles.lua. A weight
     here replaces the one in roles.lua for that stat; 0 turns the stat off for this job. Bands
-    are level ranges (M401): the band the player's level falls in is laid over Tweaks. The
-    fighting and weaponskill sets come in at 76, where the one guide that gives them is.
+    are level ranges (M401): the band the player's level falls in is laid over Tweaks. Engaged
+    uses shared melee weights until the job-specific tweaks at 76.
 
     Read 22 Oct 2026 against:
     - FFXIclopedia, Red Mage Equipment Guide by Moonpirate (2008, 1-60 with later edits to

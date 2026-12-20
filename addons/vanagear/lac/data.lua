@@ -1,9 +1,9 @@
 -- From LuAshitacast 2.14 by ThornyFFXI (https://github.com/ThornyFFXI/LuAshitacast), MIT licence,
 -- Copyright (c) 2021 ThornyFFXI; see LICENSE-LuAshitacast. Lines marked "vanagear:" are Vanadreams changes.
 local data = {};
-local encoding = require('encoding');
+local encoding = require('lac.encoding');
 local japanese = (AshitaCore:GetConfigurationManager():GetInt32('boot', 'ashita.language', 'ashita', 2) == 1);
-data.Constants = require('constants');
+data.Constants = require('lac.constants');
 
 data.CheckInMogHouse = function()
     --Default to false if pointer scan failed

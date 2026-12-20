@@ -1,0 +1,444 @@
+# pup99_dnc49: PUP99/DNC49, 320 pieces carried, holding Main Sphyras
+
+AsuranFists
+  Head   Rao Kabuto +1
+  Neck   Subtlety Spec.
+  Ear1   Brutal Earring
+  Ear2   Fang Earring
+  Body   Foire Tobe +4
+  Hands  Magnificent Gauntlets
+  Ring1  Excelsis Ring
+  Ring2  Varar Ring +1
+  Back   Potentia Cape
+  Waist  Klouskap Sash
+  Legs   Mgm Chausses +1
+  Feet   Pitre Babouches +3
+
+BackhandBlow
+  Head   Rao Kabuto +1
+  Neck   Subtlety Spec.
+  Ear1   Brutal Earring
+  Ear2   Thunder Earring
+  Body   Foire Tobe +4
+  Hands  Magnificent Gauntlets
+  Ring1  Airy Ring
+  Ring2  Flame Ring
+  Back   Potentia Cape
+  Waist  Artful Belt
+  Legs   Mgm Chausses +1
+  Feet   Pitre Babouches +3
+
+Combo
+  Head   Taliah Turban +2
+  Neck   Subtlety Spec.
+  Ear1   Brutal Earring
+  Ear2   Fang Earring
+  Body   Foire Tobe +4
+  Hands  Magnificent Gauntlets
+  Ring1  Excelsis Ring
+  Ring2  Varar Ring +1
+  Back   Potentia Cape
+  Waist  Artful Belt
+  Legs   Mgm Chausses +1
+  Feet   Pitre Babouches +3
+
+CuringWaltz
+  Head   Ptica Headgear
+  Neck   Melioration Torque
+  Body   Passion Jacket
+  Hands  Magnificent Gauntlets
+  Ring1  Dawnsoul Ring
+  Ring2  Airy Ring
+  Waist  Demagogues Sash
+  Legs   Mgm Chausses +1
+  Feet   Pitre Babouches +3
+
+CuringWaltzIi
+  Head   Ptica Headgear
+  Neck   Melioration Torque
+  Body   Passion Jacket
+  Hands  Magnificent Gauntlets
+  Ring1  Dawnsoul Ring
+  Ring2  Airy Ring
+  Waist  Demagogues Sash
+  Legs   Mgm Chausses +1
+  Feet   Pitre Babouches +3
+
+CuringWaltzIii
+  Head   Ptica Headgear
+  Neck   Melioration Torque
+  Body   Passion Jacket
+  Hands  Magnificent Gauntlets
+  Ring1  Dawnsoul Ring
+  Ring2  Airy Ring
+  Waist  Demagogues Sash
+  Legs   Mgm Chausses +1
+  Feet   Pitre Babouches +3
+
+DivineWaltz
+  Head   Ptica Headgear
+  Neck   Melioration Torque
+  Body   Passion Jacket
+  Hands  Magnificent Gauntlets
+  Ring1  Dawnsoul Ring
+  Ring2  Airy Ring
+  Waist  Demagogues Sash
+  Legs   Mgm Chausses +1
+  Feet   Pitre Babouches +3
+
+DragonKick
+  Head   Rao Kabuto +1
+  Neck   Subtlety Spec.
+  Ear1   Brutal Earring
+  Ear2   Waetotos Earring
+  Body   Foire Tobe +4
+  Hands  Magnificent Gauntlets
+  Ring1  Flame Ring
+  Ring2  Ruby Ring
+  Back   Potentia Cape
+  Waist  Beir Belt +1
+  Legs   Mgm Chausses +1
+  Feet   Pitre Babouches +3
+
+Dt
+  Head   Taliah Turban +2
+  Neck   Loricate Torque +1
+  Ear1   Eabani Earring
+  Ear2   Bloodgem Earring
+  Body   Suit Of Adamantite Armor
+  Hands  Magnificent Gauntlets
+  Ring1  Vocane Ring +1
+  Ring2  Gelatinous Ring +1
+  Back   Solemnity Cape
+  Waist  Forest Sash
+  Legs   Mgm Chausses +1
+  Feet   Pitre Babouches +3
+
+Dt_Magic
+  Head   Taliah Turban +2
+  Neck   Loricate Torque +1
+  Ear1   Eabani Earring
+  Ear2   Bloodgem Earring
+  Body   Suit Of Adamantite Armor
+  Hands  Magnificent Gauntlets
+  Ring1  Vocane Ring +1
+  Ring2  Behemoth Ring +1
+  Back   Solemnity Cape
+  Waist  Forest Sash
+  Legs   Mgm Chausses +1
+  Feet   Pitre Babouches +3
+
+Dt_Physical
+  Head   Taliah Turban +2
+  Neck   Loricate Torque +1
+  Ear1   Eabani Earring
+  Ear2   Bloodgem Earring
+  Body   Suit Of Adamantite Armor
+  Hands  Magnificent Gauntlets
+  Ring1  Vocane Ring +1
+  Ring2  Gelatinous Ring +1
+  Back   Solemnity Cape
+  Waist  Forest Sash
+  Legs   Mgm Chausses +1
+  Feet   Pitre Babouches +3
+
+HowlingFist
+  Head   Taliah Turban +2
+  Neck   Subtlety Spec.
+  Ear1   Brutal Earring
+  Ear2   Fang Earring
+  Body   Foire Tobe +4
+  Hands  Magnificent Gauntlets
+  Ring1  Excelsis Ring
+  Ring2  Varar Ring +1
+  Back   Potentia Cape
+  Waist  Klouskap Sash
+  Legs   Mgm Chausses +1
+  Feet   Pitre Babouches +3
+
+Idle
+  Head   Rao Kabuto +1
+  Neck   Loricate Torque +1
+  Ear1   Eabani Earring
+  Ear2   Bloodgem Earring
+  Body   Suit Of Adamantite Armor
+  Hands  Magnificent Gauntlets
+  Ring1  Vocane Ring +1
+  Ring2  Gelatinous Ring +1
+  Back   Solemnity Cape
+  Waist  Forest Sash
+  Legs   Mgm Chausses +1
+  Feet   Pitre Babouches +3
+
+Idle_Regen
+  Head   Rao Kabuto +1
+  Neck   Loricate Torque +1
+  Body   Hiza. Haramaki +1
+  Hands  Magnificent Gauntlets
+  Ring1  Vocane Ring +1
+  Ring2  Gelatinous Ring +1
+  Back   Solemnity Cape
+  Legs   Rao Haidate +1
+
+OneInchPunch
+  Head   Taliah Turban +2
+  Neck   Subtlety Spec.
+  Ear1   Brutal Earring
+  Ear2   Fang Earring
+  Body   Foire Tobe +4
+  Hands  Magnificent Gauntlets
+  Ring1  Kshama Ring No.4
+  Ring2  Excelsis Ring
+  Waist  Klouskap Sash
+  Legs   Mgm Chausses +1
+  Feet   Pitre Babouches +3
+
+PetAcc
+  Head   Taliah Turban +2
+  Body   Nyame Mail
+  Hands  Magnificent Gauntlets
+  Ring1  Thurandaut Ring
+  Ring2  Varar Ring +1
+  Waist  Klouskap Sash
+  Feet   Pitre Babouches +3
+
+PetAtk
+  Head   Taliah Turban +2
+  Body   Nyame Mail
+  Hands  Magnificent Gauntlets
+  Ring1  Thurandaut Ring
+  Ring2  Varar Ring +1
+  Waist  Klouskap Sash
+
+PetDT
+  Neck   Loricate Torque +1
+  Body   Suit Of Adamantite Armor
+  Hands  Magnificent Gauntlets
+  Ring1  Thurandaut Ring
+  Ring2  Vocane Ring +1
+  Back   Solemnity Cape
+  Waist  Selemnus Belt
+  Legs   Mgm Chausses +1
+
+PetMab
+  Head   Taliah Turban +2
+  Body   Nyame Mail
+  Hands  Magnificent Gauntlets
+  Feet   Pitre Babouches +3
+
+PetRangedWS
+  Head   Taliah Turban +2
+  Body   Nyame Mail
+  Hands  Magnificent Gauntlets
+  Ring1  Thurandaut Ring
+  Ring2  Varar Ring +1
+  Waist  Klouskap Sash
+
+PetTP
+  Head   Taliah Turban +2
+  Neck   Loricate Torque +1
+  Body   Nyame Mail
+  Hands  Magnificent Gauntlets
+  Ring1  Thurandaut Ring
+  Ring2  Varar Ring +1
+  Back   Fidelity Mantle
+  Waist  Klouskap Sash
+  Legs   Mgm Chausses +1
+
+PupIdle
+  Ring1  Thurandaut Ring
+  Waist  Selemnus Belt
+
+PupMage
+  Head   Taliah Turban +2
+  Body   Nyame Mail
+  Hands  Magnificent Gauntlets
+  Ring1  Thurandaut Ring
+  Feet   Pitre Babouches +3
+
+PupMelee
+  Head   Taliah Turban +2
+  Body   Nyame Mail
+  Hands  Magnificent Gauntlets
+  Ring1  Thurandaut Ring
+  Ring2  Varar Ring +1
+  Back   Fidelity Mantle
+  Waist  Klouskap Sash
+
+PupRanger
+  Head   Taliah Turban +2
+  Body   Nyame Mail
+  Hands  Magnificent Gauntlets
+  Ring1  Thurandaut Ring
+  Ring2  Varar Ring +1
+  Back   Fidelity Mantle
+  Waist  Klouskap Sash
+
+PupTank
+  Head   Taliah Turban +2
+  Body   Nyame Mail
+  Hands  Magnificent Gauntlets
+  Ring1  Thurandaut Ring
+  Ring2  Varar Ring +1
+  Back   Fidelity Mantle
+  Waist  Klouskap Sash
+
+RagingFists
+  Head   Taliah Turban +2
+  Neck   Subtlety Spec.
+  Ear1   Brutal Earring
+  Ear2   Fang Earring
+  Body   Foire Tobe +4
+  Hands  Magnificent Gauntlets
+  Ring1  Excelsis Ring
+  Ring2  Varar Ring +1
+  Back   Potentia Cape
+  Waist  Artful Belt
+  Legs   Mgm Chausses +1
+  Feet   Pitre Babouches +3
+
+Repair
+  Feet   Pup. Babouches +1
+
+Resting
+  Head   Goliard Chapeau
+  Neck   Pch. Collar
+  Body   Salutary Robe +1
+
+ShijinSpiral
+  Head   Taliah Turban +2
+  Neck   Subtlety Spec.
+  Ear1   Brutal Earring
+  Ear2   Thunder Earring
+  Body   Foire Tobe +4
+  Hands  Magnificent Gauntlets
+  Ring1  Airy Ring
+  Ring2  Tau Ring
+  Waist  Artful Belt
+  Legs   Mgm Chausses +1
+  Feet   Pitre Babouches +3
+
+ShoulderTackle
+  Head   Taliah Turban +2
+  Neck   Subtlety Spec.
+  Ear1   Brutal Earring
+  Ear2   Fang Earring
+  Body   Foire Tobe +4
+  Hands  Magnificent Gauntlets
+  Ring1  Kshama Ring No.4
+  Ring2  Excelsis Ring
+  Waist  Klouskap Sash
+  Legs   Mgm Chausses +1
+  Feet   Pitre Babouches +3
+
+SpinningAttack
+  Head   Rao Kabuto +1
+  Neck   Bull Necklace
+  Ear1   Tmph. Earring +1
+  Ear2   Bushinomimi
+  Body   Olorun Harness
+  Hands  Magnificent Gauntlets
+  Ring1  Flame Ring
+  Ring2  Ruby Ring
+  Back   Potentia Cape
+  Waist  Beir Belt +1
+  Legs   Rao Haidate +1
+  Feet   Pitre Babouches +3
+
+StringingPummel
+  Head   Rao Kabuto +1
+  Neck   Subtlety Spec.
+  Ear1   Brutal Earring
+  Ear2   Fang Earring
+  Body   Foire Tobe +4
+  Hands  Magnificent Gauntlets
+  Ring1  Excelsis Ring
+  Ring2  Varar Ring +1
+  Back   Potentia Cape
+  Waist  Beir Belt +1
+  Legs   Mgm Chausses +1
+  Feet   Pitre Babouches +3
+
+TornadoKick
+  Head   Rao Kabuto +1
+  Neck   Subtlety Spec.
+  Ear1   Brutal Earring
+  Ear2   Waetotos Earring
+  Body   Foire Tobe +4
+  Hands  Magnificent Gauntlets
+  Ring1  Flame Ring
+  Ring2  Excelsis Ring
+  Back   Potentia Cape
+  Waist  Beir Belt +1
+  Legs   Mgm Chausses +1
+  Feet   Pitre Babouches +3
+
+Tp_Acc
+  Head   Taliah Turban +2
+  Neck   Subtlety Spec.
+  Ear1   Brutal Earring
+  Ear2   Thunder Earring
+  Body   Foire Tobe +4
+  Hands  Magnificent Gauntlets
+  Ring1  Varar Ring +1
+  Ring2  Dhanurveda Ring
+  Back   Solemnity Cape
+  Waist  Klouskap Sash
+  Legs   Mgm Chausses +1
+  Feet   Pitre Babouches +3
+
+Tp_Default
+  Head   Rao Kabuto +1
+  Neck   Subtlety Spec.
+  Ear1   Brutal Earring
+  Ear2   Fang Earring
+  Body   Foire Tobe +4
+  Hands  Magnificent Gauntlets
+  Ring1  Varar Ring +1
+  Ring2  Vocane Ring +1
+  Back   Solemnity Cape
+  Waist  Klouskap Sash
+  Legs   Mgm Chausses +1
+  Feet   Pitre Babouches +3
+
+Tp_Hybrid
+  Head   Taliah Turban +2
+  Neck   Loricate Torque +1
+  Ear1   Brutal Earring
+  Ear2   Fang Earring
+  Body   Suit Of Adamantite Armor
+  Hands  Magnificent Gauntlets
+  Ring1  Vocane Ring +1
+  Ring2  Gelatinous Ring +1
+  Back   Solemnity Cape
+  Waist  Klouskap Sash
+  Legs   Mgm Chausses +1
+  Feet   Pitre Babouches +3
+
+VictorySmite
+  Head   Rao Kabuto +1
+  Neck   Bull Necklace
+  Ear1   Brutal Earring
+  Ear2   Tmph. Earring +1
+  Body   Foire Tobe +4
+  Hands  Magnificent Gauntlets
+  Ring1  Flame Ring
+  Ring2  Ruby Ring
+  Back   Potentia Cape
+  Waist  Beir Belt +1
+  Legs   Rao Haidate +1
+  Feet   Pitre Babouches +3
+
+Ws_Default
+  Head   Rao Kabuto +1
+  Neck   Subtlety Spec.
+  Ear1   Fang Earring
+  Ear2   Tmph. Earring +1
+  Body   Foire Tobe +4
+  Hands  Magnificent Gauntlets
+  Ring1  Flame Ring
+  Ring2  Ruby Ring
+  Back   Potentia Cape
+  Waist  Beir Belt +1
+  Legs   Mgm Chausses +1
+  Feet   Pitre Babouches +3

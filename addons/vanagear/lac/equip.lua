@@ -11,7 +11,7 @@ local CurrentSubJob = 0; -- vanagear: Vanadreams lets the main job wear its supp
 local CurrentLevel = 0;
 local inventoryManager = AshitaCore:GetMemoryManager():GetInventory();
 local resourceManager = AshitaCore:GetResourceManager();
-local encoding = require('encoding');
+local encoding = require('lac.encoding');
 local japanese = (AshitaCore:GetConfigurationManager():GetInt32('boot', 'ashita.language', 'ashita', 2) == 1);
 
 local UpdateJobLevel = function()    

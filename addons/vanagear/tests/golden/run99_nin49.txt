@@ -1,0 +1,497 @@
+# run99_nin49: RUN99/NIN49, 320 pieces carried, holding Main Bihkah Sword +1
+
+BurningBlade
+  Head   Trust Crown
+  Neck   Genesis Locket
+  Ear1   Gwati Earring
+  Ear2   Psystorm Earring
+  Body   Tu. Harness +1
+  Hands  Futhark Mitons +2
+  Ring1  Niqmaddu Ring
+  Ring2  Metamor. Ring +1
+  Waist  Cornelias Belt
+  Legs   Cs Pants +1
+  Feet   Erilaz Greaves
+
+CircleBlade
+  Head   Trust Crown
+  Neck   Spike Necklace
+  Ear1   Mache Earring +1
+  Ear2   Cessance Earring
+  Body   Tu. Harness +1
+  Hands  Futhark Mitons +2
+  Ring1  Niqmaddu Ring
+  Ring2  Crimson Ring
+  Back   Charger Mantle
+  Waist  Cornelias Belt
+  Legs   Olorun Brais
+  Feet   Rager Ledel. +1
+
+Divine
+  Head   Trust Crown
+  Neck   Genesis Locket
+  Ear1   Gwati Earring
+  Ear2   Harvest Earring
+  Body   Tu. Harness +1
+  Hands  Futhark Mitons +2
+  Ring1  Metamor. Ring +1
+  Ring2  Lapis Lazuli Ring
+  Waist  R.K. Belt +2
+  Legs   Cs Pants +1
+  Feet   Thur. Boots +1
+
+Doomed
+  Ring1  Saida Ring
+
+Dt
+  Head   Trust Crown
+  Neck   Unmoving Collar +1
+  Ear1   Pigeon Earring +1
+  Ear2   Plutos Pearl
+  Body   Tu. Harness +1
+  Hands  Turms Mittens +1
+  Ring1  Fortified Ring
+  Ring2  Yacuruna Ring
+  Back   Mollusca Mantle
+  Waist  Flume Belt
+  Legs   Cs Pants +1
+  Feet   Erilaz Greaves
+
+Dt_Magic
+  Head   Trust Crown
+  Neck   Ajase Beads
+  Ear1   Pigeon Earring +1
+  Ear2   Shield Earring
+  Body   Tu. Harness +1
+  Hands  Turms Mittens +1
+  Ring1  Fortified Ring
+  Ring2  Yacuruna Ring
+  Back   Mollusca Mantle
+  Waist  Flume Belt
+  Legs   Cs Pants +1
+  Feet   Erilaz Greaves
+
+Dt_Physical
+  Head   Trust Crown
+  Neck   Ajase Beads
+  Ear1   Pigeon Earring +1
+  Ear2   Njordr Earring
+  Body   Tu. Harness +1
+  Hands  Turms Mittens +1
+  Ring1  Meghanada Ring
+  Ring2  Fortified Ring
+  Back   Mollusca Mantle
+  Waist  Flume Belt
+  Legs   Cs Pants +1
+  Feet   Erilaz Greaves
+
+Enhancing
+  Ear1   Gwati Earring
+  Legs   Futhark Trousers +3
+
+Enhancing_Precast
+  Head   Trust Crown
+  Hands  Sombra Mittens
+
+Enhancing_Self
+  Legs   Futhark Trousers +3
+
+Enmity
+  Head   Trust Crown
+  Neck   Unmoving Collar +1
+  Ear1   Plutos Pearl
+  Ear2   Darkness Earring
+  Body   Tu. Harness +1
+  Hands  Futhark Mitons +2
+  Ring1  Fortified Ring
+  Ring2  Yacuruna Ring
+  Back   Mollusca Mantle
+  Waist  Flume Belt
+  Legs   Erilaz Leg Guards
+  Feet   Rager Ledel. +1
+
+FastBlade
+  Head   Trust Crown
+  Neck   Shifting Neck. +1
+  Ear1   Mache Earring +1
+  Ear2   Cessance Earring
+  Body   Tu. Harness +1
+  Hands  Futhark Mitons +2
+  Ring1  Niqmaddu Ring
+  Ring2  Zilant Ring
+  Back   Grounded Mantle
+  Waist  Cornelias Belt
+  Legs   Futhark Trousers +3
+  Feet   Rager Ledel. +1
+
+FlatBlade
+  Head   Trust Crown
+  Neck   Spike Necklace
+  Ear1   Mache Earring +1
+  Ear2   Cessance Earring
+  Body   Tu. Harness +1
+  Hands  Futhark Mitons +2
+  Ring1  Niqmaddu Ring
+  Ring2  Crimson Ring
+  Back   Charger Mantle
+  Waist  Cornelias Belt
+  Legs   Olorun Brais
+  Feet   Rager Ledel. +1
+
+GlorySlash
+  Head   Trust Crown
+  Neck   Shifting Neck. +1
+  Ear1   Mache Earring +1
+  Ear2   Cessance Earring
+  Body   Tu. Harness +1
+  Hands  Futhark Mitons +2
+  Ring1  Niqmaddu Ring
+  Ring2  Meghanada Ring
+  Back   Charger Mantle
+  Waist  Cornelias Belt
+  Legs   Futhark Trousers +3
+  Feet   Rager Ledel. +1
+
+HolyWater
+  Ring1  Saida Ring
+
+Idle
+  Head   Trust Crown
+  Neck   Unmoving Collar +1
+  Ear1   Pigeon Earring +1
+  Ear2   Plutos Pearl
+  Body   Tu. Harness +1
+  Hands  Turms Mittens +1
+  Ring1  Fortified Ring
+  Ring2  Yacuruna Ring
+  Back   Mollusca Mantle
+  Waist  Flume Belt
+  Legs   Cs Pants +1
+  Feet   Erilaz Greaves
+
+Idle_Refresh
+  Head   Trust Crown
+  Ring1  Woltaris Ring
+  Ring2  Meghanada Ring
+  Back   Mollusca Mantle
+  Waist  Flume Belt
+  Legs   Cs Pants +1
+  Feet   Erilaz Greaves
+
+Idle_Regen
+  Head   Trust Crown
+  Body   Tu. Harness +1
+  Hands  Turms Mittens +1
+  Ring1  Woltaris Ring
+  Ring2  Meghanada Ring
+  Back   Mollusca Mantle
+  Waist  Flume Belt
+  Legs   Turms Subligar
+  Feet   Erilaz Greaves
+
+Interim
+  Head   Trust Crown
+  Hands  Coral Fng. Gnt.
+  Ring1  Fortified Ring
+  Ring2  Yacuruna Ring
+  Back   Mollusca Mantle
+  Waist  Flume Belt
+  Legs   Cs Pants +1
+  Feet   Erilaz Greaves
+
+Lunge
+  Head   Trust Crown
+  Neck   Genesis Locket
+  Ear1   Gwati Earring
+  Ear2   Psystorm Earring
+  Body   Tu. Harness +1
+  Hands  Futhark Mitons +2
+  Ring1  Metamor. Ring +1
+  Waist  Desert Stone
+  Legs   Cs Pants +1
+  Feet   Custom M Boots
+
+Movement
+  Body   Kupo Suit
+
+Ninjutsu
+  Head   Trust Crown
+  Neck   Genesis Locket
+  Ear1   Gwati Earring
+  Ear2   Psystorm Earring
+  Body   Tu. Harness +1
+  Hands  Futhark Mitons +2
+  Ring1  Metamor. Ring +1
+  Ring2  Antica Ring
+  Waist  Desert Stone
+  Legs   Cs Pants +1
+  Feet   Custom M Boots
+
+Precast
+  Head   Trust Crown
+  Hands  Sombra Mittens
+  Ring1  Meghanada Ring
+  Back   Mollusca Mantle
+  Waist  Flume Belt
+  Legs   Cs Pants +1
+  Feet   Erilaz Greaves
+
+RedLotusBlade
+  Head   Trust Crown
+  Neck   Genesis Locket
+  Ear1   Gwati Earring
+  Ear2   Psystorm Earring
+  Body   Tu. Harness +1
+  Hands  Futhark Mitons +2
+  Ring1  Niqmaddu Ring
+  Ring2  Metamor. Ring +1
+  Waist  Cornelias Belt
+  Legs   Cs Pants +1
+  Feet   Erilaz Greaves
+
+Refresh
+  Legs   Futhark Trousers +3
+
+Refresh_Self
+  Legs   Futhark Trousers +3
+
+Regen
+  Legs   Futhark Trousers +3
+
+Requiescat
+  Head   Trust Crown
+  Neck   Shifting Neck. +1
+  Ear1   Mache Earring +1
+  Ear2   Cessance Earring
+  Body   Tu. Harness +1
+  Hands  Futhark Mitons +2
+  Ring1  Metamor. Ring +1
+  Ring2  Meghanada Ring
+  Back   Letalis Mantle
+  Waist  Reiki Yotai
+  Legs   Futhark Trousers +3
+  Feet   Rager Ledel. +1
+
+Resting
+  Neck   Rep. Silver Medal
+  Body   Mahatma Hpl.
+  Hands  Genie Gages
+  Waist  Mohbwa Sash +1
+
+SanguineBlade
+  Head   Trust Crown
+  Neck   Genesis Locket
+  Ear1   Gwati Earring
+  Ear2   Psystorm Earring
+  Body   Tu. Harness +1
+  Hands  Futhark Mitons +2
+  Ring1  Metamor. Ring +1
+  Ring2  Niqmaddu Ring
+  Waist  Cornelias Belt
+  Legs   Cs Pants +1
+  Feet   Thur. Boots +1
+
+SavageBlade
+  Head   Trust Crown
+  Neck   Shifting Neck. +1
+  Ear1   Mache Earring +1
+  Ear2   Cessance Earring
+  Body   Tu. Harness +1
+  Hands  Futhark Mitons +2
+  Ring1  Niqmaddu Ring
+  Ring2  Metamor. Ring +1
+  Back   Letalis Mantle
+  Waist  Cornelias Belt
+  Legs   Futhark Trousers +3
+  Feet   Rager Ledel. +1
+
+SeraphBlade
+  Head   Trust Crown
+  Neck   Genesis Locket
+  Ear1   Gwati Earring
+  Ear2   Harvest Earring
+  Body   Tu. Harness +1
+  Hands  Futhark Mitons +2
+  Ring1  Niqmaddu Ring
+  Ring2  Metamor. Ring +1
+  Waist  Cornelias Belt
+  Legs   Cs Pants +1
+  Feet   Thur. Boots +1
+
+ShiningBlade
+  Head   Trust Crown
+  Neck   Genesis Locket
+  Ear1   Gwati Earring
+  Ear2   Harvest Earring
+  Body   Tu. Harness +1
+  Hands  Futhark Mitons +2
+  Ring1  Niqmaddu Ring
+  Ring2  Metamor. Ring +1
+  Waist  Cornelias Belt
+  Legs   Cs Pants +1
+  Feet   Thur. Boots +1
+
+SpellInterrupt
+  Head   Trust Crown
+  Neck   Unmoving Collar +1
+  Ear1   Plutos Pearl
+  Ear2   Darkness Earring
+  Hands  Futhark Mitons +2
+  Ring1  Fortified Ring
+  Ring2  Yacuruna Ring
+  Back   Mollusca Mantle
+  Waist  Flume Belt
+  Legs   Erilaz Leg Guards
+  Feet   Erilaz Greaves
+
+Stoneskin
+  Head   Trust Crown
+  Neck   Stone Gorget
+  Ear1   Harvest Earring
+  Body   Tu. Harness +1
+  Hands  Futhark Mitons +2
+  Ring1  Metamor. Ring +1
+  Ring2  Lapis Lazuli Ring
+  Waist  R.K. Belt +2
+  Legs   Cs Pants +1
+  Feet   Thur. Boots +1
+
+SwiftBlade
+  Head   Trust Crown
+  Neck   Shifting Neck. +1
+  Ear1   Mache Earring +1
+  Ear2   Cessance Earring
+  Body   Tu. Harness +1
+  Hands  Futhark Mitons +2
+  Ring1  Niqmaddu Ring
+  Ring2  Meghanada Ring
+  Back   Letalis Mantle
+  Waist  Cornelias Belt
+  Legs   Futhark Trousers +3
+  Feet   Rager Ledel. +1
+
+Swipe
+  Head   Trust Crown
+  Neck   Genesis Locket
+  Ear1   Gwati Earring
+  Ear2   Psystorm Earring
+  Body   Tu. Harness +1
+  Hands  Futhark Mitons +2
+  Ring1  Metamor. Ring +1
+  Waist  Desert Stone
+  Legs   Cs Pants +1
+  Feet   Custom M Boots
+
+Swordplay
+  Hands  Futhark Mitons +2
+
+Tank_Main
+  Head   Trust Crown
+  Neck   Unmoving Collar +1
+  Ear1   Plutos Pearl
+  Ear2   Darkness Earring
+  Body   Tu. Harness +1
+  Hands  Futhark Mitons +2
+  Ring1  Fortified Ring
+  Ring2  Yacuruna Ring
+  Back   Mollusca Mantle
+  Waist  Flume Belt
+  Legs   Cs Pants +1
+  Feet   Erilaz Greaves
+
+Tank_MEVA
+  Head   Trust Crown
+  Neck   Unmoving Collar +1
+  Ear1   Plutos Pearl
+  Ear2   Pigeon Earring +1
+  Body   Tu. Harness +1
+  Hands  Turms Mittens +1
+  Ring1  Fortified Ring
+  Ring2  Yacuruna Ring
+  Back   Mollusca Mantle
+  Waist  Flume Belt
+  Legs   Cs Pants +1
+  Feet   Erilaz Greaves
+
+Tp_Acc
+  Head   Trust Crown
+  Neck   Shifting Neck. +1
+  Ear1   Mache Earring +1
+  Ear2   Cessance Earring
+  Body   Tu. Harness +1
+  Hands  Turms Mittens +1
+  Ring1  Niqmaddu Ring
+  Ring2  Meghanada Ring
+  Back   Grounded Mantle
+  Waist  Reiki Yotai
+  Legs   Cs Pants +1
+  Feet   Rager Ledel. +1
+
+Tp_Default
+  Head   Trust Crown
+  Neck   Unmoving Collar +1
+  Ear1   Cessance Earring
+  Ear2   Mache Earring +1
+  Body   Tu. Harness +1
+  Hands  Futhark Mitons +2
+  Ring1  Niqmaddu Ring
+  Ring2  Yacuruna Ring
+  Back   Mollusca Mantle
+  Waist  Reiki Yotai
+  Legs   Cs Pants +1
+  Feet   Rager Ledel. +1
+
+Tp_Hybrid
+  Head   Trust Crown
+  Neck   Shifting Neck. +1
+  Ear1   Mache Earring +1
+  Ear2   Cessance Earring
+  Body   Tu. Harness +1
+  Hands  Turms Mittens +1
+  Ring1  Yacuruna Ring
+  Ring2  Fortified Ring
+  Back   Mollusca Mantle
+  Waist  Flume Belt
+  Legs   Cs Pants +1
+  Feet   Erilaz Greaves
+
+UrielBlade
+  Head   Trust Crown
+  Neck   Genesis Locket
+  Ear1   Gwati Earring
+  Ear2   Harvest Earring
+  Body   Tu. Harness +1
+  Hands  Futhark Mitons +2
+  Ring1  Metamor. Ring +1
+  Ring2  Niqmaddu Ring
+  Waist  Cornelias Belt
+  Legs   Cs Pants +1
+  Feet   Thur. Boots +1
+
+VorpalBlade
+  Head   Trust Crown
+  Neck   Spike Necklace
+  Ear1   Mache Earring +1
+  Ear2   Cessance Earring
+  Body   Tu. Harness +1
+  Hands  Futhark Mitons +2
+  Ring1  Niqmaddu Ring
+  Ring2  Meghanada Ring
+  Back   Letalis Mantle
+  Waist  Cornelias Belt
+  Legs   Olorun Brais
+  Feet   Rager Ledel. +1
+
+Ws_Default
+  Head   Trust Crown
+  Neck   Shifting Neck. +1
+  Ear1   Mache Earring +1
+  Ear2   Cessance Earring
+  Body   Tu. Harness +1
+  Hands  Futhark Mitons +2
+  Ring1  Niqmaddu Ring
+  Ring2  Meghanada Ring
+  Back   Grounded Mantle
+  Waist  Cornelias Belt
+  Legs   Olorun Brais
+  Feet   Rager Ledel. +1

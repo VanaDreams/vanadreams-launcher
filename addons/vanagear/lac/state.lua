@@ -235,6 +235,8 @@ state.HandleEquipEvent = function(eventName, equipStyle)
             gState.SafeCall(eventName);
             if (eventName ~= nil) then
                 gVanaUse.Tick(eventName);
+                local scripts = package.loaded['vg.scripts'];
+                if scripts and scripts.Apply then scripts.Apply(); end
             end
             if (eventName == 'HandleDefault') then
                 gEquip.ProcessBuffer(equipStyle);

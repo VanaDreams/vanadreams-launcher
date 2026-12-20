@@ -14,29 +14,15 @@ local bags = require('vg.bags');
 
 local score = {};
 
--- Server units are not the units players think in: haste and damage taken are kept in hundredths
--- of a percent. Weights and caps in the job files are written per point as players read them
--- (1% haste, 1% damage taken), and this converts.
-local unit = {
-    HASTE_GEAR = 100, HASTE_MAGIC = 100,
-    DMG = 100, DMGPHYS = 100, DMGPHYS_II = 100, DMGMAGIC = 100, DMGMAGIC_II = 100, DMGBREATH = 100, DMGRANGE = 100,
-    UDMGPHYS = 100, UDMGMAGIC = 100,
-    PDT = 100, MDT = 100,
-};
-
--- Stats that are a sum of server mods and share one cap: physical damage taken is general
--- damage taken plus physical damage taken, both against the same -50%.
-local virtual = {
-    PDT = { 'DMG', 'DMGPHYS' },
-    MDT = { 'DMG', 'DMGMAGIC' },
-};
+local stats = require('vg.stats');
+local unit, virtual = stats.Unit, stats.Virtual;
 score.Unit = unit;
 score.Virtual = virtual;
 
 -- Weights and caps by stat name -> by key, in server units. Keys: 'm<mod id>' for the player's
 -- stats, 'p<mod id>' for the pet's, 'v<NAME>' for a virtual stat.
 score.Compile = function(mode)
-    local c = { w = {}, cap = {}, parts = {}, Name = mode.Name };
+    local c = { w = {}, cap = {}, parts = {}, Name = mode.Name, MinGain = mode.MinGain };
     local function key(name, pet)
         if (virtual[name] ~= nil) and (not pet) then
             return 'v' .. name;
@@ -139,7 +125,10 @@ local function vector(piece, slot, mode, petTypes)
         end
     end
     local s = piece.Server;
+    -- Server equipped bonuses (73 player, 72 avatar) apply independently of current rank.
+    local unity = vdata.UnityRank and vdata.UnityRank()[piece.Id];
     add(s.mods, 'm');
+    if (unity and unity.player) then add(unity.player, 'm'); end
     if (s.inslot ~= nil) then
         add(s.inslot[slot - 1], 'm');
     end
@@ -149,6 +138,7 @@ local function vector(piece, slot, mode, petTypes)
     if (mode.HasPet) then
         for _, t in ipairs(petTypes or {}) do
             add(s.pet and s.pet[t], 'p');
+            if (t == 1 and unity and unity.avatar) then add(unity.avatar, 'p'); end
             add(piece.Aug and piece.Aug.pet[t], 'p');
         end
     end
@@ -219,17 +209,27 @@ local function minGain(mode)
     return (name == 'Idle' or name:match('^Idle_') ~= nil) and score.MinGain or 0;
 end
 
-score.Build = function(mode, pieces, who, slots, petTypes, withSub)
+-- The build queue owns this cache for exactly one bag snapshot, player and subjob policy.
+-- Modes can reuse eligibility, but their stat weights and conditional bonuses differ.
+score.Build = function(mode, pieces, who, slots, petTypes, withSub, wearable)
     mode.Who = who;   -- for latent stats that depend on the player (job, level, zone)
+    wearable = wearable or {};
     local cands = {};
     for _, slot in ipairs(slots) do
-        cands[slot] = {};
-        for _, piece in ipairs(pieces) do
-            if (piece.Equippable) and (bags.CanWear(piece, slot, who, withSub)) then
-                local v = vector(piece, slot, mode, petTypes);
-                if (next(v) ~= nil) then
-                    cands[slot][#cands[slot] + 1] = { piece = piece, v = v };
+        if (wearable[slot] == nil) then
+            local eligible = {};
+            for _, piece in ipairs(pieces) do
+                if (piece.Equippable) and (bags.CanWear(piece, slot, who, withSub)) then
+                    eligible[#eligible + 1] = piece;
                 end
+            end
+            wearable[slot] = eligible;
+        end
+        cands[slot] = {};
+        for _, piece in ipairs(wearable[slot]) do
+            local v = vector(piece, slot, mode, petTypes);
+            if (next(v) ~= nil) then
+                cands[slot][#cands[slot] + 1] = { piece = piece, v = v };
             end
         end
     end

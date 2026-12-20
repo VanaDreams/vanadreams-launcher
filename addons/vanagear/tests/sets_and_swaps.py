@@ -21,7 +21,7 @@ bit = require('bit')
 chat = setmetatable({}, { __index = function() return function(...) return table.concat({...}, ' ') end end })
 ashita = { fs = { exists = function() return true end, create_directory = function() end } }
 package.loaded['vg.data'] = { ModId = function() return nil end, SlotBit = {}, Items = function() return {} end, PetTypes = {} }
-package.preload['encoding'] = function() return { ShiftJIS_To_UTF8 = function(_, s) return s end } end
+package.preload['lac.encoding'] = function() return { ShiftJIS_To_UTF8 = function(_, s) return s end } end
 AshitaCore = { GetInstallPath = function() return tmp .. '/' end }
 gData = { Constants = { EquipSlotNames = { 'Main', 'Sub', 'Range', 'Ammo', 'Head', 'Body', 'Hands', 'Legs', 'Feet',
                                            'Neck', 'Waist', 'Ear1', 'Ear2', 'Ring1', 'Ring2', 'Back' } } }

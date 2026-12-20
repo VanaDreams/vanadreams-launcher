@@ -1,0 +1,357 @@
+# sam99_war49: SAM99/WAR49, 320 pieces carried, holding Main Levante Dagger
+
+AeolianEdge
+  Head   Wildheitschaller
+  Neck   Lmg. Medallion +1
+  Ear1   Moldavite Earring
+  Ear2   Lempo Earring
+  Body   El Surcoat +1
+  Hands  Kachimusha Kote
+  Ring1  Persis Ring
+  Ring2  Rajas Ring
+  Waist  R.K. Belt +1
+  Legs   Grace Haidate
+  Feet   Mgm Ledelsens +1
+
+Cyclone
+  Head   Wildheitschaller
+  Neck   Lmg. Medallion +1
+  Ear1   Moldavite Earring
+  Ear2   Lempo Earring
+  Body   Onca Suit
+  Hands  Kachimusha Kote
+  Ring1  Persis Ring
+  Ring2  Rajas Ring
+  Waist  R.K. Belt +1
+  Feet   Mgm Ledelsens +1
+
+DancingEdge
+  Head   Gavialis Helm
+  Neck   Sam. Nodowa +2
+  Ear1   Schere Earring
+  Ear2   Ghillie Earring
+  Body   Onca Suit
+  Hands  Kachimusha Kote
+  Ring1  Carb. Ring
+  Ring2  Rajas Ring
+  Back   Phalangite Mantle
+  Waist  Kaiser Belt
+  Feet   Wakido Sune. +3
+
+Dt
+  Head   Hydra Mask +1
+  Neck   Twilight Torque
+  Ear1   Morukaka Earring
+  Ear2   Harmonius Earring
+  Body   Onca Suit
+  Hands  Kachimusha Kote
+  Ring1  Persis Ring
+  Ring2  Carb. Ring
+  Back   Behemoth Mantle
+  Waist  Lieutenants Sash
+  Feet   Mgm Ledelsens +1
+
+Dt_Magic
+  Head   Hydra Mask +1
+  Neck   Twilight Torque
+  Ear1   Morukaka Earring
+  Ear2   Harmonius Earring
+  Body   Onca Suit
+  Hands  Kachimusha Kote
+  Ring1  Persis Ring
+  Ring2  Carb. Ring
+  Back   Behemoth Mantle
+  Waist  Lieutenants Sash
+  Feet   Mgm Ledelsens +1
+
+Dt_Physical
+  Head   Gavialis Helm
+  Neck   Twilight Torque
+  Ear1   Morukaka Earring
+  Ear2   Harmonius Earring
+  Body   Onca Suit
+  Hands  Kachimusha Kote
+  Ring1  Persis Ring
+  Ring2  Carb. Ring
+  Back   Behemoth Mantle
+  Waist  Lieutenants Sash
+  Feet   Mgm Ledelsens +1
+
+Evisceration
+  Head   Gavialis Helm
+  Neck   Sam. Nodowa +2
+  Ear1   Schere Earring
+  Ear2   Ghillie Earring
+  Body   Onca Suit
+  Hands  Kachimusha Kote
+  Ring1  Rajas Ring
+  Ring2  Iota Ring
+  Back   Phalangite Mantle
+  Waist  R.K. Belt +1
+  Feet   Wakido Sune. +3
+
+Exenterator
+  Head   Gavialis Helm
+  Neck   Sam. Nodowa +2
+  Ear1   Schere Earring
+  Ear2   Ghillie Earring
+  Body   Onca Suit
+  Hands  Kachimusha Kote
+  Ring1  Moepapa Ring
+  Ring2  Iota Ring
+  Back   Phalangite Mantle
+  Waist  Sveltesse Gouriz
+  Feet   Wakido Sune. +3
+
+GustSlash
+  Head   Wildheitschaller
+  Neck   Lmg. Medallion +1
+  Ear1   Moldavite Earring
+  Ear2   Lempo Earring
+  Body   El Surcoat +1
+  Hands  Kachimusha Kote
+  Ring1  Persis Ring
+  Ring2  Rajas Ring
+  Waist  R.K. Belt +1
+  Legs   Grace Haidate
+  Feet   Mgm Ledelsens +1
+
+Hasso
+  Head   Gavialis Helm
+  Neck   Sam. Nodowa +2
+  Ear1   Schere Earring
+  Ear2   Lempo Earring
+  Body   Onca Suit
+  Hands  Valorous Mitts
+  Ring1  Rajas Ring
+  Ring2  Cacoethic Ring +1
+  Back   Relucent Cape
+  Waist  R.K. Belt +1
+  Feet   Wakido Sune. +3
+
+Hasso_Acc
+  Head   Gavialis Helm
+  Neck   Sam. Nodowa +2
+  Ear1   Lempo Earring
+  Ear2   Schere Earring
+  Body   Onca Suit
+  Hands  Valorous Mitts
+  Ring1  Cacoethic Ring +1
+  Ring2  Rajas Ring
+  Back   Relucent Cape
+  Waist  R.K. Belt +1
+  Feet   Wakido Sune. +3
+
+Hasso_Hybrid
+  Head   Gavialis Helm
+  Neck   Twilight Torque
+  Ear1   Schere Earring
+  Ear2   Ghillie Earring
+  Body   Onca Suit
+  Hands  Valorous Mitts
+  Ring1  Rajas Ring
+  Ring2  Cacoethic Ring +1
+  Back   Relucent Cape
+  Waist  Lieutenants Sash
+  Feet   Mgm Ledelsens +1
+
+Idle
+  Head   Hydra Mask +1
+  Neck   Twilight Torque
+  Ear1   Morukaka Earring
+  Ear2   Harmonius Earring
+  Body   Onca Suit
+  Hands  Kachimusha Kote
+  Ring1  Persis Ring
+  Ring2  Carb. Ring
+  Back   Behemoth Mantle
+  Waist  Lieutenants Sash
+  Feet   Mgm Ledelsens +1
+
+Idle_Regen
+  Neck   Lissome Necklace
+  Body   Hizamaru Haramaki
+  Legs   Grace Haidate
+  Feet   Mgm Ledelsens +1
+
+Meditate
+  Head   Myn. Kabuto +1
+
+Midshot
+  Head   Wildheitschaller
+  Neck   Sam. Nodowa +2
+  Body   El Surcoat +1
+  Hands  Unkai Kote
+  Ring1  Cacoethic Ring +1
+  Ring2  Rajas Ring
+  Back   Snipers Mantle
+  Waist  Sveltesse Gouriz
+  Legs   Grace Haidate
+  Feet   Wakido Sune. +3
+
+Midshot_Acc
+  Head   Wildheitschaller
+  Neck   Sam. Nodowa +2
+  Body   El Surcoat +1
+  Hands  Unkai Kote
+  Ring1  Cacoethic Ring +1
+  Ring2  Carapace Ring
+  Back   Snipers Mantle
+  Waist  Sveltesse Gouriz
+  Legs   Grace Haidate
+  Feet   Wakido Sune. +3
+
+Movement
+  Legs   Track Pants +1
+
+Resting
+  Neck   Pch. Collar
+
+Seigan
+  Head   Gavialis Helm
+  Neck   Twilight Torque
+  Ear1   Schere Earring
+  Ear2   Lempo Earring
+  Body   Onca Suit
+  Hands  Valorous Mitts
+  Ring1  Rajas Ring
+  Ring2  Cacoethic Ring +1
+  Back   Relucent Cape
+  Waist  Lieutenants Sash
+  Feet   Mgm Ledelsens +1
+
+Seigan_Acc
+  Head   Gavialis Helm
+  Neck   Sam. Nodowa +2
+  Ear1   Lempo Earring
+  Ear2   Schere Earring
+  Body   Onca Suit
+  Hands  Valorous Mitts
+  Ring1  Cacoethic Ring +1
+  Ring2  Rajas Ring
+  Back   Relucent Cape
+  Waist  Lieutenants Sash
+  Feet   Wakido Sune. +3
+
+Seigan_Hybrid
+  Head   Gavialis Helm
+  Neck   Twilight Torque
+  Ear1   Schere Earring
+  Ear2   Ghillie Earring
+  Body   Onca Suit
+  Hands  Valorous Mitts
+  Ring1  Rajas Ring
+  Ring2  Cacoethic Ring +1
+  Back   Relucent Cape
+  Waist  Lieutenants Sash
+  Feet   Mgm Ledelsens +1
+
+Sengikori
+  Feet   Unkai Sune-Ate +1
+
+Shadowstitch
+  Head   Gavialis Helm
+  Neck   Unmoving Collar +1
+  Ear1   Enchntr. Earring
+  Ear2   Ghillie Earring
+  Body   Onca Suit
+  Hands  Kachimusha Kote
+  Ring1  Carb. Ring
+  Ring2  Cacoethic Ring +1
+  Back   Phalangite Mantle
+  Waist  Kaiser Belt
+  Feet   Wakido Sune. +3
+
+SharkBite
+  Head   Gavialis Helm
+  Neck   Sam. Nodowa +2
+  Ear1   Schere Earring
+  Ear2   Ghillie Earring
+  Body   Onca Suit
+  Hands  Kachimusha Kote
+  Ring1  Iota Ring
+  Ring2  Moepapa Ring
+  Back   Phalangite Mantle
+  Waist  R.K. Belt +1
+  Feet   Wakido Sune. +3
+
+Tp_Acc
+  Head   Gavialis Helm
+  Neck   Sam. Nodowa +2
+  Ear1   Lempo Earring
+  Ear2   Schere Earring
+  Body   Onca Suit
+  Hands  Valorous Mitts
+  Ring1  Cacoethic Ring +1
+  Ring2  Rajas Ring
+  Back   Relucent Cape
+  Waist  R.K. Belt +1
+  Feet   Wakido Sune. +3
+
+Tp_Default
+  Head   Gavialis Helm
+  Neck   Sam. Nodowa +2
+  Ear1   Schere Earring
+  Ear2   Lempo Earring
+  Body   Onca Suit
+  Hands  Valorous Mitts
+  Ring1  Rajas Ring
+  Ring2  Cacoethic Ring +1
+  Back   Relucent Cape
+  Waist  R.K. Belt +1
+  Feet   Wakido Sune. +3
+
+Tp_Hybrid
+  Head   Gavialis Helm
+  Neck   Twilight Torque
+  Ear1   Schere Earring
+  Ear2   Ghillie Earring
+  Body   Onca Suit
+  Hands  Kachimusha Kote
+  Ring1  Rajas Ring
+  Ring2  Cacoethic Ring +1
+  Back   Relucent Cape
+  Waist  Lieutenants Sash
+  Feet   Mgm Ledelsens +1
+
+ViperBite
+  Head   Gavialis Helm
+  Neck   Sam. Nodowa +2
+  Ear1   Thunder Pearl
+  Ear2   Ghillie Earring
+  Body   Onca Suit
+  Hands  Kachimusha Kote
+  Ring1  Rajas Ring
+  Ring2  Iota Ring
+  Back   Phalangite Mantle
+  Waist  R.K. Belt +1
+  Feet   Wakido Sune. +3
+
+WardingCircle
+  Head   Myn. Kabuto +1
+
+WaspSting
+  Head   Gavialis Helm
+  Neck   Sam. Nodowa +2
+  Ear1   Thunder Pearl
+  Ear2   Ghillie Earring
+  Body   Onca Suit
+  Hands  Kachimusha Kote
+  Ring1  Rajas Ring
+  Ring2  Iota Ring
+  Back   Phalangite Mantle
+  Waist  R.K. Belt +1
+  Feet   Wakido Sune. +3
+
+Ws_Default
+  Head   Gavialis Helm
+  Neck   Sam. Nodowa +2
+  Ear1   Schere Earring
+  Ear2   Ghillie Earring
+  Body   Onca Suit
+  Hands  Kachimusha Kote
+  Ring1  Rajas Ring
+  Ring2  Sroda Ring
+  Back   Phalangite Mantle
+  Waist  R.K. Belt +1
+  Feet   Wakido Sune. +3

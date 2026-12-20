@@ -48,6 +48,38 @@ end
 -- the pick: WAR at 45 gets the 60 band, at 99 the last; its tweak lays over the all-level one
 local war = plan.Job('WAR')
 local b45, b99, b1 = plan.Band(war, 45), plan.Band(war, 99), plan.Band(war, 1)
+local hasso = plan.Mode('Hasso_Acc', plan.BandTweaks(plan.Job('SAM'), 30))
+assert(hasso.Stats.ACC == 2 and hasso.Stats.ZANSHIN == 0, 'early Hasso accuracy weights')
+local footwork = plan.Mode('FootworkTP_Hybrid', plan.BandTweaks(plan.Job('MNK'), 99))
+assert(footwork.Stats.KICK_DMG == 2 and footwork.Stats.PDT < 0, 'Footwork hybrid weights')
+local combined = plan.Mode('Velocity_Preshot_FlurryII', {})
+assert(combined.Stats.VELOCITY_SNAPSHOT_BONUS == 3 and combined.Caps.SNAPSHOT == 40, 'Velocity and Flurry II weights')
+-- Representative job weights at every band edge. The eight melee/ranged jobs
+-- have equivalent checks in review_fighters.py.
+local reviewed = {
+    PUP={'Tp_Default','ACC',0.8,0.9,0.8,0.7},
+    BST={'Tp_Default','ACC',0.8,0.8,0.9,0.7},
+    DRG={'Tp_Default','ACC',0.8,1,0.9,0.9},
+    SMN={'Idle','PERPETUATION_REDUCTION',4,6,6,6},
+    WHM={'Cure','CURE_POTENCY',0,4,4,3.5},
+    BLM={'Enfeebling','MACC',1.2,1,1.2,1.6},
+    GEO={'Idle','REFRESH',7,7,7,2},
+    SCH={'Cure','MND',0.6,0.5,0.5,0.5},
+    BLU={'Tp_Default','ACC',1.2,1,1,0.5},
+    RDM={'Enfeebling','ENFEEBLE',1.2,1.5,1.8,1.4},
+    PLD={'Tp_Default','STORETP',0,1,1,1},
+    NIN={'Idle','EVA',0.15,0,0,0.2},
+    RUN={'Tp_Default','PARRY',0.3,0.3,0.4,0.4},
+}
+for job, expected in pairs(reviewed) do
+    for i, level in ipairs({30,60,75,99}) do
+        local tweaks = plan.BandTweaks(plan.Job(job), level)
+        local weights = plan.Mode(expected[1], tweaks).Stats
+        assert((weights[expected[2]] or 0) == expected[i+2], job .. level .. ' ' .. expected[2])
+    end
+end
+local tank = plan.Mode('Tank_Main', plan.BandTweaks(plan.Job('RUN'), 99))
+assert(tank.Stats.SHIELDBLOCKRATE == 0 and tank.Stats.INQUARTATA == 1, 'RUN tank overlay')
 local out = { 'banded ' .. banded, 'WAR@45 -> ' .. tostring(b45 and b45.To), 'WAR@99 -> ' .. tostring(b99 and b99.To), 'WAR@1 -> ' .. tostring(b1 and b1.To) }
 if #problems > 0 then out[#out + 1] = 'PROBLEMS: ' .. table.concat(problems, '; ') end
 return table.concat(out, '\n')

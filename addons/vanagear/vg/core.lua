@@ -1,3 +1,6 @@
+local ctx = require('vg.context');
+local profiles = require('vg.profile');
+local gsnames = require('vg.gsnames');
 local chat = require('vg.i18n').Chat(chat);
 --[[
     vanagear: the state the builder keeps, the zone wait, and when sets get rebuilt.
@@ -20,7 +23,7 @@ local vdata = require('vg.data');
 
 local core = {};
 
-gVana = {
+ctx.Start(core, {
     Sets = {},
     Explain = {},
     Totals = {},
@@ -36,7 +39,7 @@ gVana = {
     Own = {},
     SlotBlocks = (vdata.SlotBlocks ~= nil) and vdata.SlotBlocks() or {},
     SetSources = setmetatable({}, { __mode = 'k' }),
-};
+});
 
 -- ---------------------------------------------------------------- preferences on disk
 
@@ -66,7 +69,7 @@ core.SavePrefs = function()
     end
     local f = io.open(prefsPath(), 'w');
     if (f ~= nil) then
-        f:write('-- vanagear settings, written by the addon.\nreturn ' .. serialize(gVana.Prefs) .. ';\n');
+        f:write('-- vanagear settings, written by the addon.\nreturn ' .. serialize(ctx.vana.Prefs) .. ';\n');
         f:close();
     end
 end
@@ -75,12 +78,12 @@ core.LoadPrefs = function()
     local chunk = loadfile(prefsPath());
     if (chunk == nil) then
         -- no settings yet: a new player, who starts on the simple window (/vg simple off for the full one)
-        gVana.Prefs.Simple = true;
+        ctx.vana.Prefs.Simple = true;
     end
     if (chunk ~= nil) then
         local ok, saved = pcall(chunk);
         if (ok) and (type(saved) == 'table') then
-            for k, v in pairs(saved) do gVana.Prefs[k] = v; end
+            for k, v in pairs(saved) do ctx.vana.Prefs[k] = v; end
         end
     end
 end
@@ -127,7 +130,7 @@ core.Holding = function()
     if (start == nil) and (now - zone.EnteredAt > 60) then
         start = zone.EnteredAt;
     end
-    if (start ~= nil) and (now - start >= (gVana.Prefs.ZoneWait or 10)) then
+    if (start ~= nil) and (now - start >= (ctx.vana.Prefs.ZoneWait or 10)) then
         zone.Holding = false;
         core.OnSettled();
         return false;
@@ -149,7 +152,7 @@ core.HoldLeft = function()
     if (start == nil) then
         return 0;
     end
-    local left = (gVana.Prefs.ZoneWait or 10) - (now - start);
+    local left = (ctx.vana.Prefs.ZoneWait or 10) - (now - start);
     return (left > 0) and left or nil;
 end
 
@@ -157,6 +160,7 @@ end
 
 local queue = nil;   -- the rebuild in progress: { items = plan, i = next index, ... }
 local wanted = false;
+local preparing;
 local bagsSeen = nil;   -- bags.Fingerprint() as of the last build started
 local loud = false;
 
@@ -170,7 +174,7 @@ end
 local function setFor(built)
     local set = {};
     for slot, piece in pairs(built) do
-        set[gData.Constants.EquipSlotNames[slot]] = piece.Equip;
+        set[ctx.data.Constants.EquipSlotNames[slot]] = piece.Equip;
     end
     return set;
 end
@@ -180,8 +184,8 @@ local function startBuild()
     if (who.Job == 0) or (who.JobName == '') then
         return;
     end
-    local equipment = gData.GetEquipment();
-    local items, held = plan.For(who, equipment, { Weapons = gVana.Prefs.Weapons, Locked = gVana.Prefs.Locked[who.JobName] });
+    local equipment = ctx.data.GetEquipment();
+    local items, held = plan.For(who, equipment, { Weapons = ctx.vana.Prefs.Weapons, Locked = ctx.vana.Prefs.Locked[who.JobName] });
     local fp_ok, fp = pcall(bags.Fingerprint);
     bagsSeen = fp_ok and fp or nil;
     queue = {
@@ -189,9 +193,11 @@ local function startBuild()
         items = items,
         held = held,
         pieces = bags.Read(),
+        wearable = {},
         petTypes = vdata.PetTypes[who.JobName] or { 0 },
         i = 1,
         sets = {},
+        skipped = {},
         explain = {},
         totals = {},
     };
@@ -210,7 +216,7 @@ local function stepBuild(budget)
             -- same item every frame, so no later rebuild could start
             local ok, mode, built, ranks, total, totals = pcall(function()
                 local m = score.Compile(item.Mode);
-                return m, score.Build(m, q.pieces, q.who, item.Slots, q.petTypes, true);
+                return m, score.Build(m, q.pieces, q.who, item.Slots, q.petTypes, true, q.wearable);
             end);
             if (ok) then
                 done = { built = built, ranks = ranks, total = total, totals = totals, mode = mode };
@@ -226,23 +232,35 @@ local function stepBuild(budget)
             q.explain[item.Name] = { ranks = done.ranks, total = done.total, mode = done.mode, weaponskill = item.Weaponskill,
                 spell = item.Spell };
             q.totals[item.Name] = done.totals;
+        else
+            -- Keep only the outcome, never the build cache or a placeholder set.
+            local reason = 'noGear';
+            if (done.ranks == nil) then reason = 'failed';
+            elseif (#item.Slots == 0) then reason = 'held';
+            else
+                for _, slot in ipairs(item.Slots) do
+                    if (#(q.wearable[slot] or {}) > 0) then reason = 'noPick'; break; end
+                end
+            end
+            q.skipped[item.Name:lower()] = reason;
         end
         q.i = q.i + 1;
     end
     if (q.i > #q.items) then
         -- swap in the new sets all at once, keeping the same table so profiles holding it see them
         -- written into the job's profile by ApplyOwn; gVana.Built is what the file holds
-        gVana.Fresh = { sets = q.sets, job = q.who.JobName };
-        gVana.Explain = q.explain;
-        gVana.Totals = q.totals;
-        gVana.Held = q.held;
-        gVana.Who = q.who;
-        gVana.Pieces = q.pieces;
-        gVana.BuiltAt = os.time();
+        ctx.vana.Fresh = { sets = q.sets, job = q.who.JobName };
+        ctx.vana.Skipped = q.skipped;
+        ctx.vana.Explain = q.explain;
+        ctx.vana.Totals = q.totals;
+        ctx.vana.Held = q.held;
+        ctx.vana.Who = q.who;
+        ctx.vana.Pieces = q.pieces;
+        ctx.vana.BuiltAt = os.time();
         core.ApplyOwn();
         core.ApplyLook();
         local fc = vdata.ModId('FASTCAST');
-        gVana.FastCast = (q.totals.Precast and fc) and (q.totals.Precast['m' .. fc] or 0) or 0;
+        ctx.vana.FastCast = (q.totals.Precast and fc) and (q.totals.Precast['m' .. fc] or 0) or 0;
         local count = 0;
         for _ in pairs(q.sets) do count = count + 1; end
         if (loud) then
@@ -254,6 +272,7 @@ local function stepBuild(budget)
             print(chat.header('vanagear') .. chat.error(string.format('%d set(s) could not be built and were skipped: %s',
                 #q.failed, table.concat(q.failed, '; '))));
         end
+        q.count = count;
         queue = nil;
     end
 end
@@ -262,18 +281,18 @@ end
 -- into its built table first, then the file is read back, your sets over built, into gVana.Sets and the
 -- profile's own sets table, filled in place so everything holding them sees the change.
 core.ApplyOwn = function()
-    local vp = require('vg.profile');
-    local fresh = gVana.Fresh;
+    local vp = profiles;
+    local fresh = ctx.vana.Fresh;
     if (fresh ~= nil) and (not fresh.written) and (vp.WriteBuilt(fresh.sets, fresh.job)) then
         fresh.written = true;
     end
     if (not vp.Refresh()) and (fresh ~= nil) then
         -- no profile file running yet: the sets just built, as they are
-        gVana.Built = vp.PlayerBuilt(fresh.sets);
-        for k in pairs(gVana.Sets) do gVana.Sets[k] = nil; end
-        for k, v in pairs(gVana.Built) do gVana.Sets[k] = v; end
-        gVana.Own = {};
-        vp.MarkSources(gVana.Sets, {}, gVana.Built);
+        ctx.vana.Built = vp.PlayerBuilt(fresh.sets);
+        for k in pairs(ctx.vana.Sets) do ctx.vana.Sets[k] = nil; end
+        for k, v in pairs(ctx.vana.Built) do ctx.vana.Sets[k] = v; end
+        ctx.vana.Own = {};
+        vp.MarkSources(ctx.vana.Sets, {}, ctx.vana.Built);
     end
 end
 
@@ -281,14 +300,14 @@ end
 core.SetWeaponPick = function(slotName, piece)
     -- The old Range command is a one-time equip, not a job-wide lock.
     if (slotName == 'Range') then
-        if (piece ~= nil) then gFunc.ForceEquip('Range', piece); end
+        if (piece ~= nil) then ctx.func.ForceEquip('Range', piece); end
         return;
     end
-    local job = gVana.Who and gVana.Who.JobName or '';
+    local job = ctx.vana.Who and ctx.vana.Who.JobName or '';
     if (job == '') then return; end
-    gVana.Prefs.WeaponPick = gVana.Prefs.WeaponPick or {};
-    gVana.Prefs.WeaponPick[job] = gVana.Prefs.WeaponPick[job] or {};
-    gVana.Prefs.WeaponPick[job][slotName] = piece;
+    ctx.vana.Prefs.WeaponPick = ctx.vana.Prefs.WeaponPick or {};
+    ctx.vana.Prefs.WeaponPick[job] = ctx.vana.Prefs.WeaponPick[job] or {};
+    ctx.vana.Prefs.WeaponPick[job][slotName] = piece;
     core.SavePrefs();
     core.ApplyOwn();
 end
@@ -303,7 +322,7 @@ local signature = nil;
 local function look()
     local who = bags.Who();
     local parts = { who.Job, who.Level, who.Sub, who.SubLevel };
-    local equipment = gData.GetEquipment();
+    local equipment = ctx.data.GetEquipment();
     for _, slot in ipairs({ 'Main', 'Sub', 'Range' }) do
         local e = equipment[slot];
         parts[#parts + 1] = (e and e.Item) and e.Item.Id or 0;
@@ -315,7 +334,7 @@ end
 local keyQueue, keyAt, keysBound = {}, 0, false;
 
 core.QueueKeys = function(bind)
-    for _, k in ipairs(require('vg.commands').MoteKeys) do
+    for _, k in ipairs(gsnames.MoteKeys) do
         keyQueue[#keyQueue + 1] = bind and ('/bind ' .. k[1] .. ' ' .. k[2]) or ('/unbind ' .. k[1]);
     end
     keysBound = bind;
@@ -326,25 +345,51 @@ core.Tick = function()
     if (core.Holding()) then
         return;
     end
-    if (gVana.Prefs.MoteKeys) and (not keysBound) then
+    if (ctx.vana.Prefs.MoteKeys) and (not keysBound) then
         core.QueueKeys(true);
     end
     if (#keyQueue > 0) and (os.clock() > keyAt) then
         AshitaCore:GetChatManager():QueueCommand(-1, table.remove(keyQueue, 1));
         keyAt = os.clock() + 0.5;
     end
-    if (gState.PendingAutoLoad) then
-        gState.PendingAutoLoad = false;
-        gState.AutoLoadProfile();
+    if (ctx.state.PendingAutoLoad) then
+        ctx.state.PendingAutoLoad = false;
+        ctx.state.AutoLoadProfile();
     end
     -- Lee, 24 Oct 2026: no scanning on a timer. What used to be looked at every three seconds (job, level, sub,
     -- weapons) is noted when the packet that changes it arrives: core.NoteChange from packethandlers.lua.
-    if (queue == nil) and (wanted) then
+    if not queue and not wanted then return; end
+    -- Only sample build ticks. Include initialization and profile application in work time,
+    -- and include waits between frames only in elapsed time.
+    local started = os.clock();
+    if not queue then
+        preparing = preparing or { start = started, ticks = 0, work = 0, peak = 0 };
+        if vdata.PrepareItems and not vdata.PrepareItems() then
+            local ms = (os.clock() - started) * 1000;
+            preparing.ticks = preparing.ticks + 1;
+            preparing.work = preparing.work + ms;
+            preparing.peak = math.max(preparing.peak, ms);
+            return;
+        end
         wanted = false;
         startBuild();
+        if queue then queue.perf = preparing; end
+        preparing = nil;
+        if not queue then return; end
     end
-    if (queue ~= nil) then
-        stepBuild(2);
+    local q = queue;
+    local perf = q.perf;
+    stepBuild(2);
+    local finished = os.clock();
+    local ms = (finished - started) * 1000;
+    perf.ticks = perf.ticks + 1;
+    perf.work = perf.work + ms;
+    perf.peak = math.max(perf.peak, ms);
+    if not queue then
+        perf.elapsed = (finished - perf.start) * 1000;
+        perf.job, perf.pieces, perf.sets = q.who.JobName, #q.pieces, q.count;
+        perf.failed = q.failed and #q.failed or 0;
+        core.LastBuild = perf;
     end
 end
 
@@ -353,7 +398,7 @@ end
 -- build saw, or when nothing has been built yet.
 core.OnSettled = function()
     local ok, print_ = pcall(bags.Fingerprint);
-    if (not ok) or (gVana.Built == nil) or (next(gVana.Sets or {}) == nil) or (print_ ~= bagsSeen) then
+    if (not ok) or (ctx.vana.Built == nil) or (next(ctx.vana.Sets or {}) == nil) or (print_ ~= bagsSeen) then
         wanted = true;
     end
 end
@@ -376,8 +421,8 @@ end
 -- and overlays never show (Lee, 22 Oct 2026: "style lock the gear set, and stop all the
 -- animations"). Any set vanagear has - built, or the player's own - can be the look.
 core.LookSet = function()
-    local job = gVana.Who and gVana.Who.JobName or '';
-    return (gVana.Prefs.Look or {})[job];
+    local job = ctx.vana.Who and ctx.vana.Who.JobName or '';
+    return (ctx.vana.Prefs.Look or {})[job];
 end
 
 -- ---------------------------------------------------------------- slot locks
@@ -387,13 +432,13 @@ end
 -- nothing for it, and the lock is saved for the job and put back each time the job's profile loads.
 -- slot: 1-16, or 'all'.
 core.SetLock = function(slot, on, jobName)
-    jobName = jobName or (gVana.Who and gVana.Who.JobName) or '';
-    gVana.Prefs.Locked[jobName] = gVana.Prefs.Locked[jobName] or {};
+    jobName = jobName or (ctx.vana.Who and ctx.vana.Who.JobName) or '';
+    ctx.vana.Prefs.Locked[jobName] = ctx.vana.Prefs.Locked[jobName] or {};
     local slots = {};
     if (slot == 'all') then for i = 1, 16 do slots[#slots + 1] = i; end else slots[1] = slot; end
     for _, i in ipairs(slots) do
-        gVana.Prefs.Locked[jobName][i] = on and true or nil;
-        gState.Disabled[i] = on and true or false;
+        ctx.vana.Prefs.Locked[jobName][i] = on and true or nil;
+        ctx.state.Disabled[i] = on and true or false;
     end
     core.SavePrefs();
     core.Request();
@@ -401,16 +446,16 @@ end
 
 -- The job's saved locks back on as its profile loads; slots it does not lock are left as they are.
 core.ApplyLocks = function(jobName)
-    for i in pairs(gVana.Prefs.Locked[jobName or ''] or {}) do
-        gState.Disabled[i] = true;
+    for i in pairs(ctx.vana.Prefs.Locked[jobName or ''] or {}) do
+        ctx.state.Disabled[i] = true;
     end
 end
 
 core.SetLook = function(name)
-    local job = gVana.Who and gVana.Who.JobName or '';
+    local job = ctx.vana.Who and ctx.vana.Who.JobName or '';
     if (job == '') then return false; end
-    gVana.Prefs.Look = gVana.Prefs.Look or {};
-    gVana.Prefs.Look[job] = name;
+    ctx.vana.Prefs.Look = ctx.vana.Prefs.Look or {};
+    ctx.vana.Prefs.Look[job] = name;
     core.SavePrefs();
     if (name == nil) then
         AshitaCore:GetChatManager():QueueCommand(1, '/lockstyle off');
@@ -421,9 +466,9 @@ end
 
 core.ApplyLook = function()
     local name = core.LookSet();
-    local set = name and gVana.Sets[name];
+    local set = name and ctx.vana.Sets[name];
     if (set == nil) then return false; end
-    local ok = pcall(gFunc.LockStyle, set);
+    local ok = pcall(ctx.func.LockStyle, set);
     return ok;
 end
 
@@ -432,22 +477,22 @@ end
 -- Does the player carry this piece in a bag they can equip from?
 core.Carries = function(name)
     local want = string.lower(name);
-    for _, p in ipairs(gVana.Pieces) do
+    for _, p in ipairs(ctx.vana.Pieces) do
         if (string.lower(p.Name) == want) then return true; end
     end
     return false;
 end
-gVana.Carries = core.Carries;
+ctx.vana.Carries = core.Carries;
 
 -- Does the built table fill the slots your sets leave empty? Yes, unless you turned it off for the job
 -- with /vg underlay off: then your sets are worn as written and vanagear's own rules stay out, as a
 -- plain LuAshitacast-style profile runs.
 core.Underlay = function()
-    if (gProfile == nil) then
+    if (ctx.profile == nil) then
         return false;
     end
-    local job = gProfile.VgJob or (gVana.Who and gVana.Who.JobName) or '';
-    local pref = gVana.Prefs.Underlay[job];
+    local job = ctx.profile.VgJob or (ctx.vana.Who and ctx.vana.Who.JobName) or '';
+    local pref = ctx.vana.Prefs.Underlay[job];
     if (pref ~= nil) then
         return pref;
     end
@@ -457,7 +502,7 @@ end
 -- The underlay off: only the profile's own rules and sets run. The zone wait stays: it protects the
 -- server (Ferrin, 22 Oct 2026: "keep the wait").
 core.PureLac = function()
-    return (gProfile ~= nil) and (not core.Underlay());
+    return (ctx.profile ~= nil) and (not core.Underlay());
 end
 
 -- ---------------------------------------------------------------- another LuAshitacast loaded as well

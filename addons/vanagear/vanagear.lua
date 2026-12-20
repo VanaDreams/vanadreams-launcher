@@ -3,13 +3,13 @@
 
     Built on LuAshitacast by ThornyFFXI (https://github.com/ThornyFFXI/LuAshitacast, MIT licence,
     Copyright (c) 2021 ThornyFFXI; see LICENSE-LuAshitacast). LuAshitacast 2.14's files are
-    carried here and still do the swapping; vanagear's own code is in vg\, the server's gear
+    carried in lac/ and still do the swapping; vanagear's own code is in vg\, the server's gear
     tables in data\ and the job weights in jobs\.
 ]]--
 
 addon.name      = 'vanagear';
 addon.author    = 'Vanadreams, on LuAshitacast by Thorny';
-addon.version   = '0.3.0';
+addon.version   = '0.3.1';
 addon.desc      = 'Gear sets built from your own bags for your job and level, written into a profile for each job.';
 addon.link      = 'https://github.com/VanaDreams/vanadreams-launcher/tree/main/addons/vanagear';
 
@@ -24,26 +24,40 @@ if (ashita.addons_version >= 4.3) then
     addon.instance:enable_feature(addon_feature.use_packet_chunks);
 end
 
-gConfigGUI           = require('config');
-gData                = require('data');
-gFunc                = require('func');
-gEquip               = require('equip');
-gFileTools           = require('filetools');
-gIntegration         = require('integration');
-gState               = require('state');
-gCommandHandlers     = require('commandhandlers');
-gPacketHandlers      = require('packethandlers');
-gSetDisplay          = require('setdisplay');
+gConfigGUI           = require('lac.config');
+gData                = require('lac.data');
+gFunc                = require('lac.func');
+gEquip               = require('lac.equip');
+gFileTools           = require('lac.filetools');
+gIntegration         = require('lac.integration');
+gState               = require('lac.state');
+gCommandHandlers     = require('lac.commandhandlers');
+gPacketHandlers      = require('lac.packethandlers');
+gSetDisplay          = require('lac.setdisplay');
+-- Existing Lua profiles may still import the original LuAshitacast module names.
+-- Reuse the loaded tables even if an older install left root-level files behind.
+for _, name in ipairs({ 'commandhandlers', 'config', 'constants', 'data', 'encoding', 'equip',
+                        'filetools', 'func', 'integration', 'packethandlers', 'setdisplay', 'state' }) do
+    package.loaded[name] = package.loaded['lac.' .. name];
+end
 gPreservedGlobalKeys = T{};
 
 -- vanagear's own parts; made before the load event so LuAshitacast keeps them across profiles
+local ctx = require('vg.context');
+ctx.Attach({
+    data = gData, func = gFunc, equip = gEquip, files = gFileTools,
+    state = gState, handlers = gCommandHandlers,
+});
 gVanaCore            = require('vg.core');
 gVanaStock           = require('vg.stock');
+ctx.stock = gVanaStock;
 gVanaInclude         = require('vg.include');   -- the job templates' shared checks (local vg = gVanaInclude)
 gVanaUse             = require('vg.use');
-gVanaMine            = require('vg.mine');
+ctx.mine             = require('vg.mine');
+gVanaMine            = ctx.mine;
 gVanaCommands        = require('vg.commands');
-gVanaWindow          = require('vg.window');
+ctx.window           = require('vg.window');
+gVanaWindow          = ctx.window;
 
 -- Ashita unloads an addon when one of its event callbacks throws. vanagear catches its own
 -- errors instead: each part runs guarded, the error is printed once (with where it came from)
@@ -80,23 +94,23 @@ ashita.events.register('load', 'vanagear_load_cb', function ()
     for key,_ in pairs(_G) do
         gPreservedGlobalKeys[key] = true;
     end
-    guard('load prefs', gVanaCore.LoadPrefs);
+    guard('load prefs', ctx.core.LoadPrefs);
     guard('language font', localeFont.Load);
-    guard('load', gState.Init);
+    guard('load', ctx.state.Init);
 end);
 
 ashita.events.register('unload', 'vanagear_unload_cb', function ()
-    guard('unload', gState.UnloadProfile);
+    guard('unload', ctx.state.UnloadProfile);
 end);
 
 -- each part on its own, so one failing window doesn't stop the swaps or the other windows
 ashita.events.register('d3d_present', 'vanagear_render', function()
-    guard('tick', gVanaCore.Tick);
-    guard('bag watch', gVanaMine.Tick);
+    guard('tick', ctx.core.Tick);
+    guard('bag watch', ctx.mine.Tick);
     local pushed = localeFont.Push();
     guard('config window', gConfigGUI.Render, gConfigGUI);
     guard('set display', gSetDisplay.Render, gSetDisplay);
-    guard('vanagear window', gVanaWindow.Render);
+    guard('vanagear window', ctx.window.Render);
     localeFont.Pop(pushed);
 end);
 
@@ -111,6 +125,6 @@ end);
 ashita.events.register('command', 'vanagear_command_cb', function (e)
     guard('command', function ()
         -- vanagear answers /vg (and /gs) only; the engine's commands are /vg commands (vg\commands.lua)
-        gVanaCommands.Handle(e);
+        ctx.commands.Handle(e);
     end);
 end);

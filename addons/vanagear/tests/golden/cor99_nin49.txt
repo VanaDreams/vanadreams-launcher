@@ -1,0 +1,548 @@
+# cor99_nin49: COR99/NIN49, 320 pieces carried, holding Main Bryojas Staff
+
+AlliesRoll
+  Head   Lanun Tricorne
+  Hands  Chasseurs Gants +2
+
+AvengersRoll
+  Head   Lanun Tricorne
+  Hands  Chasseurs Gants +2
+
+BeastRoll
+  Head   Lanun Tricorne
+  Hands  Chasseurs Gants +2
+
+BlitzersRoll
+  Head   Lanun Tricorne
+  Hands  Chasseurs Gants +2
+
+BoltersRoll
+  Head   Lanun Tricorne
+  Hands  Chasseurs Gants +2
+
+CastersRoll
+  Head   Lanun Tricorne
+  Hands  Chasseurs Gants +2
+
+Cataclysm
+  Head   Nyame Helm
+  Neck   Deviant Necklace
+  Ear1   Ishvara Earring
+  Ear2   Snow Pearl
+  Body   Passion Jacket
+  Hands  Csm Gloves +1
+  Ring1  Adoulin Ring +1
+  Ring2  Vertigo Ring
+  Back   Cerb. Mantle +1
+  Waist  Bobcat Belt
+  Legs   Laksamanas Trews +4
+  Feet   Mgm Ledelsens +1
+
+ChaosRoll
+  Head   Lanun Tricorne
+  Hands  Chasseurs Gants +2
+
+ChoralRoll
+  Head   Lanun Tricorne
+  Hands  Chasseurs Gants +2
+
+CompanionsRoll
+  Head   Lanun Tricorne
+  Hands  Chasseurs Gants +2
+
+CorsairsRoll
+  Head   Lanun Tricorne
+  Hands  Chasseurs Gants +2
+
+CoursersRoll
+  Head   Lanun Tricorne
+  Hands  Chasseurs Gants +2
+
+DancersRoll
+  Head   Lanun Tricorne
+  Hands  Chasseurs Gants +2
+
+DoubleUp
+  Head   Lanun Tricorne
+  Hands  Chasseurs Gants +2
+
+DrachenRoll
+  Head   Lanun Tricorne
+  Hands  Chasseurs Gants +2
+
+Dt
+  Head   Nyame Helm
+  Neck   Cloud Hairpin +1
+  Ear1   Light Earring
+  Ear2   Hvn. Earring +1
+  Body   Lore Robe +1
+  Hands  Csm Gloves +1
+  Ring1  Murky Ring
+  Ring2  Wardens Ring
+  Back   Xucau Mantle
+  Waist  Lieutenants Sash
+  Legs   Meg. Chausses
+  Feet   Mgm Ledelsens +1
+
+Dt_Magic
+  Head   Nyame Helm
+  Neck   Cloud Hairpin +1
+  Ear1   Mujin Stud
+  Ear2   Light Earring
+  Body   Lore Robe +1
+  Hands  Csm Gloves +1
+  Ring1  Murky Ring
+  Ring2  Wardens Ring
+  Back   Xucau Mantle
+  Waist  Lieutenants Sash
+  Legs   Laksamanas Trews +4
+  Feet   Mgm Ledelsens +1
+
+Dt_Physical
+  Head   Nyame Helm
+  Neck   Cloud Hairpin +1
+  Ear1   Light Earring
+  Ear2   Hvn. Earring +1
+  Body   Pursuers Doublet
+  Hands  Csm Gloves +1
+  Ring1  Murky Ring
+  Ring2  Wardens Ring
+  Back   Xucau Mantle
+  Waist  Lieutenants Sash
+  Legs   Meg. Chausses
+  Feet   Mgm Ledelsens +1
+
+EarthCrusher
+  Head   Nyame Helm
+  Neck   Deviant Necklace
+  Ear1   Ishvara Earring
+  Ear2   Snow Pearl
+  Body   Passion Jacket
+  Hands  Csm Gloves +1
+  Ring1  Adoulin Ring +1
+  Ring2  Vertigo Ring
+  Back   Cerb. Mantle +1
+  Waist  Bobcat Belt
+  Legs   Laksamanas Trews +4
+  Feet   Mgm Ledelsens +1
+
+EvokersRoll
+  Head   Lanun Tricorne
+  Hands  Chasseurs Gants +2
+
+FightersRoll
+  Head   Lanun Tricorne
+  Hands  Chasseurs Gants +2
+
+FullSwing
+  Head   Nyame Helm
+  Neck   Asperity Necklace
+  Ear1   Balder Earring +1
+  Ear2   Ishvara Earring
+  Body   Passion Jacket
+  Hands  Meg. Gloves +1
+  Ring1  Adoulin Ring +1
+  Ring2  Vulcans Ring
+  Back   Cerb. Mantle +1
+  Waist  Swordbelt +1
+  Legs   Laksamanas Trews +4
+  Feet   Mercy Sune-Ate
+
+GallantsRoll
+  Head   Lanun Tricorne
+  Hands  Chasseurs Gants +2
+
+HealersRoll
+  Head   Lanun Tricorne
+  Hands  Chasseurs Gants +2
+
+HeavySwing
+  Head   Nyame Helm
+  Neck   Asperity Necklace
+  Ear1   Balder Earring +1
+  Ear2   Ishvara Earring
+  Body   Passion Jacket
+  Hands  Csm Gloves +1
+  Ring1  Adoulin Ring +1
+  Ring2  Vulcans Ring
+  Back   Cerb. Mantle +1
+  Waist  Bobcat Belt
+  Legs   Laksamanas Trews +4
+  Feet   Mercy Sune-Ate
+
+HuntersRoll
+  Head   Lanun Tricorne
+  Hands  Chasseurs Gants +2
+
+Idle
+  Head   Nyame Helm
+  Neck   Cloud Hairpin +1
+  Ear1   Light Earring
+  Ear2   Hvn. Earring +1
+  Body   Lore Robe +1
+  Hands  Csm Gloves +1
+  Ring1  Murky Ring
+  Ring2  Wardens Ring
+  Back   Xucau Mantle
+  Waist  Lieutenants Sash
+  Legs   Meg. Chausses
+  Feet   Mgm Ledelsens +1
+
+Idle_Refresh
+  Head   Nyame Helm
+  Hands  Csm Gloves +1
+  Ring1  Murky Ring
+  Ring2  Wardens Ring
+  Back   Xucau Mantle
+  Legs   Meg. Chausses
+  Feet   Mgm Ledelsens +1
+
+Idle_Regen
+  Head   Nyame Helm
+  Hands  Csm Gloves +1
+  Ring1  Murky Ring
+  Ring2  Wardens Ring
+  Back   Xucau Mantle
+  Legs   Meg. Chausses
+  Feet   Mgm Ledelsens +1
+
+Interim
+  Head   Nyame Helm
+  Neck   Cloud Hairpin +1
+  Body   Lore Robe +1
+  Hands  Csm Gloves +1
+  Ring1  Murky Ring
+  Ring2  Wardens Ring
+  Back   Xucau Mantle
+  Waist  Lieutenants Sash
+  Legs   Meg. Chausses
+  Feet   Mgm Ledelsens +1
+
+MagussRoll
+  Head   Lanun Tricorne
+  Hands  Chasseurs Gants +2
+
+Midshot
+  Head   Nyame Helm
+  Neck   Iskur Gorget
+  Ear1   Enervating Earring
+  Ear2   Balder Earring +1
+  Body   Pursuers Doublet
+  Hands  Chasseurs Gants +2
+  Ring1  Adoulin Ring +1
+  Ring2  Garuda Ring +1
+  Back   Blithe Mantle
+  Waist  Reiki Yotai
+  Legs   Laksamanas Trews +4
+  Feet   Mercy Sune-Ate
+
+Midshot_Acc
+  Head   Nyame Helm
+  Neck   Iskur Gorget
+  Ear1   Enervating Earring
+  Ear2   Navarchs Earring
+  Body   Pursuers Doublet
+  Hands  Chasseurs Gants +2
+  Ring1  Adoulin Ring +1
+  Ring2  Garuda Ring +1
+  Back   Blithe Mantle
+  Waist  Flax Sash
+  Legs   Laksamanas Trews +4
+  Feet   Mercy Sune-Ate
+
+MisersRoll
+  Head   Lanun Tricorne
+  Hands  Chasseurs Gants +2
+
+MonksRoll
+  Head   Lanun Tricorne
+  Hands  Chasseurs Gants +2
+
+NaturalistsRoll
+  Head   Lanun Tricorne
+  Hands  Chasseurs Gants +2
+
+NinjaRoll
+  Head   Lanun Tricorne
+  Hands  Chasseurs Gants +2
+
+Ninjutsu
+  Head   Nyame Helm
+  Neck   Comm. Charm +1
+  Ear1   Navarchs Earring
+  Ear2   Snow Pearl
+  Body   Passion Jacket
+  Hands  Csm Gloves +1
+  Ring1  Adoulin Ring +1
+  Ring2  Vertigo Ring
+  Waist  Jungle Rope
+  Legs   Laksamanas Trews +4
+  Feet   Mgm Ledelsens +1
+
+PhantomRoll
+  Head   Nyame Helm
+  Neck   Cloud Hairpin +1
+  Body   Passion Jacket
+  Hands  Chasseurs Gants +2
+  Ring1  Murky Ring
+  Ring2  Wardens Ring
+  Back   Xucau Mantle
+  Waist  Lieutenants Sash
+  Legs   Meg. Chausses
+  Feet   Mgm Ledelsens +1
+
+Precast
+  Head   Athoss Chapeau
+  Hands  Csm Gloves +1
+  Ring1  Murky Ring
+  Ring2  Wardens Ring
+  Back   Xucau Mantle
+  Legs   Meg. Chausses
+  Feet   Mgm Ledelsens +1
+
+Preshot
+  Neck   Comm. Charm +1
+  Hands  Lanun Gants
+  Legs   Laksa. Trews +3
+
+Preshot_Flurry
+  Neck   Comm. Charm +1
+  Hands  Lanun Gants
+  Legs   Laksa. Trews +3
+
+Preshot_FlurryII
+  Neck   Comm. Charm +1
+  Hands  Lanun Gants
+  Legs   Laksa. Trews +3
+
+PuppetRoll
+  Head   Lanun Tricorne
+  Hands  Chasseurs Gants +2
+
+QuickDraw
+  Head   Nyame Helm
+  Neck   Deviant Necklace
+  Ear1   Navarchs Earring
+  Body   Pursuers Doublet
+  Hands  Csm Gloves +1
+  Ring1  Adoulin Ring +1
+  Ring2  Garuda Ring +1
+  Back   Blithe Mantle
+  Waist  Gerdr Belt +1
+  Legs   Laksamanas Trews +4
+  Feet   Mgm Ledelsens +1
+
+QuickDrawAcc
+  Head   Nyame Helm
+  Neck   Comm. Charm +1
+  Ear1   Navarchs Earring
+  Body   Pursuers Doublet
+  Hands  Chasseurs Gants +2
+  Ring1  Adoulin Ring +1
+  Ring2  Vertigo Ring
+  Back   Blithe Mantle
+  Waist  Gerdr Belt +1
+  Legs   Laksamanas Trews +4
+  Feet   Mercy Sune-Ate
+
+Resting
+  Head   Lunar Cap
+  Ear1   Relaxing Earring
+  Body   Lore Robe +1
+  Legs   Barons Slops
+
+Retribution
+  Head   Nyame Helm
+  Neck   Aifes Medal
+  Ear1   Balder Earring +1
+  Ear2   Ishvara Earring
+  Body   Passion Jacket
+  Hands  Chasseurs Gants +2
+  Ring1  Adoulin Ring +1
+  Ring2  Vertigo Ring
+  Back   Cerb. Mantle +1
+  Waist  Crudelis Belt
+  Legs   Laksamanas Trews +4
+  Feet   Mgm Ledelsens +1
+
+RockCrusher
+  Head   Nyame Helm
+  Neck   Deviant Necklace
+  Ear1   Ishvara Earring
+  Ear2   Snow Pearl
+  Body   Passion Jacket
+  Hands  Csm Gloves +1
+  Ring1  Adoulin Ring +1
+  Ring2  Vertigo Ring
+  Back   Cerb. Mantle +1
+  Waist  Bobcat Belt
+  Legs   Laksamanas Trews +4
+  Feet   Mgm Ledelsens +1
+
+RoguesRoll
+  Head   Lanun Tricorne
+  Hands  Chasseurs Gants +2
+
+RuneistsRoll
+  Head   Lanun Tricorne
+  Hands  Chasseurs Gants +2
+
+SamuraiRoll
+  Head   Lanun Tricorne
+  Hands  Chasseurs Gants +2
+
+ScholarsRoll
+  Head   Lanun Tricorne
+  Hands  Chasseurs Gants +2
+
+Shattersoul
+  Head   Nyame Helm
+  Neck   Aifes Medal
+  Ear1   Balder Earring +1
+  Ear2   Snow Pearl
+  Body   Passion Jacket
+  Hands  Csm Gloves +1
+  Ring1  Adoulin Ring +1
+  Ring2  Vertigo Ring
+  Back   Cerb. Mantle +1
+  Waist  Swordbelt +1
+  Legs   Laksamanas Trews +4
+  Feet   Mgm Ledelsens +1
+
+ShellCrusher
+  Head   Nyame Helm
+  Neck   Asperity Necklace
+  Ear1   Balder Earring +1
+  Ear2   Ishvara Earring
+  Body   Passion Jacket
+  Hands  Csm Gloves +1
+  Ring1  Adoulin Ring +1
+  Ring2  Vulcans Ring
+  Back   Cerb. Mantle +1
+  Waist  Bobcat Belt
+  Legs   Laksamanas Trews +4
+  Feet   Mercy Sune-Ate
+
+SpiritTaker
+  Head   Nyame Helm
+  Neck   Aifes Medal
+  Ear1   Balder Earring +1
+  Ear2   Ishvara Earring
+  Body   Passion Jacket
+  Hands  Chasseurs Gants +2
+  Ring1  Adoulin Ring +1
+  Ring2  Vertigo Ring
+  Back   Cerb. Mantle +1
+  Waist  Swordbelt +1
+  Legs   Laksamanas Trews +4
+  Feet   Mgm Ledelsens +1
+
+Starburst
+  Head   Nyame Helm
+  Neck   Deviant Necklace
+  Ear1   Ishvara Earring
+  Ear2   Navarchs Earring
+  Body   Passion Jacket
+  Hands  Csm Gloves +1
+  Ring1  Adoulin Ring +1
+  Ring2  Vertigo Ring
+  Back   Cerb. Mantle +1
+  Waist  Crudelis Belt
+  Legs   Laksamanas Trews +4
+  Feet   Mgm Ledelsens +1
+
+Sunburst
+  Head   Nyame Helm
+  Neck   Deviant Necklace
+  Ear1   Ishvara Earring
+  Ear2   Navarchs Earring
+  Body   Passion Jacket
+  Hands  Csm Gloves +1
+  Ring1  Adoulin Ring +1
+  Ring2  Vertigo Ring
+  Back   Cerb. Mantle +1
+  Waist  Crudelis Belt
+  Legs   Laksamanas Trews +4
+  Feet   Mgm Ledelsens +1
+
+TacticiansRoll
+  Head   Lanun Tricorne
+  Hands  Chasseurs Gants +2
+
+Tp_Acc
+  Head   Nyame Helm
+  Neck   Iskur Gorget
+  Ear1   Enervating Earring
+  Ear2   Balder Earring +1
+  Body   Passion Jacket
+  Hands  Chasseurs Gants +2
+  Ring1  Adoulin Ring +1
+  Ring2  Apate Ring
+  Back   Xucau Mantle
+  Waist  Reiki Yotai
+  Legs   Meg. Chausses
+  Feet   Mercy Sune-Ate
+
+Tp_Default
+  Head   Nyame Helm
+  Neck   Iskur Gorget
+  Ear1   Balder Earring +1
+  Ear2   Enervating Earring
+  Body   Pursuers Doublet
+  Hands  Chasseurs Gants +2
+  Ring1  Murky Ring
+  Ring2  Adoulin Ring +1
+  Back   Xucau Mantle
+  Waist  Gerdr Belt +1
+  Legs   Meg. Chausses
+  Feet   Mercy Sune-Ate
+
+Tp_Hybrid
+  Head   Nyame Helm
+  Neck   Cloud Hairpin +1
+  Ear1   Balder Earring +1
+  Ear2   Enervating Earring
+  Body   Pursuers Doublet
+  Hands  Csm Gloves +1
+  Ring1  Murky Ring
+  Ring2  Wardens Ring
+  Back   Xucau Mantle
+  Waist  Gerdr Belt +1
+  Legs   Meg. Chausses
+  Feet   Mgm Ledelsens +1
+
+TripleShot
+  Head   Nyame Helm
+  Neck   Iskur Gorget
+  Ear1   Enervating Earring
+  Ear2   Balder Earring +1
+  Body   Pursuers Doublet
+  Hands  Chasseurs Gants +2
+  Ring1  Adoulin Ring +1
+  Ring2  Garuda Ring +1
+  Back   Blithe Mantle
+  Waist  Reiki Yotai
+  Legs   Laksamanas Trews +4
+  Feet   Mercy Sune-Ate
+
+WarlocksRoll
+  Head   Lanun Tricorne
+  Hands  Chasseurs Gants +2
+
+WizardsRoll
+  Head   Lanun Tricorne
+  Hands  Chasseurs Gants +2
+
+Ws_Default
+  Head   Nyame Helm
+  Neck   Asperity Necklace
+  Ear1   Balder Earring +1
+  Ear2   Ishvara Earring
+  Body   Passion Jacket
+  Hands  Meg. Gloves +1
+  Ring1  Adoulin Ring +1
+  Ring2  Apate Ring
+  Back   Cerb. Mantle +1
+  Waist  Swordbelt +1
+  Legs   Laksamanas Trews +4
+  Feet   Mercy Sune-Ate

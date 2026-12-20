@@ -34,7 +34,7 @@ gEquip = {
     ProcessBuffer = function() local c = {}; for k, v in pairs(buffer) do c[k] = v end; processed[#processed + 1] = c end,
     ProcessImmediateBuffer = function() end,
 }
-gState = require('state')
+gState = require('lac.state')
 gState.PlayerAction = { Block = false }
 gState.DelayedEquip = {}
 

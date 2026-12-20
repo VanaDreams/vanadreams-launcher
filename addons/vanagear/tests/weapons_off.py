@@ -48,14 +48,14 @@ gData = { GetAugment = function() return { Type = 'Unaugmented' } end,
           GetContainerMax = function() return 4 end,
           Constants = { Containers = {} } }
 gVana = {}
-package.preload['encoding'] = function() return { ShiftJIS_To_UTF8 = function(_, s) return s end } end
-local equip = require('equip')
+package.preload['lac.encoding'] = function() return { ShiftJIS_To_UTF8 = function(_, s) return s end } end
+local equip = require('lac.equip')
 
 -- the profile asks for a helm and a weapon
 local function run(picks, weaponsOn, allow)
     sent = {}
-    package.loaded['equip'] = nil
-    local equip = require('equip')
+    package.loaded['lac.equip'] = nil
+    local equip = require('lac.equip')
     gVana = { Prefs = { Weapons = weaponsOn }, WeaponPicks = picks, WeaponAllow = allow }
     equip.EquipSet({ [5] = equip.MakeItemTable('Nyame Helm'), [1] = equip.MakeItemTable('Aymur'),
         [3] = equip.MakeItemTable('Animator'), [4] = equip.MakeItemTable('Automat. Oil') }, 'single')
@@ -69,7 +69,7 @@ gData = { GetAugment = function() return { Type = 'Unaugmented' } end,
           GetContainerMax = function() return 4 end,
           Constants = { Containers = {} } }
 gSettings = { EquipBags = { 0 }, AllowSyncEquip = true, Debug = false }
-package.preload['encoding'] = function() return { ShiftJIS_To_UTF8 = function(_, s) return s end } end
+package.preload['lac.encoding'] = function() return { ShiftJIS_To_UTF8 = function(_, s) return s end } end
 return run({}, false) .. ' | ' .. run({ aymur = true }, false) .. ' | ' .. run({}, true) .. ' | ' .. run({}, false, { aymur = true })
 """, str(ADDON))
 print(result)

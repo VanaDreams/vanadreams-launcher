@@ -1,3 +1,10 @@
+local ctx = require('vg.context');
+local bags = require('vg.bags');
+local score = require('vg.score');
+local vdata = require('vg.data');
+local profiles = require('vg.profile');
+local mine = require('vg.mine');
+local scripts = require('vg.scripts');
 --[[
     vanagear: /vg, and /gs for players coming from Windower.
 
@@ -8,9 +15,9 @@
 local core = require('vg.core');
 local gsnames = require('vg.gsnames');
 local use = require('vg.use');
-local mine = require('vg.mine');
 
 local commands = {};
+ctx.commands = commands;
 local locale = require('vg.i18n');
 local chat = locale.Chat(chat);
 
@@ -25,25 +32,28 @@ local function onOff(word, current)
 end
 
 local function job()
-    return gVana.Who and gVana.Who.JobName or '';
+    return ctx.vana.Who and ctx.vana.Who.JobName or '';
 end
 
 local slotNames = {};
-for i, name in ipairs(gData.Constants.EquipSlotNames) do
+for i, name in ipairs(ctx.data.Constants.EquipSlotNames) do
     slotNames[string.lower(name)] = i;
 end
 
 -- What /vg help lists: only the lines that mean something for the job, subjob and gear now.
 commands.Lines = function()
-    local s = gVana.Sets;
+    local s = ctx.vana.Sets;
     local lines = {};
     local function line(cmd, text) lines[#lines + 1] = { cmd, text }; end
     line('/vg language ' .. locale.CommandOptions(), 'choose Auto, English or Japanese for the addon display');
     line('/vg', 'open the window: your sets, the piece in each slot and why');
     line('/vg simple on | off', 'the short window: whether your gear is swapping, and four buttons');
     line('/vg build', 'rebuild the sets now (also happens on job change, level up and new gear)');
+    line('/vg perf', 'first item load and last completed build timings');
     line('/vg status', 'what is running, and any piece your sets name that you do not carry');
     line('/vg dt [pdt | mdt | all | off]', 'damage taken gear over everything else: physical, magic or both (also in the Settings tab)');
+    line('/vg fishing [off]', 'hold your Fishing set or release held gear');
+    line('/vg slots', 'show Range, Ammo, held gear and saved slot overrides');
     line('/vg kite', 'movement gear over everything else, on or off');
     if (s.TH ~= nil) then line('/vg th', 'treasure hunter gear over everything else, on or off'); end
     if (s.Tp_Default ~= nil) then line('/vg tp default | hybrid | acc | proc', 'which fighting set you wear (proc: your low-damage Tp_Proc and Ws_Proc)'); end
@@ -103,7 +113,7 @@ commands.Lines = function()
 end
 
 local function help()
-    say(string.format('Commands for %s%s/%s:', job(), gVana.Who and gVana.Who.Level or '', gVana.Who and gVana.Who.SubName or ''));
+    say(string.format('Commands for %s%s/%s:', job(), ctx.vana.Who and ctx.vana.Who.Level or '', ctx.vana.Who and ctx.vana.Who.SubName or ''));
     for _, l in ipairs(commands.Lines()) do
         print(chat.header('vanagear') .. chat.color1(2, l[1]) .. chat.message('  ' .. l[2]));
     end
@@ -111,23 +121,23 @@ end
 
 -- the set a name means: a built one, the profile's own, or a GearSwap name for either
 local function findSet(name)
-    if (gVana.Sets[name] ~= nil) then return gVana.Sets[name], name; end
+    if (ctx.vana.Sets[name] ~= nil) then return ctx.vana.Sets[name], name; end
     local own, ownName = mine.FindSet(name);
     if (own ~= nil) then return own, ownName; end
-    if (gProfile ~= nil) and (type(gProfile.Sets) == 'table') and (gProfile.Sets[name] ~= nil) then
-        return gProfile.Sets[name], name;
+    if (ctx.profile ~= nil) and (type(ctx.profile.Sets) == 'table') and (ctx.profile.Sets[name] ~= nil) then
+        return ctx.profile.Sets[name], name;
     end
     local mapped = gsnames.ToVanagear(name);
     if (mapped ~= nil) then
-        if (gProfile ~= nil) and (type(gProfile.Sets) == 'table') then
-            for k, set in pairs(gProfile.Sets) do
+        if (ctx.profile ~= nil) and (type(ctx.profile.Sets) == 'table') then
+            for k, set in pairs(ctx.profile.Sets) do
                 if (gsnames.ToVanagear(k) == mapped) or (k == mapped) then return set, k; end
             end
         end
-        if (gVana.Sets[mapped] ~= nil) then return gVana.Sets[mapped], mapped; end
+        if (ctx.vana.Sets[mapped] ~= nil) then return ctx.vana.Sets[mapped], mapped; end
     end
     local lower = string.lower(name);
-    for k, set in pairs(gVana.Sets) do
+    for k, set in pairs(ctx.vana.Sets) do
         if (string.lower(k) == lower) then return set, k; end
     end
     return nil;
@@ -135,22 +145,22 @@ end
 
 local function why(setName, slotName)
     local set, name = findSet(setName or '');
-    local ex = name and gVana.Explain[name];
+    local ex = name and ctx.vana.Explain[name];
     local slot = slotNames[string.lower(slotName or '')];
     if (ex == nil) or (slot == nil) then
         say('Usage: /vg why <set> <slot>, for example /vg why Tp_Default Ring1');
         return;
     end
-    if (gVana.Held[slot] ~= nil) then
-        say(gData.Constants.EquipSlotNames[slot] .. ': ' .. gVana.Held[slot] .. '.');
+    if (ctx.vana.Held[slot] ~= nil) then
+        say(ctx.data.Constants.EquipSlotNames[slot] .. ': ' .. ctx.vana.Held[slot] .. '.');
         return;
     end
     local ranks = ex.ranks[slot] or {};
     if (#ranks == 0) then
-        say(name .. ' ' .. gData.Constants.EquipSlotNames[slot] .. ': nothing you carry adds to this set in this slot.');
+        say(name .. ' ' .. ctx.data.Constants.EquipSlotNames[slot] .. ': nothing you carry adds to this set in this slot.');
         return;
     end
-    say(string.format('%s %s:', name, gData.Constants.EquipSlotNames[slot]));
+    say(string.format('%s %s:', name, ctx.data.Constants.EquipSlotNames[slot]));
     for i = 1, math.min(4, #ranks) do
         local r = ranks[i];
         print(chat.header('vanagear') .. chat.message(string.format('  %d. %s  +%.1f', i, r.c.piece.Name, r.gain)));
@@ -158,25 +168,23 @@ local function why(setName, slotName)
 end
 
 local function upgrades()
-    local bags = require('vg.bags');
-    local score = require('vg.score');
     local stored = bags.ReadStorage();
     if (#stored == 0) then
         say('Nothing to compare: the Mog Safe and Storage can only be read in the Mog House or near a Nomad Moogle.');
         return;
     end
     local found = 0;
-    for name, ex in pairs(gVana.Explain) do
+    for name, ex in pairs(ctx.vana.Explain) do
         for slot, ranks in pairs(ex.ranks) do
             local bestGain = (ranks[1] ~= nil) and ranks[1].gain or 0;
             for _, p in ipairs(stored) do
-                if (bags.CanWear(p, slot, gVana.Who, true)) then
-                    local v = score.Vector(p, slot, ex.mode, require('vg.data').PetTypes[job()] or { 0 });
+                if (bags.CanWear(p, slot, ctx.vana.Who, true)) then
+                    local v = score.Vector(p, slot, ex.mode, vdata.PetTypes[job()] or { 0 });
                     local alone = score.Total(ex.mode, v);
                     if (alone > bestGain + 0.5) then
                         found = found + 1;
                         if (found <= 15) then
-                            say(string.format('%s (bag %d) would go in %s %s.', p.Name, p.Bag, name, gData.Constants.EquipSlotNames[slot]));
+                            say(string.format('%s (bag %d) would go in %s %s.', p.Name, p.Bag, name, ctx.data.Constants.EquipSlotNames[slot]));
                         end
                         break;
                     end
@@ -198,24 +206,24 @@ end
 -- /vg status: what is running and why gear did or did not change.
 commands.Status = function()
     local count = 0;
-    for _ in pairs(gVana.Sets) do count = count + 1; end
+    for _ in pairs(ctx.vana.Sets) do count = count + 1; end
     say(string.format('Waiting after zone-in: %s.', core.Holding() and 'yes, nothing is equipped yet' or 'no'));
-    if (gProfile == nil) then
+    if (ctx.profile == nil) then
         say('No profile loaded.');
     else
-        say(string.format('Profile: %s. Built sets under it: %s.', tostring(gProfile.FileName),
+        say(string.format('Profile: %s. Built sets under it: %s.', tostring(ctx.profile.FileName),
             core.Underlay() and 'on' or 'off (used only where it names gear you do not carry)'));
     end
-    if (gVana.Who ~= nil) then
-        say(string.format('Built %d sets for %s%d/%s from %d pieces you carry.', count, gVana.Who.JobName, gVana.Who.Level,
-            gVana.Who.SubName, #gVana.Pieces));
+    if (ctx.vana.Who ~= nil) then
+        say(string.format('Built %d sets for %s%d/%s from %d pieces you carry.', count, ctx.vana.Who.JobName, ctx.vana.Who.Level,
+            ctx.vana.Who.SubName, #ctx.vana.Pieces));
     else
         say('No sets built yet.');
     end
-    local missing = gVana.LastMissing or {};
+    local missing = ctx.vana.LastMissing or {};
     if (#missing > 0) then
         say('Last gear change asked for pieces not in your inventory or wardrobes: ' .. table.concat(missing, ', '));
-    elseif (gVana.LastEquipAt ~= nil) then
+    elseif (ctx.vana.LastEquipAt ~= nil) then
         say('Last gear change found every piece it asked for.');
     else
         say('No gear change has been asked for yet.');
@@ -224,14 +232,14 @@ end
 
 -- /gs validate: pieces the profile's sets name that are not in a bag you can equip from.
 commands.Validate = function()
-    if (gProfile == nil) or (type(gProfile.Sets) ~= 'table') then
+    if (ctx.profile == nil) or (type(ctx.profile.Sets) ~= 'table') then
         say('No profile loaded.');
         return;
     end
     local have = {};
-    for _, p in ipairs(gVana.Pieces) do have[string.lower(p.Name)] = true; end
+    for _, p in ipairs(ctx.vana.Pieces) do have[string.lower(p.Name)] = true; end
     local missing = {};
-    for setName, set in pairs(gProfile.Sets) do
+    for setName, set in pairs(ctx.profile.Sets) do
         if (type(set) == 'table') then
             for slot, entry in pairs(set) do
                 local name = (type(entry) == 'table') and entry.Name or entry;
@@ -252,29 +260,15 @@ commands.Validate = function()
     end
 end
 
--- Motenten's F9-F12 keys, bound to the same /gs c commands GearSwap players already use
--- (Mote-Globals.lua binds). Off until the player asks; bound once, after the zone wait, one
--- command at a time.
-commands.MoteKeys = {
-    { 'F9', '/gs c cycle OffenseMode' },
-    { '^F9', '/gs c cycle HybridMode' },
-    { '!F9', '/gs c cycle RangedMode' },
-    { '@F9', '/gs c cycle WeaponskillMode' },
-    { 'F10', '/gs c set DefenseMode Physical' },
-    { '^F10', '/gs c cycle PhysicalDefenseMode' },
-    { '!F10', '/gs c toggle Kiting' },
-    { 'F11', '/gs c set DefenseMode Magical' },
-    { '^F11', '/gs c cycle CastingMode' },
-    { 'F12', '/gs c update user' },
-    { '^F12', '/gs c cycle IdleMode' },
-    { '!F12', '/gs c reset DefenseMode' },
-};
+commands.MoteKeys = gsnames.MoteKeys;
 
 commands.Vg = function(args)
-    local t = gVana.Toggles;
-    local p = gVana.Prefs;
+    local t = ctx.vana.Toggles;
+    local p = ctx.vana.Prefs;
     local cmd = string.lower(args[1] or '');
     local arg = string.lower(args[2] or '');
+    if cmd == 'loyalty' or cmd == 'bl' then cmd = 'loyal'; end
+    if cmd == 'fishgear' then cmd = 'fishing'; end
 
     -- The engine's commands (LuAshitacast's, carried as vanagear's own in commandhandlers.lua), typed as
     -- /vg <command>. Where a word is vanagear's too, the shape decides: /vg set <set> [seconds] locks a set
@@ -301,7 +295,7 @@ commands.Vg = function(args)
             rest = table.concat(args, ' ', 2);
         end
         local line = (engine == '') and '/vg' or ('/vg ' .. engine .. ((rest ~= '') and (' ' .. rest) or ''));
-        gCommandHandlers.HandleCommand({ command = line, blocked = false });
+        ctx.handlers.HandleCommand({ command = line, blocked = false });
         return;
     end
 
@@ -315,30 +309,40 @@ commands.Vg = function(args)
             say('Usage: /vg language ' .. locale.CommandOptions());
         end
     elseif (cmd == '') then
-        gVana.Window.Open = not gVana.Window.Open;
+        ctx.vana.Window.Open = not ctx.vana.Window.Open;
     elseif (cmd == 'help') or (cmd == 'commands') then
         help();
+    elseif (cmd == 'perf') then
+        local loadMs = vdata.ItemsLoadMs;
+        say(loadMs and locale.ChatFormat('items.lua first load: %.1f ms.', loadMs) or 'items.lua has not loaded successfully yet.');
+        local p = core.LastBuild;
+        if p then
+            say(locale.ChatFormat('Last %s build: %d pieces, %d sets, %d skipped.', p.job, p.pieces, p.sets, p.failed));
+            say(locale.ChatFormat('%.1f ms elapsed, %.1f ms work in %d ticks, %.1f ms peak tick.', p.elapsed, p.work, p.ticks, p.peak));
+        else
+            say('No completed build yet.');
+        end
     elseif (cmd == 'status') then
         commands.Status();
     elseif (cmd == 'reload') then
         -- the profile file read again (as the engine's reload did), then the sets rebuilt into it
-        if (gProfile ~= nil) and (gProfile.FilePath ~= nil) then
-            gState.LoadProfileEx(gProfile.FilePath);
+        if (ctx.profile ~= nil) and (ctx.profile.FilePath ~= nil) then
+            ctx.state.LoadProfileEx(ctx.profile.FilePath);
         end
         mine.Reload();   -- your commands and the every-job ALL.lua read again too
         core.Request(true);
         say('Reloaded your profile; rebuilding.');
     elseif (cmd == 'template') then
         -- this job's profile written again from its template, your sets and commands kept, a backup first
-        local job = (gProfile ~= nil) and gProfile.VgJob or (gVana.Who and gVana.Who.JobName);
+        local job = (ctx.profile ~= nil) and ctx.profile.VgJob or (ctx.vana.Who and ctx.vana.Who.JobName);
         if (job == nil) then
             say('No job loaded yet.');
         else
-            local saved, why = require('vg.profile').Retemplate(job);
+            local saved, why = profiles.Retemplate(job);
             if (saved == nil) then
                 say('Not rewritten: ' .. why .. '.');
             else
-                gState.LoadProfileEx(require('vg.profile').Path(job));
+                ctx.state.LoadProfileEx(profiles.Path(job));
                 core.Request(true);
                 say('Your ' .. job .. ' profile is the ' .. job .. ' template now, with your sets and commands; rebuilding. The old one is at ' .. saved .. '.');
             end
@@ -400,7 +404,7 @@ commands.Vg = function(args)
         local slot = (arg == '' or arg == 'all') and 'all' or slotNames[arg];
         if (slot == nil) then say('Usage: /vg lock <slot> (or all), for example /vg lock Neck'); return; end
         core.SetLock(slot, on);
-        say(((slot == 'all') and 'Every slot' or gData.Constants.EquipSlotNames[slot]) .. (on and ' locked for ' or ' unlocked for ') .. job() .. '.');
+        say(((slot == 'all') and 'Every slot' or ctx.data.Constants.EquipSlotNames[slot]) .. (on and ' locked for ' or ' unlocked for ') .. job() .. '.');
     elseif (cmd == 'why') then
         why(args[2], args[3]);
     elseif (cmd == 'upgrades') then
@@ -420,15 +424,28 @@ commands.Vg = function(args)
         core.QueueKeys(p.MoteKeys);
         say('Motenten\'s F9-F12 keys ' .. (p.MoteKeys and 'bound' or 'unbound') .. '.');
     elseif (cmd == 'stop') then
-        require('vg.mine').Stop();
+        mine.Stop();
+        scripts.Stop();
     elseif (cmd == 'wait') then
         local n = tonumber(args[2]);
         if (n ~= nil) and (n >= 0) then p.ZoneWait = n; save(); end
         say('Zone wait: ' .. tostring(p.ZoneWait) .. ' seconds after you are standing in the zone.');
-    elseif (cmd == 'call') or (cmd == 'loyal') or (cmd == 'loyalty') or (cmd == 'bl') then
-        use.Call((cmd == 'call') and 'Call Beast' or 'Bestial Loyalty', table.concat(args, ' ', 2));
-    elseif (cmd == 'reward') then
-        use.Reward(table.concat(args, ' ', 2));
+    elseif (cmd == 'slots') then
+        local gear = ctx.data.GetEquipment();
+        local function label(v)
+            if type(v) == 'table' then return v.Name or 'item list'; end
+            return tostring(v or 'empty');
+        end
+        say('Range: ' .. label(gear.Range) .. ' | Ammo: ' .. label(gear.Ammo) .. ' | Held set: ' .. (use.Worn() or 'none'));
+        local picks = {};
+        for name, set in pairs(ctx.vana.FileSets or {}) do
+            if type(set) == 'table' and (set.Range or set.Ammo) then
+                picks[#picks + 1] = name .. (set.Range and (' Range=' .. label(set.Range)) or '') .. (set.Ammo and (' Ammo=' .. label(set.Ammo)) or '');
+            end
+        end
+        table.sort(picks);
+        for _, pick in ipairs(picks) do say(pick); end
+        say('Generated sets leave both slots alone. /vg wear off releases a held set. /vg jugs and /vg foods list pet supplies.');
     elseif (cmd == 'jugs') or (cmd == 'foods') then
         local list = (cmd == 'jugs') and use.Jugs() or use.Foods();
         if (#list == 0) then say('You carry no ' .. ((cmd == 'jugs') and 'jugs.' or 'pet food.')); end
@@ -487,14 +504,14 @@ commands.Vg = function(args)
         if (args[2] == nil) or (slot == nil) or (piece == '') then
             say('Usage: /vg set <name> <slot> <item>, for example /vg set Reward Body Totemic Jackcoat +1 (item "built" gives the slot back)');
         else
-            local slotName = gData.Constants.EquipSlotNames[slot];
+            local slotName = ctx.data.Constants.EquipSlotNames[slot];
             local _, name = mine.SetSlot(args[2], slotName, (string.lower(piece) ~= 'built') and piece or nil);
             say(string.format('%s %s: %s.', name, slotName, (string.lower(piece) ~= 'built') and piece or 'built piece'));
         end
     elseif (cmd == 'save') or (cmd == 'addset') then
         -- one way to save what you wear: /vg addset (LuAshitacast's word) is /vg save
         local ok, name, count = mine.SaveSet(table.concat(args, ' ', 2));
-        say(ok and string.format('Saved %s: the %d pieces you are wearing.', name, count) or 'Usage: /vg save <name>');
+        say(ok and string.format('Saved %s: the %d pieces you are wearing.', name, count) or name or 'Usage: /vg save <name>');
     elseif (cmd == 'wear') or (cmd == 'look') then
         local name = table.concat(args, ' ', 2);
         if (arg == 'off') then
@@ -505,8 +522,8 @@ commands.Vg = function(args)
         local set, found = findSet(name);
         if (set == nil) and (cmd == 'look') then
             -- any set vanagear has can be the look, built ones too
-            for k in pairs(gVana.Sets) do
-                if (string.lower(k) == string.lower(mine.SetName(name))) or (string.lower(k) == string.lower(name)) then found = k; set = gVana.Sets[k]; end
+            for k in pairs(ctx.vana.Sets) do
+                if (string.lower(k) == string.lower(mine.SetName(name))) or (string.lower(k) == string.lower(name)) then found = k; set = ctx.vana.Sets[k]; end
             end
             if (set ~= nil) then
                 core.SetLook(found);
@@ -531,15 +548,15 @@ commands.Vg = function(args)
     elseif (cmd == 'mine') then
         -- /vg mine reload is /vg reload: your commands live in the profile, read again with it
         if (arg == 'reload') then commands.Vg({ 'reload' }); end
-        gVana.Window.Open = true;
-        gVana.Window.Mine = true;
-    elseif (mine.Run(cmd)) then
+        ctx.vana.Window.Open = true;
+        ctx.vana.Window.Mine = true;
+    elseif (mine.Run(cmd, { unpack(args, 2) })) then
         -- one of the player's own commands
-    elseif (use.Start(cmd)) then
-        -- a usable ring or earring
-    elseif (gProfile ~= nil) then
+    elseif (scripts.Run(cmd, { unpack(args, 2) })) then
+        -- a Lua script in the profile or the shared defaults
+    elseif (ctx.profile ~= nil) then
         -- anything else is the profile's own command, as /lac fwd would send it
-        gState.SafeCall('HandleCommand', args);
+        ctx.state.SafeCall('HandleCommand', args);
     end
 end
 
@@ -588,13 +605,13 @@ commands.Gs = function(args)
         if (set == nil) then
             say('No set called ' .. name .. '.');
         else
-            gFunc.ForceEquipSet(set);
+            ctx.func.ForceEquipSet(set);
             say('Wearing ' .. found .. '.');
         end
     elseif (cmd == 'validate') then
         commands.Validate();
     elseif (cmd == 'export') then
-        commands.Vg({ 'save', args[2] or 'Exported' });
+        commands.Vg({ 'save', args[2] and table.concat(args, ' ', 2) or 'Exported' });
     elseif (cmd == 'reload') or (cmd == 'r') then
         commands.Vg({ 'reload' });
     else

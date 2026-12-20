@@ -1,3 +1,4 @@
+local ctx = require('vg.context');
 -- VanaGear UI localization. Catalogs and UI text are UTF-8; game chat is CP932.
 -- Display choices never change Ashita, xiloader, item IDs or saved profile keys.
 local locale = {};
@@ -55,7 +56,7 @@ function locale.Detected()
 end
 
 function locale.Preference()
-    local value = gVana and gVana.Prefs and gVana.Prefs.Language;
+    local value = ctx.vana and ctx.vana.Prefs and ctx.vana.Prefs.Language;
     return (value == 'auto' or catalogs[value]) and value or 'auto';
 end
 
@@ -68,8 +69,8 @@ function locale.Set(code)
     if type(code) ~= 'string' then return false; end
     code = code:lower();
     if code ~= 'auto' and not catalogs[code] then return false; end
-    if not (gVana and gVana.Prefs) then return false; end
-    gVana.Prefs.Language = code;
+    if not (ctx.vana and ctx.vana.Prefs) then return false; end
+    ctx.vana.Prefs.Language = code;
     return true;
 end
 
@@ -131,7 +132,7 @@ function locale.ChatText(text)
     if type(text) ~= 'string' or text:find('[\128-\255]') then return text; end
     local translated = locale.Text(text, 'ja');
     if translated == text then return text; end
-    local ok, result = pcall(function() return require('encoding'):UTF8_To_ShiftJIS(translated); end);
+    local ok, result = pcall(function() return require('lac.encoding'):UTF8_To_ShiftJIS(translated); end);
     return (ok and result) or text;
 end
 
@@ -141,7 +142,7 @@ function locale.ChatFormat(key, ...)
     local code = locale.Current() == 'ja' and 'ja' or 'en';
     local original = string.format(locale.Text(key, 'en'), ...);
     local translated = string.format(locale.Text(key, code), ...);
-    local ok, result = pcall(function() return require('encoding'):UTF8_To_ShiftJIS(translated); end);
+    local ok, result = pcall(function() return require('lac.encoding'):UTF8_To_ShiftJIS(translated); end);
     return (ok and result) or original;
 end
 

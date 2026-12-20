@@ -1,3 +1,7 @@
+local ctx = require('vg.context');
+local vp = require('vg.profile');
+local scripts = require('vg.scripts');
+local gsnames = require('vg.gsnames');
 local chat = require('vg.i18n').Chat(chat);
 --[[
     vanagear: the player's own commands. /vg <word> runs the lines saved under that word, in order.
@@ -31,7 +35,7 @@ local function path(file, kind)
 end
 
 local function job()
-    return gVana.Who and gVana.Who.JobName or '';
+    return ctx.vana.Who and ctx.vana.Who.JobName or '';
 end
 
 local cache = {};   -- file -> { word -> { line, ... } }
@@ -40,7 +44,7 @@ local cache = {};   -- file -> { word -> { line, ... } }
 -- "they are supposed to be written into the fucking lua as well"). The words for every job live in
 -- profiles\<Name>_<id>\ALL.lua beside the profiles; what commands\ALL.lua held before is read the first time.
 local function allPath()
-    return require('vg.profile').Folder() .. '\\ALL.lua';
+    return vp.Folder() .. '\\ALL.lua';
 end
 
 local function words(saved)
@@ -58,7 +62,6 @@ local function load(file)
     if (cache[file] ~= nil) then
         return cache[file];
     end
-    local vp = require('vg.profile');
     if (file == 'ALL') then
         local chunk = loadfile(allPath()) or loadfile(path('ALL'));
         local ok, saved = false, nil;
@@ -71,11 +74,11 @@ local function load(file)
 end
 
 local function save(file)
-    local vp = require('vg.profile');
     local list = cache[file] or {};
     if (file ~= 'ALL') then
         if (not ashita.fs.exists(vp.Path(file))) or (not vp.WriteCommands(vp.Path(file), list)) then
             say('Could not write your commands into ' .. vp.Path(file));
+            return false;
         end
         return;
     end
@@ -93,11 +96,11 @@ local function save(file)
         out[#out + 1] = string.format('    [%q] = { %s },', word, table.concat(quoted, ', '));
     end
     out[#out + 1] = '};';
-    gFileTools.CreateDirectories(allPath());
+    ctx.files.CreateDirectories(allPath());
     local f = io.open(allPath(), 'w');
     if (f == nil) then
         say('Could not write ' .. allPath());
-        return;
+        return false;
     end
     f:write(table.concat(out, '\n') .. '\n');
     f:close();
@@ -106,7 +109,7 @@ end
 -- Forget what was read, so hand edits are picked up.
 mine.Reload = function()
     cache = {};
-    require('vg.core').ApplyOwn();
+    ctx.core.ApplyOwn();
 end
 
 -- word -> { lines, file } for this job, the job's own file winning over ALL.lua
@@ -122,6 +125,11 @@ end
 -- Lines typed as one string, split on ';' or new lines.
 mine.Split = function(text)
     local lines = {};
+    if (text or ''):match('^lua%s*\n') then
+        for line in (text .. '\n'):gmatch('(.-)\n') do lines[#lines+1] = line:gsub('\r$', ''); end
+        lines[1] = 'lua';
+        return lines;
+    end
     for part in string.gmatch(text or '', '[^;\n]+') do
         local line = string.match(part, '^%s*(.-)%s*$');
         if (line ~= '') then lines[#lines + 1] = line; end
@@ -134,9 +142,17 @@ mine.Add = function(word, lines, everyJob)
     if (word == '') or (#lines == 0) then
         return false;
     end
+    if lines[1] == 'lua' then
+        local fn, err = scripts.Compile(table.concat(lines, '\n', 2));
+        if not fn then say(err); return false, nil, nil, err; end
+    end
     local file = (everyJob or job() == '') and 'ALL' or job();
+    local old = load(file)[word];
     load(file)[word] = lines;
-    save(file);
+    if save(file) == false then
+        load(file)[word] = old;
+        return false, nil, nil, 'Could not save the command file.';
+    end
     return true, word, file;
 end
 
@@ -155,13 +171,13 @@ end
 -- with this job's file so there is something to edit.
 mine.OpenFolder = function()
     -- your profiles, which hold your sets and commands (vg\profile.lua)
-    local folder = require('vg.profile').Folder();
-    gFileTools.CreateDirectories(folder .. '\\');
+    local folder = vp.Folder();
+    ctx.files.CreateDirectories(folder .. '\\');
     os.execute(string.format('start "" explorer "%s"', folder));
     return folder;
 end
 
-mine.Run = function(word)
+mine.Run = function(word, args)
     local entry = mine.List()[string.lower(word or '')];
     if (entry == nil) then
         return false;
@@ -169,6 +185,9 @@ mine.Run = function(word)
     if (running ~= nil) then
         say('Your command ' .. running.word .. ' is still going.');
         return true;
+    end
+    if entry.lines[1] == 'lua' then
+        return scripts.Run(word, args, table.concat(entry.lines, '\n', 2));
     end
     local lines = {};
     for i, l in ipairs(entry.lines) do lines[i] = l; end
@@ -202,13 +221,15 @@ end
 
 local function currentAction(kind)
     local ok, a = pcall(function()
-        return (kind == 'pet') and gData.GetPetAction() or gData.GetAction();
+        return (kind == 'pet') and ctx.data.GetPetAction() or ctx.data.GetAction();
     end);
     return ok and a or nil;
 end
 
 local function targetGone(w)
-    local ok, t = pcall(gData.GetTarget);
+    -- Self-targeted sequences (for example foursong) need no selected enemy.
+    if (w.selfTarget) then return false; end
+    local ok, t = pcall(ctx.data.GetTarget);
     if (not ok) then return false; end
     return (t == nil) or (t.Id ~= w.targetId) or ((t.HPP or 1) <= 0);
 end
@@ -241,6 +262,7 @@ end
 
 -- Called every frame: send the next line once any wait is over.
 mine.Tick = function()
+    scripts.Tick();
     local r = running;
     if (r == nil) or (os.clock() < r.at) then
         return;
@@ -263,7 +285,7 @@ mine.Tick = function()
     if (rest ~= nil) then
         if (r.last ~= nil) then
             -- wait for the last action, then come back to this line without its prefix
-            r.watch = { kind = r.last.kind, name = r.last.name, sentAt = r.last.sentAt, targetId = r.last.targetId, phase = 'starting', gap = gap };
+            r.watch = { kind = r.last.kind, name = r.last.name, sentAt = r.last.sentAt, targetId = r.last.targetId, selfTarget = r.last.selfTarget, phase = 'starting', gap = gap };
             r.last = nil;
             r.lines[r.index] = rest;
             watch(r, now);
@@ -280,7 +302,8 @@ mine.Tick = function()
     -- remember an action line so a 'then' after it has something to wait for
     local a = actionOf(line);
     if (a ~= nil) then
-        local ok, t = pcall(gData.GetTarget);
+        local ok, t = pcall(ctx.data.GetTarget);
+        a.selfTarget = string.lower(line):match('<me>%s*$') ~= nil;
         a.sentAt = now;
         a.targetId = (ok and t ~= nil) and t.Id or nil;
     end
@@ -291,7 +314,7 @@ mine.Tick = function()
         local args = {};
         for w in string.gmatch(line, '%S+') do args[#args + 1] = (string.gsub(w, '^"(.*)"$', '%1')); end
         table.remove(args, 1);
-        local commands = require('vg.commands');
+        local commands = ctx.commands;
         commands.Raw = line;
         if (first == '/gs') or (first == '/gearswap') then commands.Gs(args); else commands.Vg(args); end
         commands.Raw = nil;
@@ -299,7 +322,11 @@ mine.Tick = function()
         return;
     end
     AshitaCore:GetChatManager():QueueCommand(1, line);
-    r.at = os.clock() + 0.3;
+    -- Start watching on the next frame. A fast JA or instant Nightingale song
+    -- can finish before the normal delay between unrelated commands expires.
+    local following = r.lines[r.index] or '';
+    local linked = a and (following:match('^[Tt][Hh][Ee][Nn]%s+%S') or following:match('^[Bb][Uu][Rr][Ss][Tt]%s+%S'));
+    r.at = os.clock() + (linked and 0 or 0.3);
 end
 
 -- ---------------------------------------------------------------- your own sets
@@ -307,12 +334,12 @@ end
 -- Your sets are the sets table of the job's profile file (vg\profile.lua): read out of it when the
 -- profile is read (gVana.FileSets), and every change written straight into it.
 local function profilePath()
-    return (gProfile ~= nil) and gProfile.FilePath or nil;
+    return (ctx.profile ~= nil) and ctx.profile.FilePath or nil;
 end
 
 mine.Sets = function()
     local out = {};
-    for k, set in pairs(gVana.FileSets or {}) do
+    for k, set in pairs(ctx.vana.FileSets or {}) do
         if (type(set) == 'table') then out[k] = set; end
     end
     return out;
@@ -321,17 +348,13 @@ end
 -- one of your sets by name, any case
 mine.FindSet = function(name)
     local want = string.lower(name or '');
-    for k, set in pairs(gVana.FileSets or {}) do
+    for k, set in pairs(ctx.vana.FileSets or {}) do
         if (type(set) == 'table') and (string.lower(k) == want) then return set, k; end
     end
     return nil;
 end
 
--- Names players know from other swappers, for the built set that does that job. "Engaged" is
--- what LuAshitacast and GearSwap profiles call the fighting set.
-mine.Aliases = { engaged = 'Tp_Default', tp = 'Tp_Default', melee = 'Tp_Default', engagedhybrid = 'Tp_Hybrid',
-    hybrid = 'Tp_Hybrid', engagedacc = 'Tp_Acc', acc = 'Tp_Acc', ws = 'Ws_Default', weaponskill = 'Ws_Default',
-    fastcast = 'Precast', midcast = 'Interim', rest = 'Resting', dt = 'Dt', pdt = 'Dt', kite = 'Movement', idledt = 'Dt' };
+mine.Aliases = gsnames.Aliases;
 
 -- The name a window list shows a built set under.
 mine.Label = function(name)
@@ -346,7 +369,7 @@ end
 mine.SetName = function(name)
     name = string.gsub(name or '', '[^%w_]', '');
     name = mine.Aliases[string.lower(name)] or name;
-    for k in pairs(gVana.Built or {}) do
+    for k in pairs(ctx.vana.Built or {}) do
         if (string.lower(k) == string.lower(name)) then return k; end
     end
     local _, existing = mine.FindSet(name);
@@ -354,7 +377,7 @@ mine.SetName = function(name)
 end
 
 local function changed()
-    require('vg.core').ApplyOwn();
+    ctx.core.ApplyOwn();
 end
 
 -- /vg save <name>: what you are wearing now, slot by slot, written into your profile as the set.
@@ -366,15 +389,16 @@ mine.SaveSet = function(name)
     local set = {};
     local count = 0;
     local weapons = { Main = true, Sub = true };
-    for slot, worn in pairs(gData.GetEquipment()) do
+    for slot, worn in pairs(ctx.data.GetEquipment()) do
         -- Main/Sub only when the player allows their profile swaps (/vg weapons on): costs TP
-        if (gVana.Prefs.Weapons) or (not weapons[slot]) then
+        if (ctx.vana.Prefs.Weapons) or (not weapons[slot]) then
             set[slot] = worn.Name;
             count = count + 1;
         end
     end
-    local vp = require('vg.profile');
-    vp.SaveSet(profilePath(), vp.FileName(name), set);
+    if (not vp.SaveSet(profilePath(), vp.FileName(name), set)) then
+        return false, 'Could not save ' .. name .. ' to your profile.';
+    end
     changed();
     if (mine.Dressing) then mine.Dress(false); end
     return true, name, count;
@@ -385,7 +409,7 @@ end
 mine.Dressing = false;
 mine.Dress = function(on)
     mine.Dressing = on;
-    for i = 1, 16 do gState.Disabled[i] = on; end
+    for i = 1, 16 do ctx.state.Disabled[i] = on; end
 end
 
 -- One slot of one of your sets, in your profile; nil takes it out so the built piece fills it.
@@ -394,7 +418,6 @@ mine.SetSlot = function(name, slot, piece)
     if (name == '') or (profilePath() == nil) then
         return false;
     end
-    local vp = require('vg.profile');
     vp.SetSlot(profilePath(), vp.FileName(name), slot, piece);
     changed();
     return true, name;
@@ -402,7 +425,6 @@ end
 
 -- One of your sets out of your profile: a built one is back to what vanagear builds.
 mine.RemoveSet = function(name)
-    local vp = require('vg.profile');
     local _, found = mine.FindSet(vp.FileName(mine.SetName(name)));
     if (found == nil) then
         _, found = mine.FindSet(name);
@@ -417,13 +439,12 @@ end
 
 -- The name the set has in your file, for Undo: the set may be gone from the file, so not FindSet's.
 local function undoName(name)
-    local vp = require('vg.profile');
     local _, found = mine.FindSet(vp.FileName(mine.SetName(name)));
     return found or vp.FileName(mine.SetName(name));
 end
 
 mine.CanUndo = function(name)
-    return (profilePath() ~= nil) and require('vg.profile').CanUndo(profilePath(), undoName(name));
+    return (profilePath() ~= nil) and vp.CanUndo(profilePath(), undoName(name));
 end
 
 -- Your last change to one of your sets taken back.
@@ -431,13 +452,13 @@ mine.Undo = function(name)
     if (profilePath() == nil) then
         return false;
     end
-    local done = require('vg.profile').Undo(profilePath(), undoName(name));
+    local done = vp.Undo(profilePath(), undoName(name));
     if (done) then changed(); end
     return done;
 end
 
 mine.ReloadSets = function()
-    require('vg.core').ApplyOwn();
+    ctx.core.ApplyOwn();
 end
 
 return mine;

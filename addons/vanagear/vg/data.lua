@@ -11,18 +11,60 @@ local cache = {};
 
 local function load(name)
     if (cache[name] == nil) then
+        local started = name == 'items' and os.clock();
         local chunk, err = loadfile(root .. name .. '.lua');
         if (chunk == nil) then
             print(chat.header('vanagear') .. chat.error('Could not read data\\' .. name .. '.lua: ' .. tostring(err)));
             cache[name] = {};
         else
             cache[name] = chunk();
+            if started then data.ItemsLoadMs = (os.clock() - started) * 1000; end
         end
     end
     return cache[name];
 end
 
-data.Items = function() return load('items'); end
+-- build.py emits independent 400-item functions. Compile a few per frame on
+-- the first build. Only publish the complete table. Synchronous callers or
+-- a different generator format use the original loadfile path.
+local pending;
+data.PrepareItems = function()
+    if cache.items then return true; end
+    local started = os.clock();
+    if not pending then
+        local file = io.open(root .. 'items.lua', 'rb');
+        if not file then return true; end
+        local source = file:read('*a');
+        file:close();
+        local _, pos = string.find(source or '', '\nlocal t = {};', 1, true);
+        if not pos then return true; end
+        pending = { source = source, pos = pos + 1, items = {}, ms = 0 };
+    end
+    local p = pending;
+    for _ = 1, 3 do
+        local _, last = p.source:find('\nend)();', p.pos, true);
+        if not last then
+            pending = nil;
+            if p.source:sub(p.pos):match('^%s*return t;%s*$') then
+                cache.items = p.items;
+                data.ItemsLoadMs = p.ms + (os.clock() - started) * 1000;
+                return true;
+            end
+            return true;
+        end
+        local chunk = loadstring('local t = ...;\n' .. p.source:sub(p.pos, last), '@vanagear/data/items.lua');
+        if not chunk or not pcall(chunk, p.items) then pending = nil; return true; end
+        p.pos = last + 1;
+        if os.clock() - started >= 0.004 then break; end
+    end
+    p.ms = p.ms + (os.clock() - started) * 1000;
+    return false;
+end
+
+data.Items = function()
+    pending = nil;
+    return load('items');
+end
 data.SlotBlocks = function() return load('slotblocks'); end
 data.Augments = function() return load('augments'); end
 data.Weaponskills = function() return load('weaponskills'); end
@@ -31,6 +73,7 @@ data.Traits = function() return load('traits'); end
 data.Gifts = function() return load('gifts'); end
 data.GearSets = function() return load('gearsets'); end
 data.Latents = function() return load('latents'); end
+data.UnityRank = function() return load('unity_rank'); end
 data.WsElements = function() return load('wselements'); end
 -- the stat an enfeebling spell reads (Paralyze II -> { stat = 'MND', saboteur = true }), nil if not one
 data.Enfeeble = function(name)

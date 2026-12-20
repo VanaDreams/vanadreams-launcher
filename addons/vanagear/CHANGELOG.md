@@ -1,5 +1,33 @@
 # VanaGear changes
 
+## 0.3.1 — Unity equipment bonuses and build timings
+
+- The first build loads the equipment table across several frames. Use /vg perf to check the time spent on a build.
+- The Japanese set hint wraps on its own row. A failed save keeps your entry for retry, and a successful save opens the selected set.
+- Self-targeted Bard chains work without an enemy selected. Quick abilities and instant songs are checked on the next frame.
+- GearSwap import handles explicit and negated pet validity checks.
+- Every job gets a basic Engaged set. Your sets explains missing sets and gear eligibility.
+- The launcher translates simple GearSwap equip rules and lists skipped handlers in the profile.
+- Separated the embedded LuAshitacast engine, profile editing and window code. Existing profile imports remain available.
+- Equipment scores include the server's maximum Unity bonuses, including separate avatar bonuses for Summoner. Updated poison spell data and equipment modifier names.
+- `/vg perf` reports the first item load and the latest completed set build. Rebuilds reuse slot eligibility checks across sets and discard them when the build ends.
+- **Show sets** opens your current set. GearSwap exports accept multiword names and report failed saves.
+- **Your commands** includes editable Lua examples for fishing, pets, ammunition and rings. Updated Bard song timing and job templates.
+
+### Job review fixes
+
+- PLD keeps Store TP in normal melee from level 31 and avoids small idle swaps. RUN values parry gear in the main tank set and skips equipment swaps for elemental runes.
+- PUP keeps ranged gear during automaton attacks and uses mage gear for spells. BST applies Reward and Charm once. DRG handles missing breath names.
+- WHM separates Cura from Curaga for Misery. BLU limits Diffusion gear to enhancing spells.
+- DRK preserves saved Absorb spell choices. SAM keeps Proc gear while Third Eye is active.
+
+- Blue Mage now selects the appropriate physical, magical, debuff, buff and cure sets. White Wind keeps its own HP weighting, and physical stuns can use Chain Affinity gear.
+- Geomancer selects Indi and Geo sets consistently. Luopan damage-taken gear respects the remaining damage reduction cap.
+- Ninja selects the appropriate shadow, debuff, elemental and buff sets. Elemental ninjutsu now scores the server's gear bonus.
+- Ranger combines Velocity Shot and Flurry preshot bonuses. Samurai and Monk retain stance bonuses with accuracy and hybrid TP modes.
+- Updated level-based weights for Ranger, Samurai, Thief, Warrior and White Mage. Added level-99 gear snapshots for every remaining job.
+- Existing customized Lua profiles keep their handlers. The template changes apply to newly generated profiles unless the corresponding handlers are updated.
+
 ## 0.3.0 — Trust gear moves to the server and the vanatrust addon
 
 - Trust gear is no longer VanaGear's job. The Trust tabs, the `/vg trusts` command and everything that sent Trust sets over chat are gone. The server now picks Trust gear itself from what you carry and are not wearing (`!trustgear auto on|off`), and the vanatrust addon (0.2.0) lists what each Trust uses with a switch each. Sets already saved on the server stay as they were. VanaGear is back to being the gear swapper for your own character.

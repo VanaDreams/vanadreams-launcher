@@ -197,6 +197,8 @@ roles.Modes = {
     TrueShot = { Stats = { TRUE_SHOT_EFFECT = 2, RACC = 1.5, STORETP = 2, AGI = 0.4, RATT = 0.4 } },
     Velocity = { Stats = { VELOCITY_RATT_BONUS = 3, RACC = 1.5, STORETP = 2, AGI = 0.4, RATT = 0.5 } },
     Velocity_Preshot = { Stats = { VELOCITY_SNAPSHOT_BONUS = 3, SNAPSHOT = 3, RAPID_SHOT = 1.5 }, Caps = { SNAPSHOT = 70 } },
+    Velocity_Preshot_Flurry = { Stats = { VELOCITY_SNAPSHOT_BONUS = 3, SNAPSHOT = 3, RAPID_SHOT = 1.5 }, Caps = { SNAPSHOT = 55 } },
+    Velocity_Preshot_FlurryII = { Stats = { VELOCITY_SNAPSHOT_BONUS = 3, SNAPSHOT = 3, RAPID_SHOT = 1.5 }, Caps = { SNAPSHOT = 40 } },
     DoubleShot = { Stats = { DOUBLE_SHOT_RATE = 3, RACC = 1.5, STORETP = 1.5, AGI = 0.4, RATT = 0.5 } },
     Barrage = { Stats = { BARRAGE_ACC = 3, BARRAGE_COUNT = 30, RACC = 2, RATT = 0.6, AGI = 0.4 } },
 
@@ -252,13 +254,24 @@ roles.Modes = {
     PetRangedWS = { Pet = { RATT = 1, RACC = 0.8, AGI = 0.4, PET_TP_BONUS = 0.02 } },
     PetMab = { Pet = { MATT = 2, MACC = 1, INT = 0.5 } },
     PetAcc = { Pet = { ACC = 2, MACC = 1.5, ATT = 0.3 } },
+    -- Puppetmaster automaton roles. Each role includes the stats it needs for its own activity.
+    PupIdle = { Pet = { REGEN = 2, DMG = -4, DMGPHYS = -2, DMGMAGIC = -2 },
+                PetCaps = { DMG = -50, DMGPHYS = -50, DMGMAGIC = -50 } },
+    PupTank = { Pet = { REGEN = 2, DMG = -6, DMGPHYS = -4, DMGMAGIC = -3, DEF = 0.1, ENMITY = 1,
+                        HASTE_GEAR = 2, ACC = 0.5, STORETP = 1 },
+                PetCaps = { DMG = -50, DMGPHYS = -50, DMGMAGIC = -50, HASTE_GEAR = 25 } },
+    PupMelee = { Pet = { HASTE_GEAR = 4, ACC = 0.8, ATT = 0.5, DOUBLE_ATTACK = 2.2, STORETP = 1.5 },
+                 PetCaps = { HASTE_GEAR = 25 } },
+    PupRanger = { Pet = { RACC = 1.2, RATT = 1, STORETP = 1.5, HASTE_GEAR = 2, DOUBLE_ATTACK = 1 },
+                  PetCaps = { HASTE_GEAR = 25 } },
+    PupMage = { Pet = { MATT = 2, MACC = 1.5, INT = 0.5, REGEN = 0.5, DMG = -1 },
+                PetCaps = { DMG = -50 } },
 };
 
 -- Mode names each kind of job gets.
 roles.Fighter = { 'Idle', 'Idle_Regen', 'Resting', 'Dt', 'Dt_Physical', 'Dt_Magic', 'Movement', 'Tp_Default', 'Tp_Hybrid', 'Tp_Acc', 'Ws_Default' };
--- a support job (WHM, BLM, SCH, GEO, SMN, BRD: Lee, 22 Oct 2026, "their guides will be about maxing
--- that support") gets the standing sets but no fighting or weaponskill set unless a band adds them
-roles.Support = { 'Idle', 'Idle_Regen', 'Resting', 'Dt', 'Dt_Physical', 'Dt_Magic', 'Movement' };
+-- Every support job gets Engaged. Job bands still supply specialist weights and extra modes.
+roles.Support = { 'Idle', 'Idle_Regen', 'Resting', 'Dt', 'Dt_Physical', 'Dt_Magic', 'Movement', 'Tp_Default' };
 roles.Caster = { 'Idle_Refresh', 'Precast', 'Interim' };
 roles.Shooter = { 'Preshot', 'Preshot_Flurry', 'Preshot_FlurryII', 'Midshot', 'Midshot_Acc' };
 roles.Pet = { 'PetTP', 'PetDT', 'PetAtk', 'PetMab', 'PetAcc' };

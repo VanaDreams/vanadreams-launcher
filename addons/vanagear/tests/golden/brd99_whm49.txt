@@ -38,7 +38,7 @@ Cataclysm
   Ring1  Fenrir Ring +1
   Ring2  Mephitass Ring +1
   Back   Murky Mantle
-  Waist  Beir Belt +1
+  Waist  Acuity Belt +1
   Legs   Bunzis Pants
   Feet   Perfection Sabatons
 
@@ -158,7 +158,7 @@ EarthCrusher
   Ring1  Fenrir Ring +1
   Ring2  Mephitass Ring +1
   Back   Murky Mantle
-  Waist  Beir Belt +1
+  Waist  Acuity Belt +1
   Legs   Bunzis Pants
   Feet   Perfection Sabatons
 
@@ -522,7 +522,7 @@ RockCrusher
   Ring1  Fenrir Ring +1
   Ring2  Mephitass Ring +1
   Back   Murky Mantle
-  Waist  Beir Belt +1
+  Waist  Acuity Belt +1
   Legs   Bunzis Pants
   Feet   Perfection Sabatons
 
@@ -549,7 +549,7 @@ Shattersoul
   Ring1  Tamas Ring
   Ring2  Genius Ring +1
   Back   Enuma Mantle
-  Waist  Grunfeld Rope
+  Waist  Acuity Belt +1
   Legs   Bihu Cannions +3
   Feet   Perfection Sabatons
 

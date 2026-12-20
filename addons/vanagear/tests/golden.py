@@ -45,14 +45,50 @@ FIXTURES = [
     ('nin60_war30', 'NIN', 60, 'WAR', 30, 'sample', None),
     ('thf30_war15', 'THF', 30, 'WAR', 15, 'sample', None),
     ('brd99_whm49', 'BRD', 99, 'WHM', 49, 'sample', None),
+    ('pup99_dnc49', 'PUP', 99, 'DNC', 49, 'sample', None),
+    ('cor99_nin49', 'COR', 99, 'NIN', 49, 'sample', None),
 ]
+# One fixed bag sample per remaining job, covering every job template in the planner.
+for job, sub in [('BLM', 'RDM'), ('BLU', 'NIN'), ('DNC', 'WAR'), ('DRG', 'SAM'), ('DRK', 'SAM'),
+                 ('GEO', 'WHM'), ('MNK', 'WAR'), ('NIN', 'DNC'), ('PLD', 'WAR'), ('RDM', 'NIN'),
+                 ('RNG', 'SAM'), ('RUN', 'NIN'), ('SAM', 'WAR'), ('SCH', 'RDM'), ('SMN', 'WHM'),
+                 ('THF', 'DNC'), ('WHM', 'SCH')]:
+    FIXTURES.append((f'{job.lower()}99_{sub.lower()}49', job, 99, sub, 49, 'sample', None))
 # sets that must be built: a missing one fails even after --update, so a regression that drops a set
 # (an empty stat list in the data, a gate that is too strict) can't be accepted as the new golden
 EXPECT = {
-    'bst99_dnc49': ['Idle', 'Dt', 'Tp_Default', 'Ruinator', 'Decimation', 'Cloudsplitter', 'PrimalRend', 'PetTP'],
+    'bst99_dnc49': ['Idle', 'Dt', 'Tp_Default', 'Ruinator', 'Decimation', 'Cloudsplitter', 'PrimalRend',
+                    'PetTP', 'PetDT', 'PetAtk', 'PetMab', 'PetAcc', 'Reward', 'Charm', 'Call'],
     # a bard's songs: buff songs, the ones that must land, the precast, and a few of the kinds
     'brd99_whm49': ['Idle', 'Dt', 'Song', 'SongDebuff', 'Song_Precast', 'March', 'Ballad', 'Elegy', 'Lullaby', 'Finale'],
+    'pup99_dnc49': ['PetTP', 'PetDT', 'PetAtk', 'PetRangedWS', 'PupIdle', 'PupTank', 'PupMelee', 'PupRanger', 'PupMage'],
+    'cor99_nin49': ['PhantomRoll', 'QuickDraw', 'QuickDrawAcc', 'Preshot', 'Midshot', 'TripleShot', 'ChaosRoll', 'DoubleUp'],
 }
+JOB_EXPECT = {
+    'BLM': ['Nuke', 'NukeACC', 'Burst', 'Macc', 'Dark'],
+    'BLU': ['BluePhysical', 'BlueMagical', 'Burst', 'Tp_Default'],
+    'DNC': ['Tp_Default', 'Tp_Acc', 'TH'],
+    'DRG': ['PetTP', 'PetDT', 'PetAtk', 'PetMab'],
+    'DRK': ['Dark', 'Nuke', 'Enfeebling', 'Tp_Default'],
+    'GEO': ['Geomancy', 'PetDT', 'Nuke', 'Cure'],
+    'MNK': ['Tp_Default', 'Tp_Acc', 'Ws_Default'],
+    'NIN': ['Macc', 'Burst', 'Precast', 'Tp_Default'],
+    'PLD': ['Enmity', 'SpellInterrupt', 'Cure', 'Tp_Default'],
+    'RDM': ['Nuke', 'Macc', 'Cure', 'Enhancing', 'Tp_Default'],
+    'RNG': ['Preshot', 'Midshot', 'Tp_Default', 'TH'],
+    'RUN': ['Enmity', 'SpellInterrupt', 'Enhancing', 'Tp_Default'],
+    'SAM': ['Tp_Default', 'Ws_Default', 'Midshot'],
+    'SCH': ['Nuke', 'Cure', 'Dark', 'Precast'],
+    'SMN': ['BPDelay', 'BPWard', 'PetIdle', 'PetMab'],
+    'THF': ['Tp_Default', 'TH', 'Ws_Default'],
+    'WAR': ['Tp_Default', 'Tp_Acc', 'Ws_Default'],
+    'WHM': ['Cure', 'Cure_Self', 'Enhancing', 'Precast'],
+}
+for name, job, level, *_ in FIXTURES:
+    if job in JOB_EXPECT and level == 99:
+        EXPECT[name] = ['Idle', 'Dt', *JOB_EXPECT[job]]
+    if 'Tp_Default' not in EXPECT.setdefault(name, []):
+        EXPECT[name].append('Tp_Default')
 # sets that must not be built: weapon-only weaponskills the fixture's weapons don't grant
 FORBID = {
     'bst99_dnc49': ['Blitz'],
@@ -62,6 +98,18 @@ FORBID = {
     'thf30_war15': ['MandalicStab', 'RudrasStorm'],
     'nin60_war30': ['AsceticsFury', 'VictorySmite'],
 }
+FORBID.update({
+    'blm99_rdm49': ['PetTP'],
+    'smn99_whm49': ['Nuke'],
+})
+# Ensure main-only equipment never leaks across jobs, even through a support job.
+for name, job, level, *_ in FIXTURES:
+    for exclusive, owners in [('Tank_Main', ('PLD','RUN')), ('Covering', ('PLD',)),
+                              ('FootworkTP', ('MNK',)), ('Futae', ('NIN',))]:
+        if job not in owners:
+            FORBID.setdefault(name, []).append(exclusive)
+    if level == 99 and job in ('PLD', 'RUN'):
+        EXPECT[name].extend(['Tank_Main', 'Tank_MEVA'])
 SAMPLE_SIZE = 320   # about a full set of bags and wardrobes
 SLOT_MAIN, SLOT_SUB = 1, 2
 
@@ -203,6 +251,20 @@ def build(fixture, items):
     start = time.perf_counter()
     built = L.execute(BUILD, str(ADDON))
     secs = time.perf_counter() - start
+    if job == 'BST':
+        L.execute(r"""
+            local who = { JobName = 'BST', Job = WHO.job, Level = WHO.level,
+                SubName = 'DNC', Sub = WHO.sub, SubLevel = WHO.sublevel }
+            local entries = require('vg.plan').For(who, {}, {})
+            local rewards = 0
+            for _, entry in ipairs(entries) do
+                if entry.Name == 'Reward' then
+                    rewards = rewards + 1
+                    assert(entry.Mode.Stats.REWARD_HP_BONUS == 3, 'Reward lost its job-specific weight')
+                end
+            end
+            assert(rewards == 1, 'Reward must be planned exactly once')
+        """)
     sets = g.gVana.Sets
     lines = [f'# {name}: {job}{level}/{sub}{sublevel}, {len(carried)} pieces carried, '
              f'holding {", ".join(f"{k} {items[v]["name"]}" for k, v in sorted(held.items())) or "nothing"}']

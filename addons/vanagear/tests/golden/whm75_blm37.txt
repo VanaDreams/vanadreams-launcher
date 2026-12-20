@@ -386,6 +386,18 @@ Stoneskin
   Legs   Mahatma Slops
   Feet   Mahatma Pigaches
 
+Tp_Default
+  Head   Antica Band
+  Neck   Ancient Torque
+  Ear1   Spike Earring
+  Ear2   Adroit Earring
+  Hands  Custom M Gloves
+  Ring1  Rajas Ring
+  Ring2  Iota Ring
+  Back   Ryl. Army Mantle
+  Waist  Forest Sash
+  Legs   Princes Slops
+
 TrueStrike
   Head   Antica Band
   Neck   Ire Torque

@@ -1,0 +1,396 @@
+# mnk99_war49: MNK99/WAR49, 320 pieces carried, holding Main Spharai
+
+AsceticsFury
+  Head   Hesychasts Crown +4
+  Neck   Ire Torque
+  Ear1   Mache Earring +1
+  Ear2   Ghillie Earring
+  Body   Hes. Cyclas +3
+  Hands  Magnificent Gauntlets
+  Ring1  Harmonius Ring
+  Ring2  Scintillant Ring
+  Back   Laic Mantle
+  Waist  Moonbow Belt
+  Legs   Wn Braccae +1
+  Feet   Olorun Boots
+
+AsuranFists
+  Head   Hesychasts Crown +4
+  Neck   Dampeners Torque
+  Ear1   Mache Earring +1
+  Ear2   Ghillie Earring
+  Body   Hes. Cyclas +3
+  Hands  Magnificent Gauntlets
+  Ring1  Cacoethic Ring +1
+  Ring2  Varar Ring +1
+  Back   Vassals Mantle
+  Waist  Moonbow Belt
+  Legs   Wn Braccae +1
+  Feet   Olorun Boots
+
+BackhandBlow
+  Head   Hesychasts Crown +4
+  Neck   Ire Torque
+  Ear1   Mache Earring +1
+  Ear2   Ghillie Earring
+  Body   Hes. Cyclas +3
+  Hands  Magnificent Gauntlets
+  Ring1  Harmonius Ring
+  Ring2  Scintillant Ring
+  Back   Laic Mantle
+  Waist  Moonbow Belt
+  Legs   Wn Braccae +1
+  Feet   Olorun Boots
+
+Chakra
+  Head   Hesychasts Crown +4
+  Ear1   Terras Earring
+  Body   Anch. Cyclas +2
+  Hands  Magnificent Gauntlets
+  Ring1  Kshama Ring No.4
+  Ring2  Scintillant Ring
+  Back   Laic Mantle
+  Legs   Wn Braccae +1
+  Feet   Olorun Boots
+
+ChiBlast
+  Head   Hesychasts Crown +4
+  Neck   Noetic Torque
+  Ear1   Geist Earring
+  Body   Hes. Cyclas +3
+  Hands  Magnificent Gauntlets
+  Ring1  Communion Ring
+  Ring2  Sapphire Ring
+  Back   Laic Mantle
+  Waist  Al Zahbi Sash
+  Legs   Wn Braccae +1
+  Feet   Rao Sune-Ate +1
+
+Combo
+  Head   Hesychasts Crown +4
+  Neck   Dampeners Torque
+  Ear1   Mache Earring +1
+  Ear2   Ghillie Earring
+  Body   Hes. Cyclas +3
+  Hands  Magnificent Gauntlets
+  Ring1  Cacoethic Ring +1
+  Ring2  Varar Ring +1
+  Back   Laic Mantle
+  Waist  Moonbow Belt
+  Legs   Wn Braccae +1
+  Feet   Olorun Boots
+
+Counterstance
+  Body   Hes. Cyclas +3
+  Hands  Usk. Gote +1
+
+DragonKick
+  Head   Hesychasts Crown +4
+  Neck   Ire Torque
+  Ear1   Mache Earring +1
+  Ear2   Ghillie Earring
+  Body   Hes. Cyclas +3
+  Hands  Magnificent Gauntlets
+  Ring1  Harmonius Ring
+  Ring2  Scintillant Ring
+  Back   Laic Mantle
+  Waist  Moonbow Belt
+  Legs   Wn Braccae +1
+  Feet   Olorun Boots
+
+Dt
+  Head   Arh. Jinpachi +1
+  Neck   Dampeners Torque
+  Ear1   Mermans Earring
+  Ear2   Gersemi Earring
+  Body   Mg Jerkin +1
+  Hands  Magnificent Gauntlets
+  Ring1  Defending Ring
+  Ring2  Vocane Ring +1
+  Back   Behemoth Mantle
+  Waist  Moonbow Belt
+  Legs   Wn Braccae +1
+  Feet   Olorun Boots
+
+Dt_Magic
+  Head   Fugacity Beret +1
+  Neck   Dampeners Torque
+  Ear1   Mermans Earring
+  Ear2   Loyalty Earring
+  Body   Mg Jerkin +1
+  Hands  Magnificent Gauntlets
+  Ring1  Defending Ring
+  Ring2  Vocane Ring +1
+  Back   Lamia Mantle +1
+  Waist  Moonbow Belt
+  Legs   Wn Braccae +1
+  Feet   Olorun Boots
+
+Dt_Physical
+  Head   Arh. Jinpachi +1
+  Neck   Dampeners Torque
+  Ear1   Mermans Earring
+  Ear2   Gersemi Earring
+  Body   Mg Jerkin +1
+  Hands  Magnificent Gauntlets
+  Ring1  Defending Ring
+  Ring2  Vocane Ring +1
+  Back   Behemoth Mantle
+  Waist  Moonbow Belt
+  Legs   Wn Braccae +1
+  Feet   Olorun Boots
+
+FinalHeaven
+  Head   Hesychasts Crown +4
+  Neck   Dampeners Torque
+  Ear1   Mache Earring +1
+  Ear2   Terras Earring
+  Body   Hes. Cyclas +3
+  Hands  Magnificent Gauntlets
+  Ring1  Kshama Ring No.4
+  Ring2  Cacoethic Ring +1
+  Back   Laic Mantle
+  Waist  Moonbow Belt
+  Legs   Wn Braccae +1
+  Feet   Olorun Boots
+
+FootworkTP
+  Head   Hesychasts Crown +4
+  Neck   Combatants Torque
+  Ear1   Mache Earring +1
+  Ear2   Cessance Earring
+  Body   Hes. Cyclas +3
+  Hands  Magnificent Gauntlets
+  Ring1  Cacoethic Ring +1
+  Ring2  Varar Ring +1
+  Back   Segomos Mantle
+  Waist  Moonbow Belt
+  Legs   Wn Braccae +1
+  Feet   Olorun Boots
+
+FootworkTP_Acc
+  Head   Hesychasts Crown +4
+  Neck   Wivre Gorget
+  Ear1   Mache Earring +1
+  Ear2   Cessance Earring
+  Body   Hiza. Haramaki +2
+  Hands  Raetic Bangles +1
+  Ring1  Cacoethic Ring +1
+  Ring2  Varar Ring +1
+  Back   Segomos Mantle
+  Waist  Moonbow Belt
+  Legs   Wn Braccae +1
+  Feet   Olorun Boots
+
+FootworkTP_Hybrid
+  Head   Hesychasts Crown +4
+  Neck   Dampeners Torque
+  Ear1   Cessance Earring
+  Ear2   Mache Earring +1
+  Body   Mg Jerkin +1
+  Hands  Magnificent Gauntlets
+  Ring1  Defending Ring
+  Ring2  Vocane Ring +1
+  Back   Segomos Mantle
+  Waist  Moonbow Belt
+  Legs   Wn Braccae +1
+  Feet   Olorun Boots
+
+HowlingFist
+  Head   Hesychasts Crown +4
+  Neck   Dampeners Torque
+  Ear1   Mache Earring +1
+  Ear2   Ghillie Earring
+  Body   Hes. Cyclas +3
+  Hands  Magnificent Gauntlets
+  Ring1  Cacoethic Ring +1
+  Ring2  Varar Ring +1
+  Back   Laic Mantle
+  Waist  Moonbow Belt
+  Legs   Wn Braccae +1
+  Feet   Olorun Boots
+
+Idle
+  Head   Arh. Jinpachi +1
+  Neck   Dampeners Torque
+  Ear1   Mermans Earring
+  Body   Mg Jerkin +1
+  Hands  Magnificent Gauntlets
+  Ring1  Defending Ring
+  Ring2  Vocane Ring +1
+  Back   Behemoth Mantle
+  Waist  Moonbow Belt
+  Legs   Wn Braccae +1
+  Feet   Olorun Boots
+
+Idle_Regen
+  Head   Sol Cap
+  Body   Hiza. Haramaki +2
+  Hands  Melaco Mittens
+  Ring1  Defending Ring
+  Ring2  Vocane Ring +1
+  Waist  Moonbow Belt
+  Legs   Wn Braccae +1
+  Feet   Rao Sune-Ate +1
+
+OneInchPunch
+  Head   Hesychasts Crown +4
+  Neck   Dampeners Torque
+  Ear1   Terras Earring
+  Ear2   Mache Earring +1
+  Body   Hes. Cyclas +3
+  Hands  Magnificent Gauntlets
+  Ring1  Kshama Ring No.4
+  Ring2  Scintillant Ring
+  Back   Laic Mantle
+  Waist  Moonbow Belt
+  Legs   Wn Braccae +1
+  Feet   Olorun Boots
+
+RagingFists
+  Head   Hesychasts Crown +4
+  Neck   Dampeners Torque
+  Ear1   Mache Earring +1
+  Ear2   Ghillie Earring
+  Body   Hes. Cyclas +3
+  Hands  Magnificent Gauntlets
+  Ring1  Cacoethic Ring +1
+  Ring2  Varar Ring +1
+  Back   Laic Mantle
+  Waist  Moonbow Belt
+  Legs   Wn Braccae +1
+  Feet   Olorun Boots
+
+Resting
+  Head   Sol Cap
+  Neck   Pch. Collar
+  Feet   Vagabonds Boots
+
+ShijinSpiral
+  Head   Hesychasts Crown +4
+  Neck   Dampeners Torque
+  Ear1   Mache Earring +1
+  Ear2   Ghillie Earring
+  Body   Hes. Cyclas +3
+  Hands  Magnificent Gauntlets
+  Ring1  Deft Ring
+  Ring2  Cacoethic Ring +1
+  Back   Laic Mantle
+  Waist  Moonbow Belt
+  Legs   Wn Braccae +1
+  Feet   Olorun Boots
+
+ShoulderTackle
+  Head   Hesychasts Crown +4
+  Neck   Dampeners Torque
+  Ear1   Terras Earring
+  Ear2   Mache Earring +1
+  Body   Hes. Cyclas +3
+  Hands  Magnificent Gauntlets
+  Ring1  Kshama Ring No.4
+  Ring2  Scintillant Ring
+  Back   Laic Mantle
+  Waist  Moonbow Belt
+  Legs   Wn Braccae +1
+  Feet   Olorun Boots
+
+SpinningAttack
+  Head   Hesychasts Crown +4
+  Neck   Ire Torque
+  Ear1   Mache Earring +1
+  Ear2   Ghillie Earring
+  Body   Hes. Cyclas +3
+  Hands  Raetic Bangles +1
+  Ring1  Harmonius Ring
+  Ring2  Scintillant Ring
+  Back   Laic Mantle
+  Waist  Moonbow Belt
+  Legs   Wn Braccae +1
+  Feet   Olorun Boots
+
+TH
+  Hands  Volte Bracers
+
+TornadoKick
+  Head   Hesychasts Crown +4
+  Neck   Dampeners Torque
+  Ear1   Mache Earring +1
+  Ear2   Ghillie Earring
+  Body   Hes. Cyclas +3
+  Hands  Magnificent Gauntlets
+  Ring1  Harmonius Ring
+  Ring2  Cacoethic Ring +1
+  Back   Laic Mantle
+  Waist  Moonbow Belt
+  Legs   Wn Braccae +1
+  Feet   Olorun Boots
+
+Tp_Acc
+  Head   Hesychasts Crown +4
+  Neck   Wivre Gorget
+  Ear1   Mache Earring +1
+  Ear2   Cessance Earring
+  Body   Hiza. Haramaki +2
+  Hands  Raetic Bangles +1
+  Ring1  Cacoethic Ring +1
+  Ring2  Varar Ring +1
+  Back   Laic Mantle
+  Waist  Moonbow Belt
+  Legs   Wn Braccae +1
+  Feet   Olorun Boots
+
+Tp_Default
+  Head   Hesychasts Crown +4
+  Neck   Dampeners Torque
+  Ear1   Mache Earring +1
+  Ear2   Cessance Earring
+  Body   Hes. Cyclas +3
+  Hands  Magnificent Gauntlets
+  Ring1  Cacoethic Ring +1
+  Ring2  Varar Ring +1
+  Back   Laic Mantle
+  Waist  Moonbow Belt
+  Legs   Wn Braccae +1
+  Feet   Olorun Boots
+
+Tp_Hybrid
+  Head   Hesychasts Crown +4
+  Neck   Dampeners Torque
+  Ear1   Cessance Earring
+  Ear2   Mache Earring +1
+  Body   Mg Jerkin +1
+  Hands  Magnificent Gauntlets
+  Ring1  Defending Ring
+  Ring2  Vocane Ring +1
+  Back   Laic Mantle
+  Waist  Moonbow Belt
+  Legs   Wn Braccae +1
+  Feet   Olorun Boots
+
+VictorySmite
+  Head   Hesychasts Crown +4
+  Neck   Ire Torque
+  Ear1   Mache Earring +1
+  Ear2   Ghillie Earring
+  Body   Hes. Cyclas +3
+  Hands  Raetic Bangles +1
+  Ring1  Harmonius Ring
+  Ring2  Cacoethic Ring +1
+  Back   Laic Mantle
+  Waist  Moonbow Belt
+  Legs   Wn Braccae +1
+  Feet   Olorun Boots
+
+Ws_Default
+  Head   Hesychasts Crown +4
+  Neck   Ire Torque
+  Ear1   Mache Earring +1
+  Ear2   Ghillie Earring
+  Body   Hes. Cyclas +3
+  Hands  Magnificent Gauntlets
+  Ring1  Harmonius Ring
+  Ring2  Cacoethic Ring +1
+  Back   Laic Mantle
+  Waist  Moonbow Belt
+  Legs   Wn Braccae +1
+  Feet   Olorun Boots

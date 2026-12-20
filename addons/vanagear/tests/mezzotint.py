@@ -18,7 +18,7 @@ package.path = addon_path .. '/?.lua;' .. package.path
 bit = require('bit')
 function T(t) return t end
 struct = { unpack = function(fmt, s, pos) return s:byte(pos) end }
-package.preload['encoding'] = function() return {} end
+package.preload['lac.encoding'] = function() return {} end
 local mods = dofile(addon_path .. '/data/mods.lua')
 local byName = {}
 for id, name in pairs(mods) do byName[name] = id end

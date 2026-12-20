@@ -6,9 +6,9 @@
       2. sets        your sets: the /vg window's drop-downs, "Save what I'm wearing to this set" and /vg addset write here
       3. lists       names your own rules look things up in
       4. state       your toggles and modes
-      5. commands    /vg <word> lines, made in the window's Your commands tab
-      6. your code   functions of your own: chains, timers, anything
-      7. handlers    what goes on, when; each has a place marked for your own lines
+      7. commands    /vg <word> lines, made in the window's Your commands tab
+      5. your code   functions of your own: chains, timers, anything
+      6. handlers    what goes on, when; each has a place marked for your own lines
 
     What a Ranger does decides which sections are filled (the Vanadreams wiki's Ranger guide): it shoots,
     with a bow or gun in the ranged slot and ammo in the ammo slot, so the shot handlers are its main work.
@@ -57,17 +57,11 @@ local state = {
 };
 profile.State = state;   -- the /vg window's Settings tab shows these: a true/false as a checkbox, a choice as buttons
 
--- 5. commands -----------------------------------------------------------------------------------------
--- Your commands: /vg <word> runs the lines in order. "wait 2" pauses two seconds, "then /ws ..." goes
--- when the action before it has finished (a skillchain), "burst /ma ..." the moment it has.
-local commands = {
-};
-profile.Commands = commands;
 
 profile.Packer = {
 };
 
--- 6. your code ----------------------------------------------------------------------------------------
+-- 5. your code ----------------------------------------------------------------------------------------
 -- Functions of your own go here, above the handlers that call them.
 
 local vg = gVanaInclude;   -- vanagear's checks and toggles, the same for every job
@@ -196,7 +190,7 @@ local function shadows(spell)
     end
 end
 
--- 7. handlers -----------------------------------------------------------------------------------------
+-- 6. handlers -----------------------------------------------------------------------------------------
 
 profile.OnLoad = function()
     gSettings.AllowAddSet = true;
@@ -322,9 +316,13 @@ end
 -- A ranged attack: snapshot gear before the shot...
 profile.HandlePreshot = function()
     wear('Preshot');
-    if (gData.GetBuffCount('Velocity Shot') > 0) then wear('Velocity_Preshot'); end
-    -- Flurry gives Snapshot itself (15, Flurry II 30): the set that tops it up and puts Rapid Shot in the rest
-    if (gData.GetBuffCount(581) > 0) then wear('Preshot_FlurryII'); elseif (gData.GetBuffCount(265) > 0) then wear('Preshot_Flurry'); end
+    local velocity = gData.GetBuffCount('Velocity Shot') > 0;
+    -- The combined sets account for both Velocity Shot gear and Flurry's Snapshot bonus.
+    if (gData.GetBuffCount(581) > 0) then
+        wear(velocity and 'Velocity_Preshot_FlurryII' or 'Preshot_FlurryII');
+    elseif (gData.GetBuffCount(265) > 0) then
+        wear(velocity and 'Velocity_Preshot_Flurry' or 'Preshot_Flurry');
+    elseif (velocity) then wear('Velocity_Preshot'); end
 
     -- yours:
 end
@@ -373,5 +371,17 @@ profile.HandleWeaponskill = function()
 
     -- yours:
 end
+
+-- 7. your commands -----------------------------------------------------------------------------------------
+-- Your commands: /vg <word> runs the lines in order. "wait 2" pauses two seconds, "then /ws ..." goes
+-- when the action before it has finished (a skillchain), "burst /ma ..." the moment it has.
+local commands = {
+};
+profile.Commands = commands;
+
+-- Lua commands: /vg <word> calls the matching function with (vg, args).
+-- Example: warpout = function(vg) vg.use('warp') end,
+profile.Scripts = {
+};
 
 return profile;

@@ -1,0 +1,429 @@
+# rng99_sam49: RNG99/SAM49, 320 pieces carried, holding Main Kustawi +1
+
+AeolianEdge
+  Head   Orion Beret +3
+  Neck   Opo-Opo Necklace
+  Ear1   Ishvara Earring
+  Ear2   Adroit Earring
+  Body   Cs Tunic +1
+  Hands  Carmine Fin. Ga.
+  Ring1  Epaminondass Ring
+  Ring2  Galdr Ring
+  Back   Argocham. Mantle
+  Waist  Latria Sash
+  Legs   Wn Braccae +1
+  Feet   Shned. Boots +1
+
+Barrage
+  Head   Orion Beret +3
+  Neck   Sylvan Scarf
+  Ear1   Infused Earring
+  Ear2   Austers Earring
+  Body   Mercy Haramaki
+  Hands  Qaaxo Mitaines
+  Ring1  Behemoth Ring
+  Ring2  Archers Ring
+  Back   Libeccio Mantle
+  Waist  Latria Sash
+  Legs   Wn Braccae +1
+  Feet   Meg. Jam. +2
+
+BountyShot
+  Body   Volte Jupon
+
+Cyclone
+  Head   Orion Beret +3
+  Neck   Opo-Opo Necklace
+  Ear1   Ishvara Earring
+  Ear2   Adroit Earring
+  Body   Cs Tunic +1
+  Hands  Carmine Fin. Ga.
+  Ring1  Epaminondass Ring
+  Ring2  Stikini Ring +1
+  Back   Argocham. Mantle
+  Waist  Latria Sash
+  Legs   Wn Braccae +1
+  Feet   Shned. Boots +1
+
+DancingEdge
+  Head   Orion Beret +3
+  Neck   Rep. Plat. Medal
+  Ear1   Ishvara Earring
+  Ear2   Adroit Earring
+  Body   Mercy Haramaki
+  Hands  Kurys Gloves
+  Ring1  Epaminondass Ring
+  Ring2  Carb. Ring +1
+  Back   Aisance Mantle +1
+  Waist  Latria Sash
+  Legs   Wn Braccae +1
+  Feet   Meg. Jam. +2
+
+DoubleShot
+  Head   Orion Beret +3
+  Neck   Ocachi Gorget
+  Ear1   Infused Earring
+  Ear2   Austers Earring
+  Body   Mercy Haramaki
+  Hands  Qaaxo Mitaines
+  Ring1  Behemoth Ring
+  Ring2  Archers Ring
+  Back   Libeccio Mantle
+  Waist  Goading Belt
+  Legs   Wn Braccae +1
+  Feet   Meg. Jam. +2
+
+Dt
+  Head   Blistering Sallet +1
+  Neck   Repelling Collar
+  Ear1   Gersemi Earring
+  Ear2   Lyt. Earring +1
+  Body   Cs Tunic +1
+  Hands  Kurys Gloves
+  Ring1  Carb. Ring +1
+  Ring2  Griffon Ring
+  Back   Viator Cape
+  Waist  Acipayam Belt
+  Legs   Wn Braccae +1
+  Feet   Meg. Jam. +2
+
+Dt_Magic
+  Head   Blistering Sallet +1
+  Neck   Ritter Gorget
+  Ear1   Lyt. Earring +1
+  Ear2   Opal Earring
+  Body   Cs Tunic +1
+  Hands  Kurys Gloves
+  Ring1  Carb. Ring +1
+  Ring2  Griffon Ring
+  Back   Viator Cape
+  Waist  Acipayam Belt
+  Legs   Wn Braccae +1
+  Feet   Meg. Jam. +2
+
+Dt_Physical
+  Head   Blistering Sallet +1
+  Neck   Repelling Collar
+  Ear1   Gersemi Earring
+  Ear2   Lyt. Earring +1
+  Body   Cs Tunic +1
+  Hands  Kurys Gloves
+  Ring1  Carb. Ring +1
+  Ring2  Griffon Ring
+  Back   Viator Cape
+  Waist  Acipayam Belt
+  Legs   Wn Braccae +1
+  Feet   Meg. Jam. +2
+
+EagleEyeShot
+  Head   Orion Beret +3
+  Neck   Rep. Plat. Medal
+  Ear1   Ishvara Earring
+  Ear2   Silver Fox Earring
+  Body   Mercy Haramaki
+  Hands  Carmine Fin. Ga.
+  Ring1  Behemoth Ring
+  Ring2  Epaminondass Ring
+  Back   Libeccio Mantle
+  Legs   Wn Braccae +1
+  Feet   Meg. Jam. +2
+
+Evisceration
+  Head   Orion Beret +3
+  Neck   Rep. Plat. Medal
+  Ear1   Ishvara Earring
+  Ear2   Adroit Earring
+  Body   Mercy Haramaki
+  Hands  Kurys Gloves
+  Ring1  Epaminondass Ring
+  Ring2  Eponas Ring
+  Back   Argocham. Mantle
+  Waist  Paewr Belt
+  Legs   Wn Braccae +1
+  Feet   Meg. Jam. +2
+
+Exenterator
+  Head   Orion Beret +3
+  Neck   Rep. Plat. Medal
+  Ear1   Infused Earring
+  Ear2   Austers Earring
+  Body   Mercy Haramaki
+  Hands  Carmine Fin. Ga.
+  Ring1  Epaminondass Ring
+  Ring2  Eponas Ring
+  Back   Aisance Mantle +1
+  Waist  Latria Sash
+  Legs   Wn Braccae +1
+  Feet   Meg. Jam. +2
+
+GustSlash
+  Head   Orion Beret +3
+  Neck   Opo-Opo Necklace
+  Ear1   Ishvara Earring
+  Ear2   Adroit Earring
+  Body   Cs Tunic +1
+  Hands  Carmine Fin. Ga.
+  Ring1  Epaminondass Ring
+  Ring2  Galdr Ring
+  Back   Argocham. Mantle
+  Waist  Latria Sash
+  Legs   Wn Braccae +1
+  Feet   Shned. Boots +1
+
+Hasso
+  Head   Blistering Sallet +1
+  Neck   Rep. Plat. Medal
+  Ear1   Vulcans Pearl
+  Ear2   Adroit Earring
+  Body   Mercy Haramaki
+  Hands  Kurys Gloves
+  Ring1  Eponas Ring
+  Ring2  Oneiros Annulet
+  Back   Argocham. Mantle
+  Waist  Metalsinger Belt
+  Legs   Wn Braccae +1
+  Feet   Meg. Jam. +2
+
+Idle
+  Head   Blistering Sallet +1
+  Neck   Repelling Collar
+  Ear1   Infused Earring
+  Body   Cs Tunic +1
+  Hands  Kurys Gloves
+  Ring1  Stikini Ring +1
+  Ring2  Carb. Ring +1
+  Back   Viator Cape
+  Waist  Acipayam Belt
+  Legs   Wn Braccae +1
+  Feet   Meg. Jam. +2
+
+Idle_Regen
+  Head   Blistering Sallet +1
+  Neck   Repelling Collar
+  Ear1   Infused Earring
+  Body   Khepri Jacket
+  Hands  Kurys Gloves
+  Legs   Wn Braccae +1
+  Feet   Meg. Jam. +2
+
+Midshot
+  Head   Orion Beret +3
+  Neck   Ocachi Gorget
+  Ear1   Infused Earring
+  Ear2   Austers Earring
+  Body   Mercy Haramaki
+  Hands  Qaaxo Mitaines
+  Ring1  Behemoth Ring
+  Ring2  Archers Ring
+  Back   Libeccio Mantle
+  Waist  Goading Belt
+  Legs   Wn Braccae +1
+  Feet   Meg. Jam. +2
+
+Midshot_Acc
+  Head   Orion Beret +3
+  Neck   Sylvan Scarf
+  Ear1   Infused Earring
+  Ear2   Austers Earring
+  Body   Mercy Haramaki
+  Hands  Qaaxo Mitaines
+  Ring1  Behemoth Ring
+  Ring2  Archers Ring
+  Back   Libeccio Mantle
+  Waist  Latria Sash
+  Legs   Wn Braccae +1
+  Feet   Meg. Jam. +2
+
+Movement
+  Body   Kupo Suit
+
+Obi_Thunder
+  Waist  Rairin Obi
+
+Preshot
+  Head   Orion Beret +3
+  Hands  Carmine Fin. Ga.
+  Legs   Entois Trousers
+  Feet   Meg. Jam. +2
+
+Preshot_Flurry
+  Head   Orion Beret +3
+  Hands  Carmine Fin. Ga.
+  Legs   Entois Trousers
+  Feet   Meg. Jam. +2
+
+Preshot_FlurryII
+  Head   Orion Beret +3
+  Hands  Carmine Fin. Ga.
+  Legs   Entois Trousers
+  Feet   Meg. Jam. +2
+
+Seigan
+  Head   Blistering Sallet +1
+  Neck   Defiant Collar
+  Body   Cs Tunic +1
+  Hands  Kurys Gloves
+  Ring1  Eponas Ring
+  Ring2  Oneiros Annulet
+  Waist  Goading Belt
+  Legs   Wn Braccae +1
+  Feet   Meg. Jam. +2
+
+Shadowstitch
+  Head   Orion Beret +3
+  Neck   Rep. Plat. Medal
+  Ear1   Ishvara Earring
+  Body   Cs Tunic +1
+  Hands  Carmine Fin. Ga.
+  Ring1  Carb. Ring +1
+  Ring2  Epaminondass Ring
+  Back   Aisance Mantle +1
+  Waist  Latria Sash
+  Legs   Wn Braccae +1
+  Feet   Meg. Jam. +2
+
+SharkBite
+  Head   Orion Beret +3
+  Neck   Rep. Plat. Medal
+  Ear1   Infused Earring
+  Ear2   Ishvara Earring
+  Body   Mercy Haramaki
+  Hands  Kurys Gloves
+  Ring1  Epaminondass Ring
+  Ring2  Eponas Ring
+  Back   Aisance Mantle +1
+  Waist  Latria Sash
+  Legs   Wn Braccae +1
+  Feet   Meg. Jam. +2
+
+TH
+  Body   Volte Jupon
+
+Tp_Acc
+  Head   Blistering Sallet +1
+  Neck   Defiant Collar
+  Ear1   Adroit Earring
+  Ear2   Infused Earring
+  Body   Mercy Haramaki
+  Hands  Kurys Gloves
+  Ring1  Oneiros Annulet
+  Ring2  Eponas Ring
+  Back   Aisance Mantle +1
+  Waist  Metalsinger Belt
+  Legs   Wn Braccae +1
+  Feet   Meg. Jam. +2
+
+Tp_Default
+  Head   Blistering Sallet +1
+  Neck   Rep. Plat. Medal
+  Ear1   Vulcans Pearl
+  Ear2   Adroit Earring
+  Body   Mercy Haramaki
+  Hands  Kurys Gloves
+  Ring1  Eponas Ring
+  Ring2  Oneiros Annulet
+  Back   Argocham. Mantle
+  Waist  Metalsinger Belt
+  Legs   Wn Braccae +1
+  Feet   Meg. Jam. +2
+
+Tp_Hybrid
+  Head   Blistering Sallet +1
+  Neck   Defiant Collar
+  Ear1   Adroit Earring
+  Body   Mercy Haramaki
+  Hands  Kurys Gloves
+  Ring1  Eponas Ring
+  Ring2  Oneiros Annulet
+  Back   Argocham. Mantle
+  Waist  Goading Belt
+  Legs   Wn Braccae +1
+  Feet   Meg. Jam. +2
+
+TrueShot
+  Head   Orion Beret +3
+  Neck   Ocachi Gorget
+  Ear1   Infused Earring
+  Ear2   Austers Earring
+  Body   Mercy Haramaki
+  Hands  Qaaxo Mitaines
+  Ring1  Behemoth Ring
+  Ring2  Archers Ring
+  Back   Libeccio Mantle
+  Waist  Goading Belt
+  Legs   Wn Braccae +1
+  Feet   Meg. Jam. +2
+
+Velocity
+  Head   Orion Beret +3
+  Neck   Ocachi Gorget
+  Ear1   Infused Earring
+  Ear2   Austers Earring
+  Body   Mercy Haramaki
+  Hands  Qaaxo Mitaines
+  Ring1  Behemoth Ring
+  Ring2  Archers Ring
+  Back   Libeccio Mantle
+  Waist  Goading Belt
+  Legs   Wn Braccae +1
+  Feet   Meg. Jam. +2
+
+Velocity_Preshot
+  Head   Orion Beret +3
+  Hands  Carmine Fin. Ga.
+  Legs   Entois Trousers
+  Feet   Meg. Jam. +2
+
+Velocity_Preshot_Flurry
+  Head   Orion Beret +3
+  Hands  Carmine Fin. Ga.
+  Legs   Entois Trousers
+  Feet   Meg. Jam. +2
+
+Velocity_Preshot_FlurryII
+  Head   Orion Beret +3
+  Hands  Carmine Fin. Ga.
+  Legs   Entois Trousers
+  Feet   Meg. Jam. +2
+
+ViperBite
+  Head   Orion Beret +3
+  Neck   Rep. Plat. Medal
+  Ear1   Ishvara Earring
+  Ear2   Adroit Earring
+  Body   Mercy Haramaki
+  Hands  Kurys Gloves
+  Ring1  Epaminondass Ring
+  Ring2  Deft Ring
+  Back   Aisance Mantle +1
+  Waist  Latria Sash
+  Legs   Wn Braccae +1
+  Feet   Meg. Jam. +2
+
+WaspSting
+  Head   Orion Beret +3
+  Neck   Rep. Plat. Medal
+  Ear1   Ishvara Earring
+  Ear2   Adroit Earring
+  Body   Mercy Haramaki
+  Hands  Kurys Gloves
+  Ring1  Epaminondass Ring
+  Ring2  Deft Ring
+  Back   Aisance Mantle +1
+  Waist  Latria Sash
+  Legs   Wn Braccae +1
+  Feet   Meg. Jam. +2
+
+Ws_Default
+  Head   Orion Beret +3
+  Neck   Rep. Plat. Medal
+  Ear1   Ishvara Earring
+  Ear2   Vulcans Pearl
+  Body   Mercy Haramaki
+  Hands  Kurys Gloves
+  Ring1  Epaminondass Ring
+  Ring2  Molioness Ring
+  Back   Argocham. Mantle
+  Waist  Metalsinger Belt
+  Legs   Wn Braccae +1
+  Feet   Meg. Jam. +2

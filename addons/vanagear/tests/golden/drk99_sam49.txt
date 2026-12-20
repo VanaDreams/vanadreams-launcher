@@ -1,0 +1,425 @@
+# drk99_sam49: DRK99/SAM49, 320 pieces carried, holding Main Strategema Knife
+
+AeolianEdge
+  Head   Fallens Burgeonet +4
+  Neck   Love Torque
+  Ear1   Crep. Earring
+  Ear2   Dominance Earring
+  Body   Agony Jerkin
+  Hands  Mg Gloves +1
+  Ring1  Lehkos Ring
+  Ring2  Grace Ring
+  Back   Murky Mantle
+  Waist  Marid Belt
+  Legs   Sworn Brais
+  Feet   Argosy Sollerets
+
+ArcaneCircle
+  Feet   Chaos Sollerets
+
+Burst
+  Head   Fallens Burgeonet +4
+  Neck   Orunmilas Torque
+  Ear1   Crep. Earring
+  Body   Agony Jerkin
+  Hands  Mg Gloves +1
+  Ring1  Karka Ring
+  Back   Murky Mantle
+  Legs   Sworn Brais
+
+Cyclone
+  Head   Fallens Burgeonet +4
+  Neck   Love Torque
+  Ear1   Crep. Earring
+  Ear2   Dominance Earring
+  Body   Agony Jerkin
+  Hands  Mg Gloves +1
+  Ring1  Lehkos Ring
+  Ring2  Grace Ring
+  Back   Murky Mantle
+  Waist  Marid Belt
+  Legs   Sworn Brais
+  Feet   Argosy Sollerets
+
+DancingEdge
+  Head   Fallens Burgeonet +4
+  Neck   Dampeners Torque
+  Ear1   Dominance Earring
+  Ear2   Crep. Earring
+  Body   Agony Jerkin
+  Hands  Raetic Bangles +1
+  Ring1  Lehkos Ring
+  Ring2  Keen Ring
+  Back   Rancorous Mantle
+  Waist  Lycopodium Sash
+  Legs   Sulev. Cuisses +2
+  Feet   Argosy Sollerets
+
+Dark
+  Head   Ruwa Armet
+  Neck   Orunmilas Torque
+  Ear1   Crep. Earring
+  Body   Odyss. Chestplate
+  Hands  Raetic Bangles +1
+  Ring1  Karka Ring
+  Ring2  Prolix Ring
+  Legs   Sworn Brais
+
+Doomed
+  Ring1  Eshmuns Ring
+
+Drain
+  Head   Ruwa Armet
+  Neck   Orunmilas Torque
+  Ear1   Crep. Earring
+  Hands  Raetic Bangles +1
+  Ring1  Karka Ring
+  Legs   Fall. Flanchard +2
+
+Dt
+  Head   Loess Barbuta +1
+  Neck   Dampeners Torque
+  Ear1   Harmonius Earring
+  Ear2   Light Pearl
+  Body   Mekira Toshugai +1
+  Hands  Mg Gloves +1
+  Ring1  Vocane Ring +1
+  Ring2  Bloodbead Ring
+  Back   Reiki Cloak
+  Waist  Steppe Sash
+  Legs   Sworn Brais
+  Feet   Argosy Sollerets
+
+Dt_Magic
+  Head   Loess Barbuta +1
+  Neck   Dampeners Torque
+  Ear1   Harmonius Earring
+  Ear2   Light Pearl
+  Body   Mekira Toshugai +1
+  Hands  Mg Gloves +1
+  Ring1  Vocane Ring +1
+  Ring2  Bloodbead Ring
+  Back   Reiki Cloak
+  Waist  Steppe Sash
+  Legs   Sworn Brais
+  Feet   Creek M Clomps
+
+Dt_Physical
+  Head   Loess Barbuta +1
+  Neck   Dampeners Torque
+  Ear1   Harmonius Earring
+  Ear2   Light Pearl
+  Body   Mekira Toshugai +1
+  Hands  Mg Gloves +1
+  Ring1  Vocane Ring +1
+  Ring2  Bloodbead Ring
+  Back   Reiki Cloak
+  Waist  Steppe Sash
+  Legs   Sworn Brais
+  Feet   Argosy Sollerets
+
+Enfeebling
+  Head   Ruwa Armet
+  Neck   Spider Torque
+  Ear1   Crep. Earring
+  Body   Agony Jerkin
+  Hands  Raetic Bangles +1
+  Ring1  Karka Ring
+  Ring2  Levia. Ring
+  Legs   Sworn Brais
+  Feet   Chaos Sollerets
+
+Evisceration
+  Head   Fallens Burgeonet +4
+  Neck   Love Torque
+  Ear1   Dominance Earring
+  Ear2   Crep. Earring
+  Body   Agony Jerkin
+  Hands  Mg Gloves +1
+  Ring1  Lehkos Ring
+  Ring2  Keen Ring
+  Back   Rancorous Mantle
+  Waist  Lycopodium Sash
+  Legs   Lustr. Subligar +1
+  Feet   Argosy Sollerets
+
+Exenterator
+  Head   Fallens Burgeonet +4
+  Neck   Dampeners Torque
+  Ear1   Crep. Earring
+  Ear2   Wing Earring
+  Body   Agony Jerkin
+  Hands  Raetic Bangles +1
+  Ring1  Psi Ring
+  Ring2  Petrov Ring
+  Back   Rancorous Mantle
+  Waist  Lycopodium Sash
+  Legs   Sworn Brais
+  Feet   Argosy Sollerets
+
+GustSlash
+  Head   Fallens Burgeonet +4
+  Neck   Love Torque
+  Ear1   Crep. Earring
+  Ear2   Dominance Earring
+  Body   Agony Jerkin
+  Hands  Mg Gloves +1
+  Ring1  Lehkos Ring
+  Ring2  Grace Ring
+  Back   Murky Mantle
+  Waist  Marid Belt
+  Legs   Sworn Brais
+  Feet   Argosy Sollerets
+
+Hasso
+  Head   Fallens Burgeonet +4
+  Neck   Mujin Necklace
+  Ear1   Crep. Earring
+  Ear2   Dominance Earring
+  Body   Agony Jerkin
+  Hands  Raetic Bangles +1
+  Ring1  Lehkos Ring
+  Ring2  Petrov Ring
+  Back   Cerb. Mantle +1
+  Waist  Lycopodium Sash
+  Legs   Sulev. Cuisses +2
+  Feet   Argosy Sollerets
+
+HolyWater
+  Ring1  Eshmuns Ring
+
+Idle
+  Head   Loess Barbuta +1
+  Neck   Dampeners Torque
+  Ear1   Harmonius Earring
+  Ear2   Light Pearl
+  Body   Mekira Toshugai +1
+  Hands  Mg Gloves +1
+  Ring1  Vocane Ring +1
+  Ring2  Bloodbead Ring
+  Back   Reiki Cloak
+  Waist  Steppe Sash
+  Legs   Sworn Brais
+  Feet   Creek M Clomps
+
+Idle_Refresh
+  Head   Loess Barbuta +1
+  Body   Mekira Toshugai +1
+  Hands  Mg Gloves +1
+  Ring1  Vocane Ring +1
+  Legs   Sworn Brais
+
+Idle_Regen
+  Head   Baghere Salade
+  Body   Valk. Breastplate
+  Hands  Mg Gloves +1
+  Ring1  Vocane Ring +1
+  Legs   Sworn Brais
+
+Interim
+  Head   Loess Barbuta +1
+  Neck   Dampeners Torque
+  Body   Mekira Toshugai +1
+  Hands  Mg Gloves +1
+  Ring1  Vocane Ring +1
+  Back   Reiki Cloak
+  Legs   Sworn Brais
+
+LastResort
+  Head   Fallens Burgeonet +4
+  Neck   Dampeners Torque
+  Ear1   Bone Earring +1
+  Body   Valk. Breastplate
+  Hands  Mg Gloves +1
+  Ring1  Keen Ring
+  Ring2  Lehkos Ring
+  Back   Rancorous Mantle
+  Waist  Vanguard Belt
+  Legs   Fall. Flanchard +2
+  Feet   Argosy Sollerets
+
+Macc
+  Head   Ruwa Armet
+  Neck   Spider Torque
+  Ear1   Crep. Earring
+  Body   Agony Jerkin
+  Hands  Raetic Bangles +1
+  Ring1  Karka Ring
+  Ring2  Levia. Ring
+  Legs   Sworn Brais
+  Feet   Chaos Sollerets
+
+Movement
+  Legs   Blood Cuisses
+
+Nuke
+  Head   Fallens Burgeonet +4
+  Neck   Orunmilas Torque
+  Ear1   Crep. Earring
+  Body   Agony Jerkin
+  Hands  Mg Gloves +1
+  Ring1  Karka Ring
+  Back   Murky Mantle
+  Legs   Sworn Brais
+
+NukeACC
+  Head   Ruwa Armet
+  Neck   Orunmilas Torque
+  Ear1   Crep. Earring
+  Body   Agony Jerkin
+  Hands  Raetic Bangles +1
+  Ring1  Karka Ring
+  Back   Murky Mantle
+  Legs   Sworn Brais
+
+Precast
+  Head   Loess Barbuta +1
+  Neck   Orunmilas Torque
+  Body   Odyss. Chestplate
+  Hands  Mg Gloves +1
+  Ring1  Prolix Ring
+  Ring2  Vocane Ring +1
+  Legs   Sworn Brais
+
+Resting
+  Body   Nomads Tunica
+  Waist  Marid Belt
+
+Seigan
+  Head   Ruwa Armet
+  Neck   Dampeners Torque
+  Ear1   Crep. Earring
+  Ear2   Dominance Earring
+  Body   Mekira Toshugai +1
+  Hands  Mg Gloves +1
+  Ring1  Vocane Ring +1
+  Ring2  Lehkos Ring
+  Back   Reiki Cloak
+  Waist  Lycopodium Sash
+  Legs   Sulev. Cuisses +2
+  Feet   Argosy Sollerets
+
+Shadowstitch
+  Head   Fallens Burgeonet +4
+  Neck   Dampeners Torque
+  Ear1   Crep. Earring
+  Ear2   Dominance Earring
+  Body   Agony Jerkin
+  Hands  Raetic Bangles +1
+  Ring1  Light Ring
+  Ring2  Keen Ring
+  Back   Rancorous Mantle
+  Waist  Lycopodium Sash
+  Legs   Fall. Flanchard +2
+  Feet   Argosy Sollerets
+
+SharkBite
+  Head   Fallens Burgeonet +4
+  Neck   Dampeners Torque
+  Ear1   Dominance Earring
+  Ear2   Crep. Earring
+  Body   Agony Jerkin
+  Hands  Raetic Bangles +1
+  Ring1  Lehkos Ring
+  Ring2  Petrov Ring
+  Back   Rancorous Mantle
+  Waist  Lycopodium Sash
+  Legs   Fall. Flanchard +2
+  Feet   Argosy Sollerets
+
+Souleater
+  Head   Fallens Burgeonet +4
+  Neck   Dampeners Torque
+  Ear1   Crep. Earring
+  Ear2   Dominance Earring
+  Body   Agony Jerkin
+  Hands  Mg Gloves +1
+  Ring1  Keen Ring
+  Back   Rancorous Mantle
+  Waist  Lycopodium Sash
+  Legs   Sulev. Cuisses +2
+  Feet   Argosy Sollerets
+
+Tp_Acc
+  Head   Fallens Burgeonet +4
+  Neck   Deino Collar
+  Ear1   Crep. Earring
+  Ear2   Dominance Earring
+  Body   Agony Jerkin
+  Hands  Raetic Bangles +1
+  Ring1  Lehkos Ring
+  Ring2  Petrov Ring
+  Back   Fowlers Mantle +1
+  Waist  Lycopodium Sash
+  Legs   Sulev. Cuisses +2
+  Feet   Argosy Sollerets
+
+Tp_Default
+  Head   Fallens Burgeonet +4
+  Neck   Deino Collar
+  Ear1   Crep. Earring
+  Ear2   Dominance Earring
+  Body   Agony Jerkin
+  Hands  Raetic Bangles +1
+  Ring1  Lehkos Ring
+  Ring2  Petrov Ring
+  Back   Cerb. Mantle +1
+  Waist  Lycopodium Sash
+  Legs   Sulev. Cuisses +2
+  Feet   Argosy Sollerets
+
+Tp_Hybrid
+  Head   Ruwa Armet
+  Neck   Dampeners Torque
+  Ear1   Crep. Earring
+  Ear2   Dominance Earring
+  Body   Mekira Toshugai +1
+  Hands  Mg Gloves +1
+  Ring1  Vocane Ring +1
+  Ring2  Lehkos Ring
+  Back   Reiki Cloak
+  Waist  Lycopodium Sash
+  Legs   Sworn Brais
+  Feet   Argosy Sollerets
+
+ViperBite
+  Head   Fallens Burgeonet +4
+  Neck   Love Torque
+  Ear1   Dominance Earring
+  Ear2   Melninas Earring
+  Body   Agony Jerkin
+  Hands  Raetic Bangles +1
+  Ring1  Lehkos Ring
+  Ring2  Grace Ring
+  Back   Rancorous Mantle
+  Waist  Marid Belt
+  Legs   Lustr. Subligar +1
+  Feet   Argosy Sollerets
+
+WaspSting
+  Head   Fallens Burgeonet +4
+  Neck   Love Torque
+  Ear1   Dominance Earring
+  Ear2   Melninas Earring
+  Body   Agony Jerkin
+  Hands  Raetic Bangles +1
+  Ring1  Lehkos Ring
+  Ring2  Grace Ring
+  Back   Rancorous Mantle
+  Waist  Marid Belt
+  Legs   Lustr. Subligar +1
+  Feet   Argosy Sollerets
+
+Ws_Default
+  Head   Fallens Burgeonet +4
+  Neck   Mujin Necklace
+  Ear1   Crep. Earring
+  Ear2   Dominance Earring
+  Body   Agony Jerkin
+  Hands  Raetic Bangles +1
+  Ring1  Lehkos Ring
+  Ring2  Petrov Ring
+  Back   Cerb. Mantle +1
+  Waist  Vanguard Belt
+  Legs   Sulev. Cuisses +2
+  Feet   Argosy Sollerets

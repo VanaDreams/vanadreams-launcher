@@ -1,0 +1,517 @@
+# rdm99_nin49: RDM99/NIN49, 320 pieces carried, holding Main Mandau
+
+AeolianEdge
+  Head   Atrophy Chapeau +3
+  Neck   Aifes Medal
+  Ear1   Aredan Earring
+  Ear2   Harvest Earring
+  Body   Sworn Platemail
+  Hands  Regal Cuffs
+  Ring1  Medadas Ring
+  Ring2  Omega Ring
+  Back   Gwyddions Cape
+  Waist  Arachne Obi +1
+  Legs   Ea Slops
+  Feet   Csf Boots +1
+
+Burst
+  Head   Atrophy Chapeau +3
+  Neck   Aifes Medal
+  Ear1   Aredan Earring
+  Body   Sworn Platemail
+  Hands  Regal Cuffs
+  Ring1  Medadas Ring
+  Ring2  Mujin Band
+  Back   Gwyddions Cape
+  Waist  Forest Stone
+  Legs   Ea Slops
+  Feet   Csf Boots +1
+
+Cure
+  Head   Atrophy Chapeau +3
+  Neck   Nodens Gorget
+  Ear1   Beatific Earring
+  Ear2   Aredan Earring
+  Body   Sworn Platemail
+  Hands  Regal Cuffs
+  Ring1  Karka Ring
+  Ring2  Mediators Ring
+  Back   Tempered Cape
+  Waist  Druids Rope
+  Legs   Ea Slops
+  Feet   Mediums Sabots
+
+Cure_Precast
+  Head   Atrophy Chapeau +3
+  Neck   Orunmilas Torque
+  Ear1   Lethargy Earring
+  Body   Sworn Platemail
+  Hands  Leyline Gloves
+  Ring1  Medadas Ring
+
+Cure_Self
+  Head   Atrophy Chapeau +3
+  Neck   Nodens Gorget
+  Ear1   Aredan Earring
+  Ear2   Harvest Earring
+  Body   Sworn Platemail
+  Hands  Regal Cuffs
+  Ring1  Karka Ring
+  Ring2  Omega Ring
+  Back   Tempered Cape
+  Waist  Druids Rope
+  Legs   Ea Slops
+  Feet   Mediums Sabots
+
+Cursna
+  Neck   Incanters Torque
+  Ear1   Beatific Earring
+  Hands  Augurs Gloves
+  Back   Tempered Cape
+
+Cyclone
+  Head   Atrophy Chapeau +3
+  Neck   Aifes Medal
+  Ear1   Aredan Earring
+  Ear2   Harvest Earring
+  Body   Sworn Platemail
+  Hands  Regal Cuffs
+  Ring1  Medadas Ring
+  Ring2  Omega Ring
+  Back   Gwyddions Cape
+  Waist  Arachne Obi +1
+  Legs   Ea Slops
+  Feet   Csf Boots +1
+
+DancingEdge
+  Head   Atrophy Chapeau +3
+  Neck   Temp. Torque
+  Ear1   Mermans Earring
+  Ear2   Harvest Earring
+  Body   Sworn Platemail
+  Hands  Raetic Bangles
+  Ring1  Overbearing Ring
+  Ring2  Begrudging Ring
+  Back   Sokolski Mantle
+  Waist  Aristo Belt
+  Legs   Ea Slops
+  Feet   Csf Boots +1
+
+Dark
+  Head   Atrophy Chapeau +3
+  Neck   Incanters Torque
+  Ear1   Aredan Earring
+  Body   Sworn Platemail
+  Hands  Regal Cuffs
+  Ring1  Medadas Ring
+  Ring2  Mediators Ring
+  Back   Gwyddions Cape
+  Waist  Forest Stone
+  Legs   Ea Slops
+  Feet   Csf Boots +1
+
+Divine
+  Head   Atrophy Chapeau +3
+  Neck   Incanters Torque
+  Ear1   Aredan Earring
+  Ear2   Beatific Earring
+  Body   Sworn Platemail
+  Hands  Regal Cuffs
+  Ring1  Medadas Ring
+  Ring2  Karka Ring
+  Back   Gwyddions Cape
+  Waist  Druids Rope
+  Legs   Ea Slops
+  Feet   Csf Boots +1
+
+Drain
+  Head   Atrophy Chapeau +3
+  Neck   Incanters Torque
+  Ear1   Aredan Earring
+  Body   Sworn Platemail
+  Hands  Regal Cuffs
+  Ring1  Medadas Ring
+  Ring2  Mediators Ring
+  Back   Gwyddions Cape
+  Legs   Ea Slops
+  Feet   Csf Boots +1
+
+Dt
+  Head   Atrophy Chapeau +3
+  Neck   Rho Necklace
+  Ear1   Mermans Earring
+  Ear2   Apollos Earring
+  Body   Sworn Platemail
+  Hands  Raetic Bangles
+  Ring1  Overbearing Ring
+  Ring2  Vengeful Ring
+  Back   Moonlight Cape
+  Waist  Carriers Sash
+  Legs   Paean Tights
+  Feet   Csf Boots +1
+
+Dt_Magic
+  Head   Atrophy Chapeau +3
+  Neck   Rho Necklace
+  Ear1   Mermans Earring
+  Ear2   Apollos Earring
+  Body   Sworn Platemail
+  Hands  Raetic Bangles
+  Ring1  Vengeful Ring
+  Ring2  Overbearing Ring
+  Back   Moonlight Cape
+  Waist  Carriers Sash
+  Legs   Ea Slops
+  Feet   Csf Boots +1
+
+Dt_Physical
+  Head   Atrophy Chapeau +3
+  Neck   Rho Necklace
+  Ear1   Mermans Earring
+  Ear2   Apollos Earring
+  Body   Sworn Platemail
+  Hands  Regal Cuffs
+  Ring1  Overbearing Ring
+  Ring2  Pernicious Ring
+  Back   Moonlight Cape
+  Waist  Carriers Sash
+  Legs   Paean Tights
+  Feet   Csf Boots +1
+
+Enfeebling
+  Head   Atrophy Chapeau +3
+  Neck   Incanters Torque
+  Ear1   Aredan Earring
+  Ear2   Harvest Earring
+  Body   Sworn Platemail
+  Hands  Regal Cuffs
+  Ring1  Medadas Ring
+  Ring2  Omega Ring
+  Back   Gwyddions Cape
+  Waist  Forest Stone
+  Legs   Ea Slops
+  Feet   Csf Boots +1
+
+Enhancing
+  Head   Cobra Cloche
+  Neck   Incanters Torque
+  Ear1   Lethargy Earring
+  Body   Vedic Coat
+  Hands  Augurs Gloves
+  Back   Gwyddions Cape
+  Feet   Aifes Pumps
+
+Enhancing_Precast
+  Head   Atrophy Chapeau +3
+  Neck   Orunmilas Torque
+  Ear1   Lethargy Earring
+  Body   Sworn Platemail
+  Hands  Leyline Gloves
+  Ring1  Medadas Ring
+
+Enhancing_Self
+  Neck   Incanters Torque
+  Ear1   Lethargy Earring
+  Hands  Augurs Gloves
+
+Enhancing_Skill
+  Neck   Incanters Torque
+  Hands  Augurs Gloves
+
+Evisceration
+  Head   Atrophy Chapeau +3
+  Neck   Kubira Beads
+  Ear1   Mermans Earring
+  Ear2   Harvest Earring
+  Body   Sworn Platemail
+  Hands  Raetic Bangles
+  Ring1  Overbearing Ring
+  Ring2  Begrudging Ring
+  Back   Sokolski Mantle
+  Waist  Lycopodium Sash
+  Legs   Dls. Tights +2
+  Feet   Csf Boots +1
+
+Exenterator
+  Head   Atrophy Chapeau +3
+  Ear1   Pennon Earring +1
+  Ear2   Mermans Earring
+  Body   Volte Harness
+  Hands  Raetic Bangles
+  Ring1  Garuda Ring +1
+  Ring2  Austers Ring
+  Back   Sokolski Mantle
+  Waist  Lycopodium Sash
+  Legs   Ea Slops
+  Feet   Csf Boots +1
+
+GustSlash
+  Head   Atrophy Chapeau +3
+  Neck   Aifes Medal
+  Ear1   Aredan Earring
+  Ear2   Harvest Earring
+  Body   Sworn Platemail
+  Hands  Regal Cuffs
+  Ring1  Medadas Ring
+  Ring2  Omega Ring
+  Back   Gwyddions Cape
+  Waist  Arachne Obi +1
+  Legs   Ea Slops
+  Feet   Csf Boots +1
+
+Idle
+  Head   Atrophy Chapeau +3
+  Neck   Rho Necklace
+  Ear1   Mermans Earring
+  Ear2   Apollos Earring
+  Body   Sworn Platemail
+  Hands  Raetic Bangles
+  Ring1  Renaye Ring +1
+  Ring2  Overbearing Ring
+  Back   Moonlight Cape
+  Waist  Carriers Sash
+  Legs   Paean Tights
+  Feet   Csf Boots +1
+
+Idle_Refresh
+  Body   Revealers Tunic
+  Ring1  Renaye Ring +1
+  Back   Moonlight Cape
+  Legs   Paean Tights
+  Feet   Csf Boots +1
+
+Idle_Regen
+  Body   Sworn Platemail
+  Back   Moonlight Cape
+  Legs   Paean Tights
+  Feet   Csf Boots +1
+
+Interim
+  Ear1   Mermans Earring
+  Body   Sworn Platemail
+  Back   Moonlight Cape
+  Waist  Druids Rope
+  Legs   Paean Tights
+  Feet   Csf Boots +1
+
+Macc
+  Head   Atrophy Chapeau +3
+  Neck   Incanters Torque
+  Ear1   Aredan Earring
+  Ear2   Harvest Earring
+  Body   Sworn Platemail
+  Hands  Regal Cuffs
+  Ring1  Medadas Ring
+  Ring2  Omega Ring
+  Back   Gwyddions Cape
+  Waist  Forest Stone
+  Legs   Ea Slops
+  Feet   Csf Boots +1
+
+MercyStroke
+  Head   Atrophy Chapeau +3
+  Neck   Kubira Beads
+  Ear1   Mermans Earring
+  Body   Sworn Platemail
+  Hands  Raetic Bangles
+  Ring1  Overbearing Ring
+  Ring2  Begrudging Ring
+  Back   Sokolski Mantle
+  Waist  Bobcat Belt
+  Legs   Ea Slops
+  Feet   Csf Boots +1
+
+Ninjutsu
+  Head   Atrophy Chapeau +3
+  Neck   Aifes Medal
+  Ear1   Aredan Earring
+  Body   Sworn Platemail
+  Hands  Regal Cuffs
+  Ring1  Medadas Ring
+  Ring2  Omega Ring
+  Back   Gwyddions Cape
+  Waist  Forest Stone
+  Legs   Ea Slops
+  Feet   Csf Boots +1
+
+Nuke
+  Head   Atrophy Chapeau +3
+  Neck   Aifes Medal
+  Ear1   Aredan Earring
+  Body   Sworn Platemail
+  Hands  Regal Cuffs
+  Ring1  Medadas Ring
+  Ring2  Omega Ring
+  Back   Gwyddions Cape
+  Waist  Forest Stone
+  Legs   Ea Slops
+  Feet   Csf Boots +1
+
+NukeACC
+  Head   Atrophy Chapeau +3
+  Neck   Incanters Torque
+  Ear1   Aredan Earring
+  Body   Sworn Platemail
+  Hands  Regal Cuffs
+  Ring1  Medadas Ring
+  Ring2  Omega Ring
+  Back   Gwyddions Cape
+  Waist  Forest Stone
+  Legs   Ea Slops
+  Feet   Csf Boots +1
+
+Phalanx
+  Neck   Incanters Torque
+  Hands  Augurs Gloves
+
+Precast
+  Head   Atrophy Chapeau +3
+  Neck   Orunmilas Torque
+  Ear1   Lethargy Earring
+  Body   Sworn Platemail
+  Hands  Leyline Gloves
+  Ring1  Medadas Ring
+  Back   Moonlight Cape
+  Legs   Paean Tights
+  Feet   Csf Boots +1
+
+Refresh
+  Head   Amalric Coif
+  Neck   Incanters Torque
+  Ear1   Lethargy Earring
+  Hands  Augurs Gloves
+
+Refresh_Self
+  Head   Amalric Coif
+  Ear1   Lethargy Earring
+
+Regen
+  Neck   Incanters Torque
+  Ear1   Lethargy Earring
+  Hands  Augurs Gloves
+
+Resting
+  Hands  Tethyan Cuffs
+  Waist  Mohbwa Sash
+  Feet   Nomads Boots
+
+Saboteur
+  Head   Atrophy Chapeau +3
+  Neck   Incanters Torque
+  Ear1   Aredan Earring
+  Body   Sworn Platemail
+  Hands  Regal Cuffs
+  Ring1  Medadas Ring
+  Ring2  Mediators Ring
+  Back   Gwyddions Cape
+  Legs   Ea Slops
+  Feet   Csf Boots +1
+
+Shadowstitch
+  Head   Atrophy Chapeau +3
+  Neck   Temp. Torque
+  Ear1   Mermans Earring
+  Body   Sworn Platemail
+  Hands  Raetic Bangles
+  Ring1  Overbearing Ring
+  Ring2  Omega Ring
+  Back   Gwyddions Cape
+  Waist  Aristo Belt
+  Legs   Ea Slops
+  Feet   Csf Boots +1
+
+SharkBite
+  Head   Atrophy Chapeau +3
+  Neck   Kubira Beads
+  Ear1   Mermans Earring
+  Ear2   Pennon Earring +1
+  Body   Volte Harness
+  Hands  Raetic Bangles
+  Ring1  Overbearing Ring
+  Ring2  Garuda Ring +1
+  Back   Sokolski Mantle
+  Waist  Lycopodium Sash
+  Legs   Ea Slops
+  Feet   Csf Boots +1
+
+Stoneskin
+  Head   Atrophy Chapeau +3
+  Neck   Nodens Gorget
+  Ear1   Aredan Earring
+  Ear2   Harvest Earring
+  Body   Sworn Platemail
+  Hands  Regal Cuffs
+  Ring1  Karka Ring
+  Ring2  Omega Ring
+  Back   Gwyddions Cape
+  Waist  Druids Rope
+  Legs   Ea Slops
+  Feet   Csf Boots +1
+
+Tp_Default
+  Head   Atrophy Chapeau +3
+  Ear1   Mermans Earring
+  Ear2   Harvest Earring
+  Body   Sworn Platemail
+  Hands  Raetic Bangles
+  Ring1  Pernicious Ring
+  Ring2  Begrudging Ring
+  Back   Moonlight Cape
+  Waist  Lycopodium Sash
+  Legs   Ea Slops
+  Feet   Csf Boots +1
+
+Tp_Hybrid
+  Head   Angantyr Beret
+  Ear1   Mermans Earring
+  Ear2   Harvest Earring
+  Body   Sworn Platemail
+  Hands  Raetic Bangles
+  Ring1  Pernicious Ring
+  Ring2  Begrudging Ring
+  Back   Moonlight Cape
+  Waist  Lycopodium Sash
+  Legs   Ea Slops
+  Feet   Csf Boots +1
+
+ViperBite
+  Head   Atrophy Chapeau +3
+  Neck   Kubira Beads
+  Ear1   Mermans Earring
+  Ear2   Harvest Earring
+  Body   Volte Harness
+  Hands  Raetic Bangles
+  Ring1  Overbearing Ring
+  Ring2  Begrudging Ring
+  Back   Sokolski Mantle
+  Waist  Lycopodium Sash
+  Legs   Dls. Tights +2
+  Feet   Csf Boots +1
+
+WaspSting
+  Head   Atrophy Chapeau +3
+  Neck   Kubira Beads
+  Ear1   Mermans Earring
+  Ear2   Harvest Earring
+  Body   Volte Harness
+  Hands  Raetic Bangles
+  Ring1  Overbearing Ring
+  Ring2  Begrudging Ring
+  Back   Sokolski Mantle
+  Waist  Lycopodium Sash
+  Legs   Dls. Tights +2
+  Feet   Csf Boots +1
+
+Ws_Default
+  Head   Atrophy Chapeau +3
+  Neck   Kubira Beads
+  Ear1   Mermans Earring
+  Ear2   Harvest Earring
+  Body   Sworn Platemail
+  Hands  Raetic Bangles
+  Ring1  Overbearing Ring
+  Ring2  Begrudging Ring
+  Back   Sokolski Mantle
+  Waist  Bobcat Belt
+  Legs   Ea Slops
+  Feet   Csf Boots +1

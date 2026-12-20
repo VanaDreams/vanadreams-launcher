@@ -1,0 +1,482 @@
+# sch99_rdm49: SCH99/RDM49, 320 pieces carried, holding Main Atar Iii
+
+AddendumBlack
+  Body   Academics Gown
+
+Burst
+  Head   Agwus Cap
+  Neck   Stoicheion Medal
+  Ear1   Arbatel Earring +1
+  Ear2   Hecates Earring
+  Body   Arbatel Gown +3
+  Hands  Sv Gauntlets +1
+  Ring1  Shiva Ring
+  Ring2  Galdr Ring
+  Back   Searing Cape
+  Waist  Sacro Cord
+  Legs   Wayfarer Slops
+  Feet   El Sandals +1
+
+Cataclysm
+  Head   Agwus Cap
+  Neck   Stoicheion Medal
+  Ear1   Arbatel Earring +1
+  Ear2   Hecates Earring
+  Body   Arbatel Gown +3
+  Hands  Sv Gauntlets +1
+  Ring1  Spiral Ring
+  Ring2  Galdr Ring
+  Back   Searing Cape
+  Waist  Sacro Cord
+  Legs   Wayfarer Slops
+  Feet   El Sandals +1
+
+Cure
+  Head   Agwus Cap
+  Neck   Stoneskin Torque
+  Ear1   Myrddin Pearl
+  Ear2   Hvn. Earring +1
+  Body   Gende. Bliaut +1
+  Hands  Reveal. Mitts +1
+  Ring1  Gurebus Ring
+  Ring2  Cmn. Ring +1
+  Back   Fi Follet Cape +1
+  Waist  Sacro Cord
+  Legs   Wayfarer Slops
+  Feet   Skaoi Boots
+
+Cure_Precast
+  Head   Agwus Cap
+  Body   Bravery Coat
+  Legs   Orvail Pants
+
+Cure_Self
+  Head   Agwus Cap
+  Neck   Stoneskin Torque
+  Ear1   Myrddin Pearl
+  Body   Gende. Bliaut +1
+  Hands  Reveal. Mitts +1
+  Ring1  Vocane Ring +1
+  Ring2  Gurebus Ring
+  Back   Fi Follet Cape +1
+  Waist  Sacro Cord
+  Legs   Wayfarer Slops
+  Feet   Skaoi Boots
+
+Cursna
+  Body   Iaso Bliaut
+
+Dark
+  Head   Agwus Cap
+  Neck   Dark Torque
+  Ear1   Myrddin Pearl
+  Body   Arbatel Gown +3
+  Hands  Sv Gauntlets +1
+  Ring1  Etana Ring
+  Ring2  Shiva Ring
+  Back   Chela Cape
+  Waist  Sacro Cord
+  Legs   Orvail Pants
+  Feet   El Sandals +1
+
+Doomed
+  Neck   Nicanders Necklace
+  Ring1  Eshmuns Ring
+
+Drain
+  Head   Agwus Cap
+  Neck   Dark Torque
+  Ear1   Myrddin Pearl
+  Body   Arbatel Gown +3
+  Hands  Sv Gauntlets +1
+  Ring1  Etana Ring
+  Ring2  Insect Ring
+  Back   Chela Cape
+  Waist  Sacro Cord
+  Legs   Argute Pants +2
+  Feet   El Sandals +1
+
+Dt
+  Head   Agwus Cap
+  Neck   Wiglen Gorget
+  Ear1   Eabani Earring
+  Ear2   Hvn. Earring +1
+  Body   Arbatel Gown +3
+  Hands  Sv Gauntlets +1
+  Ring1  Vocane Ring +1
+  Ring2  Etana Ring
+  Back   Moonbeam Cape
+  Waist  Forest Sash
+  Legs   Wayfarer Slops
+  Feet   El Sandals +1
+
+Dt_Magic
+  Head   Agwus Cap
+  Neck   Bloodbead Gorget
+  Ear1   Eabani Earring
+  Ear2   Hvn. Earring +1
+  Body   Arbatel Gown +3
+  Hands  Sv Gauntlets +1
+  Ring1  Vocane Ring +1
+  Ring2  Etana Ring
+  Back   Moonbeam Cape
+  Waist  Forest Sash
+  Legs   Wayfarer Slops
+  Feet   El Sandals +1
+
+Dt_Physical
+  Head   Agwus Cap
+  Neck   Wiglen Gorget
+  Ear1   Eabani Earring
+  Ear2   Hvn. Earring +1
+  Body   Arbatel Gown +3
+  Hands  Sv Gauntlets +1
+  Ring1  Vocane Ring +1
+  Ring2  Etana Ring
+  Back   Moonbeam Cape
+  Waist  Forest Sash
+  Legs   Wayfarer Slops
+  Feet   El Sandals +1
+
+EarthCrusher
+  Head   Agwus Cap
+  Neck   Stoicheion Medal
+  Ear1   Arbatel Earring +1
+  Ear2   Hecates Earring
+  Body   Arbatel Gown +3
+  Hands  Sv Gauntlets +1
+  Ring1  Spiral Ring
+  Ring2  Galdr Ring
+  Back   Searing Cape
+  Waist  Sacro Cord
+  Legs   Wayfarer Slops
+  Feet   El Sandals +1
+
+Enfeebling
+  Head   Agwus Cap
+  Neck   Spider Torque
+  Ear1   Myrddin Pearl
+  Body   Arbatel Gown +3
+  Hands  Sv Gauntlets +1
+  Ring1  Etana Ring
+  Ring2  Gurebus Ring
+  Back   Chela Cape
+  Waist  Sacro Cord
+  Legs   Wayfarer Slops
+  Feet   Skaoi Boots
+
+Enhancing
+  Head   Cobra Cloche
+  Body   Cobra Robe
+  Hands  Haru. Cuffs +1
+  Back   Fi Follet Cape +1
+  Waist  Olympus Sash
+  Legs   Shedir Seraweels
+
+Enhancing_Precast
+  Head   Agwus Cap
+  Body   Bravery Coat
+  Legs   Orvail Pants
+
+Enhancing_Self
+  Back   Fi Follet Cape +1
+  Waist  Olympus Sash
+  Legs   Shedir Seraweels
+
+Enhancing_Skill
+  Back   Fi Follet Cape +1
+  Waist  Olympus Sash
+  Legs   Shedir Seraweels
+
+FullSwing
+  Head   Agwus Cap
+  Neck   Tlamiztli Collar
+  Ear1   Flame Pearl
+  Ear2   Fang Earring
+  Body   Jhakri Robe +1
+  Hands  Sv Gauntlets +1
+  Ring1  Spiral Ring
+  Ring2  Ruby Ring
+  Back   Bellicose Mantle
+  Waist  Grunfeld Rope
+  Legs   Wayfarer Slops
+  Feet   El Sandals +1
+
+HeavySwing
+  Head   Agwus Cap
+  Neck   Tlamiztli Collar
+  Ear1   Flame Pearl
+  Ear2   Fang Earring
+  Body   Jhakri Robe +1
+  Hands  Sv Gauntlets +1
+  Ring1  Spiral Ring
+  Ring2  Ruby Ring
+  Back   Bellicose Mantle
+  Waist  Grunfeld Rope
+  Legs   Wayfarer Slops
+  Feet   El Sandals +1
+
+HolyWater
+  Neck   Nicanders Necklace
+  Ring1  Eshmuns Ring
+
+Idle
+  Head   Acad. Mortarboard
+  Neck   Wiglen Gorget
+  Ear1   Eabani Earring
+  Ear2   Hvn. Earring +1
+  Body   Arbatel Gown +3
+  Hands  Sv Gauntlets +1
+  Ring1  Vocane Ring +1
+  Ring2  Gurebus Ring
+  Back   Moonbeam Cape
+  Waist  Forest Sash
+  Legs   Wayfarer Slops
+  Feet   El Sandals +1
+
+Idle_Refresh
+  Neck   Wiglen Gorget
+  Body   Arbatel Gown +3
+  Hands  Sv Gauntlets +1
+  Ring1  Gurebus Ring
+  Ring2  Vocane Ring +1
+  Back   Moonbeam Cape
+  Feet   El Sandals +1
+
+Idle_Regen
+  Neck   Wiglen Gorget
+  Body   Arbatel Gown +3
+  Hands  Sv Gauntlets +1
+  Ring1  Gurebus Ring
+  Ring2  Vocane Ring +1
+  Back   Moonbeam Cape
+  Feet   El Sandals +1
+
+Interim
+  Head   Agwus Cap
+  Neck   Wiglen Gorget
+  Body   Arbatel Gown +3
+  Hands  Sv Gauntlets +1
+  Ring1  Vocane Ring +1
+  Back   Moonbeam Cape
+  Waist  Othila Sash
+  Feet   El Sandals +1
+
+Macc
+  Head   Agwus Cap
+  Neck   Spider Torque
+  Ear1   Myrddin Pearl
+  Body   Arbatel Gown +3
+  Hands  Sv Gauntlets +1
+  Ring1  Etana Ring
+  Ring2  Gurebus Ring
+  Back   Chela Cape
+  Waist  Sacro Cord
+  Legs   Wayfarer Slops
+  Feet   Skaoi Boots
+
+Nuke
+  Head   Agwus Cap
+  Neck   Satlada Necklace
+  Ear1   Arbatel Earring +1
+  Ear2   Hecates Earring
+  Body   Arbatel Gown +3
+  Hands  Sv Gauntlets +1
+  Ring1  Galdr Ring
+  Ring2  Shiva Ring
+  Back   Searing Cape
+  Waist  Sacro Cord
+  Legs   Wayfarer Slops
+  Feet   El Sandals +1
+
+NukeACC
+  Head   Agwus Cap
+  Neck   Stoicheion Medal
+  Ear1   Arbatel Earring +1
+  Ear2   Hecates Earring
+  Body   Arbatel Gown +3
+  Hands  Sv Gauntlets +1
+  Ring1  Etana Ring
+  Ring2  Shiva Ring
+  Back   Chela Cape
+  Waist  Sacro Cord
+  Legs   Wayfarer Slops
+  Feet   El Sandals +1
+
+Obi_Ice
+  Waist  Hyorin Obi
+
+Omniscience
+  Head   Agwus Cap
+  Neck   Stoicheion Medal
+  Ear1   Arbatel Earring +1
+  Ear2   Hecates Earring
+  Body   Arbatel Gown +3
+  Hands  Sv Gauntlets +1
+  Ring1  Gurebus Ring
+  Ring2  Cmn. Ring +1
+  Back   Searing Cape
+  Waist  Sacro Cord
+  Legs   Wayfarer Slops
+  Feet   El Sandals +1
+
+Phalanx
+  Back   Fi Follet Cape +1
+  Waist  Olympus Sash
+  Legs   Shedir Seraweels
+
+Precast
+  Head   Agwus Cap
+  Neck   Wiglen Gorget
+  Body   Bravery Coat
+  Hands  Sv Gauntlets +1
+  Ring1  Vocane Ring +1
+  Back   Moonbeam Cape
+  Legs   Orvail Pants
+  Feet   El Sandals +1
+
+Refresh
+  Back   Fi Follet Cape +1
+  Waist  Olympus Sash
+  Legs   Shedir Seraweels
+
+Regen
+  Back   Fi Follet Cape +1
+  Waist  Olympus Sash
+  Legs   Shedir Seraweels
+
+Resting
+  Head   Storm Turban
+  Body   Mahatma Hpl.
+  Back   Vita Cape
+  Feet   Arborist Nails
+
+Retribution
+  Head   Agwus Cap
+  Neck   Tlamiztli Collar
+  Ear1   Myrddin Pearl
+  Ear2   Fang Earring
+  Body   Jhakri Robe +1
+  Hands  Sv Gauntlets +1
+  Ring1  Gurebus Ring
+  Ring2  Cmn. Ring +1
+  Back   Fi Follet Cape +1
+  Waist  Grunfeld Rope
+  Legs   Wayfarer Slops
+  Feet   El Sandals +1
+
+RockCrusher
+  Head   Agwus Cap
+  Neck   Stoicheion Medal
+  Ear1   Arbatel Earring +1
+  Ear2   Hecates Earring
+  Body   Arbatel Gown +3
+  Hands  Sv Gauntlets +1
+  Ring1  Spiral Ring
+  Ring2  Galdr Ring
+  Back   Searing Cape
+  Waist  Sacro Cord
+  Legs   Wayfarer Slops
+  Feet   El Sandals +1
+
+Shattersoul
+  Head   Agwus Cap
+  Neck   Tlamiztli Collar
+  Ear1   Fang Earring
+  Body   Jhakri Robe +1
+  Hands  Sv Gauntlets +1
+  Ring1  Shiva Ring
+  Ring2  Galdr Ring
+  Back   Bellicose Mantle
+  Waist  Grunfeld Rope
+  Legs   Wayfarer Slops
+  Feet   El Sandals +1
+
+ShellCrusher
+  Head   Agwus Cap
+  Neck   Tlamiztli Collar
+  Ear1   Flame Pearl
+  Ear2   Fang Earring
+  Body   Jhakri Robe +1
+  Hands  Sv Gauntlets +1
+  Ring1  Spiral Ring
+  Ring2  Ruby Ring
+  Back   Bellicose Mantle
+  Waist  Grunfeld Rope
+  Legs   Wayfarer Slops
+  Feet   El Sandals +1
+
+SpiritTaker
+  Head   Agwus Cap
+  Neck   Tlamiztli Collar
+  Ear1   Myrddin Pearl
+  Ear2   Fang Earring
+  Body   Arbatel Gown +3
+  Hands  Sv Gauntlets +1
+  Ring1  Gurebus Ring
+  Ring2  Shiva Ring
+  Back   Fi Follet Cape +1
+  Waist  Sacro Cord
+  Legs   Wayfarer Slops
+  Feet   El Sandals +1
+
+Starburst
+  Head   Agwus Cap
+  Neck   Stoicheion Medal
+  Ear1   Arbatel Earring +1
+  Ear2   Hecates Earring
+  Body   Arbatel Gown +3
+  Hands  Sv Gauntlets +1
+  Ring1  Gurebus Ring
+  Ring2  Etana Ring
+  Back   Searing Cape
+  Waist  Sacro Cord
+  Legs   Wayfarer Slops
+  Feet   El Sandals +1
+
+Stoneskin
+  Head   Agwus Cap
+  Neck   Stoneskin Torque
+  Ear1   Myrddin Pearl
+  Body   Arbatel Gown +3
+  Hands  Reveal. Mitts +1
+  Ring1  Gurebus Ring
+  Ring2  Cmn. Ring +1
+  Back   Fi Follet Cape +1
+  Waist  Sacro Cord
+  Legs   Shedir Seraweels
+  Feet   El Sandals +1
+
+Sublimation
+  Head   Acad. Mortarboard
+
+Sunburst
+  Head   Agwus Cap
+  Neck   Stoicheion Medal
+  Ear1   Arbatel Earring +1
+  Ear2   Hecates Earring
+  Body   Arbatel Gown +3
+  Hands  Sv Gauntlets +1
+  Ring1  Gurebus Ring
+  Ring2  Etana Ring
+  Back   Searing Cape
+  Waist  Sacro Cord
+  Legs   Wayfarer Slops
+  Feet   El Sandals +1
+
+TH
+  Hands  Volte Bracers
+
+Tp_Default
+  Head   Agwus Cap
+  Neck   Ziel Charm
+  Ear1   Fang Earring
+  Ear2   Flame Pearl
+  Body   Arbatel Gown +3
+  Hands  Sv Gauntlets +1
+  Ring1  Vocane Ring +1
+  Ring2  Etana Ring
+  Back   Moonbeam Cape
+  Waist  Grunfeld Rope
+  Legs   Wayfarer Slops
+  Feet   El Sandals +1

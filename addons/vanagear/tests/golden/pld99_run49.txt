@@ -26,8 +26,8 @@ Chivalry
 Cover
   Head   Otomi Helm
   Neck   Promise Badge
-  Ear1   Celestial Earring
-  Ear2   Harvest Earring
+  Ear1   Handlers Earring
+  Ear2   Celestial Earring
   Body   Onca Suit
   Hands  Hervor Mouffles
   Ring1  Spiral Ring
@@ -179,7 +179,7 @@ Enhancing_Precast
 
 Enmity
   Head   Rev. Coronet
-  Neck   Veisa Collar
+  Neck   Warders Charm
   Ear1   Alabaster Earring
   Ear2   Insomnia Earring
   Body   Reverence Surcoat +4
@@ -235,7 +235,7 @@ Idle
   Head   Rev. Coronet
   Neck   Veisa Collar
   Ear1   Alabaster Earring
-  Ear2   Insomnia Earring
+  Ear2   Handlers Earring
   Body   Onca Suit
   Hands  Wn Mittens +1
   Ring1  Shneddick Ring +1
@@ -298,6 +298,7 @@ Precast
 
 Provoke
   Head   Rev. Coronet
+  Neck   Warders Charm
   Body   Reverence Surcoat +4
   Hands  Alcedo Gauntlets
   Ring1  Petrov Ring

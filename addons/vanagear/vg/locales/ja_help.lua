@@ -1,4 +1,10 @@
 return {
+    ['first item load and last completed build timings'] = '初回のアイテム読み込み時間と前回のセット作成時間を表示',
+    ['items.lua first load: %.1f ms.'] = 'items.lua 初回読み込み %.1f ms。',
+    ['items.lua has not loaded successfully yet.'] = 'items.lua の読み込みがまだ完了していません。',
+    ['Last %s build: %d pieces, %d sets, %d skipped.'] = '前回の %s の作成結果 装備 %d 個、セット %d 件、スキップ %d 件。',
+    ['%.1f ms elapsed, %.1f ms work in %d ticks, %.1f ms peak tick.'] = '経過 %.1f ms、処理 %.1f ms、%d 回、最大 %.1f ms。',
+    ['No completed build yet.'] = 'セット作成がまだ完了していません。',
     ['Provoke whatever you have targeted.'] = '現在のターゲットに挑発を使用します。',
     ['Cast Haste on yourself, wait 4 seconds, then Refresh.'] = '自分にヘイストを唱え、4 秒待ってリフレシュを唱えます。',
     ['Put on your Warp Ring, use it and give the slot back (any job).'] = 'デジョンリングを装備・使用し、元の部位に戻します（全ジョブ）。',

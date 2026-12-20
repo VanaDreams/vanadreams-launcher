@@ -70,10 +70,11 @@ gData = { Constants = { EquipSlotNames = { 'Main', 'Sub', 'Range', 'Ammo', 'Head
     'Waist', 'Ear1', 'Ear2', 'Ring1', 'Ring2', 'Back' } } }
 gFunc = { Error = function(m) print(m) end }
 gState = { PlayerName = 'Ferrin', PlayerId = 6971 }
-gFileTools = require('filetools')
+gFileTools = require('lac.filetools')
 gVana = { Who = { JobName = 'DNC' }, Sets = {}, Built = {}, Prefs = { Weapons = true, Underlay = {} } }
 local underlay = true
 package.loaded['vg.core'] = { Underlay = function() return underlay end }
+require('vg.context').core = package.loaded['vg.core']
 
 local out = {}
 local function check(label, ok) out[#out + 1] = (ok and 'ok   ' or 'FAIL ') .. label end
@@ -182,6 +183,15 @@ gProfile = war; gProfile.FilePath = warPath; gProfile.VgJob = 'WAR'
 profile.WriteBuilt({ Idle = { Head = 'Nyame Helm' } }, 'WAR')
 profile.SetSlot(warPath, 'Idle', 'Feet', 'Hermes\' Sandals')
 check('template takes built and your slots', profile.Run(warPath).Built.Idle.Head == 'Nyame Helm' and profile.Run(warPath).Sets.Idle.Feet == "Hermes' Sandals")
+local warText = readAll(warPath)
+warText = warText:gsub('profile.Scripts = {', "profile.Scripts = { example = function(vg) vg.wait(2) end,", 1)
+writeAll(warPath, warText)
+check('Lua commands load', type(profile.Run(warPath).Scripts.example) == 'function')
+local warSaved = profile.Retemplate('WAR')
+check('Lua commands survive retemplate', warSaved ~= nil and type(profile.Run(warPath).Scripts.example) == 'function')
+profile.WriteCommands(warPath, { hello = { '/echo hello' } })
+check('editing commands preserves Lua functions', type(profile.Run(warPath).Scripts.example) == 'function'
+    and profile.Run(warPath).Commands.hello[1] == '/echo hello')
 
 -- /vg template: the pulled-over DNC profile written again from the DNC template
 local before = readAll(path)

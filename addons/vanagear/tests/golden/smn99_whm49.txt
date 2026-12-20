@@ -1,0 +1,496 @@
+# smn99_whm49: SMN99/WHM49, 320 pieces carried, holding Main Nirvana
+
+BPDelay
+  Head   Beckoners Horn +2
+  Neck   Incanters Torque
+  Body   Con. Doublet +3
+  Back   Astute Cape
+
+BPWard
+  Head   Beckoners Horn +2
+  Neck   Incanters Torque
+  Body   Augurs Jaseran
+  Back   Astute Cape
+
+Cataclysm
+  Head   Cath Palug Crown
+  Neck   Sibyl Scarf
+  Ear1   Sortiarius Earring
+  Ear2   Vulcans Pearl
+  Body   Sv Separates +1
+  Hands  Volte Gloves
+  Ring1  Cornelias Ring
+  Ring2  Fenrir Ring +1
+  Back   Prism Cape
+  Waist  Tengu-No-Obi
+  Legs   Intrepid Tonban
+  Feet   Csm Boots +1
+
+Cure
+  Head   Bunzis Hat
+  Neck   Incanters Torque
+  Ear1   Star Earring
+  Ear2   Sortiarius Earring
+  Body   Con. Doublet +3
+  Hands  Reveal. Mitts +1
+  Ring1  Sironas Ring
+  Ring2  Metamor. Ring +1
+  Back   Swith Cape +1
+  Waist  Bishops Sash
+  Legs   Intrepid Tonban
+  Feet   Csm Boots +1
+
+Cure_Precast
+  Head   Bunzis Hat
+  Body   Nebula Hpl. +1
+  Hands  Volte Gloves
+  Ring1  Rahab Ring
+  Back   Swith Cape +1
+  Legs   Intrepid Tonban
+  Feet   Nabus Crackows
+
+Cure_Self
+  Head   Cath Palug Crown
+  Neck   Airmids Gorget
+  Ear1   Star Earring
+  Body   Con. Doublet +3
+  Hands  Reveal. Mitts +1
+  Ring1  Vocane Ring +1
+  Ring2  Metamor. Ring +1
+  Back   Swith Cape +1
+  Waist  Jungle Stone
+  Legs   Intrepid Tonban
+  Feet   Csm Boots +1
+
+Cure_Solace
+  Head   Cath Palug Crown
+  Neck   Airmids Gorget
+  Ear1   Star Earring
+  Body   Con. Doublet +3
+  Hands  Reveal. Mitts +1
+  Ring1  Metamor. Ring +1
+  Ring2  Communion Ring
+  Back   Swith Cape +1
+  Waist  Jungle Stone
+  Legs   Intrepid Tonban
+  Feet   Csm Boots +1
+
+Cursna
+  Neck   Incanters Torque
+  Ring1  Sironas Ring
+  Waist  Bishops Sash
+
+Divine
+  Head   Cath Palug Crown
+  Neck   Sibyl Scarf
+  Ear1   Sortiarius Earring
+  Ear2   Star Earring
+  Body   Sv Separates +1
+  Hands  Volte Gloves
+  Ring1  Metamor. Ring +1
+  Ring2  Fenrir Ring +1
+  Back   Swith Cape +1
+  Waist  Aswang Sash
+  Legs   Intrepid Tonban
+  Feet   Csm Boots +1
+
+Doomed
+  Neck   Nicanders Necklace
+  Ring1  Saida Ring
+
+Dt
+  Head   Beckoners Horn +2
+  Neck   Bathy Choker +1
+  Ear1   Mermans Earring
+  Ear2   Pennon Earring
+  Body   Sv Separates +1
+  Hands  Convokers Bracers +4
+  Ring1  Vocane Ring +1
+  Ring2  Toreadors Ring
+  Back   Moonlight Cape
+  Waist  Regal Belt
+  Legs   Intrepid Tonban
+  Feet   Csm Boots +1
+
+Dt_Magic
+  Head   Beckoners Horn +2
+  Neck   Bathy Choker +1
+  Ear1   Mermans Earring
+  Ear2   Pennon Earring
+  Body   Sv Separates +1
+  Hands  Convokers Bracers +4
+  Ring1  Vocane Ring +1
+  Ring2  Poseidons Ring
+  Back   Moonlight Cape
+  Waist  Regal Belt
+  Legs   Intrepid Tonban
+  Feet   Csm Boots +1
+
+Dt_Physical
+  Head   Beckoners Horn +2
+  Neck   Bathy Choker +1
+  Ear1   Mermans Earring
+  Ear2   Pennon Earring
+  Body   Sv Separates +1
+  Hands  Convokers Bracers +4
+  Ring1  Vocane Ring +1
+  Ring2  Toreadors Ring
+  Back   Moonlight Cape
+  Waist  Regal Belt
+  Legs   Intrepid Tonban
+  Feet   Csm Boots +1
+
+EarthCrusher
+  Head   Cath Palug Crown
+  Neck   Sibyl Scarf
+  Ear1   Sortiarius Earring
+  Ear2   Vulcans Pearl
+  Body   Sv Separates +1
+  Hands  Volte Gloves
+  Ring1  Cornelias Ring
+  Ring2  Fenrir Ring +1
+  Back   Prism Cape
+  Waist  Tengu-No-Obi
+  Legs   Intrepid Tonban
+  Feet   Csm Boots +1
+
+ElementalSiphon
+  Head   Beckoners Horn +2
+  Neck   Incanters Torque
+  Body   Augurs Jaseran
+  Back   Astute Cape
+
+Enhancing
+  Head   Befouled Crown
+  Neck   Incanters Torque
+  Hands  Haru. Cuffs +1
+  Legs   Reveal. Pants +1
+
+Enhancing_Precast
+  Head   Bunzis Hat
+  Body   Nebula Hpl. +1
+  Hands  Volte Gloves
+  Ring1  Rahab Ring
+  Back   Swith Cape +1
+  Legs   Intrepid Tonban
+  Feet   Nabus Crackows
+
+Enhancing_Self
+  Head   Befouled Crown
+  Neck   Incanters Torque
+
+Enhancing_Skill
+  Head   Befouled Crown
+  Neck   Incanters Torque
+
+FullSwing
+  Head   Bunzis Hat
+  Neck   Bull Necklace
+  Ear1   Zennaroi Earring
+  Ear2   Vulcans Pearl
+  Body   Sv Separates +1
+  Hands  Convokers Bracers +4
+  Ring1  Cornelias Ring
+  Ring2  Toreadors Ring
+  Waist  Famine Sash
+  Legs   Intrepid Tonban
+  Feet   Csm Boots +1
+
+GarlandOfBliss
+  Head   Cath Palug Crown
+  Neck   Sibyl Scarf
+  Ear1   Sortiarius Earring
+  Ear2   Star Earring
+  Body   Sv Separates +1
+  Hands  Volte Gloves
+  Ring1  Cornelias Ring
+  Ring2  Fenrir Ring +1
+  Back   Swith Cape +1
+  Waist  Tengu-No-Obi
+  Legs   Intrepid Tonban
+  Feet   Csm Boots +1
+
+HeavySwing
+  Head   Bunzis Hat
+  Neck   Bull Necklace
+  Ear1   Vulcans Pearl
+  Ear2   Zennaroi Earring
+  Body   Sv Separates +1
+  Hands  Convokers Bracers +4
+  Ring1  Cornelias Ring
+  Ring2  Toreadors Ring
+  Waist  Famine Sash
+  Legs   Intrepid Tonban
+  Feet   Csm Boots +1
+
+HolyWater
+  Neck   Nicanders Necklace
+  Ring1  Saida Ring
+
+Idle
+  Head   Beckoners Horn +2
+  Neck   Bathy Choker +1
+  Ear1   Mermans Earring
+  Ear2   Infused Earring
+  Body   Sv Separates +1
+  Hands  Volte Gloves
+  Ring1  Vocane Ring +1
+  Ring2  Poseidons Ring
+  Back   Moonlight Cape
+  Waist  Regal Belt
+  Legs   Intrepid Tonban
+  Feet   Csm Boots +1
+
+Idle_Refresh
+  Head   Beckoners Horn +2
+  Body   Reveal. Tunic +1
+  Hands  Volte Gloves
+  Ring1  Vocane Ring +1
+  Back   Moonlight Cape
+  Waist  Regal Belt
+  Legs   Intrepid Tonban
+  Feet   Csm Boots +1
+
+Idle_Regen
+  Head   Beckoners Horn +2
+  Neck   Bathy Choker +1
+  Ear1   Infused Earring
+  Body   Sv Separates +1
+  Ring1  Vocane Ring +1
+  Back   Moonlight Cape
+  Waist  Regal Belt
+  Legs   Intrepid Tonban
+  Feet   Csm Boots +1
+
+Interim
+  Head   Beckoners Horn +2
+  Ear1   Mermans Earring
+  Body   Sv Separates +1
+  Hands  Amalric Gages
+  Ring1  Vocane Ring +1
+  Back   Moonlight Cape
+  Waist  Regal Belt
+  Legs   Intrepid Tonban
+  Feet   Csm Boots +1
+
+Obi_Earth
+  Waist  Dorin Obi
+
+PetAcc
+  Head   Beckoners Horn +2
+  Neck   Consumm. Torque
+  Body   Con. Doublet +3
+  Hands  Convokers Bracers +4
+  Back   Astute Cape
+  Waist  Regal Belt
+  Legs   Intrepid Tonban
+
+PetAtk
+  Head   Beckoners Horn +2
+  Neck   Consumm. Torque
+  Body   Con. Doublet +3
+  Hands  Convokers Bracers +4
+  Waist  Regal Belt
+  Legs   Intrepid Tonban
+
+PetDT
+  Head   Beckoners Horn +2
+  Body   Sv Separates +1
+  Ring1  Vocane Ring +1
+  Back   Moonlight Cape
+  Waist  Regal Belt
+  Legs   Intrepid Tonban
+  Feet   Csm Boots +1
+
+PetIdle
+  Head   Beckoners Horn +2
+  Neck   Incanters Torque
+  Body   Reveal. Tunic +1
+  Hands  Volte Gloves
+  Ring1  Vocane Ring +1
+  Back   Moonlight Cape
+  Waist  Regal Belt
+  Legs   Intrepid Tonban
+  Feet   Csm Boots +1
+
+PetMab
+  Head   Cath Palug Crown
+  Neck   Consumm. Torque
+  Body   Con. Doublet +3
+  Hands  Convokers Bracers +4
+  Back   Tiresias Cape
+  Waist  Regal Belt
+  Legs   Intrepid Tonban
+
+PetTP
+  Head   Beckoners Horn +2
+  Neck   Consumm. Torque
+  Body   Con. Doublet +3
+  Hands  Convokers Bracers +4
+  Ring1  Vocane Ring +1
+  Back   Moonlight Cape
+  Waist  Regal Belt
+  Legs   Intrepid Tonban
+  Feet   Csm Boots +1
+
+Phalanx
+  Head   Befouled Crown
+  Neck   Incanters Torque
+
+Precast
+  Head   Bunzis Hat
+  Body   Nebula Hpl. +1
+  Hands  Volte Gloves
+  Ring1  Rahab Ring
+  Ring2  Vocane Ring +1
+  Back   Swith Cape +1
+  Waist  Regal Belt
+  Legs   Intrepid Tonban
+  Feet   Nabus Crackows
+
+Refresh
+  Head   Befouled Crown
+  Neck   Incanters Torque
+
+Regen
+  Head   Befouled Crown
+  Neck   Incanters Torque
+
+Resting
+  Head   Goliard Chapeau
+  Body   Nomads Tunica
+  Waist  Hierarch Belt
+  Legs   Sagacity Lappas
+
+Retribution
+  Head   Bunzis Hat
+  Neck   Airmids Gorget
+  Ear1   Zennaroi Earring
+  Ear2   Mermans Earring
+  Body   Con. Doublet +3
+  Hands  Convokers Bracers +4
+  Ring1  Cornelias Ring
+  Ring2  Metamor. Ring +1
+  Back   Swith Cape +1
+  Waist  Famine Sash
+  Legs   Intrepid Tonban
+  Feet   Csm Boots +1
+
+RockCrusher
+  Head   Cath Palug Crown
+  Neck   Sibyl Scarf
+  Ear1   Sortiarius Earring
+  Ear2   Vulcans Pearl
+  Body   Sv Separates +1
+  Hands  Volte Gloves
+  Ring1  Cornelias Ring
+  Ring2  Fenrir Ring +1
+  Back   Prism Cape
+  Waist  Tengu-No-Obi
+  Legs   Intrepid Tonban
+  Feet   Csm Boots +1
+
+Shattersoul
+  Head   Bunzis Hat
+  Neck   Sibyl Scarf
+  Ear1   Zennaroi Earring
+  Ear2   Mermans Earring
+  Body   Con. Doublet +3
+  Hands  Convokers Bracers +4
+  Ring1  Cornelias Ring
+  Ring2  Metamor. Ring +1
+  Back   Prism Cape
+  Waist  Famine Sash
+  Legs   Intrepid Tonban
+  Feet   Csm Boots +1
+
+ShellCrusher
+  Head   Bunzis Hat
+  Neck   Bull Necklace
+  Ear1   Vulcans Pearl
+  Ear2   Zennaroi Earring
+  Body   Sv Separates +1
+  Hands  Convokers Bracers +4
+  Ring1  Cornelias Ring
+  Ring2  Toreadors Ring
+  Waist  Famine Sash
+  Legs   Intrepid Tonban
+  Feet   Csm Boots +1
+
+SpiritTaker
+  Head   Bunzis Hat
+  Neck   Sibyl Scarf
+  Ear1   Zennaroi Earring
+  Ear2   Mermans Earring
+  Body   Con. Doublet +3
+  Hands  Convokers Bracers +4
+  Ring1  Cornelias Ring
+  Ring2  Metamor. Ring +1
+  Back   Prism Cape
+  Waist  Famine Sash
+  Legs   Intrepid Tonban
+  Feet   Csm Boots +1
+
+Starburst
+  Head   Cath Palug Crown
+  Neck   Sibyl Scarf
+  Ear1   Sortiarius Earring
+  Ear2   Vulcans Pearl
+  Body   Sv Separates +1
+  Hands  Volte Gloves
+  Ring1  Cornelias Ring
+  Ring2  Fenrir Ring +1
+  Back   Swith Cape +1
+  Waist  Tengu-No-Obi
+  Legs   Intrepid Tonban
+  Feet   Csm Boots +1
+
+Stoneskin
+  Head   Befouled Crown
+  Neck   Incanters Torque
+  Ear1   Star Earring
+  Body   Con. Doublet +3
+  Hands  Volte Gloves
+  Ring1  Metamor. Ring +1
+  Ring2  Communion Ring
+  Back   Swith Cape +1
+  Waist  Jungle Stone
+  Legs   Intrepid Tonban
+  Feet   Csm Boots +1
+
+Summoning
+  Head   Beckoners Horn +2
+  Neck   Incanters Torque
+  Body   Augurs Jaseran
+  Hands  Amalric Gages
+  Back   Astute Cape
+  Waist  Tengu-No-Obi
+  Feet   Karasutengu
+
+Sunburst
+  Head   Cath Palug Crown
+  Neck   Sibyl Scarf
+  Ear1   Sortiarius Earring
+  Ear2   Vulcans Pearl
+  Body   Sv Separates +1
+  Hands  Volte Gloves
+  Ring1  Cornelias Ring
+  Ring2  Fenrir Ring +1
+  Back   Swith Cape +1
+  Waist  Tengu-No-Obi
+  Legs   Intrepid Tonban
+  Feet   Csm Boots +1
+
+Tp_Default
+  Head   Bunzis Hat
+  Neck   Moepapa Medal
+  Ear1   Zennaroi Earring
+  Ear2   Domin. Earring +1
+  Body   Sv Separates +1
+  Hands  Convokers Bracers +4
+  Ring1  Vocane Ring +1
+  Ring2  Toreadors Ring
+  Back   Moonlight Cape
+  Waist  Regal Belt
+  Legs   Intrepid Tonban
+  Feet   Csm Boots +1
