@@ -22,6 +22,16 @@ Stand at a fishing spot with a rod in the ranged slot and bait in the ammo slot,
 
 `/vanafish` opens and closes the window, `/vanafish stop` stops, `/vanafish status` prints the counters.
 
+## VanaGear integration (0.1.5)
+
+When VanaGear is installed, load VanaGear 0.3.1 or newer and save a nonempty set once. Equip your fishing armor and run `/vg save Fishing`. Select the rod and bait in VanaFish or leave their slots empty for auto-equip. Remove any gun, ammunition, animator or pet supply first. Occupied slots are checked before starting and again while fishing.
+
+**Start fishing** and `/vanafish start` use the editable `/vg fish` script. It saves your equipment, holds Fishing armor, and calls back to start VanaFish. The rod and bait stay under VanaFish control. Stop, automatic stops and unload request `/vg fishoff` to release the hold and restore the saved equipment. Stay on the same character and job with VanaGear loaded. Restoration needs that profile and the original items to remain available.
+
+Keep the `/vanafish start` and `/vanafish stop` callbacks if you customize the two scripts. If VanaGear does not respond within five seconds, VanaFish stops without casting. If a restore request is not acknowledged, check the profile and run `/vg fishoff` once VanaGear is ready.
+
+For standalone fishing, uncheck **Use VanaGear Fishing set** or use `/vanafish gear off`. Use `/vanafish gear on` to enable it again. The preference applies to the next session. Without VanaGear installed, fishing works independently.
+
 ## What it does
 
 1. Casts with `/fish`.

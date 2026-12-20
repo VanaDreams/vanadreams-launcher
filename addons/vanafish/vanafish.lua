@@ -9,6 +9,7 @@
       /vanafish            toggle the window
       /vanafish start      start fishing
       /vanafish stop       stop fishing
+      /vanafish gear on|off   use VanaGear for the next session
       /vanafish status     print the counters
       /vanafish reset      reset the counters
 
@@ -21,7 +22,7 @@
 
 addon.name    = 'vanafish';
 addon.author  = 'Vanadreams';
-addon.version = '0.1.4';
+addon.version = '0.1.5';
 addon.desc    = 'Fishing bot for the Vanadreams server.';
 addon.link    = 'https://github.com/VanaDreams/vanadreams-launcher';
 
@@ -56,6 +57,7 @@ local defaults = T{
     stop_at_skill      = T{ 0 },      -- 0 = no target (skill in whole points, 0-100+)
     stop_nothing_streak = T{ 15 },    -- consecutive 'didn't catch anything' before stopping
     -- gear
+    use_vanagear       = T{ true },   -- /vg fish owns the pre-fishing snapshot
     auto_swap          = T{ true },   -- when the rod breaks or the bait runs out, equip the next best from your bags and carry on
     -- extra
     alert_command      = T{ '' },     -- e.g. "/echo done" - run when the bot stops itself
@@ -109,9 +111,30 @@ local function enter(state, timeout)
     bot.deadline = timeout and (bot.since + timeout) or 0;
 end
 
-local function stop(reason)
+-- VanaGear 0.3.1's editable fish and fishoff scripts call back with
+-- /vanafish start and stop. Never feed those callbacks back into the scripts.
+local gear = { readyAt = 0 };
+local function vg(word)
+    AshitaCore:GetChatManager():QueueCommand(1, '/vg ' .. word);
+end
+
+local function restore()
+    gear.active = nil;
+    gear.retry = now() + 1;
+    gear.attempts = (gear.attempts or 0) + 1;
+    vg('fishoff');
+end
+
+local function stop(reason, fromGear)
     if not bot.running then return; end
     bot.running = false;
+    local interrupted = gear.pending ~= nil;
+    gear.pending, gear.startSeen = nil, nil;
+    if fromGear then
+        gear.active = nil;
+    elseif gear.active or interrupted then
+        restore();
+    end
     bot.stop_reason = reason or '';
     enter(S.STOPPED);
     say('stopped: ' .. bot.stop_reason);
@@ -356,12 +379,34 @@ end
 -- ---------------------------------------------------------------------------
 -- safety checks, run every tick while running
 -- ---------------------------------------------------------------------------
+local function fishingSlots()
+    local rod, bait = equipped_item(SLOT_RANGE), equipped_item(SLOT_AMMO);
+    local function valid(item, mask)
+        if not item then return true; end
+        local r = AshitaCore:GetResourceManager():GetItemById(item.Id);
+        return r and r.Skill == SKILL_FISHING and bit.band(r.Slots or 0, mask) ~= 0;
+    end
+    -- Only replace empty slots. Leave guns, bullets, animators and pet supplies alone.
+    if not valid(rod, SLOTBIT_RANGE) then return nil, nil, item_name(rod.Id) .. ' in Range. Equip a fishing rod first.'; end
+    if not valid(bait, SLOTBIT_AMMO) then return nil, nil, item_name(bait.Id) .. ' in Ammo. Equip bait or a lure first.'; end
+    return rod, bait;
+end
+
 local function safety()
     if not logged_in() then stop('not logged in'); return false; end
     if AshitaCore:GetMemoryManager():GetPlayer():GetIsZoning() ~= 0 then stop('zoning'); return false; end
     if free_slots() <= cfg.stop_free_slots[1] then stop('inventory is full'); return false; end
+    if gear.pending then
+        if now() >= gear.pending then
+            gear.pending = nil; -- no acknowledgement, so no known snapshot to restore
+            stop('VanaGear did not start. Check /vg fish and your Fishing set, or use /vanafish gear off.');
+        end
+        return false;
+    end
     if now() < bot.gear_retry_at then return false; end
-    local missingRod, missingBait = equipped_item(SLOT_RANGE) == nil, equipped_item(SLOT_AMMO) == nil;
+    local rod, bait, err = fishingSlots();
+    if err then stop(err); return false; end
+    local missingRod, missingBait = rod == nil, bait == nil;
     if missingRod or missingBait then
         if cfg.auto_swap[1] and replace_missing_gear(missingRod, missingBait) then return false; end
         stop(missingRod and 'no rod equipped' or 'out of bait'); return false;
@@ -378,6 +423,15 @@ end
 -- tick
 -- ---------------------------------------------------------------------------
 local function tick()
+    -- A busy VanaGear script can reject a request. Its stop callback
+    -- acknowledges acceptance before the script's 300 ms restore delay.
+    if gear.retry and now() >= gear.retry then
+        if gear.attempts < 3 then restore();
+        else
+            gear.retry, gear.attempts = nil, nil;
+            say('Restore not acknowledged. Check VanaGear and run /vg fishoff.');
+        end
+    end
     if not bot.running then return; end
     if not safety() then return; end
     local t = now();
@@ -487,26 +541,76 @@ end);
 -- ---------------------------------------------------------------------------
 -- commands
 -- ---------------------------------------------------------------------------
-local function start()
-    if bot.running then return; end
+local function start(fromGear)
+    if bot.running then
+        if fromGear and gear.pending then
+            gear.pending, gear.active = nil, true;
+            bot.gear_retry_at = now() + 0.5;
+            enter(S.IDLE);
+            say('started with VanaGear');
+        end
+        return;
+    end
+    if gear.retry or now() < gear.readyAt then say('Wait for VanaGear to finish restoring equipment.'); return; end
     if not check_server() then say(bot.allowed_reason); return; end
-    if not logged_in() then say('log in first'); return; end
+    if not logged_in() or AshitaCore:GetMemoryManager():GetPlayer():GetIsZoning() ~= 0 then
+        if fromGear then restore(); end
+        say('log in and wait until zoning finishes');
+        return;
+    end
+    local _, _, err = fishingSlots();
+    if err then
+        say(err);
+        if fromGear then restore(); end
+        return;
+    end
     math.randomseed(os.time());
     bot.running = true;
     bot.started_at = now();
     bot.nothing_streak = 0;
     bot.start_pos = nil;
+    if fromGear then
+        gear.active = true;
+        bot.gear_retry_at = now() + 0.5;
+    elseif cfg.use_vanagear[1] and ashita.fs.exists(AshitaCore:GetInstallPath() .. 'addons\\vanagear\\vanagear.lua') then
+        gear.pending = now() + 5;
+        enter('waiting for VanaGear', 5);
+        vg('fish');
+        return;
+    end
     enter(S.IDLE);
     say('started (' .. bot.allowed_reason .. ')');
 end
 
 ashita.events.register('command', 'vanafish_cmd', function (e)
     local args = e.command:args();
-    if #args == 0 or args[1] ~= '/vanafish' then return; end
-    e.blocked = true;
+    local word = (args[1] or ''):lower();
     local sub = (args[2] or ''):lower();
-    if sub == 'start' then start();
-    elseif sub == 'stop' then stop('by command');
+    if word == '/vg' or word == '/vanagear' then
+        -- Also recognise a session initiated directly by the player in VanaGear.
+        if sub == 'fish' then gear.startSeen = now() + 5;
+        elseif sub == 'fishoff' then gear.stopSeen = now() + 5; end
+        return;
+    end
+    if word ~= '/vanafish' then return; end
+    e.blocked = true;
+    if sub == 'start' then
+        -- A second Start before the queued /vg fish has even run is not a callback.
+        local fromGear = (gear.startSeen and gear.startSeen >= now()) or (gear.pending and e.mode == 1);
+        gear.startSeen = nil;
+        start(fromGear);
+    elseif sub == 'stop' then
+        local fromGear = gear.retry or (gear.stopSeen and gear.stopSeen >= now());
+        gear.retry, gear.attempts, gear.stopSeen = nil, nil, nil;
+        if fromGear then gear.readyAt = now() + 0.6; end
+        stop('by command', fromGear);
+    elseif sub == 'gear' then
+        local value = (args[3] or ''):lower();
+        if value == 'on' or value == 'off' then
+            cfg.use_vanagear[1] = value == 'on';
+            settings.save();
+        end
+        say('VanaGear on next start: ' .. (cfg.use_vanagear[1] and 'on' or 'off'));
     elseif sub == 'reset' then for k in pairs(bot.counters) do bot.counters[k] = 0; end bot.log = T{}; say('counters reset');
     elseif sub == 'status' then
         local c = bot.counters;
@@ -597,6 +701,7 @@ ashita.events.register('d3d_present', 'vanafish_present', function ()
             changed = imgui.SliderInt('Between casts, max s', cfg.cast_delay_max, 5, 120) or changed;
             if changed then settings.save(); end
         end
+        if imgui.Checkbox('Use VanaGear Fishing set', cfg.use_vanagear) then settings.save(); end
         if imgui.CollapsingHeader('Stop when') then
             local changed = false;
             changed = imgui.Checkbox('Auto-equip next rod or bait', cfg.auto_swap) or changed;
