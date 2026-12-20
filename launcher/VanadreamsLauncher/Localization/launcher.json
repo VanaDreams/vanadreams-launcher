@@ -372,12 +372,12 @@
     "ja": "背景解像度"
   },
   "t44bb255b9c24": {
-    "en": "The resolution the game draws the world at. Higher is sharper and asks more of your graphics card: twice or four times the window size is usual, 4096 × 4096 is common. Leave blank for the game's own default.",
-    "ja": "ゲームの描画解像度です。高くすると鮮明になりますが GPU の負荷が増えます。通常はウィンドウの 2 倍または 4 倍で、4096 × 4096 もよく使われます。空欄はゲームの既定値です。"
+    "en": "The game's 3D render resolution. Clear both boxes for Auto: 2× the game window (capped at 4096 on the longest side), or type a smaller size for better performance. Blank uses the game's default for retail.",
+    "ja": "3D 描画解像度です。両方を空欄にすると自動設定（ウィンドウの 2 倍、長辺は最大 4096）になります。負荷を下げるには小さい値を入力してください。公式サーバーでは空欄のままでゲームの既定値が使われます。"
   },
   "tc1895571ecd1": {
-    "en": "blank for default",
-    "ja": "空欄で既定値"
+    "en": "blank for Auto",
+    "ja": "空欄で自動"
   },
   "te3bed3579ecb": {
     "en": "Close the launcher after launching",
