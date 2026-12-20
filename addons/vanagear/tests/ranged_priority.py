@@ -13,7 +13,7 @@ bit = require('bit')
 function T(t) return setmetatable(t or {}, { __index = { append = function(self, v) self[#self+1] = v end } }) end
 chat = setmetatable({}, { __index = function() return function(...) return table.concat({...}, ' ') end end })
 ashita = { fs = { exists = function() return true end, create_directory = function() end } }
-package.preload['encoding'] = function() return { ShiftJIS_To_UTF8 = function(_, s) return s end } end
+package.preload['lac.encoding'] = function() return { ShiftJIS_To_UTF8 = function(_, s) return s end } end
 AshitaCore = { GetInstallPath = function() return install end,
     GetChatManager = function() return { QueueCommand = function(_, _, s) queued[#queued+1] = s end } end,
     GetResourceManager = function() return { GetAbilityById = function() return nil end } end,
@@ -134,7 +134,7 @@ assert(gState.Disabled[3]==nil and gState.Disabled[4]==nil and core.HoldByHand==
         self.run_lua(r'''
 for _,job in ipairs({'RNG','COR'}) do
     local p=loadJob(job)
-    for _,pair in ipairs({{'Bow','Arrow'},{'Gun','Bullet'},{'Crossbow','Bolt'},{'','Throwing weapon'},
+    for _,pair in ipairs({{'Bow','Arrow'},{'Earp','Chrono Bullet'},{'Gun','Bullet'},{'Crossbow','Bolt'},{'','Throwing weapon'},
         {'Fishing rod','Bait'},{'Animator','Oil'},{'',''}}) do
         current={Range=pair[1],Ammo=pair[2]}; world.buffs=1
         p.HandleDefault(); p.HandlePreshot(); p.HandleMidshot()
@@ -169,19 +169,42 @@ local use=require('vg.use')
 local now=0; os.clock=function() return now end
 gVana.Who={JobName='BST',Level=99}
 gVana.Pieces={
- {Name='Wormy Broth',Equip='Wormy Broth',Server={slot=8,jobs=256,skill=0,level=1}},
- {Name='Pet Food Zeta',Equip='Pet Food Zeta',Server={slot=8,jobs=256,skill=0,level=1}}}
+ {Id=17905,Name='Wormy Broth',Equip='Wormy Broth',Server={slot=8,jobs=256,skill=0,level=1}},
+ {Id=17021,Name='Pet Food Zeta',Equip='Pet Food Zeta',Server={slot=8,jobs=256,skill=0,level=1}}}
+use.Wear('Fishing',{Body='Fishing Tunica',Range='Old rod',Ammo='Old bait'},true)
+local oldEquip=gFunc.Equip
+local ignored={}
+gFunc.Equip=function(slot,item) if item=='ignore' then ignored[slot]=true else oldEquip(slot,item) end end
+current.Range='New rod'; current.Ammo='New bait'; use.Tick('HandleDefault')
+assert(ignored.Range and ignored.Ammo)
+gFunc.Equip=oldEquip
+assert(current.Body=='Fishing Tunica' and current.Range=='New rod' and current.Ammo=='New bait')
+use.Wear(nil)
+local confirmedId=0
+gData.GetEquipSlot=function() return 4 end
+AshitaCore.GetMemoryManager=function() return {GetInventory=function() return {
+ GetEquippedItem=function() return {Index=1} end,
+ GetContainerItem=function() return {Id=confirmedId,Count=1} end} end} end
 for _,kind in ipairs({'call','reward'}) do
     if kind=='call' then use.Call('Call Beast','Wormy Broth') else use.Reward('Pet Food Zeta') end
     local chosen=(kind=='call') and 'Wormy Broth' or 'Pet Food Zeta'
     assert(current.Ammo==chosen)
-    now=now+1.1; use.Tick('HandleDefault'); assert(#queued>0)
+    local before=#queued
+    confirmedId=21296
+    now=now+1.1; use.Tick('HandleDefault'); assert(#queued==before)
+    confirmedId=kind=='call' and 17905 or 17021
+    use.Tick('HandleDefault'); use.Tick('HandleDefault'); assert(#queued==before+1)
     world.action={ActionType='Ability'}; use.Tick('HandleAbility')
     world.action=nil; current.Ammo=nil; use.Tick('HandleDefault'); assert(current.Ammo==nil)
 end
 use.Call('Bestial Loyalty','Wormy Broth')
-now=now+1.1; use.Tick('HandleDefault')
+confirmedId=17905; use.Tick('HandleDefault'); use.Tick('HandleDefault')
 now=now+3.1; current.Ammo=nil; use.Tick('HandleDefault'); assert(current.Ammo==nil)
+gVana.Pieces={{Id=17017,Name='Pet Food Beta',Equip='Beta',Server={slot=8,level=24}},
+ {Id=17022,Name='Pet Food Eta',Equip='Eta',Server={slot=8,level=84}}}
+use.Reward('eta'); assert(current.Ammo=='Eta')
+local count=#queued; confirmedId=17017; now=now+9; use.Tick('HandleDefault')
+assert(not use.Busy() and #queued==count)
 use.With('shot',{Range='Gun',Ammo='Bullet'},'/ra <t>')
 now=now+1.1; use.Tick('HandleDefault')
 now=now+6.1; current.Ammo=nil; use.Tick('HandleDefault'); assert(current.Ammo==nil)

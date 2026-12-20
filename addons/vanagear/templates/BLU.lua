@@ -6,9 +6,9 @@
       2. sets        your sets: the /vg window's drop-downs, "Save what I'm wearing to this set" and /vg addset write here
       3. lists       names your own rules look things up in
       4. state       your toggles and modes
-      5. commands    /vg <word> lines, made in the window's Your commands tab
-      6. your code   functions of your own: chains, timers, anything
-      7. handlers    what goes on, when; each has a place marked for your own lines
+      7. commands    /vg <word> lines, made in the window's Your commands tab
+      5. your code   functions of your own: chains, timers, anything
+      6. handlers    what goes on, when; each has a place marked for your own lines
 
     What a Blue Mage does decides which sections are filled (the Vanadreams wiki's Blue Mage guide, and
     GetAwayCoxn's BLU.lua for the swaps a player makes): it fights with a sword and casts the monster moves it
@@ -18,7 +18,7 @@
       saved; cures cure potency; White Wind HP; the hate ones Enmity (vanagear's lists, from his).
     - A physical spell under Chain Affinity or Azure Lore wears ChainAffinity over it, a magical one under
       Burst Affinity or Azure Lore BurstAffinity (the server reads that gear on the spell).
-    - Efflux and Diffusion go over the next spell while they are up: fill them with your gear for each.
+    - Efflux and Diffusion go over physical and enhancing spells respectively while they are up: fill them with your gear for each.
     Its subjob brings Dual Wield and Utsusemi on /NIN, Berserk on /WAR, waltzes on /DNC, Refresh on /RDM.
 ]]--
 
@@ -59,17 +59,11 @@ local state = {
 };
 profile.State = state;   -- the /vg window's Settings tab shows these: a true/false as a checkbox, a choice as buttons
 
--- 5. commands -----------------------------------------------------------------------------------------
--- Your commands: /vg <word> runs the lines in order. "wait 2" pauses two seconds, "then /ws ..." goes
--- when the action before it has finished (a skillchain), "burst /ma ..." the moment it has.
-local commands = {
-};
-profile.Commands = commands;
 
 profile.Packer = {
 };
 
--- 6. your code ----------------------------------------------------------------------------------------
+-- 5. your code ----------------------------------------------------------------------------------------
 -- Functions of your own go here, above the handlers that call them.
 
 local vg = gVanaInclude;   -- vanagear's checks and toggles, the same for every job
@@ -198,7 +192,7 @@ local function shadows(spell)
     end
 end
 
--- 7. handlers -----------------------------------------------------------------------------------------
+-- 6. handlers -----------------------------------------------------------------------------------------
 
 profile.OnLoad = function()
     gSettings.AllowAddSet = true;
@@ -287,6 +281,10 @@ profile.HandleMidcast = function()
     -- spell's gear below goes on just before it lands
     if (gVana.Toggles.Stage) and (sets.Interim ~= nil) and (next(sets.Interim) ~= nil) then gFunc.InterimEquipSet(sets.Interim); end
     local kind = skillSets[spell.Skill];
+    -- Match the same spell classification used when building the sets.
+    if (spell.Skill == 'Blue Magic') then
+        kind = require('vg.plan').SpellMode(spell.Skill, spell.Name);
+    end
     if (kind ~= nil) then wear(kind); end
     -- its family's set (Regen II wears Regen), then the spell's own if it has none or you made one
     local family = familyOf(spell);
@@ -319,11 +317,16 @@ profile.HandleMidcast = function()
     -- the Blue Mage's: the affinities and Efflux, Diffusion over the spell while they are up
     if (spell.Skill == 'Blue Magic') then
         local physical = require('vg.lists').BluePhysical[spell.Name];
+        local magical = require('vg.plan').SpellMode(spell.Skill, spell.Name) == 'BlueMagical';
         local lore = gData.GetBuffCount('Azure Lore') > 0;
         if (physical) and (lore or (gData.GetBuffCount('Chain Affinity') > 0)) then wear('ChainAffinity'); end
-        if (not physical) and (lore or (gData.GetBuffCount('Burst Affinity') > 0)) then wear('BurstAffinity'); end
+        if (magical) and (lore or (gData.GetBuffCount('Burst Affinity') > 0)) then wear('BurstAffinity'); end
         if (physical) and (gData.GetBuffCount('Efflux') > 0) then wear('Efflux'); end
-        if (gData.GetBuffCount('Diffusion') > 0) then wear('Diffusion'); end
+        -- Diffusion changes enhancing spells, including barriers and Fantod.
+        local name = spell.Name;
+        local enhancing = (kind == 'BlueBuff' and name ~= 'Restoral' and name ~= 'Winds of Promy.')
+            or name == 'Metallic Body' or name == 'Diamondhide' or name == 'Magic Barrier' or name == 'Occultation' or name == 'Fantod';
+        if (enhancing and gData.GetBuffCount('Diffusion') > 0) then wear('Diffusion'); end
     end
     if (gVana.Toggles.TH) then wear('TH'); end   -- /vg th: the spell tags the monster for Treasure Hunter
 
@@ -377,5 +380,17 @@ profile.HandleWeaponskill = function()
 
     -- yours:
 end
+
+-- 7. your commands -----------------------------------------------------------------------------------------
+-- Your commands: /vg <word> runs the lines in order. "wait 2" pauses two seconds, "then /ws ..." goes
+-- when the action before it has finished (a skillchain), "burst /ma ..." the moment it has.
+local commands = {
+};
+profile.Commands = commands;
+
+-- Lua commands: /vg <word> calls the matching function with (vg, args).
+-- Example: warpout = function(vg) vg.use('warp') end,
+profile.Scripts = {
+};
 
 return profile;

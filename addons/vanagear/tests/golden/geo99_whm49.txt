@@ -1,0 +1,499 @@
+# geo99_whm49: GEO99/WHM49, 320 pieces carried, holding Main Vayuvata I
+
+Burst
+  Head   Jhakri Coronal +1
+  Neck   Sanctity Necklace
+  Ear1   Morion Earring +1
+  Ear2   Incubus Earring
+  Body   Sv Separates +1
+  Hands  Loagaeth Cuffs
+  Ring1  Jhakri Ring
+  Ring2  Metamor. Ring +1
+  Back   Algidus Cape
+  Waist  Skrymir Cord +1
+  Legs   Indomitable Tonban
+  Feet   Agwus Pigaches
+
+Cataclysm
+  Head   Jhakri Coronal +1
+  Neck   Sanctity Necklace
+  Ear1   Corybant Pearl
+  Ear2   Morion Earring +1
+  Body   Sv Separates +1
+  Hands  Loagaeth Cuffs
+  Ring1  Jhakri Ring
+  Ring2  Metamor. Ring +1
+  Back   Algidus Cape
+  Waist  Skrymir Cord +1
+  Legs   Indomitable Tonban
+  Feet   Agwus Pigaches
+
+Cure
+  Head   Psycloth Tiara
+  Neck   Gnole Torque
+  Ear1   Robust Earring
+  Ear2   Heims Earring
+  Body   Vanir Cotehardie
+  Hands  Loagaeth Cuffs
+  Ring1  Stikini Ring
+  Ring2  Metamor. Ring +1
+  Back   Altruistic Cape
+  Waist  Pythia Sash +1
+  Legs   Indomitable Tonban
+  Feet   Mediums Sabots
+
+Cure_Precast
+  Head   Tethyan Cap +2
+  Body   Vanir Cotehardie
+  Legs   Geomancy Pants +4
+  Feet   Agwus Pigaches
+
+Cure_Self
+  Head   Psycloth Tiara
+  Neck   Gnole Torque
+  Body   Vanir Cotehardie
+  Hands  Loagaeth Cuffs
+  Ring1  Asklepian Ring
+  Ring2  Metamor. Ring +1
+  Back   Bond Cape
+  Waist  Pythia Sash +1
+  Legs   Geomancy Pants +4
+  Feet   Mediums Sabots
+
+Cure_Solace
+  Head   Psycloth Tiara
+  Neck   Gnole Torque
+  Body   Vanir Cotehardie
+  Hands  Loagaeth Cuffs
+  Ring1  Metamor. Ring +1
+  Ring2  Tjukurrpa Annulet
+  Back   Bond Cape
+  Waist  Pythia Sash +1
+  Legs   Geomancy Pants +4
+  Feet   Mediums Sabots
+
+Cursna
+  Neck   Debilis Medallion
+  Hands  Patricians Cuffs
+  Ring1  Stikini Ring
+  Back   Altruistic Cape
+
+Dark
+  Head   Jhakri Coronal +1
+  Neck   Sanctity Necklace
+  Ear1   Incubus Earring
+  Ear2   Morion Earring +1
+  Body   Sv Separates +1
+  Hands  Loagaeth Cuffs
+  Ring1  Stikini Ring
+  Ring2  Metamor. Ring +1
+  Back   Oneiros Cape
+  Waist  Skrymir Cord +1
+  Legs   Geomancy Pants +4
+  Feet   Agwus Pigaches
+
+Divine
+  Head   Jhakri Coronal +1
+  Neck   Sanctity Necklace
+  Ear1   Incubus Earring
+  Body   Sv Separates +1
+  Hands  Loagaeth Cuffs
+  Ring1  Stikini Ring
+  Ring2  Metamor. Ring +1
+  Back   Oneiros Cape
+  Waist  Skrymir Cord +1
+  Legs   Indomitable Tonban
+  Feet   Bagua Sandals +3
+
+Drain
+  Head   Jhakri Coronal +1
+  Neck   Sanctity Necklace
+  Ear1   Incubus Earring
+  Body   Sv Separates +1
+  Hands  Brictas Cuffs
+  Ring1  Stikini Ring
+  Ring2  Jhakri Ring
+  Back   Oneiros Cape
+  Waist  Skrymir Cord +1
+  Legs   Geomancy Pants +4
+  Feet   Agwus Pigaches
+
+Dt
+  Head   Angantyr Beret
+  Neck   Elite Royal Collar
+  Ear1   Shield Earring
+  Ear2   Foresti Earring
+  Body   Sv Separates +1
+  Hands  Loagaeth Cuffs
+  Ring1  Defending Ring
+  Ring2  Mermans Ring
+  Back   Cheviot Cape
+  Waist  Paewr Belt
+  Legs   El Braguette +1
+  Feet   Bagua Sandals +3
+
+Dt_Magic
+  Head   Angantyr Beret
+  Neck   Elite Royal Collar
+  Ear1   Shield Earring
+  Ear2   Moon Earring
+  Body   Sv Separates +1
+  Hands  Loagaeth Cuffs
+  Ring1  Defending Ring
+  Ring2  Mermans Ring
+  Back   Cheviot Cape
+  Legs   El Braguette +1
+  Feet   Bagua Sandals +3
+
+Dt_Physical
+  Head   Angantyr Beret
+  Neck   Elite Royal Collar
+  Ear1   Foresti Earring
+  Ear2   Fulla Earring
+  Body   Sv Separates +1
+  Hands  Savanna Gages
+  Ring1  Defending Ring
+  Ring2  Mermans Ring
+  Back   Cheviot Cape
+  Waist  Paewr Belt
+  Legs   El Braguette +1
+  Feet   Bagua Sandals +3
+
+EarthCrusher
+  Head   Jhakri Coronal +1
+  Neck   Sanctity Necklace
+  Ear1   Corybant Pearl
+  Ear2   Morion Earring +1
+  Body   Sv Separates +1
+  Hands  Loagaeth Cuffs
+  Ring1  Jhakri Ring
+  Ring2  Metamor. Ring +1
+  Back   Algidus Cape
+  Waist  Skrymir Cord +1
+  Legs   Indomitable Tonban
+  Feet   Agwus Pigaches
+
+Enfeebling
+  Head   Jhakri Coronal +1
+  Neck   Sanctity Necklace
+  Ear1   Incubus Earring
+  Ear2   Morion Earring +1
+  Body   Sv Separates +1
+  Hands  Loagaeth Cuffs
+  Ring1  Stikini Ring
+  Ring2  Metamor. Ring +1
+  Back   Oneiros Cape
+  Waist  Skrymir Cord +1
+  Legs   Geomancy Pants +4
+  Feet   Bagua Sandals +3
+
+Enhancing
+  Head   Tethyan Cap +2
+  Ring1  Stikini Ring
+  Waist  Pythia Sash +1
+  Legs   Reveal. Pants +1
+  Feet   Aifes Pumps
+
+Enhancing_Precast
+  Head   Tethyan Cap +2
+  Body   Vanir Cotehardie
+  Legs   Geomancy Pants +4
+  Feet   Agwus Pigaches
+
+Enhancing_Self
+  Ring1  Stikini Ring
+
+Enhancing_Skill
+  Ring1  Stikini Ring
+
+FullSwing
+  Head   Jhakri Coronal +1
+  Neck   Caro Necklace
+  Ear1   Corybant Pearl
+  Ear2   Heims Earring
+  Body   Sv Separates +1
+  Hands  Savanna Gages
+  Ring1  Jhakri Ring
+  Ring2  Triumph Ring
+  Back   Relucent Cape
+  Waist  Paewr Belt
+  Legs   Jhakri Slops +1
+  Feet   Agwus Pigaches
+
+Geomancy
+  Head   Tethyan Cap +2
+  Ear1   Fulla Earring
+  Waist  Pythia Sash +1
+  Legs   Reveal. Pants +1
+  Feet   Mediums Sabots
+
+HeavySwing
+  Head   Jhakri Coronal +1
+  Neck   Caro Necklace
+  Ear1   Corybant Pearl
+  Ear2   Heims Earring
+  Body   Sv Separates +1
+  Hands  Savanna Gages
+  Ring1  Triumph Ring
+  Ring2  Crimson Ring
+  Back   Relucent Cape
+  Waist  Paewr Belt
+  Legs   Jhakri Slops +1
+  Feet   Agwus Pigaches
+
+Idle
+  Head   Angantyr Beret
+  Neck   Elite Royal Collar
+  Ear1   Shield Earring
+  Body   Sv Separates +1
+  Hands  Savanna Gages
+  Ring1  Defending Ring
+  Ring2  Mermans Ring
+  Back   Cheviot Cape
+  Legs   El Braguette +1
+  Feet   Bagua Sandals +3
+
+Idle_Refresh
+  Neck   Elite Royal Collar
+  Body   Orvail Robe
+  Ring1  Defending Ring
+  Back   Cheviot Cape
+  Legs   El Braguette +1
+
+Idle_Regen
+  Neck   Sanctity Necklace
+  Body   Sv Separates +1
+  Ring1  Defending Ring
+  Back   Cheviot Cape
+  Legs   El Braguette +1
+
+Interim
+  Neck   Elite Royal Collar
+  Body   Sv Separates +1
+  Ring1  Defending Ring
+  Ring2  Mermans Ring
+  Back   Cheviot Cape
+  Waist  Druids Rope
+  Legs   El Braguette +1
+
+Macc
+  Head   Jhakri Coronal +1
+  Neck   Sanctity Necklace
+  Ear1   Incubus Earring
+  Ear2   Morion Earring +1
+  Body   Sv Separates +1
+  Hands  Loagaeth Cuffs
+  Ring1  Stikini Ring
+  Ring2  Metamor. Ring +1
+  Back   Oneiros Cape
+  Waist  Skrymir Cord +1
+  Legs   Geomancy Pants +4
+  Feet   Bagua Sandals +3
+
+Nuke
+  Head   Jhakri Coronal +1
+  Neck   Sanctity Necklace
+  Ear1   Morion Earring +1
+  Ear2   Incubus Earring
+  Body   Sv Separates +1
+  Hands  Loagaeth Cuffs
+  Ring1  Jhakri Ring
+  Ring2  Metamor. Ring +1
+  Back   Algidus Cape
+  Waist  Skrymir Cord +1
+  Legs   Indomitable Tonban
+  Feet   Agwus Pigaches
+
+NukeACC
+  Head   Jhakri Coronal +1
+  Neck   Sanctity Necklace
+  Ear1   Incubus Earring
+  Ear2   Morion Earring +1
+  Body   Sv Separates +1
+  Hands  Loagaeth Cuffs
+  Ring1  Stikini Ring
+  Ring2  Metamor. Ring +1
+  Back   Oneiros Cape
+  Waist  Skrymir Cord +1
+  Legs   Indomitable Tonban
+  Feet   Agwus Pigaches
+
+Obi_Thunder
+  Waist  Rairin Obi
+
+PetAcc
+  Ring1  Fickblixs Ring
+  Legs   Indomitable Tonban
+
+PetAtk
+  Ring1  Fickblixs Ring
+  Legs   Indomitable Tonban
+
+PetDT
+  Neck   Elite Royal Collar
+  Body   Sv Separates +1
+  Ring1  Defending Ring
+  Back   Cheviot Cape
+  Legs   El Braguette +1
+  Feet   Bagua Sandals +3
+
+PetMab
+  Ring1  Fickblixs Ring
+  Legs   Indomitable Tonban
+
+PetTP
+  Neck   Elite Royal Collar
+  Body   Sv Separates +1
+  Ring1  Fickblixs Ring
+  Ring2  Defending Ring
+  Back   Cheviot Cape
+  Legs   Indomitable Tonban
+
+Phalanx
+  Ring1  Stikini Ring
+
+Precast
+  Head   Tethyan Cap +2
+  Neck   Elite Royal Collar
+  Body   Vanir Cotehardie
+  Ring1  Defending Ring
+  Back   Cheviot Cape
+  Legs   Geomancy Pants +4
+  Feet   Agwus Pigaches
+
+Refresh
+  Ring1  Stikini Ring
+
+Regen
+  Ring1  Stikini Ring
+
+Resting
+  Neck   Gnole Torque
+  Ear1   Antivenom Earring
+  Hands  Tethyan Cuffs +2
+  Waist  Hierarch Belt
+  Legs   Sagacity Lappas
+
+Retribution
+  Head   Jhakri Coronal +1
+  Neck   Caro Necklace
+  Ear1   Corybant Pearl
+  Ear2   Heims Earring
+  Body   Sv Separates +1
+  Hands  Loagaeth Cuffs
+  Ring1  Metamor. Ring +1
+  Ring2  Jhakri Ring
+  Back   Bond Cape
+  Waist  Pythia Sash +1
+  Legs   Jhakri Slops +1
+  Feet   Bagua Sandals +3
+
+RockCrusher
+  Head   Jhakri Coronal +1
+  Neck   Sanctity Necklace
+  Ear1   Corybant Pearl
+  Ear2   Morion Earring +1
+  Body   Sv Separates +1
+  Hands  Loagaeth Cuffs
+  Ring1  Jhakri Ring
+  Ring2  Metamor. Ring +1
+  Back   Algidus Cape
+  Waist  Skrymir Cord +1
+  Legs   Indomitable Tonban
+  Feet   Agwus Pigaches
+
+Shattersoul
+  Head   Jhakri Coronal +1
+  Neck   Sanctity Necklace
+  Ear1   Morion Earring +1
+  Ear2   Corybant Pearl
+  Body   Sv Separates +1
+  Hands  Loagaeth Cuffs
+  Ring1  Metamor. Ring +1
+  Ring2  Fickblixs Ring
+  Back   Algidus Cape
+  Waist  Paewr Belt
+  Legs   Jhakri Slops +1
+  Feet   Agwus Pigaches
+
+ShellCrusher
+  Head   Jhakri Coronal +1
+  Neck   Caro Necklace
+  Ear1   Corybant Pearl
+  Ear2   Heims Earring
+  Body   Sv Separates +1
+  Hands  Savanna Gages
+  Ring1  Triumph Ring
+  Ring2  Crimson Ring
+  Back   Relucent Cape
+  Waist  Paewr Belt
+  Legs   Jhakri Slops +1
+  Feet   Agwus Pigaches
+
+SpiritTaker
+  Head   Jhakri Coronal +1
+  Neck   Sanctity Necklace
+  Ear1   Corybant Pearl
+  Ear2   Morion Earring +1
+  Body   Sv Separates +1
+  Hands  Loagaeth Cuffs
+  Ring1  Metamor. Ring +1
+  Ring2  Jhakri Ring
+  Back   Algidus Cape
+  Waist  Pythia Sash +1
+  Legs   Jhakri Slops +1
+  Feet   Bagua Sandals +3
+
+Starburst
+  Head   Jhakri Coronal +1
+  Neck   Sanctity Necklace
+  Ear1   Corybant Pearl
+  Ear2   Incubus Earring
+  Body   Sv Separates +1
+  Hands  Loagaeth Cuffs
+  Ring1  Jhakri Ring
+  Ring2  Stikini Ring
+  Back   Bond Cape
+  Waist  Skrymir Cord +1
+  Legs   Indomitable Tonban
+  Feet   Bagua Sandals +3
+
+Stoneskin
+  Head   Psycloth Tiara
+  Neck   Gnole Torque
+  Body   Vanir Cotehardie
+  Hands  Loagaeth Cuffs
+  Ring1  Stikini Ring
+  Ring2  Metamor. Ring +1
+  Back   Bond Cape
+  Waist  Pythia Sash +1
+  Legs   Geomancy Pants +4
+  Feet   Bagua Sandals +3
+
+Sunburst
+  Head   Jhakri Coronal +1
+  Neck   Sanctity Necklace
+  Ear1   Corybant Pearl
+  Ear2   Incubus Earring
+  Body   Sv Separates +1
+  Hands  Loagaeth Cuffs
+  Ring1  Jhakri Ring
+  Ring2  Stikini Ring
+  Back   Bond Cape
+  Waist  Skrymir Cord +1
+  Legs   Indomitable Tonban
+  Feet   Bagua Sandals +3
+
+Tp_Default
+  Head   Jhakri Coronal +1
+  Neck   Lissome Necklace
+  Ear1   Dedition Earring
+  Ear2   Corybant Pearl
+  Body   Sv Separates +1
+  Hands  Loagaeth Cuffs
+  Ring1  Fickblixs Ring
+  Ring2  Petrov Ring
+  Back   Relucent Cape
+  Waist  Paewr Belt
+  Legs   El Braguette +1
+  Feet   Agwus Pigaches

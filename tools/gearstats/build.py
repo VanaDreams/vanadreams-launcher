@@ -271,10 +271,10 @@ def slotblocks(server):
     print(f'slot exclusions {len(entries)}')
 
 
-def main(server):
+def main(server, enum_root=None):
     server = Path(server)
     sql = server / 'sql'
-    names = mod_names(server)
+    names = mod_names(enum_root or server)
     OUT.mkdir(parents=True, exist_ok=True)
     slotblocks(server)
 
@@ -389,7 +389,7 @@ def main(server):
     for rows_ in augments.values():
         used.update(a['mod'] for a in rows_)
 
-    src = f'from {server.name} at the commit checked out when this was run'
+    src = 'from vanadreams at the commit checked out when this was run'
     write_table(OUT / 'items.lua', ['Equippable items: name, level, jobs mask, slot mask, weapon skill and stats.',
                                     'mods: the server mod id = value; pet: petType = { mod = value };',
                                     'inslot: slot id = { mod = value } for mods that only work in that slot.',
@@ -419,13 +419,13 @@ LATENTS_KEPT = {
 }
 
 
-def extras(server):
+def extras(server, enum_root=None):
     """Set bonuses (scripts/globals/gear_sets.lua) and the conditional stats a set can be built for
     (sql/item_latents.sql, only the conditions known when a set is built: job, level, zone, Dynamis,
     weapon drawn or sheathed). Writes gearsets.lua and latents.lua, adds any mod names they use to
     mods.lua, and leaves the other data files as they are."""
     server = Path(server)
-    names = mod_names(server)
+    names = mod_names(enum_root or server)
     ids_by_name = {v: k for k, v in names.items()}
     item_ids = {}
     for m in re.finditer(r'^\s*([A-Z0-9_]+)\s*=\s*(\d+)', (server / 'scripts' / 'enum' / 'item.lua').read_text(encoding='utf-8', errors='replace'), re.M):

@@ -168,8 +168,8 @@ Tp_Acc
   Neck   Focus Collar
   Body   Mrc.Cpt. Doublet
   Hands  Combat Mittens +1
-  Ring1  Rajas Ring
-  Ring2  Balance Ring
+  Ring1  Balance Ring
+  Ring2  Rajas Ring
   Legs   Noct Brais
   Feet   Prishes Boots +1
 

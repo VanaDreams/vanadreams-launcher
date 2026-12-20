@@ -124,7 +124,7 @@ check('wearing a set named as a string', simple.Wearing() == 'Idle')
 gVana.LastSet = {}
 check('a mixed set has no name', simple.Wearing() == nil)
 
--- the window: buttons run build, pause and Show everything
+-- the window: buttons run build, pause and Show sets
 state.down = false; state.left = nil; mine.Dressing = false
 gVana.Who = { JobName = 'DNC', Level = 99, SubName = 'WAR', SubLevel = 49 }
 gVana.LastMissing = {}
@@ -135,17 +135,41 @@ local imgui = { SetNextWindowSize = function() end, TextColored = function(_, t)
     SameLine = function() end, TextWrapped = function(t) shown[#shown + 1] = t end,
     TextDisabled = function(t) shown[#shown + 1] = t end, Separator = function() end }
 local vd = { Begin = function() return true end, End = function() end,
-    Button = function(label) return press[label] == true end }
+    Button = function(label) return press[label:match('^[^#]+')] == true end }
 check('window stays simple with no press', simple.Render(imgui, vd, { true }) == true)
 check('window shows the state word', shown[1] == 'Working')
+check('explains automatic gear changes', table.concat(shown, ' '):find('swaps gear as you act', 1, true) ~= nil)
 press['Rebuild now'] = true
 simple.Render(imgui, vd, { true })
 check('Rebuild now runs /vg build', ran[#ran] == 'build')
 press = { ['Pause swapping'] = true }
 simple.Render(imgui, vd, { true })
 check('Pause swapping pauses', mine.Dressing == true)
-press = { ['Show everything'] = true }
-check('Show everything asks for the full window', simple.Render(imgui, vd, { true }) == false)
+press = { ['Show sets'] = true }
+check('Show sets asks for the full window', simple.Render(imgui, vd, { true }) == false)
+
+-- A previously selected command or tab must not hide the current gear.
+package.loaded.imgui, package.loaded.vdstyle = imgui, vd
+local window = require('vg.window')
+window.Open, window.Mine, window.Command = true, true, '/vg build'
+gVana.Prefs.Simple, gVana.LastSet = true, tp
+window.Render()
+check('opens full mode on current set', ran[#ran] == 'simple off' and window.Selected == 'Tp_Default'
+    and not window.Mine and not window.Command)
+gVana.Prefs.Simple = false
+ImGuiTabItemFlags_SetSelected, ImGuiTabItemFlags_None = 1, 0
+local flags = {}
+local function noop() end
+vd.Eyebrow = noop
+imgui.BeginTabBar = function() return true end
+imgui.BeginTabItem = function(label, _, flag)
+    if label:find('Your sets', 1, true) then flags[#flags+1] = flag end
+    return false
+end
+imgui.EndTabBar, imgui.PushItemWidth, imgui.InputText, imgui.PopItemWidth = noop, noop, noop, noop
+window.Render()
+window.Render()
+check('selects Your sets once, leaving later tab choices alone', flags[1] == 1 and flags[2] == 0)
 
 return table.concat(out, '\n')
 """, str(ADDON).replace('\\', '/'))

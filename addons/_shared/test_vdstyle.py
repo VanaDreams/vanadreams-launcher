@@ -15,7 +15,7 @@ from lupa import luajit21 as lupa
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
-USERS = ['vanagear/vg/window.lua', 'vanagear/config.lua', 'vanagear/setdisplay.lua',
+USERS = ['vanagear/vg/window.lua', 'vanagear/lac/config.lua', 'vanagear/lac/setdisplay.lua',
          'crafty/crafty.lua', 'vanafish/vanafish.lua', 'dreamyah/src/ui.lua']
 
 STUB = r"""
@@ -149,13 +149,19 @@ return 'ok'
 
 def main(extra):
     import tempfile
-    tmp = tempfile.mkdtemp()
+    with tempfile.TemporaryDirectory() as tmp:
+        return check(extra, tmp)
+
+
+def check(extra, tmp):
+    # The Ashita filesystem stub reports that this settings directory already exists.
+    saved = pathlib.Path(tmp, r'config\addons\testaddon\vdstyle.txt')
+    saved.parent.mkdir(parents=True, exist_ok=True)
     lua = lupa.LuaRuntime()
     stub = lua.execute(STUB, tmp + '/')
     lua.globals().package.path = str(HERE / '?.lua') + ';' + lua.globals().package.path
     vd = lua.eval("require('vdstyle')")
     result = lua.eval('function(...) return (function(...) ' + TEST + ' end)(...) end')(stub, vd)
-    saved = pathlib.Path(tmp, 'config\\addons\\testaddon\\vdstyle.txt')
     assert saved.read_text().strip() == '###vanatunes=see', saved.read_text()
     print('vdstyle', vd.VERSION, result)
     bad = 0

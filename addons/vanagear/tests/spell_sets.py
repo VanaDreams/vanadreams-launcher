@@ -46,6 +46,12 @@ AshitaCore = {
     } end } end,
 }
 local plan = require('vg.plan')
+assert(plan.SpellMode('Blue Magic', 'Head Butt') == 'BlueDebuff', 'physical debuff uses accuracy set')
+assert(require('vg.lists').BluePhysical['Head Butt'], 'physical debuff must retain Chain Affinity')
+assert(plan.SpellMode('Blue Magic', 'Frenetic Rip') == 'BluePhysical')
+assert(plan.SpellMode('Blue Magic', 'White Wind') == 'WhiteWind')
+assert(plan.SpellMode('Geomancy', 'Indi-Fury') == 'Indi')
+assert(plan.SpellMode('Geomancy', 'Geo-Frailty') == 'Geomancy')
 local out = {}
 local function names(who)
     local t = {}

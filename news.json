@@ -2,6 +2,12 @@
   "_about": "Vana'News on the launcher's Play page. Newest first. The launcher shows the first 8 and caches the last copy it fetched.",
   "items": [
     {
+      "date": "2026-12-19",
+      "by": "VanaDreams",
+      "title": "VanaGear 0.3.1",
+      "body": "Every job now has an Engaged set. In /vg, open Your sets and type a missing set name beside New set to see why it was skipped. Unity bonuses count toward gear scores. Use /vg perf to inspect build timing. Your commands includes editable Lua examples for rings, fishing, ammunition and pets. Back up customized profiles before adopting new job templates."
+    },
+    {
       "date": "2026-12-13",
       "by": "Ferrin",
       "title": "Abyssea 2.0",

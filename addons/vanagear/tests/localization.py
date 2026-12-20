@@ -67,7 +67,7 @@ assert(seen.button == '設定###fixed', 'Explicit stable IDs are preserved')
 assert(locale.Text('New set for Zeid') == 'Zeid の新規セット')
 assert(locale.Text('Waiting after zone-in: yes, nothing is equipped yet.') == 'エリア移動後の待機：yes, nothing is equipped yet。')
 
-package.loaded.encoding = { UTF8_To_ShiftJIS = function(_, text) return 'CP932:' .. text end }
+package.loaded['lac.encoding'] = { UTF8_To_ShiftJIS = function(_, text) return 'CP932:' .. text end }
 assert(locale.ChatText('Settings') == 'CP932:設定', 'Game chat always crosses the encoding boundary')
 assert(locale.ChatText('Language: ja (ja).') == 'CP932:表示言語：ja（ja）。')
 assert(locale.ChatText('  open the window: your sets, the piece in each slot and why') == 'CP932:  装備セット・各部位の装備と選定結果を表示')

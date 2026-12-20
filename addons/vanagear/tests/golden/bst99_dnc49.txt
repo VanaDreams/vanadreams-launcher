@@ -40,10 +40,10 @@ Call
   Hands  Ankusa Gloves +2
 
 Charm
-  Head   Totemic Helm +1
+  Head   Nyame Helm
   Neck   Ferine Necklace
   Body   Nyame Mail
-  Hands  Ankusa Gloves +2
+  Hands  Nyame Gauntlets
   Ring1  Angel's Ring
   Legs   Nyame Flanchard
   Feet   Nyame Sollerets

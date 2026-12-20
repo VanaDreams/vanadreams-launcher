@@ -21,7 +21,7 @@ package.path = addon_path .. '/?.lua;' .. package.path
 bit = require('bit')
 chat = setmetatable({}, { __index = function() return function(...) return table.concat({...}, ' ') end end })
 ashita = { fs = { exists = function() return true end, create_directory = function() end } }
-package.preload['encoding'] = function() return { ShiftJIS_To_UTF8 = function(_, s) return s end } end
+package.preload['lac.encoding'] = function() return { ShiftJIS_To_UTF8 = function(_, s) return s end } end
 debug.setmetatable(function() end, { __index = { once = function() end } })
 local queued = {}
 AshitaCore = {
@@ -172,6 +172,136 @@ for _, job in ipairs(jobs) do
         end
     end
 end
+-- Check the selected sets as well as exercising the handlers without errors.
+local equips = {}
+local function used(set)
+    for _, equippedSet in ipairs(equips) do if equippedSet == set then return true; end end
+    return false
+end
+local originalEquip = gFunc.EquipSet
+gFunc.EquipSet = function(set) equips[#equips + 1] = set end
+gVana.Toggles.DT = false
+gVana.Toggles.Pet = 'tp'
+world.buffs = 0
+world.player = player('Engaged')
+world.pet = { Status = 'Idle', HPP = 100, TP = 0 }
+world.petAction = nil
+local pup = assert(loadfile(addon_path .. '/templates/PUP.lua'))()
+setmetatable(pup.Sets, getmetatable(allSets()))
+pup.HandleDefault()
+assert(used(pup.Sets.PupIdle), 'standing automaton must use PupIdle while master fights')
+equips = {}
+local bst = assert(loadfile(addon_path .. '/templates/BST.lua'))()
+setmetatable(bst.Sets, getmetatable(allSets()))
+gVana.Toggles.Pet = 'dt'
+world.pet.Status = 'Engaged'
+bst.HandleDefault()
+assert(equips[#equips] == bst.Sets.PetDT, 'pet dt must work while master fights')
+equips = {}
+gVana.Toggles.Pet = 'acc'
+for _, profile in ipairs({bst, pup}) do
+    equips = {}
+    profile.HandleDefault()
+    assert(used(profile.Sets.PetAcc), 'pet accuracy toggle must apply during combat')
+end
+equips = {}
+local cor = assert(loadfile(addon_path .. '/templates/COR.lua'))()
+setmetatable(cor.Sets, getmetatable(allSets()))
+world.action = { Name = 'Fire Shot' }
+gVana.Toggles.Nuke = 'power'
+cor.HandleAbility()
+assert(equips[#equips] == cor.Sets.QuickDraw, 'Quick Draw must retain its shared set')
+equips = {}
+world.action = { Name = 'Double-Up' }
+cor.HandleAbility()
+assert(equips[#equips] == cor.Sets.PhantomRoll, 'Double-Up must use PhantomRoll')
+local originalBuff = gData.GetBuffCount
+local buffs = { ['Velocity Shot'] = 1, [581] = 1, Hasso = 1, Footwork = 1, ['Chain Affinity'] = 1 }
+gData.GetBuffCount = function(name) return buffs[name] or 0 end
+gVana.Toggles.Tp = 'Acc'
+gVana.Toggles.Stage, gVana.Toggles.TH, gVana.Toggles.Burst = false, false, false
+world.pet = nil
+local function template(job)
+    local p = assert(loadfile(addon_path .. '/templates/' .. job .. '.lua'))()
+    setmetatable(p.Sets, getmetatable(allSets()))
+    return p
+end
+equips = {}
+local rng = template('RNG')
+rng.HandlePreshot()
+assert(used(rng.Sets.Velocity_Preshot_FlurryII), 'Velocity and Flurry II must share a set')
+equips = {}
+local sam = template('SAM')
+sam.HandleDefault()
+assert(used(sam.Sets.Hasso_Acc), 'Hasso must preserve accuracy mode')
+equips = {}
+local mnk = template('MNK')
+mnk.HandleDefault()
+assert(used(mnk.Sets.FootworkTP_Acc), 'Footwork must preserve accuracy mode')
+equips = {}
+local blu = template('BLU')
+world.action = { Name = 'Head Butt', Skill = 'Blue Magic' }
+blu.HandleMidcast()
+assert(used(blu.Sets.BlueDebuff) and used(blu.Sets.ChainAffinity), 'physical debuff must use accuracy and Chain Affinity')
+-- Tank overlays must follow the selected melee set, then cycle without sticking.
+for _, job in ipairs({'PLD', 'RUN'}) do
+    local tank = template(job)
+    for _, mode in ipairs({'Main', 'MEVA', 'None'}) do
+        equips = {}
+        tank.HandleDefault()
+        assert(used(tank.Sets.Tp_Acc), job .. ' lost accuracy mode')
+        for _, k in ipairs({'Main', 'MEVA'}) do
+            assert(used(tank.Sets['Tank_' .. k]) == (k == mode), job .. ' tank ' .. mode)
+        end
+        tank.HandleCommand({'tank'})
+    end
+    equips = {}
+    world.action = { Name = 'Flash', Skill = 'Divine Magic' }
+    tank.HandleMidcast()
+    assert(used(tank.Sets.Enmity) and used(tank.Sets.SpellInterrupt), job .. ' Flash')
+    equips = {}
+    if job == 'PLD' then
+        world.action = { Name = 'Reprisal', Skill = 'Enhancing Magic' }
+        tank.HandleMidcast()
+        assert(used(tank.Sets.Reprisal) and not used(tank.Sets.Enmity) and not used(tank.Sets.SpellInterrupt))
+    else
+        for _, rune in ipairs({'Ignis','Gelus','Flabra','Tellus','Sulpor','Unda','Lux','Tenebrae'}) do
+            world.action = { Name = rune }
+            tank.HandleAbility()
+            assert(#equips == 0, rune .. ' swapped gear')
+        end
+        world.action = { Name = 'Battuta' }
+        tank.HandleAbility()
+        assert(#equips == 2 and equips[1] == tank.Sets.Enmity and equips[2] == tank.Sets.Battuta)
+    end
+end
+local nin = template('NIN')
+buffs.Futae = 1
+gVana.Toggles.Burst = true
+for name, kind in pairs({['Katon: Ni']='Ninjutsu', ['Kurayami: Ni']='NinjutsuDebuff',
+                         ['Utsusemi: Ichi']='Utsusemi', ['Kakka: Ichi']='NinjutsuBuff'}) do
+    equips = {}
+    world.action = {Name=name, Skill='Ninjutsu'}
+    nin.HandleMidcast()
+    assert(used(nin.Sets[kind]), name)
+    assert(used(nin.Sets.Futae) == (kind == 'Ninjutsu') and used(nin.Sets.Burst) == (kind == 'Ninjutsu'), name)
+end
+buffs.Futae, gVana.Toggles.Burst = nil, false
+local brd = template('BRD')
+world.action = { Name = 'Victory March', Skill = 'Singing', CastTime = 8000 }
+gVana.Toggles.Stage = true
+gFunc.SetMidDelay = function() error('unexpected staged song delay') end
+gFunc.InterimEquipSet = function() error('unexpected interim song gear') end
+for _, pair in ipairs({{1,0},{0,1},{1,1}}) do
+    buffs[347], buffs[348] = pair[1], pair[2]
+    equips = {}
+    brd.HandlePrecast()
+    if pair[1] == 1 then assert(used(brd.Sets.March) and used(brd.Sets.Nitro)) end
+    brd.HandleMidcast()
+    assert(used(brd.Sets.March) and used(brd.Sets.Nitro))
+end
+gData.GetBuffCount = originalBuff
+gFunc.EquipSet = originalEquip
 return table.concat(errors, '\n') .. '\n--\n' .. calls .. ' calls, ' .. equipped .. ' equips, ' .. #errors .. ' errors'
 """, str(ADDON), L.table_from(JOBS))
 print(result)

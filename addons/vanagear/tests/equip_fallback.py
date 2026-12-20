@@ -45,7 +45,7 @@ gData = { GetAugment = function() return { Type = 'Unaugmented' } end,
           GetContainerMax = function() return 2 end,
           Constants = { Containers = {} } }
 gVana = {}
-local equip = require('equip')
+local equip = require('lac.equip')
 
 -- the profile asks for a head piece the player does not have, and the right neck piece
 local set = { [5] = equip.MakeItemTable('Valorous Mask'), [10] = equip.MakeItemTable('Sanctity Necklace') }

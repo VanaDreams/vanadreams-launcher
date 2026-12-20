@@ -6,18 +6,18 @@
       2. sets        your sets: the /vg window's drop-downs, "Save what I'm wearing to this set" and /vg addset write here
       3. lists       names your own rules look things up in
       4. state       your toggles and modes
-      5. commands    /vg <word> lines, made in the window's Your commands tab
-      6. your code   functions of your own: chains, timers, anything
-      7. handlers    what goes on, when; each has a place marked for your own lines
+      7. commands    /vg <word> lines, made in the window's Your commands tab
+      5. your code   functions of your own: chains, timers, anything
+      6. handlers    what goes on, when; each has a place marked for your own lines
 
     What a Puppetmaster does decides which sections are filled (the Vanadreams wiki's Puppetmaster guide, and
     GetAwayCoxn's PUP.lua for the swaps a player makes): it fights hand-to-hand beside an automaton that tanks,
     shoots, nukes or heals by its head and frame, so the pet comes first.
     - The automaton weapon-skills by itself at 1,000 TP with no warning, so from 950 TP while it fights its
       weapon skill set goes on ahead: PetRangedWS for a shooter (/vg fwd pup ranger), PetAtk otherwise.
-    - While it fights: PetTP, then your set for its role over it (PupTank, PupMelee, PupRanger, PupMage;
+    - While it fights: PetTP, then its role set (PupTank, PupMelee, PupRanger, PupMage;
       /vg fwd pup goes Tank, Melee, Ranger, Mage), and Tp_<mode> over that when you fight too.
-    - With it out and standing by, PetIdle; with /vg dt, PetDT; while Overdrive is up, Overdrive stays on.
+    - With it out and standing by, PupIdle; with /vg dt, PetDT; while Overdrive is up, Overdrive stays on.
     - Activate and Deus Ex Automata wear their own set (its level is set as it arrives); each Maneuver its own
       (overload threshold); Repair and Maintenance put your best Automaton Oil in the ammo slot.
     Its subjob brings Provoke and Berserk on /WAR, sambas on /DNC, Utsusemi on /NIN, Haste on /RDM.
@@ -43,7 +43,7 @@ local sets = {
     PupMelee = {},       -- over the automaton fighting in Melee mode
     PupRanger = {},      -- over the automaton fighting in Ranger mode
     PupMage = {},        -- over the automaton fighting in Mage mode (its magic)
-    PetIdle = {},        -- with the automaton out and standing by
+    PupIdle = {},        -- with the automaton out and standing by
     Ws_Acc = {},            -- over a weapon skill with /vg tp acc
     Tp_Proc = {},           -- fighting with /vg tp proc: low damage, for a weakness you have to trigger (Vagary)
     Ws_Proc = {},           -- over a weapon skill with /vg tp proc
@@ -67,17 +67,11 @@ local state = {
 profile.State = state;   -- the /vg window's Settings tab shows these: a true/false as a checkbox, a choice as buttons
 profile.StateChoices = { mode = { 'Tank', 'Melee', 'Ranger', 'Mage' } };
 
--- 5. commands -----------------------------------------------------------------------------------------
--- Your commands: /vg <word> runs the lines in order. "wait 2" pauses two seconds, "then /ws ..." goes
--- when the action before it has finished (a skillchain), "burst /ma ..." the moment it has.
-local commands = {
-};
-profile.Commands = commands;
 
 profile.Packer = {
 };
 
--- 6. your code ----------------------------------------------------------------------------------------
+-- 5. your code ----------------------------------------------------------------------------------------
 -- Functions of your own go here, above the handlers that call them.
 
 local vg = gVanaInclude;   -- vanagear's checks and toggles, the same for every job
@@ -206,7 +200,7 @@ local function shadows(spell)
     end
 end
 
--- 7. handlers -----------------------------------------------------------------------------------------
+-- 6. handlers -----------------------------------------------------------------------------------------
 
 profile.OnLoad = function()
     gSettings.AllowAddSet = true;
@@ -231,9 +225,13 @@ profile.HandleDefault = function()
     local pet = gData.GetPet();
     local petAction = gData.GetPetAction();
 
-    -- the pet's move, while it goes off: its own set, else PetAtk
+    -- Keep the shooter's prepared set through the action. A named override always wins.
     if (petAction ~= nil) then
-        if (setFor(petAction.Name) ~= nil) then gFunc.EquipSet(setFor(petAction.Name)); else wear('PetAtk'); end
+        local own = setFor(petAction.Name);
+        if (own ~= nil) then gFunc.EquipSet(own);
+        elseif (petAction.ActionType == 'Spell') then wear('PupMage');
+        elseif (state.mode == 'Ranger') and (sets.PetRangedWS ~= nil) then wear('PetRangedWS');
+        else wear('PetAtk'); end
 
         -- yours:
         return;
@@ -248,15 +246,16 @@ profile.HandleDefault = function()
     elseif (player.Status == 'Resting') then
         wear('Resting');
     end
-    -- the automaton: its role's set over PetTP while it fights, PetIdle while it stands by
+    -- the automaton: its role's set while it fights, PupIdle while it stands by
     if (pet ~= nil) and (pet.Status == 'Engaged') then wear('Pup' .. state.mode);
-    elseif (pet ~= nil) and (player.Status ~= 'Engaged') then wear('PetIdle'); end
+    elseif (pet ~= nil) then wear('PupIdle'); end
     vg.Default();   -- movement, regen and refresh when low, DT, TH, town, the rings in use
+    if pet and pet.Status == 'Engaged' and gVana.Toggles.Pet == 'acc' then wear('PetAcc'); end
     -- from 950 TP the automaton's weapon skill is coming: its set goes on ahead; Overdrive stays on while up
-    if (pet ~= nil) and (pet.Status == 'Engaged') and ((pet.TP or 0) > 950) then
+    if (pet ~= nil) and (pet.Status == 'Engaged') and ((pet.TP or 0) >= 950) then
         wear((state.mode == 'Ranger') and 'PetRangedWS' or 'PetAtk');
     end
-    if (gVana.Toggles.DT) and (pet ~= nil) then wear('PetDT'); end
+    if ((gVana.Toggles.DT) or (gVana.Toggles.Pet == 'dt')) and (pet ~= nil) then wear('PetDT'); end
     if (gData.GetBuffCount('Overdrive') > 0) and (setFor('Overdrive') ~= nil) then gFunc.EquipSet(setFor('Overdrive')); end
 
     -- yours:
@@ -397,5 +396,17 @@ profile.HandleWeaponskill = function()
 
     -- yours:
 end
+
+-- 7. your commands -----------------------------------------------------------------------------------------
+-- Your commands: /vg <word> runs the lines in order. "wait 2" pauses two seconds, "then /ws ..." goes
+-- when the action before it has finished (a skillchain), "burst /ma ..." the moment it has.
+local commands = {
+};
+profile.Commands = commands;
+
+-- Lua commands: /vg <word> calls the matching function with (vg, args).
+-- Example: warpout = function(vg) vg.use('warp') end,
+profile.Scripts = {
+};
 
 return profile;

@@ -6,15 +6,15 @@
       2. sets        your sets: the /vg window's drop-downs, "Save what I'm wearing to this set" and /vg addset write here
       3. lists       names your own rules look things up in
       4. state       your toggles and modes
-      5. commands    /vg <word> lines, made in the window's Your commands tab
-      6. your code   functions of your own: chains, timers, anything
-      7. handlers    what goes on, when; each has a place marked for your own lines
+      7. commands    /vg <word> lines, made in the window's Your commands tab
+      5. your code   functions of your own: chains, timers, anything
+      6. handlers    what goes on, when; each has a place marked for your own lines
 
     What a Samurai does decides which sections are filled (the Vanadreams wiki's Samurai guide, and
     GetAwayCoxn's SAM.lua for the swaps a player makes): it fights with a great katana (or a polearm) and lives
     on weapon skills, so the fighting and weapon skill handlers are its main work.
     - Fighting under Hasso wears Hasso (Zanshin for Hasso's extra swing); under Seigan, Seigan (Third Eye's
-      counter). Both in the normal /vg tp mode only; hybrid, acc and proc keep their own set. With Seigan and
+      counter). Hybrid and accuracy modes have stance sets. Proc keeps its own set. With Seigan and
       Third Eye both up, ThirdEye goes over.
     - Third Eye and Meditate wear their own sets as they go off.
     - A weapon skill under Sengikori wears Sengikori over it (the server reads its bonus on the weapon skill),
@@ -59,17 +59,11 @@ local state = {
 };
 profile.State = state;   -- the /vg window's Settings tab shows these: a true/false as a checkbox, a choice as buttons
 
--- 5. commands -----------------------------------------------------------------------------------------
--- Your commands: /vg <word> runs the lines in order. "wait 2" pauses two seconds, "then /ws ..." goes
--- when the action before it has finished (a skillchain), "burst /ma ..." the moment it has.
-local commands = {
-};
-profile.Commands = commands;
 
 profile.Packer = {
 };
 
--- 6. your code ----------------------------------------------------------------------------------------
+-- 5. your code ----------------------------------------------------------------------------------------
 -- Functions of your own go here, above the handlers that call them.
 
 local vg = gVanaInclude;   -- vanagear's checks and toggles, the same for every job
@@ -198,7 +192,7 @@ local function shadows(spell)
     end
 end
 
--- 7. handlers -----------------------------------------------------------------------------------------
+-- 6. handlers -----------------------------------------------------------------------------------------
 
 profile.OnLoad = function()
     gSettings.AllowAddSet = true;
@@ -234,13 +228,15 @@ profile.HandleDefault = function()
     elseif (player.Status == 'Resting') then
         wear('Resting');
     end
-    -- the Samurai's stances while you fight: Hasso's set or Seigan's in the normal mode, Third Eye over Seigan
+    -- Keep the selected TP mode's accuracy or defense weights while accounting for the stance.
     if (player.Status == 'Engaged') then
-        if (gVana.Toggles.Tp == 'Default') then
-            if (gData.GetBuffCount('Hasso') > 0) then wear('Hasso');
-            elseif (gData.GetBuffCount('Seigan') > 0) then wear('Seigan'); end
+        local tp = gVana.Toggles.Tp or 'Default';
+        local suffix = (tp == 'Acc' or tp == 'Hybrid') and ('_' .. tp) or '';
+        if (tp ~= 'Proc') then
+            if (gData.GetBuffCount('Hasso') > 0) then wear('Hasso' .. suffix);
+            elseif (gData.GetBuffCount('Seigan') > 0) then wear('Seigan' .. suffix); end
         end
-        if (gData.GetBuffCount('Seigan') > 0) and (gData.GetBuffCount('Third Eye') > 0) then wear('ThirdEye'); end
+        if (tp ~= 'Proc') and (gData.GetBuffCount('Seigan') > 0) and (gData.GetBuffCount('Third Eye') > 0) then wear('ThirdEye'); end
     end
     vg.Default();   -- movement, regen and refresh when low, DT, TH, town, the rings in use
 
@@ -380,5 +376,17 @@ profile.HandleWeaponskill = function()
 
     -- yours:
 end
+
+-- 7. your commands -----------------------------------------------------------------------------------------
+-- Your commands: /vg <word> runs the lines in order. "wait 2" pauses two seconds, "then /ws ..." goes
+-- when the action before it has finished (a skillchain), "burst /ma ..." the moment it has.
+local commands = {
+};
+profile.Commands = commands;
+
+-- Lua commands: /vg <word> calls the matching function with (vg, args).
+-- Example: warpout = function(vg) vg.use('warp') end,
+profile.Scripts = {
+};
 
 return profile;

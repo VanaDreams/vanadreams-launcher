@@ -1,0 +1,421 @@
+# drg99_sam49: DRG99/SAM49, 320 pieces carried, holding Main Daboya
+
+CamlannsTorment
+  Head   Ruwa Armet
+  Neck   Shulmanu Collar
+  Ear1   Kokous Earring
+  Ear2   Waetotos Earring
+  Body   Mercy Haramaki
+  Hands  Sulevias Gauntlets
+  Ring1  Niqmaddu Ring
+  Ring2  Ragelises Ring
+  Back   Foragers Mantle
+  Waist  Klouskap Sash
+  Legs   Sulevias Cuisses
+  Feet   Ptero. Greaves +3
+
+DoubleThrust
+  Head   Ruwa Armet
+  Neck   Shulmanu Collar
+  Ear1   Kokous Earring
+  Ear2   Digni. Earring
+  Body   Mercy Haramaki
+  Hands  Sulevias Gauntlets
+  Ring1  Niqmaddu Ring
+  Ring2  Sulevias Ring
+  Back   Atheling Mantle
+  Waist  Klouskap Sash
+  Legs   Cs Slacks +1
+  Feet   Ptero. Greaves +3
+
+Drakesbane
+  Head   Ruwa Armet
+  Neck   Shulmanu Collar
+  Ear1   Kokous Earring
+  Ear2   Digni. Earring
+  Body   Mercy Haramaki
+  Hands  Sulevias Gauntlets
+  Ring1  Niqmaddu Ring
+  Ring2  Sulevias Ring
+  Back   Atheling Mantle
+  Waist  Klouskap Sash
+  Legs   Sulevias Cuisses
+  Feet   Ptero. Greaves +3
+
+Dt
+  Head   Ruwa Armet
+  Neck   Lavalier +1
+  Ear1   Hretha Earring
+  Ear2   Moon Earring
+  Body   Mercy Haramaki
+  Hands  Sulevias Gauntlets
+  Ring1  Ragelises Ring
+  Ring2  Sulevias Ring
+  Back   Rep. Army Mantle
+  Waist  Oneiros Belt
+  Legs   Cs Slacks +1
+  Feet   Hydra Greaves
+
+Dt_Magic
+  Head   Ruwa Armet
+  Neck   Lavalier +1
+  Ear1   Moon Earring
+  Ear2   Crapaud Earring
+  Body   Mercy Haramaki
+  Hands  Sulevias Gauntlets
+  Ring1  Ragelises Ring
+  Ring2  Sulevias Ring
+  Back   Salvus Mantle
+  Waist  Oneiros Belt
+  Legs   Cs Slacks +1
+  Feet   Ptero. Greaves +3
+
+Dt_Physical
+  Head   Ruwa Armet
+  Neck   Lavalier +1
+  Ear1   Hretha Earring
+  Ear2   Moon Earring
+  Body   Mercy Haramaki
+  Hands  Sulevias Gauntlets
+  Ring1  Ragelises Ring
+  Ring2  Sulevias Ring
+  Back   Grounded Mantle
+  Waist  Oneiros Belt
+  Legs   Cs Slacks +1
+  Feet   Hydra Greaves
+
+Hasso
+  Head   Flam. Zucchetto +2
+  Neck   Shulmanu Collar
+  Ear1   Digni. Earring
+  Ear2   Kokous Earring
+  Body   Mercy Haramaki
+  Hands  Sulevias Gauntlets
+  Ring1  Niqmaddu Ring
+  Ring2  Sulevias Ring
+  Back   Grounded Mantle
+  Waist  Klouskap Sash
+  Legs   Cs Slacks +1
+  Feet   Ptero. Greaves +3
+
+HighJump
+  Head   Flam. Zucchetto +2
+  Neck   Shulmanu Collar
+  Ear1   Digni. Earring
+  Ear2   Kokous Earring
+  Body   Mercy Haramaki
+  Hands  Sulevias Gauntlets
+  Ring1  Sulevias Ring
+  Back   Grounded Mantle
+  Waist  Klouskap Sash
+  Legs   Ptero. Brais +1
+  Feet   Vishap Greaves +2
+
+Idle
+  Head   Ruwa Armet
+  Neck   Lavalier +1
+  Body   Mercy Haramaki
+  Hands  Sulevias Gauntlets
+  Ring1  Ragelises Ring
+  Ring2  Sulevias Ring
+  Waist  Oneiros Belt
+  Legs   Cs Slacks +1
+  Feet   Hydra Greaves
+
+Idle_Regen
+  Head   Ruwa Armet
+  Body   Dusk Jerkin +1
+  Hands  Sulevias Gauntlets
+  Ring1  Sheltered Ring
+  Ring2  Ragelises Ring
+  Legs   Cs Slacks +1
+  Feet   Hydra Greaves
+
+ImpulseDrive
+  Head   Ruwa Armet
+  Neck   Shulmanu Collar
+  Ear1   Kokous Earring
+  Ear2   Waetotos Earring
+  Body   Mercy Haramaki
+  Hands  Sulevias Gauntlets
+  Ring1  Niqmaddu Ring
+  Ring2  Sulevias Ring
+  Back   Foragers Mantle
+  Waist  Oneiros Belt
+  Legs   Sulevias Cuisses
+  Feet   Ptero. Greaves +3
+
+Jump
+  Head   Ruwa Armet
+  Neck   Shulmanu Collar
+  Ear1   Digni. Earring
+  Ear2   Kokous Earring
+  Body   Mercy Haramaki
+  Hands  Sulevias Gauntlets
+  Ring1  Niqmaddu Ring
+  Ring2  Ragelises Ring
+  Back   Grounded Mantle
+  Waist  Klouskap Sash
+  Legs   Sulevias Cuisses
+  Feet   Vishap Greaves +2
+
+LegSweep
+  Head   Ruwa Armet
+  Neck   Shulmanu Collar
+  Ear1   Kokous Earring
+  Ear2   Waetotos Earring
+  Body   Mercy Haramaki
+  Hands  Sulevias Gauntlets
+  Ring1  Niqmaddu Ring
+  Ring2  Sulevias Ring
+  Back   Foragers Mantle
+  Waist  Oneiros Belt
+  Legs   Sulevias Cuisses
+  Feet   Ptero. Greaves +3
+
+Movement
+  Legs   Track Pants +1
+
+Obi_Ice
+  Waist  Hyorin Obi
+
+PentaThrust
+  Head   Ruwa Armet
+  Neck   Shulmanu Collar
+  Ear1   Digni. Earring
+  Ear2   Kokous Earring
+  Body   Mercy Haramaki
+  Hands  Sulevias Gauntlets
+  Ring1  Niqmaddu Ring
+  Ring2  Sulevias Ring
+  Back   Grounded Mantle
+  Waist  Klouskap Sash
+  Legs   Cs Slacks +1
+  Feet   Ptero. Greaves +3
+
+PetAcc
+  Head   Amin Turban
+  Neck   Shulmanu Collar
+  Body   Mercy Haramaki
+  Waist  Klouskap Sash
+
+PetAtk
+  Head   Amin Turban
+  Neck   Shulmanu Collar
+  Body   Mercy Haramaki
+  Waist  Klouskap Sash
+
+PetDT
+  Head   Ruwa Armet
+  Body   Mercy Haramaki
+  Hands  Sulevias Gauntlets
+  Ring1  Ragelises Ring
+  Ring2  Sulevias Ring
+  Legs   Ptero. Brais +1
+  Feet   Hydra Greaves
+
+PetMab
+  Head   Amin Turban
+  Body   Mercy Haramaki
+
+PetTP
+  Head   Amin Turban
+  Neck   Shulmanu Collar
+  Body   Mercy Haramaki
+  Hands  Sulevias Gauntlets
+  Ring1  Ragelises Ring
+  Ring2  Sulevias Ring
+  Waist  Klouskap Sash
+  Legs   Ptero. Brais +1
+  Feet   Hydra Greaves
+
+RaidenThrust
+  Head   Amin Turban
+  Neck   Aifes Medal
+  Ear1   Moldavite Earring
+  Ear2   Digni. Earring
+  Body   Mercy Haramaki
+  Hands  Sulevias Gauntlets
+  Ring1  Niqmaddu Ring
+  Ring2  Galdr Ring
+  Back   Smilod. Mantle +1
+  Waist  Forest Rope
+  Legs   Cs Slacks +1
+  Feet   Ptero. Greaves +3
+
+Resting
+  Neck   Rep. Silver Medal
+
+Seigan
+  Head   Ruwa Armet
+  Neck   Shulmanu Collar
+  Ear1   Digni. Earring
+  Ear2   Kokous Earring
+  Body   Mercy Haramaki
+  Hands  Sulevias Gauntlets
+  Ring1  Ragelises Ring
+  Ring2  Sulevias Ring
+  Back   Grounded Mantle
+  Waist  Klouskap Sash
+  Legs   Cs Slacks +1
+  Feet   Ptero. Greaves +3
+
+Skewer
+  Head   Ruwa Armet
+  Neck   Shulmanu Collar
+  Ear1   Kokous Earring
+  Ear2   Digni. Earring
+  Body   Mercy Haramaki
+  Hands  Sulevias Gauntlets
+  Ring1  Niqmaddu Ring
+  Ring2  Sulevias Ring
+  Back   Atheling Mantle
+  Waist  Klouskap Sash
+  Legs   Sulevias Cuisses
+  Feet   Ptero. Greaves +3
+
+SonicThrust
+  Head   Ruwa Armet
+  Neck   Shulmanu Collar
+  Ear1   Kokous Earring
+  Ear2   Digni. Earring
+  Body   Mercy Haramaki
+  Hands  Sulevias Gauntlets
+  Ring1  Niqmaddu Ring
+  Ring2  Sulevias Ring
+  Back   Grounded Mantle
+  Waist  Klouskap Sash
+  Legs   Cs Slacks +1
+  Feet   Ptero. Greaves +3
+
+SoulJump
+  Head   Flam. Zucchetto +2
+  Neck   Shulmanu Collar
+  Ear1   Digni. Earring
+  Ear2   Kokous Earring
+  Body   Nzingha Cuirass
+  Hands  Sulevias Gauntlets
+  Back   Atheling Mantle
+  Feet   Vishap Greaves +2
+
+SpiritJump
+  Head   Flam. Zucchetto +2
+  Neck   Shulmanu Collar
+  Ear1   Digni. Earring
+  Ear2   Kokous Earring
+  Body   Nzingha Cuirass
+  Hands  Sulevias Gauntlets
+  Back   Atheling Mantle
+  Feet   Vishap Greaves +2
+
+Stardiver
+  Head   Ruwa Armet
+  Neck   Shulmanu Collar
+  Ear1   Kokous Earring
+  Ear2   Digni. Earring
+  Body   Mercy Haramaki
+  Hands  Sulevias Gauntlets
+  Ring1  Niqmaddu Ring
+  Ring2  Sulevias Ring
+  Back   Atheling Mantle
+  Waist  Klouskap Sash
+  Legs   Sulevias Cuisses
+  Feet   Ptero. Greaves +3
+
+ThunderThrust
+  Head   Amin Turban
+  Neck   Aifes Medal
+  Ear1   Moldavite Earring
+  Ear2   Digni. Earring
+  Body   Mercy Haramaki
+  Hands  Sulevias Gauntlets
+  Ring1  Niqmaddu Ring
+  Ring2  Galdr Ring
+  Back   Smilod. Mantle +1
+  Waist  Forest Rope
+  Legs   Cs Slacks +1
+  Feet   Ptero. Greaves +3
+
+Tp_Acc
+  Head   Flam. Zucchetto +2
+  Neck   Shulmanu Collar
+  Ear1   Digni. Earring
+  Ear2   Kokous Earring
+  Body   Mercy Haramaki
+  Hands  Sulevias Gauntlets
+  Ring1  Niqmaddu Ring
+  Ring2  Sulevias Ring
+  Back   Grounded Mantle
+  Waist  Klouskap Sash
+  Legs   Cs Slacks +1
+  Feet   Ptero. Greaves +3
+
+Tp_Default
+  Head   Flam. Zucchetto +2
+  Neck   Shulmanu Collar
+  Ear1   Digni. Earring
+  Ear2   Kokous Earring
+  Body   Mercy Haramaki
+  Hands  Sulevias Gauntlets
+  Ring1  Niqmaddu Ring
+  Ring2  Sulevias Ring
+  Back   Grounded Mantle
+  Waist  Klouskap Sash
+  Legs   Cs Slacks +1
+  Feet   Ptero. Greaves +3
+
+Tp_Hybrid
+  Head   Ruwa Armet
+  Neck   Shulmanu Collar
+  Ear1   Digni. Earring
+  Ear2   Kokous Earring
+  Body   Mercy Haramaki
+  Hands  Sulevias Gauntlets
+  Ring1  Ragelises Ring
+  Ring2  Sulevias Ring
+  Back   Grounded Mantle
+  Waist  Klouskap Sash
+  Legs   Cs Slacks +1
+  Feet   Ptero. Greaves +3
+
+VorpalThrust
+  Head   Ruwa Armet
+  Neck   Shulmanu Collar
+  Ear1   Kokous Earring
+  Ear2   Digni. Earring
+  Body   Mercy Haramaki
+  Hands  Sulevias Gauntlets
+  Ring1  Niqmaddu Ring
+  Ring2  Sulevias Ring
+  Back   Foragers Mantle
+  Waist  Klouskap Sash
+  Legs   Cs Slacks +1
+  Feet   Ptero. Greaves +3
+
+WheelingThrust
+  Head   Ruwa Armet
+  Neck   Shulmanu Collar
+  Ear1   Kokous Earring
+  Ear2   Digni. Earring
+  Body   Mercy Haramaki
+  Hands  Sulevias Gauntlets
+  Ring1  Niqmaddu Ring
+  Ring2  Sulevias Ring
+  Back   Foragers Mantle
+  Waist  Klouskap Sash
+  Legs   Sulevias Cuisses
+  Feet   Ptero. Greaves +3
+
+Ws_Default
+  Head   Ruwa Armet
+  Neck   Shulmanu Collar
+  Ear1   Kokous Earring
+  Ear2   Digni. Earring
+  Body   Mercy Haramaki
+  Hands  Sulevias Gauntlets
+  Ring1  Niqmaddu Ring
+  Ring2  Sulevias Ring
+  Back   Foragers Mantle
+  Waist  Klouskap Sash
+  Legs   Cs Slacks +1
+  Feet   Ptero. Greaves +3

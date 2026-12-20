@@ -1,5 +1,18 @@
 # vanagear
 
+See the [release checklist](RELEASE.md) and [Japanese display checks](JAPANESE-QA.md). For contributors, see the [architecture and extension guide](ARCHITECTURE.md) and [LuAshitacast patch inventory](lac/PATCHES.md).
+
+## Range, Ammo and pet gear
+
+Use **Your commands** to edit the [Lua examples](docs/LUA-COMMANDS.md) for fishing, pets, ammunition and rings. Choose **Use**, edit the lines and save.
+
+- Run `/vg slots` to see equipped items, the held set and saved Range or Ammo choices. Generated gear leaves those slots alone. For COR or RNG, equip Earp and Chrono Bullet manually. Check Idle, Preshot, Midshot and individual action sets for unwanted overrides. Use `/vg set Idle Ammo built` to clear just that saved choice.
+- Equip fishing armour and run `/vg save Fishing` once. Use `/vg fishing` to hold the armour, then choose the rod and bait in VanaFish. This replaces the current held set. Use `/vg fishing off` when finished. The Lua command is editable in profile.Scripts. Ordinary `/vg wear Fishing` still applies the whole saved set.
+- VanaFish replaces empty slots when auto-swap is enabled. It stops if a gun, bullet, animator, jug or other incompatible item occupies either fishing slot.
+- `/vg pet tp`, `/vg pet dt` and `/vg pet acc` select pet gear preferences. Your job profile decides when to apply them. For BST, use `/vg jugs` and `/vg foods` to list supplies. Use `/vg call Wormy Broth`, `/vg loyal Wormy Broth` or `/vg reward eta` to select a consumable and wait for equipment confirmation. After the action the slot is released. Re-equip your prior ammo if needed.
+- BRD profiles generated from the updated template put song gear on before a potentially instant Nightingale cast. Troubadour also bypasses staged midcast delays. Existing custom Lua handlers stay intact.
+
+
 Gear sets built from what you carry, for the job and level you are on, and a list of commands
 for that job. Type `/vg` in game.
 
@@ -15,7 +28,13 @@ vanagear is swapping your gear right now, and if not, why: you just zoned in (wi
 the luashitacast addon is loaded as well, you paused it, your own profile is in charge, or your sets
 asked for pieces you don't carry. Under it are the set you are wearing and four buttons: **Rebuild
 now**, **Pause swapping** / **Resume swapping**, **Fix** (shown only when it can fix the problem, such as
-unloading luashitacast) and **Show everything**, which opens the full window from then on.
+unloading luashitacast) and **Show sets**, which opens **Your sets** in the full window and keeps that window as your default.
+To check a missing set, type its name beside **New set** without pressing the button.
+The hint explains what happened in the last build. Pressing **New set** saves your current gear.
+Open a slot to see how many items were excluded by job, level or race.
+
+Choose **Engaged** to edit melee gear or **Open the folder** to find your profile. To stop automatic
+Regen and Refresh swaps while idle, choose **Settings > Standing > Plain** (`/vg idle plain`).
 `/vg simple on` brings the short window back, and the Settings tab has the same switch. Players who
 already had vanagear settings start on the full window.
 
@@ -50,9 +69,9 @@ See [LOCALIZATION.md](LOCALIZATION.md) for adding languages and verification req
   haste is at 25% or damage taken at -50%, a slot goes to something else.
 - The weights come from the player-written job guides on FFXIclopedia and BG-wiki, by level
   band (1-30, 31-60, 61-75, 76-99), so a level 60 is scored by what the guides say a 60 wants,
-  not by what a 99 wants. Each job file names its guides. The support jobs (WHM, BLM, RDM,
-  SCH, GEO, SMN, BRD) get no fighting set unless their guide gives one at that level; NIN, PLD
-  and RUN are built as tanks.
+  not by what a 99 wants. Each job file names its guides. Every job gets a basic **Engaged** set
+  (`Tp_Default`), including mages and support jobs. Existing job and level weights still
+  apply. NIN, PLD and RUN are built as tanks.
 - Each weaponskill's set starts from the server's own script for it (its stat modifiers, hits
   and kind) and adds what the wiki weaponskill pages say about gear (`vg\wsguide.lua`): crit
   rate on the ones that crit with TP, attack on Fudo, Kaiten, Iron Tempest and Sturmwind,
@@ -95,6 +114,30 @@ To move a profile over to vanagear, press **Copy its sets into vanagear and stop
 the window, or type `/vg takeover`: its sets become your own vanagear sets for that job (Engaged,
 precast and the rest under the names vanagear wears them by), and vanagear runs the job from
 then on. The profile file is left as it was; `/vg profile on` uses it again.
+
+## Moving from GearSwap
+
+In the launcher's **Your GearSwap sets** step, choose **Import GearSwap** and select your job Lua files.
+For a Windower export containing `sets.exported = {...}`, name a copy `Character_PUP.lua`, replacing
+`Character` and `PUP` with your character and main job. A timestamp alone gives the launcher no job to use.
+
+The launcher reads named sets, item names and slots without running your Lua. It can resolve
+`set_combine` from sets it knows. Augments become comments. Check the top of the generated profile
+for names that only resolve in Windower. VanaGear fills missing slots from its built sets.
+
+The launcher also translates simple equipment rules into the profile's Lua handlers.
+For example, a pet status rule can put on a named pet set while your automaton fights
+and you stand idle. Check the generated profile header for skipped handlers. The launcher
+does not run the original file. Keep your original profile and back up any edits before
+reimporting. Existing imports do not change automatically.
+
+Use **Your sets** to check the result. For manual swaps, use **Your commands** and the
+[Lua examples](docs/LUA-COMMANDS.md).
+
+In VanaGear, `/gs export Pet Idle` saves the gear you are wearing as `PetIdle` in the active
+profile, just like `/vg save PetIdle`. Main and Sub are skipped unless `/vg weapons on` is set.
+**Use a unique name to keep the imported set.** A bare `/gs export` saves to `Exported` and
+replaces an existing `exported` set regardless of case. It does not create a Windower file.
 
 ## Commands
 
@@ -217,7 +260,31 @@ it does. Your own commands are there too, as soon as you make them.
   `poultice`, or `debuff` (Pet Roborant, else Pet Poultice). With no food it uses the best
   biscuit for your level. `/vg foods` lists them.
 
-## Data
+## Equipment scoring and timings
 
-`data\` is generated from the Vanadreams server's tables by `tools\gearstats\build.py`; rebuild
-it when the server's gear changes. `tests\run.py` builds sets off-game from a stand-in bag.
+VanaDreams grants the maximum Unity equipment bonus at every weekly rank, including
+unaffiliated characters. VanaGear counts that bonus separately from base stats and augments.
+Avatar-only bonuses count for Summoner's avatar.
+
+Use `/vg perf` after the first build to see how long the item table took to load, the last
+job, piece and set counts, skipped sets, active build time and the busiest build tick.
+Elapsed time also includes the waits between frames. Run `/vg build`, wait for completion,
+then run `/vg perf` again to compare a rebuild with the item table already loaded.
+
+## Updating the equipment data
+
+From the launcher repository, use Python 3.10+ with the server codegen dependencies installed.
+Set `VANAGEAR_SERVER_ROOT` to the matching VanaDreams source checkout. The following PowerShell
+commands check for drift, refresh changed tables and test the results.
+
+```powershell
+python tools/gearstats/refresh.py $env:VANAGEAR_SERVER_ROOT --check
+python tools/gearstats/refresh.py $env:VANAGEAR_SERVER_ROOT
+python addons/vanagear/tests/run_all.py
+```
+
+The refresh runs server codegen in a temporary directory, builds the gear data and verifies
+the Unity SQL against the server manifest before publishing changes. The check prints changed
+or missing tables and exits nonzero on drift without updating either checkout. Review differences
+in the golden equipment sets before accepting new snapshots. For offline timings with the
+addon's JIT setting, run `python addons/vanagear/tests/bench/bench.py --jit-off`.

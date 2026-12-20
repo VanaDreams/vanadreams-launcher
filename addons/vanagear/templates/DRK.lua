@@ -6,9 +6,9 @@
       2. sets        your sets: the /vg window's drop-downs, "Save what I'm wearing to this set" and /vg addset write here
       3. lists       names your own rules look things up in
       4. state       your toggles and modes
-      5. commands    /vg <word> lines, made in the window's Your commands tab
-      6. your code   functions of your own: chains, timers, anything
-      7. handlers    what goes on, when; each has a place marked for your own lines
+      7. commands    /vg <word> lines, made in the window's Your commands tab
+      5. your code   functions of your own: chains, timers, anything
+      6. handlers    what goes on, when; each has a place marked for your own lines
 
     What a Dark Knight does decides which sections are filled (the Vanadreams wiki's Dark Knight guide):
     it fights with a scythe, great sword or great axe and casts dark, elemental and enfeebling magic of its
@@ -59,17 +59,11 @@ local state = {
 };
 profile.State = state;   -- the /vg window's Settings tab shows these: a true/false as a checkbox, a choice as buttons
 
--- 5. commands -----------------------------------------------------------------------------------------
--- Your commands: /vg <word> runs the lines in order. "wait 2" pauses two seconds, "then /ws ..." goes
--- when the action before it has finished (a skillchain), "burst /ma ..." the moment it has.
-local commands = {
-};
-profile.Commands = commands;
 
 profile.Packer = {
 };
 
--- 6. your code ----------------------------------------------------------------------------------------
+-- 5. your code ----------------------------------------------------------------------------------------
 -- Functions of your own go here, above the handlers that call them.
 
 local vg = gVanaInclude;   -- vanagear's checks and toggles, the same for every job
@@ -198,7 +192,7 @@ local function shadows(spell)
     end
 end
 
--- 7. handlers -----------------------------------------------------------------------------------------
+-- 6. handlers -----------------------------------------------------------------------------------------
 
 profile.OnLoad = function()
     gSettings.AllowAddSet = true;
@@ -324,8 +318,15 @@ profile.HandleMidcast = function()
         if (kind ~= nil) then wear(kind .. '_Self'); end
         if (family ~= nil) then wear(family .. '_Self'); end
     end
-    -- the Absorb spells share a set
-    if (string.find(spell.Name, '^Absorb')) then wear('Absorb'); end
+    -- Preserve the per-spell base and let saved slots override the shared Absorb set.
+    if (spell.Skill == 'Dark Magic') and (string.find(spell.Name, '^Absorb')) then
+        wear('Absorb');
+        if (sets[spellSet] ~= nil) and yours(spellSet) then
+            local saved = {};
+            for slot in pairs(gVana.Own[spellSet]) do saved[slot] = sets[spellSet][slot]; end
+            gFunc.EquipSet(saved);
+        end
+    end
     if (gVana.Toggles.TH) then wear('TH'); end   -- /vg th: the spell tags the monster for Treasure Hunter
 
     -- yours:
@@ -380,5 +381,17 @@ profile.HandleWeaponskill = function()
 
     -- yours:
 end
+
+-- 7. your commands -----------------------------------------------------------------------------------------
+-- Your commands: /vg <word> runs the lines in order. "wait 2" pauses two seconds, "then /ws ..." goes
+-- when the action before it has finished (a skillchain), "burst /ma ..." the moment it has.
+local commands = {
+};
+profile.Commands = commands;
+
+-- Lua commands: /vg <word> calls the matching function with (vg, args).
+-- Example: warpout = function(vg) vg.use('warp') end,
+profile.Scripts = {
+};
 
 return profile;

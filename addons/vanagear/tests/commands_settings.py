@@ -29,7 +29,7 @@ package.path = addon_path .. '/?.lua;' .. package.path
 bit = require('bit')
 chat = setmetatable({}, { __index = function() return function(...) return table.concat({...}, ' ') end end })
 ashita = { fs = { exists = function() return true end, create_directory = function() end } }
-package.preload['encoding'] = function() return { ShiftJIS_To_UTF8 = function(_, s) return s end } end
+package.preload['lac.encoding'] = function() return { ShiftJIS_To_UTF8 = function(_, s) return s end } end
 AshitaCore = { GetInstallPath = function() return tmp .. '/' end,
                GetChatManager = function() return { QueueCommand = function() end } end }
 gState = { Disabled = {} }
@@ -42,8 +42,14 @@ print = function() end
 
 -- the window's drawing: every control answers "not clicked" unless a test asks for one
 local click = {}
+local sameLine, plainOnOwnRow = false, false
 local imguiStub = setmetatable({
-    RadioButton = function(label) return click[label] == true end,
+    SameLine = function() sameLine = true end,
+    RadioButton = function(label)
+        if label:find('通常（', 1, true) then plainOnOwnRow = not sameLine end
+        sameLine = false
+        return click[label] == true
+    end,
     Checkbox = function(label, box) if click[label] then box[1] = not box[1]; return true end return false end,
     InputInt = function() return false end,
 }, { __index = function() return function() return false end end })
@@ -144,6 +150,73 @@ check('Commands list has no separate addset or disable lines', have['/vg addset 
 window.RenderCommand({ '/vg lizard', have['/vg lizard'] })
 check('a command of yours opens in the panel', true)
 
+-- Exercise the actual composition of all four tabs with the same shared window.
+click = {}
+local tabs, ended = {}, 0
+package.loaded['vdstyle'].Begin = function() return true end
+imguiStub.BeginTabBar = function() return true end
+imguiStub.BeginTabItem = function(label)
+    tabs[#tabs+1] = label
+    return true
+end
+imguiStub.EndTabItem = function() ended = ended + 1 end
+gVana.Prefs.Simple = false
+window.Open = true
+window.Selected = 'Tp_Default'
+window.Render()
+check('All four tabs render and close', #tabs == 4 and ended == 4 and window.Selected == 'Tp_Default')
+window.Open = false
+
+-- The New set field doubles as a lookup. It must never save a set just by typing.
+local pane = require('vg.window_sets')
+local before = gVana.Sets
+local last
+imguiStub.TextWrapped = function(line) last = line end
+imguiStub.InputText = function(id, field) if id == '##vg_new_set' then field[1] = 'petTP' end end
+pane.footer(window)
+gVana.Skipped = { pettp = 'noGear' }
+pane.hint()
+check('Missing set uses last build outcome and leaves sets alone', last:find('No eligible gear') and not gVana.Sets.PetTP)
+gVana.Skipped.pettp = 'noPick'
+pane.hint()
+check('No scoring choice differs from no gear', last:find('weights'))
+gVana.Skipped = {}
+pane.hint()
+check('Unplanned sets are distinguished from empty builds', last:find('Outside the last build plan'))
+gVana.Sets = {}
+pane.slots(nil)
+check('No phantom set editor for an empty profile', last:find('No active sets'))
+gVana.Sets = before
+local bags = require('vg.bags')
+local item = { Server = {slot = 16, jobs = 2, level = 5}, Races = 4 }
+local who = {Job = 1, Sub = 2, Level = 1, Race = 1}
+local _, why = bags.CanWear(item, 5, who, false)
+check('Job restriction', why == 'job')
+_, why = bags.CanWear(item, 5, who, true)
+check('Support job qualifies but level too low', why == 'level')
+who.Level = 5
+_, why = bags.CanWear(item, 5, who, true)
+check('Race restriction', why == 'race')
+item.Races = 0
+check('Unrestricted item qualifies through support job', bags.CanWear(item, 5, who, true))
+
+-- The footer is accessible on any tab. A failed save must retain the name for retry.
+local oldSave, field = mine.SaveSet
+local oldButton = package.loaded['vdstyle'].Button
+package.loaded['vdstyle'].Button = function(label) return label:find('###New set', 1, true) ~= nil end
+imguiStub.InputText = function(_, f)
+    if not field then f[1] = 'DemoSet'; field = f end
+end
+window.Command, window.Mine, window.ShowSets = '/vg help', true, false
+mine.SaveSet = function() return false end
+pane.footer(window)
+check('Failed save keeps input and tab', field[1]=='DemoSet' and window.Mine and last:find('Could not save DemoSet'))
+mine.SaveSet = oldSave
+pane.footer(window)
+check('Successful retry opens saved set', field[1]=='' and window.Selected=='DemoSet' and window.ShowSets and not window.Command and not window.Mine)
+package.loaded['vdstyle'].Button = oldButton
+imguiStub.InputText = function() end
+
 -- language command, saved preference and the Settings control share one path
 local locale = require('vg.i18n')
 commands.Vg({ 'language', 'ja' })
@@ -160,6 +233,7 @@ check('Settings language choice changes the saved preference', locale.Preference
 click = { ['魔法 (Dt_Magic)###Magic (Dt_Magic)##vg_set_dt4'] = true }
 t.DT = false
 window.RenderSettings()
+check('Japanese plain idle description starts a new row', plainOnOwnRow)
 check('Japanese Settings still activates the same gear command', t.DT == 'mdt')
 click = {}
 commands.Vg({ 'language', 'auto' })

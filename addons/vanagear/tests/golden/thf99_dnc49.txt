@@ -1,0 +1,417 @@
+# thf99_dnc49: THF99/DNC49, 320 pieces carried, holding Main Vajra
+
+AeolianEdge
+  Head   Plunderers Bonnet +4
+  Neck   Moepapa Medal
+  Ear1   Aquilos Earring
+  Ear2   Dawn Earring
+  Body   El Surcoat +1
+  Hands  Pill. Armlets +3
+  Ring1  Stikini Ring
+  Ring2  Dumakulems Ring
+  Back   Null Shawl
+  Legs   Justice Flanchard
+  Feet   Mgf Ledelsens +1
+
+CuringWaltz
+  Head   Plunderers Bonnet +4
+  Ear1   Darkside Earring
+  Body   Ashera Harness
+  Hands  Pill. Armlets +3
+  Ring1  Apollos Ring
+  Ring2  Heavens Ring
+  Back   Aisance Mantle
+  Waist  Kaiser Belt
+  Legs   Justice Flanchard
+  Feet   Plun. Poulaines +1
+
+CuringWaltzIi
+  Head   Plunderers Bonnet +4
+  Ear1   Darkside Earring
+  Body   Ashera Harness
+  Hands  Pill. Armlets +3
+  Ring1  Apollos Ring
+  Ring2  Heavens Ring
+  Back   Aisance Mantle
+  Waist  Kaiser Belt
+  Legs   Justice Flanchard
+  Feet   Plun. Poulaines +1
+
+CuringWaltzIii
+  Head   Plunderers Bonnet +4
+  Ear1   Darkside Earring
+  Body   Ashera Harness
+  Hands  Pill. Armlets +3
+  Ring1  Apollos Ring
+  Ring2  Heavens Ring
+  Back   Aisance Mantle
+  Waist  Kaiser Belt
+  Legs   Justice Flanchard
+  Feet   Plun. Poulaines +1
+
+Cyclone
+  Head   Plunderers Bonnet +4
+  Neck   Moepapa Medal
+  Ear1   Aquilos Earring
+  Ear2   Dawn Earring
+  Body   El Surcoat +1
+  Hands  Pill. Armlets +3
+  Ring1  Stikini Ring
+  Ring2  Dumakulems Ring
+  Back   Null Shawl
+  Legs   Justice Flanchard
+  Feet   Mgf Ledelsens +1
+
+DancingEdge
+  Head   Plunderers Bonnet +4
+  Neck   Ancient Torque
+  Ear1   Skulk. Earring +1
+  Ear2   Darkside Earring
+  Body   Ashera Harness
+  Hands  Pill. Armlets +3
+  Ring1  Fickblixs Ring
+  Ring2  Apollos Ring
+  Back   Null Shawl
+  Waist  Sulla Belt
+  Legs   Justice Flanchard
+  Feet   Mgf Ledelsens +1
+
+Despoil
+  Head   Plunderers Bonnet +4
+  Neck   Promise Badge
+  Body   Haruspex Coat +1
+  Hands  Pill. Armlets +3
+  Ring1  Stikini Ring
+  Ring2  Kshama Ring No.9
+  Waist  Grace Corset
+  Legs   Justice Flanchard
+  Feet   Mgf Ledelsens +1
+
+DivineWaltz
+  Head   Plunderers Bonnet +4
+  Ear1   Darkside Earring
+  Body   Ashera Harness
+  Hands  Pill. Armlets +3
+  Ring1  Apollos Ring
+  Ring2  Heavens Ring
+  Back   Aisance Mantle
+  Waist  Kaiser Belt
+  Legs   Justice Flanchard
+  Feet   Plun. Poulaines +1
+
+Dt
+  Head   Darksteel Cap +1
+  Neck   Cuamiz Collar
+  Ear1   Pigeon Earring
+  Ear2   Stoic Earring
+  Body   El Surcoat +1
+  Hands  Pill. Armlets +3
+  Ring1  Fountain Ring
+  Ring2  Haomas Ring
+  Back   Null Shawl
+  Waist  Kaiser Belt
+  Legs   Justice Flanchard
+  Feet   Mgf Ledelsens +1
+
+Dt_Magic
+  Head   Plunderers Bonnet +4
+  Neck   Cuamiz Collar
+  Ear1   Pigeon Earring
+  Ear2   Stoic Earring
+  Body   El Surcoat +1
+  Hands  Pill. Armlets +3
+  Ring1  Minervas Ring
+  Ring2  Fountain Ring
+  Back   Null Shawl
+  Waist  Kaiser Belt
+  Legs   Justice Flanchard
+  Feet   Mgf Ledelsens +1
+
+Dt_Physical
+  Head   Darksteel Cap +1
+  Neck   Cuamiz Collar
+  Ear1   Pigeon Earring
+  Ear2   Stoic Earring
+  Body   El Surcoat +1
+  Hands  Pill. Armlets +3
+  Ring1  Fountain Ring
+  Ring2  Haomas Ring
+  Back   Lieutenants Cape
+  Waist  Kaiser Belt
+  Legs   Justice Flanchard
+  Feet   Mgf Ledelsens +1
+
+Evisceration
+  Head   Plunderers Bonnet +4
+  Neck   Ancient Torque
+  Ear1   Skulk. Earring +1
+  Ear2   Dawn Earring
+  Body   Ashera Harness
+  Hands  Pill. Armlets +3
+  Ring1  Fickblixs Ring
+  Ring2  Dumakulems Ring
+  Back   Null Shawl
+  Waist  Sulla Belt
+  Legs   Justice Flanchard
+  Feet   Mgf Ledelsens +1
+
+Exenterator
+  Head   Plunderers Bonnet +4
+  Neck   Moepapa Medal
+  Ear1   Matanki Earring
+  Ear2   Skulk. Earring +1
+  Body   Ashera Harness
+  Hands  Pill. Armlets +3
+  Ring1  Garuda Ring +1
+  Ring2  Fickblixs Ring
+  Back   Null Shawl
+  Waist  Sulla Belt
+  Legs   Justice Flanchard
+  Feet   Mgf Ledelsens +1
+
+Flee
+  Feet   Pillagers Poulaines
+
+GustSlash
+  Head   Plunderers Bonnet +4
+  Neck   Moepapa Medal
+  Ear1   Aquilos Earring
+  Ear2   Dawn Earring
+  Body   El Surcoat +1
+  Hands  Pill. Armlets +3
+  Ring1  Stikini Ring
+  Ring2  Dumakulems Ring
+  Back   Null Shawl
+  Legs   Justice Flanchard
+  Feet   Mgf Ledelsens +1
+
+Hide
+  Body   Pillagers Vest +2
+
+Idle
+  Head   Darksteel Cap +1
+  Neck   Cuamiz Collar
+  Ear1   Pigeon Earring
+  Ear2   Stoic Earring
+  Body   El Surcoat +1
+  Hands  Pill. Armlets +3
+  Ring1  Fountain Ring
+  Back   Null Shawl
+  Waist  Kaiser Belt
+  Legs   Justice Flanchard
+  Feet   Mgf Ledelsens +1
+
+Idle_Regen
+  Head   Sol Cap
+  Body   Gletis Cuirass
+  Legs   Justice Flanchard
+  Feet   Mgf Ledelsens +1
+
+MandalicStab
+  Head   Plunderers Bonnet +4
+  Neck   Ancient Torque
+  Ear1   Dawn Earring
+  Ear2   Matanki Earring
+  Body   Ashera Harness
+  Hands  Pill. Armlets +3
+  Ring1  Dumakulems Ring
+  Ring2  Keen Ring
+  Back   Null Shawl
+  Waist  Sulla Belt
+  Legs   Justice Flanchard
+  Feet   Mgf Ledelsens +1
+
+Movement
+  Feet   Pillagers Poulaines
+
+Mug
+  Head   Plunderers Bonnet +4
+  Neck   Moepapa Medal
+  Ear1   Dawn Earring
+  Ear2   Matanki Earring
+  Body   Pillagers Vest +2
+  Hands  Pill. Armlets +3
+  Ring1  Garuda Ring +1
+  Ring2  Dumakulems Ring
+  Back   Aisance Mantle
+  Waist  Scouters Rope
+  Legs   Darraigners Brais
+  Feet   Vanir Boots
+
+Resting
+  Head   Sol Cap
+  Ear1   Stoic Earring
+  Ring1  Feral Ring
+
+RudrasStorm
+  Head   Plunderers Bonnet +4
+  Neck   Moepapa Medal
+  Ear1   Dawn Earring
+  Ear2   Matanki Earring
+  Body   Ashera Harness
+  Hands  Pill. Armlets +3
+  Ring1  Dumakulems Ring
+  Ring2  Petrov Ring
+  Back   Null Shawl
+  Waist  Sulla Belt
+  Legs   Justice Flanchard
+  Feet   Mgf Ledelsens +1
+
+Shadowstitch
+  Head   Plunderers Bonnet +4
+  Neck   Peacock Charm
+  Ear1   Darkside Earring
+  Ear2   Matanki Earring
+  Body   Ashera Harness
+  Hands  Pill. Armlets +3
+  Ring1  Apollos Ring
+  Ring2  Heavens Ring
+  Back   Null Shawl
+  Waist  Sulla Belt
+  Legs   Justice Flanchard
+  Feet   Mgf Ledelsens +1
+
+SharkBite
+  Head   Plunderers Bonnet +4
+  Neck   Moepapa Medal
+  Ear1   Skulk. Earring +1
+  Ear2   Dawn Earring
+  Body   Ashera Harness
+  Hands  Pill. Armlets +3
+  Ring1  Fickblixs Ring
+  Ring2  Dumakulems Ring
+  Back   Null Shawl
+  Waist  Sulla Belt
+  Legs   Justice Flanchard
+  Feet   Mgf Ledelsens +1
+
+SneakAttack
+  Head   Plunderers Bonnet +4
+  Neck   Moepapa Medal
+  Ear1   Dawn Earring
+  Body   Pillagers Vest +2
+  Hands  Pill. Armlets +3
+  Ring1  Dumakulems Ring
+  Ring2  Petrov Ring
+  Back   Nifty Mantle
+  Legs   Darraigners Brais
+  Feet   Vanir Boots
+
+SneakTrickAttack
+  Head   Plunderers Bonnet +4
+  Neck   Moepapa Medal
+  Ear1   Dawn Earring
+  Ear2   Matanki Earring
+  Body   Pillagers Vest +2
+  Hands  Pill. Armlets +3
+  Ring1  Garuda Ring +1
+  Ring2  Dumakulems Ring
+  Back   Aisance Mantle
+  Waist  Scouters Rope
+  Legs   Darraigners Brais
+  Feet   Vanir Boots
+
+Steal
+  Hands  Pillagers Armlets
+  Feet   Pillagers Poulaines
+
+TH
+  Feet   Volte Boots
+
+Tp_Acc
+  Head   Plunderers Bonnet +4
+  Neck   Ancient Torque
+  Ear1   Skulk. Earring +1
+  Ear2   Matanki Earring
+  Body   Pillagers Vest +2
+  Hands  Pill. Armlets +3
+  Ring1  Fickblixs Ring
+  Ring2  Petrov Ring
+  Back   Null Shawl
+  Waist  Lycopodium Sash
+  Legs   Justice Flanchard
+  Feet   Mgf Ledelsens +1
+
+Tp_Default
+  Head   Plunderers Bonnet +4
+  Neck   Ancient Torque
+  Ear1   Skulk. Earring +1
+  Ear2   Neritic Earring
+  Body   Pillagers Vest +2
+  Hands  Pill. Armlets +3
+  Ring1  Fickblixs Ring
+  Ring2  Petrov Ring
+  Back   Null Shawl
+  Waist  Lycopodium Sash
+  Legs   Justice Flanchard
+  Feet   Mgf Ledelsens +1
+
+Tp_Hybrid
+  Head   Plunderers Bonnet +4
+  Neck   Ancient Torque
+  Ear1   Skulk. Earring +1
+  Ear2   Neritic Earring
+  Body   Ashera Harness
+  Hands  Pill. Armlets +3
+  Ring1  Fickblixs Ring
+  Ring2  Petrov Ring
+  Back   Null Shawl
+  Waist  Goading Belt
+  Legs   Justice Flanchard
+  Feet   Mgf Ledelsens +1
+
+TrickAttack
+  Head   Plunderers Bonnet +4
+  Neck   Moepapa Medal
+  Ear1   Matanki Earring
+  Ear2   Dawn Earring
+  Body   Pillagers Vest +2
+  Hands  Pill. Armlets +3
+  Ring1  Garuda Ring +1
+  Ring2  Moepapa Ring
+  Back   Aisance Mantle
+  Waist  Scouters Rope
+  Legs   Darraigners Brais
+  Feet   Vanir Boots
+
+ViperBite
+  Head   Plunderers Bonnet +4
+  Neck   Moepapa Medal
+  Ear1   Dawn Earring
+  Ear2   Matanki Earring
+  Body   Ashera Harness
+  Hands  Pill. Armlets +3
+  Ring1  Dumakulems Ring
+  Ring2  Petrov Ring
+  Back   Null Shawl
+  Waist  Sulla Belt
+  Legs   Justice Flanchard
+  Feet   Mgf Ledelsens +1
+
+WaspSting
+  Head   Plunderers Bonnet +4
+  Neck   Moepapa Medal
+  Ear1   Dawn Earring
+  Ear2   Matanki Earring
+  Body   Ashera Harness
+  Hands  Pill. Armlets +3
+  Ring1  Dumakulems Ring
+  Ring2  Petrov Ring
+  Back   Null Shawl
+  Waist  Sulla Belt
+  Legs   Justice Flanchard
+  Feet   Mgf Ledelsens +1
+
+Ws_Default
+  Head   Plunderers Bonnet +4
+  Neck   Ancient Torque
+  Ear1   Dawn Earring
+  Ear2   Matanki Earring
+  Body   Ashera Harness
+  Hands  Pill. Armlets +3
+  Ring1  Petrov Ring
+  Ring2  Dumakulems Ring
+  Back   Null Shawl
+  Waist  Prosilio Belt +1
+  Legs   Justice Flanchard
+  Feet   Mgf Ledelsens +1

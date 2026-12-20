@@ -44,7 +44,7 @@ os.remove = function(p) return remove_(fix(p)) end
 os.rename = function(a, b) return rename_(fix(a), fix(b)) end
 -- encoding.lua converts Shift-JIS through Windows' kernel32; elsewhere pass text through unchanged
 -- (the fixtures are ASCII; tests/localization.py checks the real CP932 bytes on Windows).
-package.preload['encoding'] = function()
+package.preload['lac.encoding'] = function()
     local pass = {}
     function pass:ShiftJIS_To_UTF8(s) return s end
     function pass:UTF8_To_ShiftJIS(s) return s end

@@ -21,7 +21,7 @@ package.path = addon_path .. '/?.lua;' .. package.path
 bit = require('bit')
 chat = setmetatable({}, { __index = function() return function(...) return table.concat({...}, ' ') end end })
 ashita = { fs = { exists = function() return true end, create_directory = function() end } }
-package.preload['encoding'] = function() return { ShiftJIS_To_UTF8 = function(_, s) return s end } end
+package.preload['lac.encoding'] = function() return { ShiftJIS_To_UTF8 = function(_, s) return s end } end
 AshitaCore = { GetInstallPath = function() return addon_path .. '/' end,
                GetChatManager = function() return { QueueCommand = function() end } end }
 gState = { Disabled = {} }

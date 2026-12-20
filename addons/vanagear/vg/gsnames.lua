@@ -9,6 +9,30 @@
 
 local gsnames = {};
 
+-- Names players know from other swappers, for the built set that does that job. "Engaged" is
+-- what LuAshitacast and GearSwap profiles call the fighting set.
+gsnames.Aliases = { engaged = 'Tp_Default', tp = 'Tp_Default', melee = 'Tp_Default', engagedhybrid = 'Tp_Hybrid',
+    hybrid = 'Tp_Hybrid', engagedacc = 'Tp_Acc', acc = 'Tp_Acc', ws = 'Ws_Default', weaponskill = 'Ws_Default',
+    fastcast = 'Precast', midcast = 'Interim', rest = 'Resting', dt = 'Dt', pdt = 'Dt', kite = 'Movement', idledt = 'Dt' };
+
+-- Motenten's F9-F12 keys, bound to the same /gs c commands GearSwap players already use
+-- (Mote-Globals.lua binds). Off until the player asks; bound once, after the zone wait, one
+-- command at a time.
+gsnames.MoteKeys = {
+    { 'F9', '/gs c cycle OffenseMode' },
+    { '^F9', '/gs c cycle HybridMode' },
+    { '!F9', '/gs c cycle RangedMode' },
+    { '@F9', '/gs c cycle WeaponskillMode' },
+    { 'F10', '/gs c set DefenseMode Physical' },
+    { '^F10', '/gs c cycle PhysicalDefenseMode' },
+    { '!F10', '/gs c toggle Kiting' },
+    { 'F11', '/gs c set DefenseMode Magical' },
+    { '^F11', '/gs c cycle CastingMode' },
+    { 'F12', '/gs c update user' },
+    { '^F12', '/gs c cycle IdleMode' },
+    { '!F12', '/gs c reset DefenseMode' },
+};
+
 -- Checked in order; the first pattern that matches the lower-cased name wins.
 local map = {
     { '^precast%.ws%.(.+)$', function(ws) return (string.gsub(ws, '[^%w]', '')); end },

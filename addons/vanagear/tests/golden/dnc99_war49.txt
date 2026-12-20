@@ -1,0 +1,477 @@
+# dnc99_war49: DNC99/WAR49, 320 pieces carried, holding Main Oxossi Facon
+
+AeolianEdge
+  Head   Maculele Tiara +3
+  Neck   Etoile Gorget +1
+  Ear1   Crep. Earring
+  Ear2   Thunder Earring
+  Body   Onca Suit
+  Hands  Csm Gloves +1
+  Ring1  Beithir Ring
+  Ring2  Weather. Ring
+  Back   Murky Mantle
+  Waist  Salire Belt
+  Feet   Mgm Ledelsens +1
+
+BoxStep
+  Head   Maculele Tiara +3
+  Neck   Etoile Gorget +1
+  Ear1   Zennaroi Earring
+  Ear2   Crep. Earring
+  Body   Onca Suit
+  Hands  Meg. Gloves +1
+  Ring1  Woodsman Ring
+  Ring2  Archers Ring
+  Back   Belenos Mantle
+  Waist  Sentry Belt
+  Feet   Maculele Toe Shoes +3
+
+ChocoboJig
+  Legs   Horos Tights +4
+
+ChocoboJigIi
+  Legs   Horos Tights +4
+
+ClimacticFlourish
+  Head   Maculele Tiara +3
+
+CuringWaltz
+  Head   Maculele Tiara +3
+  Neck   Etoile Gorget +1
+  Body   Onca Suit
+  Hands  Csm Gloves +1
+  Ring1  Dawnsoul Ring
+  Ring2  Loyalty Ring +1
+  Waist  Chaac Belt
+  Feet   Maculele Toe Shoes +3
+
+CuringWaltzII
+  Head   Maculele Tiara +3
+  Neck   Etoile Gorget +1
+  Body   Onca Suit
+  Hands  Csm Gloves +1
+  Ring1  Dawnsoul Ring
+  Ring2  Loyalty Ring +1
+  Waist  Chaac Belt
+  Feet   Maculele Toe Shoes +3
+
+CuringWaltzIi
+  Head   Maculele Tiara +3
+  Neck   Etoile Gorget +1
+  Body   Onca Suit
+  Hands  Csm Gloves +1
+  Ring1  Dawnsoul Ring
+  Ring2  Loyalty Ring +1
+  Waist  Chaac Belt
+  Feet   Maculele Toe Shoes +3
+
+CuringWaltzIII
+  Head   Maculele Tiara +3
+  Neck   Etoile Gorget +1
+  Body   Onca Suit
+  Hands  Csm Gloves +1
+  Ring1  Dawnsoul Ring
+  Ring2  Loyalty Ring +1
+  Waist  Chaac Belt
+  Feet   Maculele Toe Shoes +3
+
+CuringWaltzIii
+  Head   Maculele Tiara +3
+  Neck   Etoile Gorget +1
+  Body   Onca Suit
+  Hands  Csm Gloves +1
+  Ring1  Dawnsoul Ring
+  Ring2  Loyalty Ring +1
+  Waist  Chaac Belt
+  Feet   Maculele Toe Shoes +3
+
+CuringWaltzIV
+  Head   Maculele Tiara +3
+  Neck   Etoile Gorget +1
+  Body   Onca Suit
+  Hands  Csm Gloves +1
+  Ring1  Dawnsoul Ring
+  Ring2  Loyalty Ring +1
+  Waist  Chaac Belt
+  Feet   Maculele Toe Shoes +3
+
+CuringWaltzIv
+  Head   Maculele Tiara +3
+  Neck   Etoile Gorget +1
+  Body   Onca Suit
+  Hands  Csm Gloves +1
+  Ring1  Dawnsoul Ring
+  Ring2  Loyalty Ring +1
+  Waist  Chaac Belt
+  Feet   Maculele Toe Shoes +3
+
+CuringWaltzV
+  Head   Maculele Tiara +3
+  Neck   Etoile Gorget +1
+  Body   Onca Suit
+  Hands  Csm Gloves +1
+  Ring1  Dawnsoul Ring
+  Ring2  Loyalty Ring +1
+  Waist  Chaac Belt
+  Feet   Maculele Toe Shoes +3
+
+Cyclone
+  Head   Maculele Tiara +3
+  Neck   Etoile Gorget +1
+  Ear1   Crep. Earring
+  Ear2   Thunder Earring
+  Body   Onca Suit
+  Hands  Csm Gloves +1
+  Ring1  Beithir Ring
+  Ring2  Weather. Ring
+  Back   Murky Mantle
+  Waist  Salire Belt
+  Feet   Mgm Ledelsens +1
+
+DancingEdge
+  Head   Maculele Tiara +3
+  Neck   Etoile Gorget +1
+  Ear1   Zennaroi Earring
+  Ear2   Crep. Earring
+  Body   Onca Suit
+  Hands  Meg. Gloves +1
+  Ring1  Dawnsoul Ring
+  Ring2  Beithir Ring
+  Back   Bleating Mantle
+  Waist  Chaac Belt
+  Feet   Maculele Toe Shoes +3
+
+DivineWaltz
+  Head   Maculele Tiara +3
+  Neck   Etoile Gorget +1
+  Body   Onca Suit
+  Hands  Csm Gloves +1
+  Ring1  Dawnsoul Ring
+  Ring2  Loyalty Ring +1
+  Waist  Chaac Belt
+  Feet   Maculele Toe Shoes +3
+
+DivineWaltzII
+  Head   Maculele Tiara +3
+  Neck   Etoile Gorget +1
+  Body   Onca Suit
+  Hands  Csm Gloves +1
+  Ring1  Dawnsoul Ring
+  Ring2  Loyalty Ring +1
+  Waist  Chaac Belt
+  Feet   Maculele Toe Shoes +3
+
+DivineWaltzIi
+  Head   Maculele Tiara +3
+  Neck   Etoile Gorget +1
+  Body   Onca Suit
+  Hands  Csm Gloves +1
+  Ring1  Dawnsoul Ring
+  Ring2  Loyalty Ring +1
+  Waist  Chaac Belt
+  Feet   Maculele Toe Shoes +3
+
+Doomed
+  Ring1  Eshmuns Ring
+
+Dt
+  Head   Skormoth Mask
+  Neck   Lavalier +1
+  Ear1   Thureous Earring
+  Ear2   Harmonius Earring
+  Body   Maculele Casaque +2
+  Hands  Csm Gloves +1
+  Ring1  Murky Ring
+  Ring2  Dasras Ring
+  Back   Murky Mantle
+  Waist  Flume Belt
+  Legs   Malignance Tights
+  Feet   Maculele Toe Shoes +3
+
+Dt_Magic
+  Head   Skormoth Mask
+  Neck   Lavalier +1
+  Ear1   Thureous Earring
+  Ear2   Harmonius Earring
+  Body   Maculele Casaque +2
+  Hands  Csm Gloves +1
+  Ring1  Murky Ring
+  Ring2  Dasras Ring
+  Waist  Flume Belt
+  Legs   Malignance Tights
+  Feet   Maculele Toe Shoes +3
+
+Dt_Physical
+  Head   Skormoth Mask
+  Neck   Lavalier +1
+  Ear1   Thureous Earring
+  Ear2   Harmonius Earring
+  Body   Maculele Casaque +2
+  Hands  Csm Gloves +1
+  Ring1  Murky Ring
+  Ring2  Dasras Ring
+  Back   Murky Mantle
+  Waist  Flume Belt
+  Legs   Malignance Tights
+  Feet   Maculele Toe Shoes +3
+
+Evisceration
+  Head   Maculele Tiara +3
+  Neck   Etoile Gorget +1
+  Ear1   Zennaroi Earring
+  Ear2   Crep. Earring
+  Body   Onca Suit
+  Hands  Meg. Gloves +1
+  Ring1  Beithir Ring
+  Ring2  Gaubious Ring
+  Back   Bleating Mantle
+  Waist  Chaac Belt
+  Feet   Maculele Toe Shoes +3
+
+Exenterator
+  Head   Maculele Tiara +3
+  Neck   Etoile Gorget +1
+  Ear1   Infused Earring
+  Ear2   Breeze Pearl
+  Body   Onca Suit
+  Hands  Csm Gloves +1
+  Ring1  Beithir Ring
+  Ring2  Smilodon Ring +1
+  Back   Bleating Mantle
+  Waist  Chaac Belt
+  Feet   Maculele Toe Shoes +3
+
+FeatherStep
+  Head   Maculele Tiara +3
+  Neck   Etoile Gorget +1
+  Ear1   Zennaroi Earring
+  Ear2   Crep. Earring
+  Body   Onca Suit
+  Hands  Meg. Gloves +1
+  Ring1  Woodsman Ring
+  Ring2  Archers Ring
+  Back   Belenos Mantle
+  Waist  Sentry Belt
+  Feet   Maculele Toe Shoes +3
+
+GustSlash
+  Head   Maculele Tiara +3
+  Neck   Etoile Gorget +1
+  Ear1   Crep. Earring
+  Ear2   Thunder Earring
+  Body   Onca Suit
+  Hands  Csm Gloves +1
+  Ring1  Beithir Ring
+  Ring2  Weather. Ring
+  Back   Murky Mantle
+  Waist  Salire Belt
+  Feet   Mgm Ledelsens +1
+
+HolyWater
+  Ring1  Eshmuns Ring
+
+Idle
+  Head   Skormoth Mask
+  Neck   Bathy Choker +1
+  Ear1   Infused Earring
+  Ear2   Thureous Earring
+  Body   Maculele Casaque +2
+  Hands  Csm Gloves +1
+  Ring1  Murky Ring
+  Ring2  Woltaris Ring +1
+  Waist  Flume Belt
+  Legs   Malignance Tights
+  Feet   Maculele Toe Shoes +3
+
+Idle_Regen
+  Neck   Bathy Choker +1
+  Ear1   Infused Earring
+  Body   Maculele Casaque +2
+  Hands  Csm Gloves +1
+  Ring1  Woltaris Ring +1
+  Ring2  Murky Ring
+  Waist  Flume Belt
+  Legs   Gletis Breeches
+  Feet   Maculele Toe Shoes +3
+
+Movement
+  Body   Kupo Suit
+
+PyrrhicKleos
+  Head   Maculele Tiara +3
+  Neck   Etoile Gorget +1
+  Ear1   Zennaroi Earring
+  Ear2   Crep. Earring
+  Body   Onca Suit
+  Hands  Meg. Gloves +1
+  Ring1  Beithir Ring
+  Ring2  Gaubious Ring
+  Back   Bleating Mantle
+  Waist  Sentry Belt
+  Feet   Maculele Toe Shoes +3
+
+Quickstep
+  Head   Maculele Tiara +3
+  Neck   Etoile Gorget +1
+  Ear1   Zennaroi Earring
+  Ear2   Crep. Earring
+  Body   Onca Suit
+  Hands  Meg. Gloves +1
+  Ring1  Woodsman Ring
+  Ring2  Archers Ring
+  Back   Belenos Mantle
+  Waist  Sentry Belt
+  Feet   Maculele Toe Shoes +3
+
+Resting
+  Neck   Phi Necklace
+  Ear1   Boroka Earring
+  Legs   Vagabonds Hose
+
+RudrasStorm
+  Head   Maculele Tiara +3
+  Neck   Etoile Gorget +1
+  Ear1   Zennaroi Earring
+  Ear2   Crep. Earring
+  Body   Onca Suit
+  Hands  Meg. Gloves +1
+  Ring1  Beithir Ring
+  Ring2  Gaubious Ring
+  Back   Bleating Mantle
+  Waist  Chaac Belt
+  Feet   Maculele Toe Shoes +3
+
+Shadowstitch
+  Head   Maculele Tiara +3
+  Neck   Etoile Gorget +1
+  Ear1   Zennaroi Earring
+  Ear2   Crep. Earring
+  Body   Onca Suit
+  Hands  Meg. Gloves +1
+  Ring1  Dawnsoul Ring
+  Ring2  Loyalty Ring +1
+  Back   Bleating Mantle
+  Waist  Chaac Belt
+  Feet   Maculele Toe Shoes +3
+
+SharkBite
+  Head   Maculele Tiara +3
+  Neck   Etoile Gorget +1
+  Ear1   Zennaroi Earring
+  Ear2   Crep. Earring
+  Body   Onca Suit
+  Hands  Meg. Gloves +1
+  Ring1  Beithir Ring
+  Ring2  Gaubious Ring
+  Back   Bleating Mantle
+  Waist  Chaac Belt
+  Feet   Maculele Toe Shoes +3
+
+SpectralJig
+  Legs   Horos Tights +4
+
+StutterStep
+  Head   Maculele Tiara +3
+  Neck   Etoile Gorget +1
+  Ear1   Zennaroi Earring
+  Ear2   Crep. Earring
+  Body   Onca Suit
+  Hands  Meg. Gloves +1
+  Ring1  Woodsman Ring
+  Ring2  Archers Ring
+  Back   Belenos Mantle
+  Waist  Sentry Belt
+  Feet   Maculele Toe Shoes +3
+
+TH
+  Waist  Chaac Belt
+
+Tp_Acc
+  Head   Maculele Tiara +3
+  Neck   Etoile Gorget +1
+  Ear1   Crep. Earring
+  Ear2   Zennaroi Earring
+  Body   Onca Suit
+  Hands  Meg. Gloves +1
+  Ring1  Woodsman Ring
+  Ring2  Gaubious Ring
+  Back   Belenos Mantle
+  Waist  Sentry Belt
+  Feet   Maculele Toe Shoes +3
+
+Tp_Default
+  Head   Maculele Tiara +3
+  Neck   Etoile Gorget +1
+  Ear1   Crep. Earring
+  Ear2   Zennaroi Earring
+  Body   Onca Suit
+  Hands  Meg. Gloves +1
+  Ring1  Murky Ring
+  Ring2  Woodsman Ring
+  Back   Belenos Mantle
+  Waist  Patentia Sash
+  Feet   Maculele Toe Shoes +3
+
+Tp_Hybrid
+  Head   Maculele Tiara +3
+  Neck   Etoile Gorget +1
+  Ear1   Crep. Earring
+  Ear2   Zennaroi Earring
+  Body   Onca Suit
+  Hands  Csm Gloves +1
+  Ring1  Murky Ring
+  Ring2  Woodsman Ring
+  Back   Bleating Mantle
+  Waist  Flume Belt
+  Feet   Maculele Toe Shoes +3
+
+ViolentFlourish
+  Head   Maculele Tiara +3
+  Neck   Etoile Gorget +1
+  Ear1   Crep. Earring
+  Ear2   Choleric Earring
+  Body   Maculele Casaque +2
+  Hands  Csm Gloves +1
+  Ring1  Weather. Ring
+  Waist  Salire Belt
+  Legs   Malignance Tights
+  Feet   Maculele Toe Shoes +3
+
+ViperBite
+  Head   Maculele Tiara +3
+  Neck   Kubira Beads
+  Ear1   Zennaroi Earring
+  Ear2   Thunder Earring
+  Body   Onca Suit
+  Hands  Meg. Gloves +1
+  Ring1  Beithir Ring
+  Ring2  Gaubious Ring
+  Back   Bleating Mantle
+  Waist  Chaac Belt
+  Feet   Maculele Toe Shoes +3
+
+WaspSting
+  Head   Maculele Tiara +3
+  Neck   Kubira Beads
+  Ear1   Zennaroi Earring
+  Ear2   Thunder Earring
+  Body   Onca Suit
+  Hands  Meg. Gloves +1
+  Ring1  Beithir Ring
+  Ring2  Gaubious Ring
+  Back   Bleating Mantle
+  Waist  Chaac Belt
+  Feet   Maculele Toe Shoes +3
+
+Ws_Default
+  Head   Maculele Tiara +3
+  Neck   Kubira Beads
+  Ear1   Zennaroi Earring
+  Ear2   Crep. Earring
+  Body   Onca Suit
+  Hands  Meg. Gloves +1
+  Ring1  Beithir Ring
+  Ring2  Gaubious Ring
+  Back   Bleating Mantle
+  Waist  Sentry Belt
+  Feet   Maculele Toe Shoes +3

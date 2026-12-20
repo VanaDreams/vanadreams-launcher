@@ -5,6 +5,7 @@ r"""Off-game test of chain lines in a command word (M402, 22 Oct 2026):
 
     python addons/vanagear/tests/chain_lines.py
 """
+import re
 import tempfile
 from pathlib import Path
 
@@ -15,7 +16,7 @@ TMP = tempfile.mkdtemp()
 
 L = luajit21.LuaRuntime(unpack_returned_tuples=True)
 result = L.execute(r"""
-local addon_path, tmp = ...
+local addon_path, tmp, four = ...
 package.path = addon_path .. '/?.lua;' .. package.path
 chat = setmetatable({}, { __index = function() return function(...) return table.concat({...}, ' ') end end })
 ashita = { fs = { exists = function() return true end, create_directory = function() end } }
@@ -49,7 +50,7 @@ ashita = { fs = {
     exists = function(p) local f = io.open(p, 'r'); if f then f:close(); return true end return false end,
     create_directory = function(p) os.execute('mkdir "' .. p:gsub('/', '\\') .. '" 2>nul'); return true end,
 } }
-gFileTools = require('filetools')
+gFileTools = require('lac.filetools')
 require('vg.profile').Ensure('BST', nil)
 local mine = require('vg.mine')
 mine.LinkGap = 2
@@ -105,8 +106,48 @@ petAction = nil; tick(3)
 assert(#sent == 1, 'nothing after the target died')
 local deadSaid = said[#said]
 
+-- Run the actual four-song preset without a target, then with a changing target.
+local songLines = {}
+for line in four:gmatch('[^\n]+') do songLines[#songLines+1] = line end
+assert(#songLines == 6)
+mine.Add('foursong',songLines,false)
+target = nil
+sent = {}; clock = 400
+mine.Run('foursong'); tick(0)
+for index,name in ipairs({'Nightingale','Troubadour','Victory March','Advancing March','Blade Madrigal','Valor Minuet IV'}) do
+    assert(#sent == index and sent[index]:find(name,1,true), 'Missing ' .. name)
+    playerAction = {Name=name}
+    tick(0.01)
+    target = {Id=7+index,HPP=0}
+    tick(0.01)
+    playerAction = nil
+    tick(0.01)
+    tick(1.9)
+    assert(#sent == index, 'Ignored the link gap after ' .. name)
+    tick(0.2)
+end
+-- Actual packet handler timers before and after the outgoing song.
+package.loaded['lac.encoding'] = {}
+local handlers = require('lac.packethandlers')
+local resource = { CastTime=32, Skill=41 }
+AshitaCore.GetResourceManager = function() return { GetSpellById=function() return resource end } end
+struct = { unpack=function(_,_,offset) return offset==11 and 3 or 1 end }
+gSettings = { FastCast=0, SpellOffset=0.5 }
+gState.Inject = function() end
+for _,case in ipairs({{0,0,8},{1,0,4},{0,1,12},{1,1,6}}) do
+    gData.GetBuffCount = function(id) return id==347 and case[1] or id==348 and case[2] or 0 end
+    local calls = 0
+    gState.HandleEquipEvent = function(event)
+        calls = calls + 1
+        assert(event == (calls == 1 and 'HandlePrecast' or 'HandleMidcast'))
+        assert(math.abs(gState.PlayerAction.Completion-clock-case[3]-0.5)<0.0001)
+    end
+    handlers.HandleActionPacket({totable=function() return {} end}, false)
+    assert(calls == 2)
+end
 return chainSent .. '\n' .. stuckSaid .. '\n' .. deadSaid
-""", str(ADDON), TMP)
+""", str(ADDON), TMP, re.search(r"word = 'foursong', lines = '([^']+)'",
+        (ADDON / 'vg/window_commands.lua').read_text(encoding='utf8')).group(1).replace(r'\n', '\n'))
 print(result)
 lines = result.split('\n')
 assert lines[0] == '0.0 /pet "Brain Crush" <t> | 4.1 /ws "Cloudsplitter" <t> | 4.8 /pet "Fireball" <t>', lines[0]

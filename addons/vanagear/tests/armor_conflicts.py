@@ -10,7 +10,7 @@ package.path=root..'/?.lua;'..package.path
 bit=require('bit')
 function T(t) return setmetatable(t or {},{__index={append=function(self,v) self[#self+1]=v end}}) end
 chat=setmetatable({},{__index=function() return function(...) return table.concat({...},' ') end end})
-package.preload['encoding']=function() return {ShiftJIS_To_UTF8=function(_,s) return s end} end
+package.preload['lac.encoding']=function() return {ShiftJIS_To_UTF8=function(_,s) return s end} end
 local names={'Main','Sub','Range','Ammo','Head','Body','Hands','Legs','Feet','Neck','Waist','Ear1','Ear2','Ring1','Ring2','Back'}
 local slots={}; for i,n in ipairs(names) do slots[n]=i; slots[n:lower()]=i end
 items,res,worn,sent={},{},{},{}
@@ -66,7 +66,7 @@ gData={Constants={EquipSlotNames=names,EquipSlots=slots,EquipSlotsLC=slots,Conta
  GetAugment=function() return {Type='Unaugmented'} end,
  GetContainerAvailable=function(c) return c==0 end,GetContainerMax=function() return 11 end}
 gVana={Prefs={Weapons=false},SlotBlocks=masks,Sets={},Own={}}
-gEquip=require('equip');gFunc=require('func');vp=require('vg.profile')
+gEquip=require('lac.equip');gFunc=require('lac.func');vp=require('vg.profile')
 local clock=0;os.clock=function() return clock end
 function loadSets(built,own)
  local merged,marks=vp.Merge(own or {},built or {},true)

@@ -1,0 +1,449 @@
+# blm99_rdm49: BLM99/RDM49, 320 pieces carried, holding Main Atar Ii
+
+Burst
+  Head   Mallquis Chapeau +1
+  Neck   Baetyl Pendant
+  Body   Amalric Doublet +1
+  Hands  Archmages Gloves +4
+  Ring1  Shiva Ring +1
+  Ring2  Strendu Ring
+  Back   Izdubar Mantle
+  Waist  Oneiros Sash
+  Legs   Intrepid Tonban
+  Feet   Spae. Sabots +3
+
+Cataclysm
+  Head   Mallquis Chapeau +1
+  Neck   Baetyl Pendant
+  Ear1   Vulcans Earring
+  Ear2   Minuet Earring
+  Body   Wn Kaftan +1
+  Hands  Archmages Gloves +4
+  Ring1  Shiva Ring +1
+  Ring2  Strendu Ring
+  Back   Izdubar Mantle
+  Waist  Oneiros Sash
+  Legs   Intrepid Tonban
+  Feet   Spae. Sabots +3
+
+Cure
+  Head   Spae. Petasos +1
+  Neck   Phrenic Torque
+  Ear1   Apollos Pearl
+  Ear2   Cytherea Pearl
+  Body   Onca Suit
+  Hands  Archmages Gloves +4
+  Ring1  Communion Ring
+  Ring2  Mephitass Ring
+  Back   Rainbow Cape
+  Waist  Bishops Sash
+  Feet   Egbesu Clogs
+
+Cure_Precast
+  Head   Reveal. Crown +1
+  Neck   Baetyl Pendant
+  Body   Zendik Robe
+  Hands  Magavan Mitts
+  Back   Veela Cape
+  Waist  Embla Sash
+  Legs   Intrepid Tonban
+
+Cure_Self
+  Head   Reveal. Crown +1
+  Neck   Stoneskin Torque
+  Ear1   Cmn. Earring +1
+  Body   Onca Suit
+  Hands  Archmages Gloves +4
+  Ring1  Ragelises Ring
+  Ring2  Communion Ring
+  Back   Rainbow Cape
+  Waist  Mrc.Cpt. Belt
+  Feet   Egbesu Clogs
+
+Cursna
+  Waist  Bishops Sash
+
+Dark
+  Head   Mallquis Chapeau +1
+  Neck   Dark Torque
+  Body   Zendik Robe
+  Hands  Archmages Gloves +4
+  Ring1  Angha Ring
+  Ring2  Shiva Ring +1
+  Back   Taubran Cape
+  Waist  Arachne Obi +1
+  Legs   Intrepid Tonban
+  Feet   Spae. Sabots +3
+
+Doomed
+  Ring1  Saida Ring
+
+Drain
+  Head   Mallquis Chapeau +1
+  Neck   Dark Torque
+  Body   Zendik Robe
+  Hands  Archmages Gloves +4
+  Ring1  Angha Ring
+  Ring2  Strendu Ring
+  Back   Merciful Cape
+  Legs   Intrepid Tonban
+  Feet   Spae. Sabots +3
+
+Dt
+  Head   Reveal. Crown +1
+  Neck   Rho Necklace
+  Ear1   Apollos Pearl
+  Ear2   Ethereal Earring
+  Body   Onca Suit
+  Hands  Archmages Gloves +4
+  Ring1  Ragelises Ring
+  Ring2  Succor Ring
+  Back   Desert Mantle
+  Waist  Ocean Sash
+  Feet   Egbesu Clogs
+
+Dt_Magic
+  Head   Reveal. Crown +1
+  Neck   Rho Necklace
+  Ear1   Apollos Pearl
+  Ear2   Ethereal Earring
+  Body   Onca Suit
+  Hands  Archmages Gloves +4
+  Ring1  Ragelises Ring
+  Ring2  Succor Ring
+  Back   Desert Mantle
+  Waist  Ocean Sash
+  Feet   Egbesu Clogs
+
+Dt_Physical
+  Head   Mallquis Chapeau +1
+  Neck   Rho Necklace
+  Ear1   Apollos Pearl
+  Ear2   Ethereal Earring
+  Body   Onca Suit
+  Hands  Archmages Gloves +4
+  Ring1  Ragelises Ring
+  Ring2  Succor Ring
+  Back   Desert Mantle
+  Waist  Ocean Sash
+  Feet   Egbesu Clogs
+
+EarthCrusher
+  Head   Mallquis Chapeau +1
+  Neck   Baetyl Pendant
+  Ear1   Vulcans Earring
+  Ear2   Minuet Earring
+  Body   Wn Kaftan +1
+  Hands  Archmages Gloves +4
+  Ring1  Shiva Ring +1
+  Ring2  Strendu Ring
+  Back   Izdubar Mantle
+  Waist  Oneiros Sash
+  Legs   Intrepid Tonban
+  Feet   Spae. Sabots +3
+
+Enfeebling
+  Head   Mallquis Chapeau +1
+  Neck   Spider Torque
+  Ear1   Cmn. Earring +1
+  Body   Onca Suit
+  Hands  Archmages Gloves +4
+  Ring1  Angha Ring
+  Ring2  Shiva Ring +1
+  Back   Izdubar Mantle
+  Waist  Arachne Obi +1
+  Feet   Spae. Sabots +3
+
+Enhancing
+  Head   Spae. Petasos +1
+  Body   Anhur Robe
+  Back   Merciful Cape
+  Waist  Embla Sash
+  Feet   Aifes Pumps
+
+Enhancing_Precast
+  Head   Reveal. Crown +1
+  Neck   Baetyl Pendant
+  Body   Zendik Robe
+  Hands  Magavan Mitts
+  Back   Veela Cape
+  Waist  Embla Sash
+  Legs   Intrepid Tonban
+
+Enhancing_Self
+  Body   Anhur Robe
+  Back   Merciful Cape
+  Waist  Embla Sash
+
+Enhancing_Skill
+  Body   Anhur Robe
+  Back   Merciful Cape
+
+FullSwing
+  Head   Jhakri Coronal
+  Neck   Ire Torque
+  Ear1   Vulcans Earring
+  Ear2   Ethereal Earring
+  Body   Onca Suit
+  Hands  Jhakri Cuffs +1
+  Ring1  Triumph Ring +1
+  Ring2  Kshama Ring No.8
+  Waist  Patentia Sash
+  Feet   Jhakri Pigaches +1
+
+HeavySwing
+  Head   Jhakri Coronal
+  Neck   Ire Torque
+  Ear1   Vulcans Earring
+  Ear2   Ethereal Earring
+  Body   Onca Suit
+  Hands  Jhakri Cuffs +1
+  Ring1  Triumph Ring +1
+  Ring2  Kshama Ring No.8
+  Waist  Ocean Sash
+  Feet   Jhakri Pigaches +1
+
+HolyWater
+  Ring1  Saida Ring
+
+Idle
+  Head   Reveal. Crown +1
+  Neck   Bathy Choker
+  Ear1   Apollos Pearl
+  Ear2   Ethereal Earring
+  Body   Onca Suit
+  Hands  Archmages Gloves +4
+  Ring1  Ragelises Ring
+  Ring2  Shneddick Ring +1
+  Back   Desert Mantle
+  Waist  Ocean Sash
+  Feet   Egbesu Clogs
+
+Idle_Refresh
+  Body   Amalric Doublet +1
+  Ring1  Ragelises Ring
+  Ring2  Succor Ring
+  Legs   Nyame Flanchard
+  Feet   Egbesu Clogs
+
+Idle_Regen
+  Neck   Bathy Choker
+  Body   Onca Suit
+  Ring1  Chirich Ring
+  Ring2  Ragelises Ring
+  Feet   Egbesu Clogs
+
+Interim
+  Body   Onca Suit
+  Ring1  Ragelises Ring
+  Ring2  Succor Ring
+  Waist  Arachne Obi +1
+  Feet   Wzd. Sabots +1
+
+Macc
+  Head   Mallquis Chapeau +1
+  Neck   Spider Torque
+  Ear1   Cmn. Earring +1
+  Body   Onca Suit
+  Hands  Archmages Gloves +4
+  Ring1  Angha Ring
+  Ring2  Shiva Ring +1
+  Back   Izdubar Mantle
+  Waist  Arachne Obi +1
+  Feet   Spae. Sabots +3
+
+Movement
+  Ring1  Shneddick Ring +1
+
+Nuke
+  Head   Mallquis Chapeau +1
+  Neck   Baetyl Pendant
+  Body   Amalric Doublet +1
+  Hands  Archmages Gloves +4
+  Ring1  Shiva Ring +1
+  Ring2  Strendu Ring
+  Back   Izdubar Mantle
+  Waist  Oneiros Sash
+  Legs   Intrepid Tonban
+  Feet   Spae. Sabots +3
+
+NukeACC
+  Head   Mallquis Chapeau +1
+  Neck   Baetyl Pendant
+  Body   Wn Kaftan +1
+  Hands  Archmages Gloves +4
+  Ring1  Shiva Ring +1
+  Ring2  Angha Ring
+  Back   Izdubar Mantle
+  Waist  Oneiros Sash
+  Legs   Intrepid Tonban
+  Feet   Spae. Sabots +3
+
+Obi_Earth
+  Waist  Dorin Obi
+
+Phalanx
+  Body   Anhur Robe
+  Back   Merciful Cape
+
+Precast
+  Head   Reveal. Crown +1
+  Neck   Baetyl Pendant
+  Body   Zendik Robe
+  Hands  Magavan Mitts
+  Ring1  Ragelises Ring
+  Ring2  Succor Ring
+  Back   Veela Cape
+  Waist  Embla Sash
+  Legs   Intrepid Tonban
+  Feet   Egbesu Clogs
+
+Refresh
+  Body   Anhur Robe
+  Back   Merciful Cape
+  Waist  Embla Sash
+
+Refresh_Self
+  Waist  Embla Sash
+
+Regen
+  Body   Anhur Robe
+  Back   Merciful Cape
+  Waist  Embla Sash
+
+Resting
+  Head   Yigit Turban
+  Neck   Eidolon Pendant
+  Body   Salutary Robe
+  Ring1  Angha Ring
+  Legs   Yigit Seraweels
+  Feet   Wzd. Sabots +1
+
+Retribution
+  Head   Jhakri Coronal
+  Neck   Deino Collar
+  Ear1   Ethereal Earring
+  Ear2   Cessance Earring
+  Body   Onca Suit
+  Hands  Jhakri Cuffs +1
+  Ring1  Communion Ring
+  Ring2  Kshama Ring No.8
+  Back   Rainbow Cape
+  Waist  Patentia Sash
+  Feet   Jhakri Pigaches +1
+
+RockCrusher
+  Head   Mallquis Chapeau +1
+  Neck   Baetyl Pendant
+  Ear1   Vulcans Earring
+  Ear2   Minuet Earring
+  Body   Wn Kaftan +1
+  Hands  Archmages Gloves +4
+  Ring1  Shiva Ring +1
+  Ring2  Strendu Ring
+  Back   Izdubar Mantle
+  Waist  Oneiros Sash
+  Legs   Intrepid Tonban
+  Feet   Spae. Sabots +3
+
+Shattersoul
+  Head   Jhakri Coronal
+  Neck   Feud Pendant
+  Ear1   Cessance Earring
+  Ear2   Ethereal Earring
+  Body   Onca Suit
+  Hands  Jhakri Cuffs +1
+  Ring1  Shiva Ring +1
+  Ring2  Epsilon Ring
+  Back   Taubran Cape
+  Waist  Arachne Obi +1
+  Feet   Jhakri Pigaches +1
+
+ShellCrusher
+  Head   Jhakri Coronal
+  Neck   Ire Torque
+  Ear1   Vulcans Earring
+  Ear2   Ethereal Earring
+  Body   Onca Suit
+  Hands  Jhakri Cuffs +1
+  Ring1  Triumph Ring +1
+  Ring2  Kshama Ring No.8
+  Waist  Ocean Sash
+  Feet   Jhakri Pigaches +1
+
+SpiritTaker
+  Head   Jhakri Coronal
+  Neck   Feud Pendant
+  Ear1   Ethereal Earring
+  Ear2   Cessance Earring
+  Body   Onca Suit
+  Hands  Jhakri Cuffs +1
+  Ring1  Shiva Ring +1
+  Ring2  Communion Ring
+  Back   Taubran Cape
+  Waist  Patentia Sash
+  Feet   Jhakri Pigaches +1
+
+Starburst
+  Head   Mallquis Chapeau +1
+  Neck   Baetyl Pendant
+  Ear1   Vulcans Earring
+  Ear2   Cmn. Earring +1
+  Body   Wn Kaftan +1
+  Hands  Archmages Gloves +4
+  Ring1  Strendu Ring
+  Ring2  Shiva Ring +1
+  Back   Izdubar Mantle
+  Waist  Oneiros Sash
+  Legs   Intrepid Tonban
+  Feet   Spae. Sabots +3
+
+Stoneskin
+  Head   Reveal. Crown +1
+  Neck   Stoneskin Torque
+  Ear1   Cmn. Earring +1
+  Body   Onca Suit
+  Hands  Archmages Gloves +4
+  Ring1  Communion Ring
+  Ring2  Kshama Ring No.9
+  Back   Merciful Cape
+  Waist  Mrc.Cpt. Belt
+  Feet   Egbesu Clogs
+
+Sunburst
+  Head   Mallquis Chapeau +1
+  Neck   Baetyl Pendant
+  Ear1   Vulcans Earring
+  Ear2   Cmn. Earring +1
+  Body   Wn Kaftan +1
+  Hands  Archmages Gloves +4
+  Ring1  Strendu Ring
+  Ring2  Shiva Ring +1
+  Back   Izdubar Mantle
+  Waist  Oneiros Sash
+  Legs   Intrepid Tonban
+  Feet   Spae. Sabots +3
+
+Tp_Default
+  Head   Jhakri Coronal
+  Neck   Deino Collar
+  Ear1   Cessance Earring
+  Ear2   Ethereal Earring
+  Body   Onca Suit
+  Hands  Archmages Gloves +4
+  Ring1  Chirich Ring
+  Ring2  Ragelises Ring
+  Waist  Patentia Sash
+  Feet   Egbesu Clogs
+
+Vidohunir
+  Head   Mallquis Chapeau +1
+  Neck   Baetyl Pendant
+  Body   Amalric Doublet +1
+  Hands  Archmages Gloves +4
+  Ring1  Shiva Ring +1
+  Ring2  Strendu Ring
+  Back   Izdubar Mantle
+  Waist  Oneiros Sash
+  Legs   Intrepid Tonban
+  Feet   Spae. Sabots +3

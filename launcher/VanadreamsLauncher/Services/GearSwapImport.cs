@@ -24,6 +24,7 @@ namespace Vanadreams.Services
     /// <summary>What came of reading one job's GearSwap files.</summary>
     public sealed class GearSwapJob
     {
+        internal Dictionary<string, string> Handlers { get; } = new Dictionary<string, string>();
         public string Character { get; set; }
         public string Job { get; set; }
         public List<string> Files { get; } = new List<string>();
@@ -41,7 +42,7 @@ namespace Vanadreams.Services
     /// whose gear file sits beside the job file. What GearSwap's libraries fill in at run time (Mote's elemental
     /// gorget, a cycle a function picks) is not in the file, so the slot is left out and named in the profile.
     ///
-    /// The rules are not carried over. GearSwap's precast and midcast functions are code against Windower's
+    /// Simple equip rules are translated from tokens. For code that relies on Windower's
     /// API; the profile gets LuAshitacast's handlers instead, which look sets up by the names GearSwap files use
     /// (precast.FC, precast.WS['Savage Blade'], midcast['Enhancing Magic'], engaged, idle, resting).
     /// </summary>
@@ -106,6 +107,7 @@ namespace Vanadreams.Services
             }
             var sets = lua.Global("sets") as LuaTable;
             if (sets != null) Flatten(sets, "", result, new HashSet<LuaTable>());
+            lua.Translate(result);
             return result;
         }
 
@@ -192,9 +194,11 @@ namespace Vanadreams.Services
             sb.AppendLine("    " + job.Character + " " + job.Job + ", imported from GearSwap by the Vanadreams launcher on " + importedOn + ".");
             sb.AppendLine("    From: " + string.Join(", ", job.Files.Select(Path.GetFileName)));
             sb.AppendLine();
-            sb.AppendLine("    Your sets came over as they were. Your GearSwap rules did not: the handlers at the bottom");
+            sb.AppendLine("    Simple equip rules are translated below. Other custom logic is omitted. Fallback handlers");
             sb.AppendLine("    pick sets by the names GearSwap uses (precast.FC, precast.WS['<weapon skill>'], midcast['<skill>'],");
             sb.AppendLine("    engaged, idle, resting). Change them freely; /lac addset <name> saves what you are wearing as a set.");
+            foreach (var rule in job.Handlers)
+                sb.AppendLine("    " + rule.Key + (rule.Value == null ? " skipped: unsupported logic or missing set. Review manually." : " translated."));
             if (job.Sets.Any(s => s.Slots.Any(x => x.Value.Augments.Count > 0)))
             {
                 sb.AppendLine();
@@ -213,6 +217,8 @@ namespace Vanadreams.Services
                     sb.AppendLine(("      " + g.Key + ": " + (where.Count <= 3 ? string.Join(", ", where) : where[0] + " and " + (where.Count - 1) + " more sets")).Replace("]]", "] ]"));
                 }
             }
+            // File names and unresolved paths can contain Lua long-comment terminators.
+            sb.Replace("]", "] ");
             sb.AppendLine("]]");
             sb.AppendLine();
             sb.AppendLine("local profile = {};");
@@ -231,11 +237,29 @@ namespace Vanadreams.Services
             sb.AppendLine("};");
             sb.AppendLine("profile.Sets = sets;");
             sb.AppendLine();
-            sb.Append(Handlers);
+            var handlers = Handlers;
+            // Insert from the end so offsets always refer to the trusted template, never a set name.
+            foreach (var phase in new[] { "Midcast", "Precast", "Default" })
+            {
+                var names = phase == "Default" ? new[] { "aftercast", "status_change", "pet_status_change" }
+                                               : new[] { phase.ToLowerInvariant() };
+                var rules = names.Where(n => job.Handlers.ContainsKey(n) && job.Handlers[n] != null).ToList();
+                if (rules.Count == 0) continue;
+                var signature = "profile.Handle" + phase + " = function()";
+                var code = new StringBuilder().AppendLine();
+                if (phase == "Default") code.AppendLine("    local player, pet = gData.GetPlayer(), gData.GetPet();");
+                else code.AppendLine("    local player, pet, spell = gData.GetPlayer(), gData.GetPet(), gData.GetAction();");
+                code.AppendLine("    local matched = false;");
+                foreach (var name in rules)
+                    code.AppendLine("    -- GearSwap " + name).Append(job.Handlers[name]);
+                code.AppendLine("    if matched then return end");
+                handlers = handlers.Insert(Handlers.IndexOf(signature, StringComparison.Ordinal) + signature.Length, code.ToString());
+            }
+            sb.Append(handlers);
             return sb.ToString();
         }
 
-        private static string Quote(string s) => "'" + (s ?? "").Replace("\\", "\\\\").Replace("'", "\\'").Replace("\r", "").Replace("\n", " ") + "'";
+        internal static string Quote(string s) => "'" + (s ?? "").Replace("\\", "\\\\").Replace("'", "\\'").Replace("\r", "").Replace("\n", " ") + "'";
 
         // The rules every imported profile starts from. The first set that exists wins.
         private const string Handlers = @"profile.Packer = {
@@ -282,7 +306,7 @@ end
 profile.HandleDefault = function()
     local player = gData.GetPlayer();
     if player.Status == 'Engaged' then
-        equip('engaged', 'Engaged', 'TP.Normal', 'TP', 'aftercast.Engaged', 'aftercast.TP', 'melee');
+        equip('engaged', 'Engaged', 'TP.Normal', 'TP', 'aftercast.Engaged', 'aftercast.TP', 'melee', 'Tp_Default');
     elseif player.Status == 'Resting' then
         equip('resting', 'Resting', 'aftercast.Resting', 'idle', 'Idle', 'aftercast.Idle');
     else
@@ -394,6 +418,7 @@ return profile;
         public void Run(string source)
         {
             _toks = Lex(source);
+            CollectHandlers();
             _p = 0;
             var guard = 0;
             while (Peek.Kind != T.End && guard++ < 2_000_000)
@@ -401,6 +426,173 @@ return profile;
                 var start = _p;
                 if (!TryAssignment()) _p = start + 1;
             }
+        }
+
+        // Keep only top-level event definitions. Never copy statements from a player file.
+        private readonly Dictionary<string, Tuple<List<Tok>, int>> _events = new Dictionary<string, Tuple<List<Tok>, int>>();
+        private static readonly string[] Events = { "precast", "midcast", "aftercast", "status_change", "pet_status_change" };
+
+        private void CollectHandlers()
+        {
+            int depth = 0;
+            for (int i = 0; i < _toks.Count - 2; i++)
+            {
+                if (_toks[i].Kind != T.Name) continue;
+                var word = _toks[i].Text;
+                if (depth == 0 && word == "function" && _toks[i + 1].Kind == T.Name &&
+                    Events.Contains(_toks[i + 1].Text) && (i == 0 || _toks[i - 1].Text != "local"))
+                    _events[_toks[i + 1].Text] = Tuple.Create(_toks, i + 2);
+                if (word == "function" || word == "if" || word == "do" || word == "repeat") depth++;
+                if (word == "end" || word == "until") depth--;
+            }
+        }
+
+        public void Translate(GearSwapJob job)
+        {
+            var known = new HashSet<string>(job.Sets.Select(s => s.Name));
+            foreach (var ev in _events)
+            {
+                _toks = ev.Value.Item1;
+                _p = ev.Value.Item2;
+                job.Handlers[ev.Key] = null;
+                try
+                {
+                    Need("(");
+                    var arg = Peek.Kind == T.Name ? Peek.Text : null;
+                    if (!Take(")"))
+                    {
+                        do { Identifier(); } while (Take(","));
+                        Need(")");
+                    }
+                    var body = new StringBuilder();
+                    Rules(body, known, ev.Key, arg, 1);
+                    Need("end");
+                    if (body.Length > 0) job.Handlers[ev.Key] = body.ToString();
+                }
+                catch (FormatException) { } // Skip the entire callback, including any earlier equip calls.
+            }
+        }
+
+        private bool Take(string token)
+        {
+            if (!IsSym(token) && !IsWord(token)) return false;
+            _p++;
+            return true;
+        }
+
+        private void Need(string token)
+        {
+            if (!Take(token)) throw new FormatException();
+        }
+
+        private string Identifier()
+        {
+            if (Peek.Kind != T.Name || Keywords.Contains(Peek.Text)) throw new FormatException();
+            return Next().Text;
+        }
+
+        private string Literal()
+        {
+            if (Peek.Kind != T.String) throw new FormatException();
+            return Next().Text;
+        }
+
+        private void Rules(StringBuilder code, HashSet<string> known, string phase, string arg, int depth)
+        {
+            if (depth > 12) throw new FormatException();
+            var indent = new string(' ', depth * 4);
+            while (true)
+            {
+                if (Take(";")) continue;
+                if (Take("equip"))
+                {
+                    Need("(");
+                    Need("sets");
+                    var path = new List<string>();
+                    while (Take(".") || IsSym("["))
+                    {
+                        if (Take("[")) { path.Add(Literal()); Need("]"); }
+                        else path.Add(Identifier());
+                    }
+                    Need(")");
+                    var name = string.Join(".", path);
+                    if (!known.Contains(name)) throw new FormatException();
+                    code.AppendLine(indent + "equip(" + GearSwapImport.Quote(name) + "); matched = true;");
+                }
+                else if (Take("if"))
+                {
+                    var keyword = "if ";
+                    do
+                    {
+                        code.Append(indent + keyword + Condition(phase, arg, 0)).AppendLine(" then");
+                        Need("then");
+                        Rules(code, known, phase, arg, depth + 1);
+                        keyword = "elseif ";
+                    } while (Take("elseif"));
+                    if (Take("else"))
+                    {
+                        code.AppendLine(indent + "else");
+                        Rules(code, known, phase, arg, depth + 1);
+                    }
+                    Need("end");
+                    code.AppendLine(indent + "end");
+                }
+                else return;
+            }
+        }
+
+        private string Condition(string phase, string arg, int depth)
+        {
+            if (depth > 12) throw new FormatException();
+            var result = new StringBuilder();
+            do
+            {
+                if (Take("not")) result.Append("not ");
+                if (Take("("))
+                {
+                    result.Append("(" + Condition(phase, arg, depth + 1) + ")");
+                    Need(")");
+                }
+                else
+                {
+                    var who = Identifier();
+                    string lhs;
+                    if (who == arg && phase == "status_change") lhs = "player.Status";
+                    else if (who == arg && phase == "pet_status_change") lhs = "(pet and pet.Status)";
+                    else
+                    {
+                        Need(".");
+                        var field = Identifier();
+                        if (who == "pet" && field == "isvalid")
+                        {
+                            result.Append("(pet ~= nil)");
+                            if (Take("==")) result.Append(" == ");
+                            else if (Take("~=")) result.Append(" ~= ");
+                            else continue;
+                            if (Take("true")) result.Append("true");
+                            else if (Take("false")) result.Append("false");
+                            else throw new FormatException();
+                            continue;
+                        }
+                        if (who == "player" && field == "status") lhs = "player.Status";
+                        else if (who == "pet" && field == "status") lhs = "(pet and pet.Status)";
+                        else if (who == arg && (phase == "precast" || phase == "midcast") &&
+                                 (field == "english" || field == "name" || field == "skill"))
+                            lhs = field == "skill" ? "spell.Skill" : "spell.Name";
+                        else throw new FormatException();
+                    }
+                    var op = Take("==") ? " == " : Take("~=") ? " ~= " : throw new FormatException();
+                    result.Append(lhs + op + GearSwapImport.Quote(Literal()));
+                }
+            } while (JoinCondition(result));
+            return result.ToString();
+        }
+
+        private bool JoinCondition(StringBuilder result)
+        {
+            if (!IsWord("and") && !IsWord("or")) return false;
+            result.Append(" " + Next().Text + " ");
+            return true;
         }
 
         // ---- statements ----

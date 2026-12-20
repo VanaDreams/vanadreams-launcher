@@ -20,7 +20,7 @@ local addon_path = ...
 package.path = addon_path .. '/?.lua;' .. package.path
 bit = require('bit')
 function T(t) return t end
-package.preload['encoding'] = function() return {} end
+package.preload['lac.encoding'] = function() return {} end
 local HASTE = 384
 local slotBit = {}
 for i = 1, 16 do slotBit[i] = bit.lshift(1, i - 1) end

@@ -1,0 +1,403 @@
+# nin99_dnc49: NIN99/DNC49, 320 pieces carried, holding Main Aluh Jambiya
+
+AeolianEdge
+  Head   Malignance Chapeau
+  Neck   Shifting Necklace
+  Ear1   Aquilos Pearl
+  Body   Cs Vest +1
+  Hands  Hattori Tekko +2
+  Ring1  Medadas Ring
+  Ring2  Karieyh Ring +1
+  Back   Izdubar Mantle
+  Waist  Skrymir Cord
+  Legs   Wn Braccae +1
+  Feet   Mummu Gamashes
+
+Burst
+  Head   Malignance Chapeau
+  Neck   Mohbwa Scarf +1
+  Ear1   Aquilos Pearl
+  Body   Cs Vest +1
+  Hands  Hattori Tekko +2
+  Ring1  Medadas Ring
+  Ring2  Zircon Ring
+  Back   Izdubar Mantle
+  Waist  Skrymir Cord
+  Legs   Wn Braccae +1
+  Feet   Mummu Gamashes
+
+CuringWaltz
+  Head   Felistris Mask
+  Ear1   Beastly Earring
+  Ear2   Melody Earring
+  Body   Revelation Platemail
+  Hands  Mpacas Gloves
+  Legs   Wn Braccae +1
+  Feet   Mummu Gamashes
+
+CuringWaltzIi
+  Head   Felistris Mask
+  Ear1   Beastly Earring
+  Ear2   Melody Earring
+  Body   Revelation Platemail
+  Hands  Mpacas Gloves
+  Legs   Wn Braccae +1
+  Feet   Mummu Gamashes
+
+CuringWaltzIii
+  Head   Felistris Mask
+  Ear1   Beastly Earring
+  Ear2   Melody Earring
+  Body   Revelation Platemail
+  Hands  Mpacas Gloves
+  Legs   Wn Braccae +1
+  Feet   Mummu Gamashes
+
+Cyclone
+  Head   Malignance Chapeau
+  Neck   Shifting Necklace
+  Ear1   Aquilos Pearl
+  Body   Cs Vest +1
+  Hands  Hattori Tekko +2
+  Ring1  Medadas Ring
+  Ring2  Karieyh Ring +1
+  Back   Izdubar Mantle
+  Waist  Skrymir Cord
+  Legs   Wn Braccae +1
+  Feet   Mummu Gamashes
+
+DancingEdge
+  Head   Malignance Chapeau
+  Neck   Rioters Collar
+  Ear1   Spike Earring
+  Ear2   Beastly Earring
+  Body   Revelation Platemail
+  Hands  Hattori Tekko +2
+  Ring1  Shukuyu Ring
+  Ring2  Karieyh Ring +1
+  Back   Attackers Mantle
+  Waist  Caudata Belt
+  Legs   Mochi. Hakama +3
+  Feet   Mummu Gamashes
+
+DivineWaltz
+  Head   Felistris Mask
+  Ear1   Beastly Earring
+  Ear2   Melody Earring
+  Body   Revelation Platemail
+  Hands  Mpacas Gloves
+  Legs   Wn Braccae +1
+  Feet   Mummu Gamashes
+
+Doomed
+  Ring1  Eshmuns Ring
+  Ring2  Purity Ring
+
+Dt
+  Head   Malignance Chapeau
+  Neck   Elite Royal Collar
+  Ear1   Evader Earring +1
+  Ear2   Stoic Earring
+  Body   Revelation Platemail
+  Hands  Mpacas Gloves
+  Ring1  Purity Ring
+  Ring2  Sattva Ring
+  Back   Moonbeam Cape
+  Waist  Light Belt
+  Legs   Wn Braccae +1
+  Feet   Diama. Sollerets
+
+Dt_Magic
+  Head   Malignance Chapeau
+  Neck   Elite Royal Collar
+  Ear1   Stoic Earring
+  Ear2   Pennon Earring
+  Body   Cs Vest +1
+  Hands  Mpacas Gloves
+  Ring1  Purity Ring
+  Ring2  Sattva Ring
+  Back   Moonbeam Cape
+  Legs   Wn Braccae +1
+  Feet   Mummu Gamashes
+
+Dt_Physical
+  Head   Malignance Chapeau
+  Neck   Elite Royal Collar
+  Ear1   Stoic Earring
+  Ear2   Pennon Earring
+  Body   Revelation Platemail
+  Hands  Mpacas Gloves
+  Ring1  Purity Ring
+  Ring2  Sattva Ring
+  Back   Moonbeam Cape
+  Waist  Light Belt
+  Legs   Wn Braccae +1
+  Feet   Diama. Sollerets
+
+Evisceration
+  Head   Malignance Chapeau
+  Neck   Rioters Collar
+  Ear1   Spike Earring
+  Body   Revelation Platemail
+  Hands  Hattori Tekko +2
+  Ring1  Shukuyu Ring
+  Ring2  Karieyh Ring +1
+  Back   Attackers Mantle
+  Waist  Caudata Belt
+  Legs   Mochi. Hakama +3
+  Feet   Mummu Gamashes
+
+Exenterator
+  Head   Malignance Chapeau
+  Neck   Rioters Collar
+  Ear1   Pennon Earring
+  Ear2   Spike Earring
+  Body   Revelation Platemail
+  Hands  Hattori Tekko +2
+  Ring1  Garuda Ring +1
+  Ring2  Shukuyu Ring
+  Back   Attackers Mantle
+  Waist  Caudata Belt
+  Legs   Mochi. Hakama +3
+  Feet   Mummu Gamashes
+
+Futae
+  Hands  Hattori Tekko +2
+
+GustSlash
+  Head   Malignance Chapeau
+  Neck   Shifting Necklace
+  Ear1   Aquilos Pearl
+  Body   Cs Vest +1
+  Hands  Hattori Tekko +2
+  Ring1  Medadas Ring
+  Ring2  Karieyh Ring +1
+  Back   Izdubar Mantle
+  Waist  Skrymir Cord
+  Legs   Wn Braccae +1
+  Feet   Mummu Gamashes
+
+HolyWater
+  Ring1  Purity Ring
+  Ring2  Eshmuns Ring
+
+Idle
+  Head   Malignance Chapeau
+  Neck   Elite Royal Collar
+  Ear1   Evader Earring +1
+  Ear2   Beastly Earring
+  Body   Revelation Platemail
+  Hands  Mpacas Gloves
+  Ring1  Shneddick Ring
+  Ring2  Purity Ring
+  Back   Moonbeam Cape
+  Legs   Wn Braccae +1
+  Feet   Mummu Gamashes
+
+Idle_Refresh
+  Head   Malignance Chapeau
+  Neck   Elite Royal Collar
+  Body   Revelation Platemail
+  Hands  Mpacas Gloves
+  Back   Moonbeam Cape
+  Legs   Wn Braccae +1
+  Feet   Diama. Sollerets
+
+Idle_Regen
+  Head   Malignance Chapeau
+  Neck   Yngvi Choker
+  Body   Revelation Platemail
+  Hands  Rao Kote +1
+  Back   Scuta Cape
+  Legs   Rao Haidate +1
+  Feet   Diama. Sollerets
+
+Interim
+  Head   Malignance Chapeau
+  Neck   Elite Royal Collar
+  Ear1   Halasz Earring
+  Body   Revelation Platemail
+  Hands  Mpacas Gloves
+  Ring1  Purity Ring
+  Back   Moonbeam Cape
+  Legs   Wn Braccae +1
+  Feet   Diama. Sollerets
+
+Macc
+  Head   Malignance Chapeau
+  Neck   Mohbwa Scarf +1
+  Ear1   Aquilos Pearl
+  Ear2   Ryakhos Earring
+  Body   Revelation Platemail
+  Hands  Hattori Tekko +2
+  Ring1  Medadas Ring
+  Ring2  Aqua Ring
+  Back   Izdubar Mantle
+  Waist  Skrymir Cord
+  Legs   Mochi. Hakama +3
+  Feet   Mummu Gamashes
+
+Midshot
+  Head   Malignance Chapeau
+  Neck   Haraldrs Muffler
+  Ear1   Beta Earring
+  Ear2   Pennon Earring
+  Body   Revelation Platemail
+  Hands  Hattori Tekko +2
+  Ring1  Garuda Ring +1
+  Ring2  Carapace Ring +1
+  Back   Marid Mantle +1
+  Legs   Wn Braccae +1
+  Feet   Mummu Gamashes
+
+Midshot_Acc
+  Head   Malignance Chapeau
+  Neck   Haraldrs Muffler
+  Ear1   Beta Earring
+  Ear2   Pennon Earring
+  Body   Revelation Platemail
+  Hands  Hattori Tekko +2
+  Ring1  Garuda Ring +1
+  Ring2  Carapace Ring +1
+  Back   Fugacity Mantle
+  Legs   Wn Braccae +1
+  Feet   Mummu Gamashes
+
+Movement
+  Ring1  Shneddick Ring
+
+Ninjutsu
+  Head   Malignance Chapeau
+  Neck   Mohbwa Scarf +1
+  Ear1   Ninjutsu Earring
+  Ear2   Aquilos Pearl
+  Body   Cs Vest +1
+  Hands  Hattori Tekko +2
+  Ring1  Medadas Ring
+  Ring2  Zircon Ring
+  Back   Izdubar Mantle
+  Waist  Skrymir Cord
+  Legs   Wn Braccae +1
+  Feet   Mummu Gamashes
+
+Precast
+  Head   Malignance Chapeau
+  Neck   Elite Royal Collar
+  Body   Foppish Tunica
+  Hands  Sombra Mittens
+  Ring1  Medadas Ring
+  Back   Moonbeam Cape
+  Legs   Wn Braccae +1
+  Feet   Diama. Sollerets
+
+Resting
+  Head   Lunar Cap
+  Ear1   Stoic Earring
+
+Shadowstitch
+  Head   Hizamaru Somen +1
+  Neck   Rioters Collar
+  Ear1   Beastly Earring
+  Ear2   Spike Earring
+  Body   Revelation Platemail
+  Hands  Hattori Tekko +2
+  Ring1  Karieyh Ring +1
+  Ring2  Shukuyu Ring
+  Back   Attackers Mantle
+  Waist  Caudata Belt
+  Legs   Mochi. Hakama +3
+  Feet   Diama. Sollerets
+
+SharkBite
+  Head   Malignance Chapeau
+  Neck   Rioters Collar
+  Ear1   Spike Earring
+  Ear2   Pennon Earring
+  Body   Revelation Platemail
+  Hands  Hattori Tekko +2
+  Ring1  Shukuyu Ring
+  Ring2  Garuda Ring +1
+  Back   Attackers Mantle
+  Waist  Caudata Belt
+  Legs   Mochi. Hakama +3
+  Feet   Mummu Gamashes
+
+Tp_Acc
+  Head   Malignance Chapeau
+  Neck   Rioters Collar
+  Ear1   Pennon Earring
+  Body   Revelation Platemail
+  Hands  Hattori Tekko +2
+  Ring1  Oneiros Annulet
+  Ring2  Varar Ring
+  Back   Attackers Mantle
+  Legs   Wn Braccae +1
+  Feet   Mummu Gamashes
+
+Tp_Default
+  Head   Malignance Chapeau
+  Neck   Rioters Collar
+  Ear1   Spike Earring
+  Ear2   Rebel Earring
+  Body   Revelation Platemail
+  Hands  Mpacas Gloves
+  Ring1  Shukuyu Ring
+  Ring2  Oneiros Annulet
+  Back   Attackers Mantle
+  Waist  Caudata Belt
+  Legs   Wn Braccae +1
+  Feet   Mummu Gamashes
+
+Tp_Hybrid
+  Head   Malignance Chapeau
+  Neck   Elite Royal Collar
+  Ear1   Spike Earring
+  Ear2   Nemesis Earring
+  Body   Revelation Platemail
+  Hands  Mpacas Gloves
+  Ring1  Purity Ring
+  Ring2  Oneiros Annulet
+  Back   Moonbeam Cape
+  Waist  Caudata Belt
+  Legs   Wn Braccae +1
+  Feet   Diama. Sollerets
+
+ViperBite
+  Head   Malignance Chapeau
+  Neck   Shifting Necklace
+  Ear1   Spike Earring
+  Body   Revelation Platemail
+  Hands  Hattori Tekko +2
+  Ring1  Karieyh Ring +1
+  Ring2  Shukuyu Ring
+  Back   Attackers Mantle
+  Waist  Caudata Belt
+  Legs   Wn Braccae +1
+  Feet   Mummu Gamashes
+
+WaspSting
+  Head   Malignance Chapeau
+  Neck   Shifting Necklace
+  Ear1   Spike Earring
+  Body   Revelation Platemail
+  Hands  Hattori Tekko +2
+  Ring1  Karieyh Ring +1
+  Ring2  Shukuyu Ring
+  Back   Attackers Mantle
+  Waist  Caudata Belt
+  Legs   Wn Braccae +1
+  Feet   Mummu Gamashes
+
+Ws_Default
+  Head   Hizamaru Somen +1
+  Neck   Rioters Collar
+  Ear1   Spike Earring
+  Ear2   Rebel Earring
+  Body   Revelation Platemail
+  Hands  Hattori Tekko +2
+  Ring1  Shukuyu Ring
+  Ring2  Karieyh Ring +1
+  Back   Attackers Mantle
+  Waist  Caudata Belt
+  Legs   Mochi. Hakama +3
+  Feet   Mummu Gamashes

@@ -1,0 +1,518 @@
+# blu99_nin49: BLU99/NIN49, 320 pieces carried, holding Main Heimdalls Doom
+
+BlueMagical
+  Head   Aya. Zucchetto
+  Neck   Black Neckerchief
+  Ear1   Moldavite Earring
+  Ear2   Saviesa Pearl
+  Body   Prestige Platemail
+  Hands  Jhakri Cuffs +2
+  Ring1  Genius Ring
+  Back   Murky Mantle
+  Waist  Jungle Rope
+  Legs   Mgf Chausses +1
+  Feet   Egbesu Clogs
+
+BluePhysical
+  Head   Aya. Zucchetto
+  Neck   Peacock Amulet
+  Body   Prestige Platemail
+  Hands  Jhakri Cuffs +2
+  Ring1  Ilabrat Ring
+  Ring2  Vulcans Ring
+  Back   Smilod. Mantle +1
+  Waist  Cornelias Belt
+  Legs   Mgf Chausses +1
+  Feet   Egbesu Clogs
+
+BurningBlade
+  Head   Aya. Zucchetto
+  Neck   Bull Necklace
+  Ear1   Moldavite Earring
+  Ear2   Saviesa Pearl
+  Body   Prestige Platemail
+  Hands  Jhakri Cuffs +2
+  Ring1  Vulcans Ring
+  Ring2  Genius Ring
+  Back   Murky Mantle
+  Waist  Cornelias Belt
+  Legs   Mgf Chausses +1
+  Feet   Egbesu Clogs
+
+Burst
+  Head   Aya. Zucchetto
+  Neck   Black Neckerchief
+  Ear1   Moldavite Earring
+  Ear2   Saviesa Pearl
+  Body   Nyame Mail
+  Hands  Jhakri Cuffs +2
+  Ring1  Genius Ring
+  Back   Murky Mantle
+  Waist  Jungle Rope
+  Legs   Assim. Shalwar +3
+  Feet   Egbesu Clogs
+
+BurstAffinity
+  Legs   Assim. Shalwar +3
+
+ChainAffinity
+  Head   Mavi Kavuk +2
+
+ChantDuCygne
+  Head   Aya. Zucchetto
+  Neck   Peacock Amulet
+  Ear1   Ethereal Earring
+  Body   Prestige Platemail
+  Hands  Jhakri Cuffs +2
+  Ring1  Ilabrat Ring
+  Ring2  Airy Ring
+  Back   Nifty Mantle
+  Waist  Forest Belt
+  Legs   Mgf Chausses +1
+  Feet   Egbesu Clogs
+
+CircleBlade
+  Head   Lilitu Headpiece
+  Neck   Bull Necklace
+  Ear1   Ethereal Earring
+  Body   Prestige Platemail
+  Hands  Jhakri Cuffs +2
+  Ring1  Ilabrat Ring
+  Ring2  Vulcans Ring
+  Back   Foragers Mantle
+  Waist  Cornelias Belt
+  Legs   Assim. Shalwar +3
+  Feet   Egbesu Clogs
+
+Cure
+  Head   Haruspex Hat +1
+  Neck   Henic Torque
+  Ear1   Aqua Earring
+  Body   Prestige Platemail
+  Hands  Pinga Mittens +1
+  Ring1  Menelauss Ring
+  Ring2  Ephedra Ring
+  Legs   Pinga Pants +1
+  Feet   Egbesu Clogs
+
+Cure_Precast
+  Head   Haruspex Hat +1
+  Body   Prestige Platemail
+  Hands  Pinga Mittens +1
+  Legs   Pinga Pants +1
+
+Cure_Self
+  Head   Haruspex Hat +1
+  Neck   Promise Badge
+  Ear1   Aqua Earring
+  Body   Prestige Platemail
+  Hands  Pinga Mittens +1
+  Ring1  Menelauss Ring
+  Ring2  Aquamarine Ring
+  Legs   Pinga Pants +1
+  Feet   Egbesu Clogs
+
+Cursna
+  Neck   Henic Torque
+  Ring1  Menelauss Ring
+  Ring2  Ephedra Ring
+
+Doomed
+  Neck   Nicanders Necklace
+
+Dt
+  Head   Aya. Zucchetto
+  Neck   Rho Necklace
+  Ear1   Mavi Earring
+  Ear2   Ethereal Earring
+  Body   Nyame Mail
+  Hands  Pinga Mittens +1
+  Ring1  Ilabrat Ring
+  Ring2  Bloodbead Ring
+  Back   Cheviot Cape
+  Waist  Forest Belt
+  Legs   Mgf Chausses +1
+  Feet   Egbesu Clogs
+
+Dt_Magic
+  Head   Aya. Zucchetto
+  Neck   Rho Necklace
+  Ear1   Mavi Earring
+  Ear2   Ethereal Earring
+  Body   Nyame Mail
+  Hands  Pinga Mittens +1
+  Ring1  Ilabrat Ring
+  Ring2  Bloodbead Ring
+  Back   Cheviot Cape
+  Waist  Forest Belt
+  Legs   Mgf Chausses +1
+  Feet   Egbesu Clogs
+
+Dt_Physical
+  Head   Aya. Zucchetto
+  Neck   Rho Necklace
+  Ear1   Mavi Earring
+  Ear2   Ethereal Earring
+  Body   Nyame Mail
+  Hands  Luh. Bazubands +2
+  Ring1  Ilabrat Ring
+  Ring2  Bloodbead Ring
+  Back   Cheviot Cape
+  Waist  Forest Belt
+  Legs   Mgf Chausses +1
+  Feet   Egbesu Clogs
+
+Enhancing
+  Neck   Enhancing Torque
+  Legs   Feas Slops
+
+Enhancing_Precast
+  Head   Haruspex Hat +1
+  Body   Prestige Platemail
+  Hands  Pinga Mittens +1
+  Legs   Pinga Pants +1
+
+Enhancing_Self
+  Neck   Enhancing Torque
+  Legs   Feas Slops
+
+Enhancing_Skill
+  Neck   Enhancing Torque
+  Legs   Feas Slops
+
+Expiacion
+  Head   Lilitu Headpiece
+  Neck   Peacock Amulet
+  Ear1   Ethereal Earring
+  Ear2   Saviesa Pearl
+  Body   Prestige Platemail
+  Hands  Jhakri Cuffs +2
+  Ring1  Ilabrat Ring
+  Ring2  Petrov Ring
+  Back   Foragers Mantle
+  Waist  Cornelias Belt
+  Legs   Mgf Chausses +1
+  Feet   Egbesu Clogs
+
+FastBlade
+  Head   Lilitu Headpiece
+  Neck   Peacock Amulet
+  Ear1   Ethereal Earring
+  Body   Prestige Platemail
+  Hands  Jhakri Cuffs +2
+  Ring1  Ilabrat Ring
+  Ring2  Petrov Ring
+  Back   Foragers Mantle
+  Waist  Cornelias Belt
+  Legs   Mgf Chausses +1
+  Feet   Egbesu Clogs
+
+FlatBlade
+  Head   Lilitu Headpiece
+  Neck   Bull Necklace
+  Ear1   Ethereal Earring
+  Body   Prestige Platemail
+  Hands  Jhakri Cuffs +2
+  Ring1  Ilabrat Ring
+  Ring2  Vulcans Ring
+  Back   Foragers Mantle
+  Waist  Cornelias Belt
+  Legs   Assim. Shalwar +3
+  Feet   Egbesu Clogs
+
+GlorySlash
+  Head   Lilitu Headpiece
+  Neck   Peacock Amulet
+  Ear1   Ethereal Earring
+  Body   Prestige Platemail
+  Hands  Jhakri Cuffs +2
+  Ring1  Ilabrat Ring
+  Ring2  Vulcans Ring
+  Back   Foragers Mantle
+  Waist  Cornelias Belt
+  Legs   Mgf Chausses +1
+  Feet   Egbesu Clogs
+
+HolyWater
+  Neck   Nicanders Necklace
+
+Idle
+  Head   Aya. Zucchetto
+  Neck   Rho Necklace
+  Ear1   Mavi Earring
+  Ear2   Ethereal Earring
+  Body   Nyame Mail
+  Hands  Pinga Mittens +1
+  Ring1  Ilabrat Ring
+  Ring2  Bloodbead Ring
+  Back   Cheviot Cape
+  Waist  Forest Belt
+  Legs   Mgf Chausses +1
+  Feet   Egbesu Clogs
+
+Idle_Refresh
+  Head   Aya. Zucchetto
+  Body   Nyame Mail
+  Back   Cheviot Cape
+  Legs   Mgf Chausses +1
+  Feet   Dux Greaves +1
+
+Idle_Regen
+  Head   Aya. Zucchetto
+  Body   Nyame Mail
+  Back   Cheviot Cape
+  Legs   Mgf Chausses +1
+  Feet   Dux Greaves +1
+
+Interim
+  Head   Aya. Zucchetto
+  Body   Nyame Mail
+  Hands  Amalric Gages
+  Back   Cheviot Cape
+  Waist  Brocade Obi +1
+  Legs   Mgf Chausses +1
+  Feet   Dux Greaves +1
+
+Macc
+  Head   Aya. Zucchetto
+  Neck   Henic Torque
+  Ear1   Saviesa Pearl
+  Ear2   Mavi Earring
+  Body   Nyame Mail
+  Hands  Jhakri Cuffs +2
+  Ring1  Genius Ring
+  Ring2  Aquamarine Ring
+  Waist  Jungle Rope
+  Legs   Assim. Shalwar +3
+  Feet   Egbesu Clogs
+
+Ninjutsu
+  Head   Aya. Zucchetto
+  Neck   Henic Torque
+  Ear1   Moldavite Earring
+  Ear2   Saviesa Pearl
+  Body   Prestige Platemail
+  Hands  Jhakri Cuffs +2
+  Ring1  Genius Ring
+  Back   Astute Cape
+  Waist  Jungle Rope
+  Legs   Mgf Chausses +1
+  Feet   Egbesu Clogs
+
+Obi_Earth
+  Waist  Dorin Obi
+
+Phalanx
+  Neck   Enhancing Torque
+  Legs   Feas Slops
+
+Precast
+  Head   Haruspex Hat +1
+  Body   Prestige Platemail
+  Hands  Pinga Mittens +1
+  Back   Cheviot Cape
+  Legs   Pinga Pants +1
+  Feet   Dux Greaves +1
+
+RedLotusBlade
+  Head   Aya. Zucchetto
+  Neck   Bull Necklace
+  Ear1   Moldavite Earring
+  Ear2   Saviesa Pearl
+  Body   Prestige Platemail
+  Hands  Jhakri Cuffs +2
+  Ring1  Vulcans Ring
+  Ring2  Genius Ring
+  Back   Murky Mantle
+  Waist  Cornelias Belt
+  Legs   Mgf Chausses +1
+  Feet   Egbesu Clogs
+
+Refresh
+  Neck   Enhancing Torque
+  Legs   Feas Slops
+
+Regen
+  Neck   Enhancing Torque
+  Legs   Feas Slops
+
+Requiescat
+  Head   Lilitu Headpiece
+  Neck   Promise Badge
+  Ear1   Aqua Earring
+  Ear2   Ethereal Earring
+  Body   Prestige Platemail
+  Hands  Jhakri Cuffs +2
+  Ring1  Ilabrat Ring
+  Ring2  Aquamarine Ring
+  Back   Foragers Mantle
+  Waist  Phasmida Belt
+  Legs   Mgf Chausses +1
+  Feet   Egbesu Clogs
+
+Resting
+  Head   Orvail Corona
+  Neck   Pch. Collar
+  Body   Mahatma Hpl.
+  Waist  Mohbwa Sash +1
+  Legs   Yigit Seraweels
+
+SanguineBlade
+  Head   Aya. Zucchetto
+  Neck   Promise Badge
+  Ear1   Moldavite Earring
+  Ear2   Saviesa Pearl
+  Body   Prestige Platemail
+  Hands  Jhakri Cuffs +2
+  Ring1  Vulcans Ring
+  Ring2  Aquamarine Ring
+  Back   Murky Mantle
+  Waist  Cornelias Belt
+  Legs   Mgf Chausses +1
+  Feet   Egbesu Clogs
+
+SavageBlade
+  Head   Lilitu Headpiece
+  Neck   Promise Badge
+  Ear1   Ethereal Earring
+  Ear2   Aqua Earring
+  Body   Prestige Platemail
+  Hands  Jhakri Cuffs +2
+  Ring1  Ilabrat Ring
+  Ring2  Vulcans Ring
+  Back   Foragers Mantle
+  Waist  Cornelias Belt
+  Legs   Mgf Chausses +1
+  Feet   Egbesu Clogs
+
+SeraphBlade
+  Head   Aya. Zucchetto
+  Neck   Promise Badge
+  Ear1   Moldavite Earring
+  Ear2   Aqua Earring
+  Body   Prestige Platemail
+  Hands  Jhakri Cuffs +2
+  Ring1  Vulcans Ring
+  Ring2  Petrov Ring
+  Back   Murky Mantle
+  Waist  Cornelias Belt
+  Legs   Mgf Chausses +1
+  Feet   Egbesu Clogs
+
+ShiningBlade
+  Head   Aya. Zucchetto
+  Neck   Promise Badge
+  Ear1   Moldavite Earring
+  Ear2   Aqua Earring
+  Body   Prestige Platemail
+  Hands  Jhakri Cuffs +2
+  Ring1  Vulcans Ring
+  Ring2  Petrov Ring
+  Back   Murky Mantle
+  Waist  Cornelias Belt
+  Legs   Mgf Chausses +1
+  Feet   Egbesu Clogs
+
+Stoneskin
+  Head   Haruspex Hat +1
+  Neck   Enhancing Torque
+  Ear1   Aqua Earring
+  Body   Prestige Platemail
+  Hands  Pinga Mittens +1
+  Ring1  Aquamarine Ring
+  Ring2  Trq. Ring +1
+  Legs   Pinga Pants +1
+  Feet   Egbesu Clogs
+
+SwiftBlade
+  Head   Aya. Zucchetto
+  Neck   Peacock Amulet
+  Ear1   Ethereal Earring
+  Ear2   Aqua Earring
+  Body   Prestige Platemail
+  Hands  Jhakri Cuffs +2
+  Ring1  Ilabrat Ring
+  Ring2  Vulcans Ring
+  Back   Foragers Mantle
+  Waist  Cornelias Belt
+  Legs   Mgf Chausses +1
+  Feet   Egbesu Clogs
+
+Tp_Acc
+  Head   Aya. Zucchetto
+  Neck   Peacock Amulet
+  Ear1   Austers Pearl
+  Body   Prestige Platemail
+  Hands  Jhakri Cuffs +2
+  Ring1  Ilabrat Ring
+  Ring2  Petrov Ring
+  Back   Accura Cape
+  Waist  Phasmida Belt
+  Legs   Mgf Chausses +1
+  Feet   Egbesu Clogs
+
+Tp_Default
+  Head   Aya. Zucchetto
+  Neck   Peacock Amulet
+  Ear1   Ethereal Earring
+  Body   Prestige Platemail
+  Hands  Jhakri Cuffs +2
+  Ring1  Ilabrat Ring
+  Ring2  Petrov Ring
+  Back   Foragers Mantle
+  Waist  Phasmida Belt
+  Legs   Mgf Chausses +1
+  Feet   Egbesu Clogs
+
+Tp_Hybrid
+  Head   Aya. Zucchetto
+  Neck   Peacock Amulet
+  Ear1   Ethereal Earring
+  Body   Prestige Platemail
+  Hands  Jhakri Cuffs +2
+  Ring1  Ilabrat Ring
+  Ring2  Petrov Ring
+  Back   Cheviot Cape
+  Waist  Phasmida Belt
+  Legs   Mgf Chausses +1
+  Feet   Egbesu Clogs
+
+UrielBlade
+  Head   Aya. Zucchetto
+  Neck   Promise Badge
+  Ear1   Moldavite Earring
+  Ear2   Aqua Earring
+  Body   Prestige Platemail
+  Hands  Jhakri Cuffs +2
+  Ring1  Vulcans Ring
+  Ring2  Petrov Ring
+  Back   Murky Mantle
+  Waist  Cornelias Belt
+  Legs   Mgf Chausses +1
+  Feet   Egbesu Clogs
+
+VorpalBlade
+  Head   Lilitu Headpiece
+  Neck   Bull Necklace
+  Ear1   Ethereal Earring
+  Body   Prestige Platemail
+  Hands  Jhakri Cuffs +2
+  Ring1  Ilabrat Ring
+  Ring2  Vulcans Ring
+  Back   Foragers Mantle
+  Waist  Cornelias Belt
+  Legs   Mgf Chausses +1
+  Feet   Egbesu Clogs
+
+Ws_Default
+  Head   Lilitu Headpiece
+  Neck   Bull Necklace
+  Ear1   Ethereal Earring
+  Body   Prestige Platemail
+  Hands  Jhakri Cuffs +2
+  Ring1  Ilabrat Ring
+  Ring2  Vulcans Ring
+  Back   Foragers Mantle
+  Waist  Cornelias Belt
+  Legs   Mgf Chausses +1
+  Feet   Egbesu Clogs

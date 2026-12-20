@@ -1,3 +1,4 @@
+local ctx = require('vg.context');
 --[[
     vanagear: the checks every job template calls (local vg = gVanaInclude in templates\<JOB>.lua), the same
     for every job, so a template's own handlers stay about the job.
@@ -32,9 +33,9 @@ local towns = {
 
 -- the profile's set by name (sets over built), put on only if it has gear in it
 local function wear(name)
-    local set = (gProfile ~= nil) and (type(gProfile.Sets) == 'table') and gProfile.Sets[name] or nil;
+    local set = (ctx.profile ~= nil) and (type(ctx.profile.Sets) == 'table') and ctx.profile.Sets[name] or nil;
     if (set ~= nil) and (next(set) ~= nil) then
-        gFunc.EquipSet(set);
+        ctx.func.EquipSet(set);
         return true;
     end
     return false;
@@ -52,9 +53,9 @@ include.Low = function(name, value)
 end
 
 include.Default = function()
-    local t = gVana.Toggles;
-    local player = gData.GetPlayer();
-    local pet = gData.GetPet();
+    local t = ctx.vana.Toggles;
+    local player = ctx.data.GetPlayer();
+    local pet = ctx.data.GetPet();
 
     -- standing: the idle overlays, the ones that went on by themselves keeping your own Idle picks
     if (player.Status == 'Idle') then
@@ -66,8 +67,8 @@ include.Default = function()
         elseif (idle == 'auto') and (player.MaxMP > 0) and (player.MPP < 70) and (wear('Idle_Refresh')) then auto[#auto + 1] = 'Idle_Refresh'; end
         if (idle == 'speed') then wear('Movement');
         elseif (player.IsMoving) and (not t.Kite) and (wear('Movement')) then auto[#auto + 1] = 'Movement'; end
-        if (#auto > 0) then gVanaStock.HoldOwn('Idle', auto); end
-        local env = gData.GetEnvironment();
+        if (#auto > 0) then ctx.stock.HoldOwn('Idle', auto); end
+        local env = ctx.data.GetEnvironment();
         if (env ~= nil) and (towns[env.Area or '']) then wear('Town'); end
     end
 
@@ -80,9 +81,9 @@ include.Default = function()
     if (pet ~= nil) and ((pet.HPP or 100) < 50) then wear('PetDT'); end
 
     -- ailments, last: what you wear for them beats everything above
-    if (gData.GetBuffCount('Sleep') > 0) then wear('Sleeping'); end
-    if (gData.GetBuffCount('Doom') > 0) or (gData.GetBuffCount('Bane') > 0) then wear('Doomed'); end
-    if (gData.GetBuffCount('Weakened') > 0) then wear('Reraise'); end
+    if (ctx.data.GetBuffCount('Sleep') > 0) then wear('Sleeping'); end
+    if (ctx.data.GetBuffCount('Doom') > 0) or (ctx.data.GetBuffCount('Bane') > 0) then wear('Doomed'); end
+    if (ctx.data.GetBuffCount('Weakened') > 0) then wear('Reraise'); end
 end
 
 include.WsElement = function(name)

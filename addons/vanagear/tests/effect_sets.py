@@ -30,7 +30,7 @@ package.loaded['vg.data'] = {
 }
 package.loaded['vg.wsguide'] = {}
 function T(t) return t end
-package.preload['encoding'] = function() return {} end
+package.preload['lac.encoding'] = function() return {} end
 AshitaCore = {
     GetInstallPath = function() return addon_path .. '/../../' end,
     GetResourceManager = function() return { GetAbilityById = function() return nil end } end,
@@ -56,6 +56,14 @@ end
 local out = {}
 local function check(label, ok) out[#out + 1] = (ok and 'ok   ' or 'FAIL ') .. label end
 
+for job in pairs(ids) do
+    for _, level in ipairs({1, 30, 60, 75, 76, 99}) do
+        local planned = names(job, level, nil, 0, {})
+        local tp = lastModes.Tp_Default
+        assert(planned.Tp_Default and tp.Stats.ACC > 0 and (tp.Stats.ATT > 0 or tp.Stats.HASTE_GEAR > 0),
+            job .. ' at ' .. level .. ' needs usable Engaged weights')
+    end
+end
 local rdm, rdmSlots = names('RDM', 99, 'SCH', 49, {
     { Name = 'Cure IV', Skill = 'Healing Magic' }, { Name = 'Refresh II', Skill = 'Enhancing Magic' },
     { Name = 'Enfire', Skill = 'Enhancing Magic' }, { Name = 'Pyrohelix', Skill = 'Elemental Magic' },

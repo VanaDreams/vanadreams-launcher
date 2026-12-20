@@ -6,9 +6,9 @@
       2. sets        your sets: the /vg window's drop-downs, "Save what I'm wearing to this set" and /vg addset write here
       3. lists       names your own rules look things up in
       4. state       your toggles and modes
-      5. commands    /vg <word> lines, made in the window's Your commands tab
-      6. your code   functions of your own: chains, timers, anything
-      7. handlers    what goes on, when; each has a place marked for your own lines
+      7. commands    /vg <word> lines, made in the window's Your commands tab
+      5. your code   functions of your own: chains, timers, anything
+      6. handlers    what goes on, when; each has a place marked for your own lines
 
     What a Bard does decides which sections are filled (the Vanadreams wiki's Bard guide): it sings, with a
     string or wind instrument in the ranged slot (no instrument, one song), so the spell handlers are its main
@@ -63,17 +63,11 @@ local state = {
 };
 profile.State = state;   -- the /vg window's Settings tab shows these: a true/false as a checkbox, a choice as buttons
 
--- 5. commands -----------------------------------------------------------------------------------------
--- Your commands: /vg <word> runs the lines in order. "wait 2" pauses two seconds, "then /ws ..." goes
--- when the action before it has finished (a skillchain), "burst /ma ..." the moment it has.
-local commands = {
-};
-profile.Commands = commands;
 
 profile.Packer = {
 };
 
--- 6. your code ----------------------------------------------------------------------------------------
+-- 5. your code ----------------------------------------------------------------------------------------
 -- Functions of your own go here, above the handlers that call them.
 
 local vg = gVanaInclude;   -- vanagear's checks and toggles, the same for every job
@@ -202,7 +196,7 @@ local function shadows(spell)
     end
 end
 
--- 7. handlers -----------------------------------------------------------------------------------------
+-- 6. handlers -----------------------------------------------------------------------------------------
 
 profile.OnLoad = function()
     gSettings.AllowAddSet = true;
@@ -266,10 +260,19 @@ profile.HandleItem = function()
 end
 
 -- The subjob's spells: fast cast before the spell starts (and its kind's own, Cure_Precast, Song_Precast)...
+-- Nightingale can make a song instant. Put landing gear on before the cast
+-- and bypass the generic staged delay for either song timing effect.
+local function timedSong(spell)
+    return spell.Skill == 'Singing' and (gData.GetBuffCount(347) > 0 or gData.GetBuffCount(348) > 0);
+end
 profile.HandlePrecast = function()
     local spell = gData.GetAction();
     if (spellBailout()) then
         gFunc.CancelAction();
+        return;
+    end
+    if timedSong(spell) and gData.GetBuffCount(347) > 0 then
+        profile.HandleMidcast();
         return;
     end
     wear('Precast');
@@ -280,7 +283,7 @@ profile.HandlePrecast = function()
     cancels(spell);
     shadows(spell);
     -- /vg stage: the spell's own gear waits until just before it lands (cast time less the Precast set's fast cast)
-    if (gVana.Toggles.Stage) and (spell.CastTime ~= nil) and (sets.Interim ~= nil) and (next(sets.Interim) ~= nil) then
+    if not timedSong(spell) and (gVana.Toggles.Stage) and (spell.CastTime ~= nil) and (sets.Interim ~= nil) and (next(sets.Interim) ~= nil) then
         local delay = ((spell.CastTime * (1 - math.min(0.8, (gVana.FastCast or 0) / 100))) / 1000) - 0.1;
         if (delay >= 0.4) then gFunc.SetMidDelay(delay); end
     end
@@ -293,7 +296,7 @@ profile.HandleMidcast = function()
     local spell = gData.GetAction();
     -- /vg stage: Interim (spell interruption down, damage taken down) holds while the spell casts, and the
     -- spell's gear below goes on just before it lands
-    if (gVana.Toggles.Stage) and (sets.Interim ~= nil) and (next(sets.Interim) ~= nil) then gFunc.InterimEquipSet(sets.Interim); end
+    if not timedSong(spell) and (gVana.Toggles.Stage) and (sets.Interim ~= nil) and (next(sets.Interim) ~= nil) then gFunc.InterimEquipSet(sets.Interim); end
     local kind = skillSets[spell.Skill];
     if (kind ~= nil) then wear(kind); end
     -- its family's set (Regen II wears Regen), then the spell's own if it has none or you made one
@@ -326,7 +329,7 @@ profile.HandleMidcast = function()
     end
     -- the Bard's: Horde Lullaby's harp, and Troubadour, Nightingale or Soul Voice over a song
     if (string.find(spell.Name, '^Horde Lullaby')) then wear('Lullaby_Horde'); end
-    if (spell.Skill == 'Singing') and ((gData.GetBuffCount('Troubadour') > 0) or (gData.GetBuffCount('Nightingale') > 0)
+    if (spell.Skill == 'Singing') and ((gData.GetBuffCount(348) > 0) or (gData.GetBuffCount(347) > 0)
         or (gData.GetBuffCount('Soul Voice') > 0)) then
         wear('Nitro');
     end
@@ -384,5 +387,17 @@ profile.HandleWeaponskill = function()
 
     -- yours:
 end
+
+-- 7. your commands -----------------------------------------------------------------------------------------
+-- Your commands: /vg <word> runs the lines in order. "wait 2" pauses two seconds, "then /ws ..." goes
+-- when the action before it has finished (a skillchain), "burst /ma ..." the moment it has.
+local commands = {
+};
+profile.Commands = commands;
+
+-- Lua commands: /vg <word> calls the matching function with (vg, args).
+-- Example: warpout = function(vg) vg.use('warp') end,
+profile.Scripts = {
+};
 
 return profile;

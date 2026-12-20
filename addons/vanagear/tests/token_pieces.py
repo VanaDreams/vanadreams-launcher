@@ -31,13 +31,15 @@ def rings(text):
 
 items = golden.load_items()
 bad = []
-for job, level, sub, sublevel in [('WAR', 75, 'NIN', 37), ('SAM', 99, 'WAR', 49), ('BLM', 75, 'WHM', 37)]:
+for job, level, sub, sublevel in [('WAR', 75, 'NIN', 37), ('SAM', 99, 'WAR', 49), ('BLM', 75, 'WHM', 37), ('PLD', 60, 'WAR', 30), ('PLD', 75, 'WAR', 37), ('PLD', 99, 'WAR', 49)]:
     text, _, _, _ = golden.build((f'{job}{level}', job, level, sub, sublevel, GEAR, None), items)
     sets = rings(text)
     if 'Bastokan Ring' in sets.get('Idle', []):
         bad.append(f'{job}{level}: Idle still swaps in the Bastokan Ring')
     if job != 'BLM' and 'Rajas Ring' not in sets.get('Tp_Default', []):
         bad.append(f'{job}{level}: Tp_Default lost the Rajas Ring: {sets.get("Tp_Default")}')
+    if job == 'PLD' and level == 60 and set(sets['Tp_Acc']) != {"Sniper's Ring", 'Woodsman Ring'}:
+        bad.append('PLD60: dedicated accuracy set lost accuracy rings')
     if job == 'WAR' and 'Bastokan Ring' not in sets.get('Dt', []):
         bad.append(f'{job}{level}: Dt should still take every point (Bastokan Ring HP)')
 for line in bad:
