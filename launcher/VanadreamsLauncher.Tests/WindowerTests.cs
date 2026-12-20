@@ -201,6 +201,25 @@ local function f() return sets.engaged end
         }
 
         [TestMethod]
+        public void Simple_rules_translate_but_unsupported_callbacks_are_skipped_whole()
+        {
+            var job = Read(@"sets.other = {head='Hat'}
+                function midcast(spell)
+                    if spell.english == 'Cure' then equip(sets.other) end
+                end
+                function precast(spell) equip(sets.other) send_command('never') end
+                function aftercast() if player.status == 'Idle' then equip(sets.unknown) end end
+                -- function status_change(new) equip(sets.other) end
+                ", "Demo_WHM]]danger.lua");
+            var profile = GearSwapImport.WriteProfile(job, "today");
+            StringAssert.Contains(profile, "if spell.Name == 'Cure' then");
+            StringAssert.Contains(profile, "midcast translated");
+            StringAssert.Contains(profile, "precast skipped");
+            StringAssert.Contains(profile, "aftercast skipped");
+            Assert.IsFalse(profile.Contains("never") || profile.Contains("]]danger") || profile.Contains("status_change translated"));
+        }
+
+        [TestMethod]
         public void The_profile_is_a_luashitacast_profile_with_every_set()
         {
             var job = Read("sets.idle = {head=\"O'Brien Hat\", body=\"Back\\\\slash\"}\nsets.precast.WS['Savage Blade'] = {neck='Fotia Gorget'}");

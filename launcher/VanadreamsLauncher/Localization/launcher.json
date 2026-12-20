@@ -756,8 +756,8 @@
     "ja": "3. GearSwap セット"
   },
   "ta642ba8ca38f": {
-    "en": "Pick your GearSwap job files. Each job becomes a profile with all your sets in it. vanagear supplies the rules, and the gear for anything your sets leave out.",
-    "ja": "GearSwap のジョブファイルを選択します。各ジョブのセットを含むプロファイルを作成し、vanagear が動作ルールと未指定の装備を補います。"
+    "en": "Choose GearSwap job files such as Name_PUP.lua. The launcher imports sets and translates simple equip rules. Check the generated profile for skipped rules.",
+    "ja": "GearSwap のジョブファイル（例 Name_PUP.lua）を選択します。装備セットと簡単な着替えルールを取り込みます。取り込めなかったルールは生成されたプロファイルで確認してください。"
   },
   "tfaf3e90bda92": {
     "en": "Character name",
