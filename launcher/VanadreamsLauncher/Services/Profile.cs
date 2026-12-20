@@ -56,9 +56,30 @@ namespace Vanadreams.Services
             foreach (var s in MenuScales) if (windowHeight / s <= 1200) return s;
             return MenuScales[MenuScales.Length - 1];
         }
-        /// <summary>Background resolution (registry 0003/0004): the size the game draws the world at. -1 is the game's default.</summary>
+        /// <summary>Background resolution (registry 0003/0004): the size the game draws the world at. -1 uses automatic sizing on private servers.</summary>
         public int BackgroundWidth { get; set; } = -1;
         public int BackgroundHeight { get; set; } = -1;
+        public bool HasAutomaticBackground => !IsRetail && (BackgroundWidth <= 0 || BackgroundHeight <= 0);
+
+        /// <summary>
+        /// Apply automatic dimensions to a per-launch INI, never to the saved profile. Prefer the game's window
+        /// size over the selected display. Keep the aspect ratio when limiting the automatic render size, and
+        /// leave explicitly set dimensions (even 4096) alone. Ashita accepts even, non-power-of-two sizes.
+        /// </summary>
+        public bool ApplyAutomaticBackground(IniFile launchIni, int displayWidth, int displayHeight)
+        {
+            if (!HasAutomaticBackground) return false;
+            var w = Width > 0 && Height > 0 ? Width : displayWidth;
+            var h = Width > 0 && Height > 0 ? Height : displayHeight;
+            if (w <= 0 || h <= 0) return false;
+            const int maxAutomaticDimension = 4096;
+            var scale = Math.Min(2.0, (double)maxAutomaticDimension / Math.Max(w, h));
+            int EvenPixels(int pixels) => Math.Max(2, (int)Math.Round(pixels * scale / 2) * 2);
+            if (BackgroundWidth <= 0) launchIni.Set("ffxi.registry", "0003", EvenPixels(w).ToString());
+            if (BackgroundHeight <= 0) launchIni.Set("ffxi.registry", "0004", EvenPixels(h).ToString());
+            return true;
+        }
+
         public WindowMode Mode { get; set; } = WindowMode.Registry;
         /// <summary>
         /// The copy of the game this profile plays, for any server but Vanadreams: the folder holding FINAL FANTASY XI
@@ -77,7 +98,29 @@ namespace Vanadreams.Services
         public int StartX { get; set; } = -1;
         public int StartY { get; set; } = -1;
 
+        private const string InputSection = "ashita.input";
+        private const string BlockBindsDuringInput = "keyboard.blockbindsduringinput";
         public IniFile Ini { get; private set; }
+
+        // Ashita's global input block overrides even the chat-only $ modifier in /bind $^v /paste.
+        // Put this in the boot INI; removing $ would neither bypass the block nor restrict paste to chat.
+        private static bool SetChatPaste(IniFile ini)
+        {
+            if (ini.Get(InputSection, BlockBindsDuringInput) == "0") return false;
+            ini.Set(InputSection, BlockBindsDuringInput, "0");
+            return true;
+        }
+
+        public static void EnableChatPaste(string path)
+        {
+            var ini = IniFile.Load(path);
+            if (SetChatPaste(ini)) ini.Save();
+        }
+
+        public void PrepareChatPasteForLaunch()
+        {
+            if (IsVanadreams) EnableChatPaste(Path);
+        }
 
         public static Profile Load(string path)
         {
@@ -110,6 +153,7 @@ namespace Vanadreams.Services
         public void Save(string path = null)
         {
             if (Ini == null) Ini = IniFile.FromText("");
+            if (IsVanadreams) SetChatPaste(Ini);
             Ini.Set("ashita.launcher", "name", Name);
             Ini.Set("ashita.launcher", "autoclose", AutoClose ? "1" : "0");
             if (RunAsAdmin || Ini.Has("ashita.launcher", "admin")) Ini.Set("ashita.launcher", "admin", RunAsAdmin ? "1" : "0");
