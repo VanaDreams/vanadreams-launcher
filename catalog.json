@@ -1915,7 +1915,7 @@
         "repo": "tirem/XIUI",
         "asset": "XIUI-?.?.?.zip"
       },
-      "version": "1.8.3",
+      "version": "1.8.4",
       "install": "unzip-to-addons",
       "load": "/addon load XIUI",
       "docs": "https://github.com/tirem/XIUI",
