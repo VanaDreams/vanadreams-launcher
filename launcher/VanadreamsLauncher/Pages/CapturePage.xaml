@@ -43,7 +43,10 @@
                         </DataTemplate>
                     </ListBox.ItemTemplate>
                 </ListBox>
-                <TextBlock Grid.Row="2" Style="{StaticResource Muted}" FontSize="13.5" TextWrapping="Wrap" Margin="0,6,0,0" Text="{lang:Text Key=t0b3473f28352}"/>
+                <StackPanel Grid.Row="2">
+                    <TextBlock Foreground="{StaticResource Bad}" FontSize="15" FontWeight="Bold" TextWrapping="Wrap" Margin="0,0,0,12" Text="{lang:Text Key=td20c5a39a8a4}"/>
+                    <TextBlock Style="{StaticResource Muted}" FontSize="13.5" TextWrapping="Wrap" Margin="0,6,0,0" Text="{lang:Text Key=t0b3473f28352}"/>
+                </StackPanel>
             </Grid>
         </Border>
         <Border Grid.Column="2" Style="{StaticResource Box}">
@@ -54,19 +57,21 @@
                     <StackPanel>
                         <TextBlock x:Name="SelName" Style="{StaticResource Display40}" FontSize="29" Text="—" TextWrapping="Wrap"/>
                         <TextBlock x:Name="SelMeta" Style="{StaticResource Muted}" FontSize="14.5" TextWrapping="Wrap" Margin="0,0,0,10"/>
-                        <TextBlock x:Name="SelUser" Style="{StaticResource Mono}" TextWrapping="Wrap" Margin="0,0,0,10"/><TextBlock Foreground="{StaticResource Bad}" FontSize="15" FontWeight="Bold" TextWrapping="Wrap" Margin="0,0,0,12" Text="{lang:Text Key=td20c5a39a8a4}"/>
-                        <TextBlock x:Name="Result" TextWrapping="Wrap"/>
+                        <ComboBox x:Name="Account" Margin="0,0,0,6" SelectionChanged="List_SelectionChanged"/>
+                        <TextBlock x:Name="UploadState" Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,6"/>
+                        <TextBlock x:Name="SelUser" Style="{StaticResource Mono}" TextWrapping="Wrap" Margin="0,0,0,10"/>
+
                     </StackPanel>
                 </ScrollViewer>
                 <StackPanel Grid.Row="2" Margin="0,8,0,0">
+                    <TextBlock x:Name="Result" TextWrapping="Wrap" Margin="0,0,0,6"/>
                     <WrapPanel>
                         <Button x:Name="SendButton" Style="{StaticResource GoldButton}" Content="{lang:Text Key=t448595c43769}" Click="Send_Click" Margin="0,0,7,7"/>
                         <Button x:Name="ImportButton" Style="{StaticResource GoldButton}" Content="{lang:Text Key=tc36e24cd0a3f}" Click="Import_Click" Margin="0,0,7,7"/>
                         <Button x:Name="StatusButton" Style="{StaticResource GhostButton}" Content="{lang:Text Key=t6a9d007303c1}" Click="Status_Click" Margin="0,0,7,7"/>
                         <Button Style="{StaticResource GhostButton}" Content="{lang:Text Key=tb702096a5565}" Click="Folder_Click" Margin="0,0,0,7"/>
                     </WrapPanel>
-                    <local:CrewGuide Who="moogle" BubbleWidth="140"
-                                     Tip="{lang:Text Key=tc43600adde87}"/>
+
                 </StackPanel>
             </Grid>
         </Border>

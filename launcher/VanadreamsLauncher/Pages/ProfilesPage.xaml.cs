@@ -122,6 +122,11 @@ namespace Vanadreams.Pages
                 return;
             }
             GameBox.Text = p.GameFolder;
+            if (p.IsRetail)
+            {
+                GameBox.ToolTip = UiText.T(RetailClientIsolation.PickCopy);
+                return;
+            }
             var fallback = GameRegistration.HasGame(state.Settings.OtherGameRoot) ? ClientInstall.GameFolder(state.Settings.OtherGameRoot) : null;
             GameBox.ToolTip = UiText.T("The copy of Final Fantasy XI that works with this server. Windows is pointed at it when you press Play.") +
                 (fallback != null ? UiText.T("\nLeft blank, this profile plays ") + fallback + UiText.T(", the copy Windows had before Vanadreams.")
@@ -131,7 +136,10 @@ namespace Vanadreams.Pages
         private void GameBrowse_Click(object sender, RoutedEventArgs e)
         {
             var d = new System.Windows.Forms.FolderBrowserDialog { Description = UiText.T("Pick this server's FINAL FANTASY XI folder, or the folder that holds it and PlayOnlineViewer"), SelectedPath = GameBox.Text };
-            if (d.ShowDialog() == System.Windows.Forms.DialogResult.OK) GameBox.Text = d.SelectedPath;
+            if (d.ShowDialog() != System.Windows.Forms.DialogResult.OK) return;
+            GameBox.Text = d.SelectedPath;
+            if (Current?.IsRetail == true)
+                BootBox.Text = Path.Combine(ClientInstall.ViewerFolder(GameRegistration.RootOf(d.SelectedPath)), "pol.exe");
         }
 
         private bool _filling;
@@ -156,9 +164,21 @@ namespace Vanadreams.Pages
             var p = Current;
             if (p == null) return;
             if (p.IsExample) { Note.Text = UiText.T("Duplicate this example first."); return; }
-            p.Name = NameBox.Text.Trim();
             var extra = LoaderCommand.Parse(ExtraBox.Text);
-            p.Command = new LoaderCommand { Server = ServerBox.Text.Trim(), Hairpin = extra.Hairpin, Extra = extra.Extra };
+            var command = new LoaderCommand { Server = ServerBox.Text.Trim(), Hairpin = extra.Hairpin, Extra = extra.Extra };
+            var proposed = new Profile { Command = command, BootFile = BootBox.Text.Trim(), GameFolder = GameBox.Text.Trim() };
+            if (proposed.IsRetail && !RetailClientIsolation.TryResolveProfile(proposed, App.State.Settings, out _, out var error))
+            {
+                Note.Text = UiText.T(error);
+                return;
+            }
+            if (proposed.IsVanadreams)
+            {
+                var conflict = App.State.CheckInstallTarget(proposed.GameFolder);
+                if (conflict != null) { Note.Text = conflict; return; }
+            }
+            p.Name = NameBox.Text.Trim();
+            p.Command = command;
             p.BootFile = BootBox.Text.Trim();
             if (p.IsVanadreams) App.State.Settings.FfxiFolderOverride = GameBox.Text.Trim();
             else p.GameFolder = GameBox.Text.Trim();
@@ -194,7 +214,7 @@ namespace Vanadreams.Pages
         private void Retail_Click(object sender, RoutedEventArgs e)
         {
             var retail = App.State.Profiles.PathFor("example-retail");
-            if (!File.Exists(retail)) { Note.Text = UiText.T("Ashita's retail example is missing; run Repair."); return; }
+            if (!File.Exists(retail)) { Note.Text = UiText.T("Ashita's retail example is missing. Open Ashita setup and choose Check and update."); return; }
             CreateFrom(retail, UiText.T("New retail profile"), retail: true);
         }
 
@@ -215,23 +235,17 @@ namespace Vanadreams.Pages
             var copy = Profile.Load(sourcePath).DuplicateTo(store.PathFor(id), id);
             if (retail)
             {
-                // Retail runs through PlayOnline Viewer's own pol.exe with its quick-play command, as
-                // Ashita's example shows. The bootloader folder's pol.exe is for private servers only.
-                var viewer = ClientVersion.FindPlayOnlineViewer();
-                copy.BootFile = viewer ?? "";
+                // Registration may currently point to a private server. Select retail explicitly.
+                copy.GameFolder = "";
+                copy.BootFile = "";
                 copy.Command = new LoaderCommand { Extra = "/game eAZcFcB" };
                 copy.Script = "vanadreams.txt";
                 copy.Save();
                 App.State.Settings.LastProfile = id;
                 App.State.Settings.Save();
                 App.State.Notify();
-                if (viewer == null)
-                {
-                    Reload(id);
-                    Note.Text = UiText.T("PlayOnline Viewer was not found. Install the retail client (Guide) and browse to its pol.exe here.");
-                    return;
-                }
-                _win.Navigate(new MenuPage(_win));   // it is the current profile now: Play is one press away
+                Reload(id);
+                Note.Text = UiText.T(RetailClientIsolation.PickCopy);
                 return;
             }
             else if (Path.GetFileName(sourcePath).StartsWith("example", StringComparison.OrdinalIgnoreCase))

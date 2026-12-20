@@ -19,6 +19,7 @@ namespace Vanadreams.Pages
         private string _root = string.IsNullOrWhiteSpace(App.State.Settings.GameInstallRoot)
             ? ClientInstall.DefaultRoot
             : App.State.Settings.GameInstallRoot;
+        private string _externalUpdateRoot;
         private ClientManifest _manifest;
         private CancellationTokenSource _cancel;
 
@@ -30,6 +31,10 @@ namespace Vanadreams.Pages
             InitializeComponent();
             _win = win;
             _asNewPlayer = asNewPlayer;
+            var update = App.State.PendingClientUpdate;
+            if (!asNewPlayer && update?.ChapterOnlyExternal == true &&
+                GameRegistration.SameFolder(update.Root, App.State.VanadreamsGameRoot()))
+                _externalUpdateRoot = _root = update.Root;
             Loaded += async (s, e) => { Refresh(); await LoadManifestAsync(); };
         }
 
@@ -53,10 +58,22 @@ namespace Vanadreams.Pages
             var want = Expected;
             FolderText.Text = ClientInstall.GameFolder(_root);
             VersionText.Text = want == null ? UiText.T("the server hasn't published its version yet") : want + UiText.T(" · the version the server runs");
+            // Describe other installations without changing the VanaDreams download target.
+            if (!_asNewPlayer && App.State.HasAshita)
+            {
+                var versions = InstallationSafety.OtherVersions(App.State.Profiles.LoadAll(), App.State.InstalledVersion);
+                if (versions.Length > 0)
+                    VersionText.Text = "VanaDreams · " + (want ?? have ?? UiText.T("version unknown")) + Environment.NewLine + string.Join(Environment.NewLine, versions);
+            }
             FoundText.Text = found == null ? UiText.T("none on this PC") : (have ?? UiText.T("version unknown")) + " · " + found.TrimEnd('\\');
-            var matches = found != null && have != null && want != null && string.CompareOrdinal(have.Substring(0, 6), want.Substring(0, 6)) >= 0;
-            State.Text = found == null ? UiText.T("Not installed yet.") : matches ? UiText.T("✓ Installed · matches the server") : UiText.T("Installed, but older than the server needs. Install game fetches the right one.");
-            State.Foreground = (Brush)FindResource(found == null ? "Warn" : matches ? "Ok" : "Warn");
+            var version = ClientVersion.Compare(have, want, App.State.Version.Lock);
+            version.ExpectedIsPublished = want != null;
+            var ready = version.Verdict == VersionVerdict.Ready;
+            State.Text = found == null ? UiText.T("Not installed yet.") :
+                ready ? UiText.T("✓ Installed · matches the server") :
+                version.Verdict == VersionVerdict.ClientTooOld ? UiText.T("Installed, but older than the server needs. Install game fetches the right one.") :
+                version.Sentence;
+            State.Foreground = (Brush)FindResource(ready ? "Ok" : "Warn");
             if (Pending != null && _cancel == null)
             {
                 State.Text = UiText.T("Update ready · ") + Pending.Words + UiText.T(". Only these are downloaded.");
@@ -66,6 +83,14 @@ namespace Vanadreams.Pages
 
         }
 
+        private void ShowSize()
+        {
+            var left = ClientInstall.Remaining(_manifest, ClientInstall.Done(_root, _manifest.Version, AshitaFolder));
+            SizeText.Text = left.Count > 0 && left.Count < _manifest.Chunks.Count
+                ? Gb(left.Sum(c => c.Size)) + UiText.T(" still to fetch, of ") + Gb(_manifest.TotalSize)
+                : Gb(_manifest.TotalSize) + " · " + Gb(_manifest.TotalUnpacked) + UiText.T(" on disk");
+        }
+
         private async Task LoadManifestAsync()
         {
             if (Expected == null) { SizeText.Text = UiText.T("known once the server's version is published"); return; }
@@ -73,10 +98,12 @@ namespace Vanadreams.Pages
             try
             {
                 _manifest = ClientManifest.Parse(await App.State.Downloader.GetStringAsync(ClientInstall.ManifestUrl(Expected)));
-                var left = ClientInstall.Remaining(_manifest, ClientInstall.Done(_root, _manifest.Version, AshitaFolder));
-                SizeText.Text = left.Count > 0 && left.Count < _manifest.Chunks.Count
-                    ? Gb(left.Sum(c => c.Size)) + UiText.T(" still to fetch, of ") + Gb(_manifest.TotalSize)
-                    : Gb(_manifest.TotalSize) + " · " + Gb(_manifest.TotalUnpacked) + UiText.T(" on disk");
+                if (_manifest.Version != Expected)
+                {
+                    _manifest = null;
+                    throw new InvalidDataException("The manifest belongs to a different client version.");
+                }
+                ShowSize();
             }
             catch (Exception ex)
             {
@@ -88,10 +115,22 @@ namespace Vanadreams.Pages
         private async void Install_Click(object sender, RoutedEventArgs e)
         {
             if (_cancel != null) { _cancel.Cancel(); return; }
+            if (_manifest?.Version != Expected) _manifest = null;
             if (_manifest == null) { await LoadManifestAsync(); if (_manifest == null) { ProgressText.Text = UiText.T("The game download isn't available right now. Try again in a while."); return; } }
 
+            var play = App.State.VanadreamsGameRoot();
+            if (_externalUpdateRoot != null && (Pending?.ChapterOnlyExternal != true || !GameRegistration.SameFolder(_externalUpdateRoot, play)))
+            {
+                ProgressText.Text = UiText.T("The game folder changed. Refresh the update before patching.");
+                return;
+            }
+            if (ProfileClient.Different(play, _root) &&
+                MessageBox.Show(UiText.F("Play uses {0}.\nInstall game will write to {1}.\nContinue with this destination?", play, _root),
+                    UiText.T("Install game"), MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) != MessageBoxResult.Yes) return;
             var drive = new DriveInfo(Path.GetPathRoot(_root));
             var todo = ClientInstall.Remaining(_manifest, ClientInstall.Done(_root, _manifest.Version, AshitaFolder));
+            var chapterOnly = Pending?.ChapterOnlyExternal == true;
+            if (chapterOnly) todo = todo.Where(c => c.ChapterOne).ToList();
             var needed = todo.Sum(c => c.Size + c.Unpacked);
             // only new parts for a copy that is already registered: no permission prompt at the end
             var updateOnly = todo.Count < _manifest.Chunks.Count && ClientInstall.IsRegistered(_root);
@@ -113,14 +152,20 @@ namespace Vanadreams.Pages
             });
             try
             {
+                var error = await Task.Run(() => state.CheckInstallTarget(_root, true));
+                if (error != null) { ProgressText.Text = error; return; }
+                _cancel.Token.ThrowIfCancellationRequested();
                 await ClientInstall.InstallFilesAsync(state.Downloader, _manifest, _root, state.Settings.DownloadsFolder, progress, _cancel.Token,
-                    AshitaFolder, state.Settings.LowSpec);
-                state.Settings.GameInstallRoot = _root;
-                state.Settings.Save();
+                    AshitaFolder, state.Settings.LowSpec, chapterOnly);
+                if (!chapterOnly)
+                {
+                    state.Settings.GameInstallRoot = _root;
+                    state.Settings.Save();
+                }
                 // the look and title packs land as XIPivot overlays: XIPivot in place and the overlays listed, once
                 XIPivotBundle.Ensure(AshitaFolder);
                 if (state.GiveOverlays()) state.ApplyEnabledAddons();
-                if (updateOnly) ProgressText.Text = UiText.T("Updated. Press Play.");
+                if (chapterOnly || updateOnly || InstallationSafety.DeferRegistration(_root)) ProgressText.Text = UiText.T("Updated. Press Play.");
                 else
                 {
                     ProgressText.Text = UiText.T("Files in place. Windows will ask for permission to register the game…");
@@ -129,6 +174,12 @@ namespace Vanadreams.Pages
                                            : UiText.T("The permission prompt was refused, so the game isn't registered yet. Press Install game again to finish; nothing downloads twice.");
                 }
                 await state.CheckClientUpdateAsync();
+                if (chapterOnly)
+                {
+                    _externalUpdateRoot = null;
+                    _root = state.GameInstallTarget;
+                    ShowSize();
+                }
                 state.CheckVersion();
                 state.Notify();
             }
@@ -149,10 +200,13 @@ namespace Vanadreams.Pages
         {
             var d = new System.Windows.Forms.FolderBrowserDialog { Description = UiText.T("Pick the folder the game goes in (Final Fantasy XI and PlayOnlineViewer are made inside it)"), SelectedPath = _root };
             if (d.ShowDialog() != System.Windows.Forms.DialogResult.OK) return;
-            _root = d.SelectedPath;
-            App.State.Settings.GameInstallRoot = _root;
-            App.State.Settings.Save();
+            var error = App.State.CheckInstallTarget(d.SelectedPath);
+            if (error != null) { ProgressText.Text = error; return; }
+            _root = GameRegistration.RootOf(d.SelectedPath);
+            _externalUpdateRoot = null;
+            ProgressText.Text = "";
             Refresh();
+            if (_manifest != null) ShowSize();
         }
 
         public bool CanLeave()

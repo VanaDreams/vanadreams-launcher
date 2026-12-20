@@ -33,9 +33,7 @@
                     <StackPanel>
                         <TextBlock Style="{StaticResource Display40}" FontSize="29" Text="{lang:Text Key=t90f3792a66b0}"/>
                         <TextBlock x:Name="State" Style="{StaticResource Mono}" Margin="0,4,0,10" TextWrapping="Wrap"/>
-                        <CheckBox x:Name="EnabledBox" Click="Enabled_Click">
-                            <TextBlock Text="{lang:Text Key=t5bf8cd75c3d5}" TextWrapping="Wrap"/>
-                        </CheckBox>
+                        <Button Style="{StaticResource GhostButton}" Content="{lang:Text Key=vlBackAddons}" Click="Back_Click" HorizontalAlignment="Left" Margin="0,4,0,0"/>
                         <TextBlock x:Name="Songs" Style="{StaticResource Mono}" Margin="0,12,0,0" TextWrapping="Wrap"/>
                         <TextBlock x:Name="Note" Style="{StaticResource Muted}" FontSize="13.5" Margin="0,8,0,0" TextWrapping="Wrap"/>
                     </StackPanel>

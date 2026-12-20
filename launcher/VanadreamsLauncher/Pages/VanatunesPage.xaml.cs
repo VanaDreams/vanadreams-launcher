@@ -16,16 +16,26 @@ namespace Vanadreams.Pages
         private readonly MainWindow _win;
         private bool _busy;
 
-        public VanatunesPage(MainWindow win)
+        private readonly AddonsPage _parent;
+        private void Back_Click(object sender, RoutedEventArgs e)
+        {
+            if (_busy) return;
+            var page = _parent ?? new AddonsPage(_win);
+            _win.Navigate(page);
+            page.ShowItem("vanatunes");
+        }
+
+        public VanatunesPage(MainWindow win, AddonsPage parent = null)
         {
             InitializeComponent();
             _win = win;
+            _parent = parent;
             Refresh();
         }
 
         private static string Desktop => Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
         private static string MyFolder => Path.Combine(Desktop, "Vanadreams Music");
-        private static string OurFolder => Path.Combine(App.State.AshitaRoot, "addons", Id, "music");
+        private static string OurFolder => string.IsNullOrWhiteSpace(App.State.AshitaRoot) ? null : Path.Combine(App.State.AshitaRoot, "addons", Id, "music");
 
         private static int CountSongs(string folder) =>
             Directory.Exists(folder) ? Directory.EnumerateFiles(folder).Count(f => AudioExtensions.Contains(Path.GetExtension(f).ToLowerInvariant())) : 0;
@@ -35,22 +45,12 @@ namespace Vanadreams.Pages
             var state = App.State;
             var item = state.Catalog.Find(Id);
             var installed = item != null && item.IsInstalled(state.AshitaRoot);
-            EnabledBox.IsChecked = state.Settings.EnabledAddons.Contains(Id, StringComparer.OrdinalIgnoreCase);
             string version;
             state.Settings.InstalledVersions.TryGetValue(Id, out version);
-            State.Text = item == null ? UiText.T("Not in the catalogue yet.") : installed ? UiText.T("✓ Installed") + (string.IsNullOrEmpty(version) ? "" : " · " + version) : UiText.T("Not installed yet: press Get new songs.");
+            State.Text = item == null ? UiText.T("Not in the catalogue yet.") : installed ? UiText.T("✓ Installed") + (string.IsNullOrEmpty(version) ? "" : " · " + version) : UiText.T("Install VanaTunes from Addons to download music.");
             State.Foreground = (Brush)FindResource(installed ? "Ok" : "Warn");
+            GetButton.IsEnabled = installed && !_busy;
             Songs.Text = UiText.F("{0} Vanadreams songs · {1} of yours", CountSongs(OurFolder), CountSongs(MyFolder));
-        }
-
-        private void Enabled_Click(object sender, RoutedEventArgs e)
-        {
-            var s = App.State.Settings;
-            if (EnabledBox.IsChecked == true) { if (!s.EnabledAddons.Contains(Id, StringComparer.OrdinalIgnoreCase)) s.EnabledAddons.Add(Id); }
-            else s.EnabledAddons.RemoveAll(x => string.Equals(x, Id, StringComparison.OrdinalIgnoreCase));
-            s.Save();
-            try { App.State.ApplyEnabledAddons(); } catch (Exception ex) { Log.Warn(ex.Message); }
-            App.State.Notify();
         }
 
         private void Folder_Click(object sender, RoutedEventArgs e)
@@ -64,22 +64,21 @@ namespace Vanadreams.Pages
         {
             var state = App.State;
             var item = state.Catalog.Find(Id);
-            if (_busy || item == null) return;
+            if (_busy || item == null || !item.IsInstalled(state.AshitaRoot)) return;
             if (!state.HasAshita) { Note.Text = UiText.T("Set the Ashita folder on Settings first."); return; }
             _busy = true; GetButton.IsEnabled = false; Note.Text = UiText.T("Looking for new songs…");
             try
             {
                 var plan = await AddonInstaller.InstallRepoFolderAsync(state.Downloader, state.Settings, state.AshitaRoot, item,
                     (name, n, of) => Dispatcher.Invoke(() => Note.Text = UiText.F("{0} ({1} of {2})", name, n, of)));
-                if (!state.Settings.EnabledAddons.Contains(Id, StringComparer.OrdinalIgnoreCase)) state.Settings.EnabledAddons.Add(Id);
+                // A music refresh changes files only. Startup preferences belong to Addons.
                 state.Settings.Save();
-                state.ApplyEnabledAddons();
                 Note.Text = plan.Download.Count == 0 && plan.Delete.Count == 0 ? UiText.T("You have every song already.")
                     : UiText.F("{0} new or changed", plan.Download.Count) + (plan.Delete.Count > 0 ? UiText.F(", {0} removed", plan.Delete.Count) : "") + UiText.T(". In game, /vanatunes rescan picks them up.");
                 Refresh();
             }
             catch (Exception ex) { Log.Error("vanatunes songs", ex); Note.Text = ex.Message; }
-            finally { _busy = false; GetButton.IsEnabled = true; }
+            finally { _busy = false; GetButton.IsEnabled = item.IsInstalled(state.AshitaRoot); }
         }
     }
 }

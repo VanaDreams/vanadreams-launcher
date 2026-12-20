@@ -63,6 +63,8 @@ namespace Vanadreams.Pages
         private void Save_Click(object sender, RoutedEventArgs e)
         {
             var s = App.State.Settings;
+            var error = App.State.CheckInstallTarget(FfxiBox.Text.Trim());
+            if (error != null) { Note.Text = error; return; }
             s.AshitaRoot = AshitaBox.Text.Trim(); s.FfxiFolderOverride = FfxiBox.Text.Trim(); s.CatalogUrl = CatalogBox.Text.Trim(); s.StatusUrl = StatusBox.Text.Trim();
             var language = UiLanguage.Normalize((LanguageBox.SelectedItem as ComboBoxItem)?.Tag as string);
             var languageChanged = language != UiLanguage.Normalize(s.UiLanguage);
@@ -94,7 +96,9 @@ namespace Vanadreams.Pages
             }
             try
             {
+                if (RetailClientIsolation.GameProcessActive()) { Note.Text = UiText.T(RetailClientIsolation.CloseGames); return; }
                 Note.Text = ClientInstall.RunRegister(back, s.DownloadsFolder, lang)
+                    && GameRegistration.PointsAt(GameRegistration.Read(lang), back)
                     ? UiText.T("Windows now points at ") + ClientInstall.GameFolder(back) + UiText.T(". Play moves it back to Vanadreams when you press it.")
                     : UiText.T("Windows did not get permission; nothing changed.");
             }

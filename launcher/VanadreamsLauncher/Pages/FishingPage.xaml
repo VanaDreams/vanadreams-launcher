@@ -18,15 +18,16 @@
                     <ItemsControl x:Name="Log">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
-                                <Grid Height="24">
+                                <Grid Margin="0,4,8,6">
+                                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
                                     <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="104"/><ColumnDefinition Width="70"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="44"/>
+                                        <ColumnDefinition Width="68"/><ColumnDefinition Width="*"/><ColumnDefinition Width="48"/>
                                     </Grid.ColumnDefinitions>
-                                    <TextBlock Text="{Binding When}" Style="{StaticResource Muted}" FontSize="13" VerticalAlignment="Center"/>
-                                    <TextBlock Grid.Column="1" Text="{Binding Kind}" FontSize="14" Foreground="{Binding Brush}" VerticalAlignment="Center"/>
-                                    <TextBlock Grid.Column="2" Text="{Binding What}" FontSize="14" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
-                                    <TextBlock Grid.Column="3" Text="{Binding Bite}" Style="{StaticResource Muted}" FontSize="13" Margin="6,0,0,0" VerticalAlignment="Center"/>
-                                    <TextBlock Grid.Column="4" Text="{Binding Skill}" Style="{StaticResource Mono}" FontSize="13" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                    <TextBlock Text="{Binding Kind}" FontSize="14" Foreground="{Binding Brush}" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding What}" FontSize="14" TextWrapping="Wrap"/>
+                                    <TextBlock Grid.Column="2" Text="{Binding Skill}" Style="{StaticResource Mono}" FontSize="13" HorizontalAlignment="Right"/>
+                                    <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding When}" Style="{StaticResource Muted}" FontSize="13"/>
+                                    <TextBlock Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Margin="66,0,0,0" Text="{Binding Bite}" Style="{StaticResource Muted}" FontSize="13" HorizontalAlignment="Right" TextTrimming="CharacterEllipsis"/>
                                 </Grid>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
@@ -42,9 +43,7 @@
                     <StackPanel>
                         <TextBlock Style="{StaticResource Display40}" FontSize="29" Text="{lang:Text Key=t15a15edf5530}"/>
                         <TextBlock x:Name="State" Style="{StaticResource Mono}" Margin="0,4,0,10" TextWrapping="Wrap"/>
-                        <CheckBox x:Name="EnabledBox" Click="Enabled_Click">
-                            <TextBlock Text="{lang:Text Key=tddcbe649a41c}" TextWrapping="Wrap"/>
-                        </CheckBox>
+                        <Button Style="{StaticResource GhostButton}" Content="{lang:Text Key=vlBackAddons}" Click="Back_Click" HorizontalAlignment="Left" Margin="0,4,0,0"/>
                         <TextBlock Style="{StaticResource Muted}" FontSize="13.5" TextWrapping="Wrap" Margin="0,10,0,0" Text="{lang:Text Key=t854dae21a2f7}"/>
                         <TextBlock x:Name="Totals" Style="{StaticResource Mono}" Margin="0,12,0,0" TextWrapping="Wrap"/>
                     </StackPanel>

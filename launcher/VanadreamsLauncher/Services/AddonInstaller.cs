@@ -20,6 +20,13 @@ namespace Vanadreams.Services
         /// </summary>
         public static async Task<RepoSync.Plan> InstallRepoFolderAsync(Downloader downloader, LauncherSettings settings, string ashitaRoot, CatalogItem item, Action<string, int, int> report = null, string gameFolder = null)
         {
+            if (!string.IsNullOrEmpty(item.PatchFile) && !string.IsNullOrWhiteSpace(gameFolder))
+            {
+                var roots = InstallationSafety.ProtectedRoots(new ProfileStore(ashitaRoot).LoadAll(),
+                    settings.GameInstallRoot, GameRegistration.RootOf(settings.FfxiFolderOverride));
+                if (!await Task.Run(() => InstallationSafety.Separate(GameRegistration.RootOf(gameFolder), roots, true)).ConfigureAwait(false))
+                    throw new InvalidOperationException("Select a separate VanaDreams game folder before repairing interface files.");
+            }
             var listed = await downloader.ListRepoFolderAsync(item.Repo, item.Path, item.Branch).ConfigureAwait(false);
             var files = RepoSync.Skipping(listed, item.Skip);
             if (files.Count == 0) throw new InvalidOperationException("Nothing found at " + item.Repo + "/" + item.Path + ".");

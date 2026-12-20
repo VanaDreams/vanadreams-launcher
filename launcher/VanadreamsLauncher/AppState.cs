@@ -25,6 +25,7 @@ namespace Vanadreams
     {
         public LauncherSettings Settings { get; }
         public CredentialStore Credentials { get; }
+        public CaptureSelection CaptureReceipt { get; } = new CaptureSelection();
         public ServerStatusClient StatusClient { get; }
         public Downloader Downloader { get; } = new Downloader();
         public Catalog Catalog { get; private set; } = new Catalog();
@@ -86,9 +87,9 @@ namespace Vanadreams
             get
             {
                 var root = VanadreamsGameRoot();
-                return root != null ? ClientInstall.GameFolder(root)
-                    : !string.IsNullOrWhiteSpace(Settings.FfxiFolderOverride) ? Settings.FfxiFolderOverride
-                    : ClientVersion.FindFfxiFolder();
+                if (root != null) return ClientInstall.GameFolder(root);
+                var fallback = !string.IsNullOrWhiteSpace(Settings.FfxiFolderOverride) ? Settings.FfxiFolderOverride : ClientVersion.FindFfxiFolder();
+                return CheckInstallTarget(fallback) == null ? fallback : null;
             }
         }
 
@@ -107,11 +108,33 @@ namespace Vanadreams
             if (registeredRoot == null) registeredRoot = GameRegistration.RootOf(ClientVersion.FindFfxiFolder());
             var expected = ExpectedClientVer;
             var lockMode = VerLock;
-            return GameRegistration.Choose(registeredRoot,
-                new[] { Settings.GameInstallRoot, Settings.AshitaRoot, ClientInstall.DefaultRoot, GameRegistration.RootOf(Settings.FfxiFolderOverride), Settings.OtherGameRoot },
-                GameRegistration.HasGame,
-                root => ClientVersion.Fits(InstalledVersion(root), expected, lockMode),
-                GameRegistration.RootOf(Settings.FfxiFolderOverride));
+            return InstallationSafety.Choose(registeredRoot, Settings.GameInstallRoot, GameRegistration.RootOf(Settings.FfxiFolderOverride),
+                new[] { Settings.AshitaRoot, ClientInstall.DefaultRoot, Settings.OtherGameRoot },
+                ProtectedGameRoots(), GameRegistration.HasGame, root => ClientVersion.Fits(InstalledVersion(root), expected, lockMode));
+        }
+
+        public string[] ProtectedGameRoots() => string.IsNullOrWhiteSpace(AshitaRoot) ? Array.Empty<string>() :
+            InstallationSafety.ProtectedRoots(Profiles.LoadAll(), Settings.GameInstallRoot, GameRegistration.RootOf(Settings.FfxiFolderOverride));
+
+        public string CheckInstallTarget(string root, bool checkTree = false)
+        {
+            if (string.IsNullOrWhiteSpace(root)) return null;
+            return InstallationSafety.Separate(GameRegistration.RootOf(root), ProtectedGameRoots(), checkTree) ? null :
+                UiText.T("Choose a separate VanaDreams folder. This location may share files with retail or another server.");
+        }
+
+        public string WritableGameFolder(bool checkTree = false)
+        {
+            var folder = FfxiFolder;
+            var error = CheckInstallTarget(folder, checkTree);
+            if (error != null) throw new IOException(error);
+            return folder;
+        }
+
+        private async Task GuardWriteAsync(string root)
+        {
+            var error = await Task.Run(() => CheckInstallTarget(root, true));
+            if (error != null) throw new IOException(error);
         }
 
         private string ExpectedClientVer => !string.IsNullOrEmpty(Status.ClientVer) ? Status.ClientVer : Settings.ExpectedClientVer;
@@ -206,7 +229,7 @@ namespace Vanadreams
             var candidates = new[] { VanadreamsGameRoot(), Settings.GameInstallRoot, GameInstallTarget };
             foreach (var r in candidates)
             {
-                if (string.IsNullOrWhiteSpace(r) || string.IsNullOrEmpty(version)) continue;
+                if (string.IsNullOrWhiteSpace(r) || string.IsNullOrEmpty(version) || CheckInstallTarget(r) != null) continue;
                 if (ClientInstall.Done(r, version).Any(d => LookOverlays.OverlayFor(d.Split(' ')[0]) != null)) return r;
             }
             return GameInstallTarget;
@@ -221,28 +244,37 @@ namespace Vanadreams
         {
             var root = GameInstallTarget;
             var version = Version.ExpectedIsPublished ? Version.Expected : Status.ClientVer;
-            var m = PendingClientUpdate?.Manifest;
+            var update = PendingClientUpdate;
+            var m = update?.Manifest;
             if (m == null || (!string.IsNullOrEmpty(version) && m.Version != version))
             {
                 if (string.IsNullOrEmpty(version)) throw new InvalidOperationException(UiText.T("The server hasn't published its version yet, so there is nothing to patch to."));
                 m = ClientManifest.Parse(await Downloader.GetStringAsync(ClientInstall.ManifestUrl(version)));
             }
+            if (!string.IsNullOrEmpty(version) && m.Version != version)
+                throw new InvalidDataException("The manifest belongs to a different client version.");
             var ashita = HasAshita ? AshitaRoot : null;
-            if (PendingClientUpdate?.ChapterOnlyExternal == true)
+            var play = VanadreamsGameRoot();
+            ProfileClient.RequirePatchTarget(play, root, update);
+            if (update?.ChapterOnlyExternal == true)
             {
                 // An independently installed client receives only the overlay, never a fresh game or Windows registration.
-                await ClientInstall.InstallFilesAsync(Downloader, m, PendingClientUpdate.Root, Settings.DownloadsFolder, progress, ct, ashita, chapterOnly: true);
+                var external = update.Root;
+                await GuardWriteAsync(external);
+                await ClientInstall.InstallFilesAsync(Downloader, m, external, Settings.DownloadsFolder, progress, ct, ashita, chapterOnly: true);
                 GiveOverlays();
                 await CheckClientUpdateAsync();
                 Notify();
                 return null;
             }
             // decided before the move: a Patch pressed only for the packs must never become an install
-            var updateWanted = PendingClientUpdate != null || (Version.ExpectedIsPublished && Version.Verdict == VersionVerdict.ClientTooOld);
+            var updateWanted = update != null || (Version.ExpectedIsPublished && Version.Verdict == VersionVerdict.ClientTooOld);
             // the packs out of the game folder into their overlays first, so nothing below sees them as missing
             var packs = PacksRoot(m.Version);
             if (LookOverlays.Due(m, packs, ashita))
             {
+                ProfileClient.RequirePatchTarget(play, packs, null);
+                await GuardWriteAsync(packs);
                 XIPivotBundle.Ensure(ashita);
                 await LookOverlays.MigrateAsync(Http.Shared, m, packs, ashita, progress, ct);
                 ApplyEnabledAddons();
@@ -255,6 +287,7 @@ namespace Vanadreams
                     return null;
                 }
             }
+            await GuardWriteAsync(root);
             var todo = ClientInstall.Remaining(m, ClientInstall.Done(root, m.Version, ashita));
             var updateOnly = todo.Count < m.Chunks.Count && ClientInstall.IsRegistered(root);
             var needed = todo.Sum(c => c.Size + c.Unpacked);
@@ -268,7 +301,7 @@ namespace Vanadreams
             XIPivotBundle.Ensure(ashita);
             GiveOverlays();
             string said = null;
-            if (!updateOnly && !await Task.Run(() => ClientInstall.RunRegister(root, Settings.DownloadsFolder)))
+            if (!updateOnly && !InstallationSafety.DeferRegistration(root) && !await Task.Run(() => ClientInstall.RunRegister(root, Settings.DownloadsFolder)))
                 said = UiText.T("The files are in, but the permission prompt was refused, so Windows doesn't know where the game is yet. Press Patch again to finish; nothing downloads twice.");
             await CheckClientUpdateAsync();
             CheckVersion();
@@ -284,11 +317,12 @@ namespace Vanadreams
             try
             {
                 var m = ClientManifest.Parse(await Downloader.GetStringAsync(ClientInstall.ManifestUrl(version)));
+                if (m.Version != version) throw new InvalidDataException("The manifest belongs to a different client version.");
                 // the packs belong to the copy Vanadreams plays, which is not always the recorded install
                 var packs = PacksRoot(m.Version);
-                OverlayMigrationDue = LookOverlays.Due(m, packs, HasAshita ? AshitaRoot : null);
-                if (OverlayMigrationDue) Log.Info("the look and title packs in " + packs + " are to move into their overlays");
                 var playRoot = VanadreamsGameRoot();
+                OverlayMigrationDue = !ProfileClient.Different(playRoot, packs) && LookOverlays.Due(m, packs, HasAshita ? AshitaRoot : null);
+                if (OverlayMigrationDue) Log.Info("the look and title packs in " + packs + " are to move into their overlays");
                 if (HasAshita && GameRegistration.HasGame(playRoot) &&
                     (!GameRegistration.HasGame(root) || !GameRegistration.SameFolder(playRoot, root) || ClientInstall.Done(root, m.Version).Count == 0))
                 {
@@ -300,7 +334,7 @@ namespace Vanadreams
                         return;
                     }
                 }
-                if (!GameRegistration.HasGame(root)) { PendingClientUpdate = null; Notify(); return; }
+                if (ProfileClient.Different(playRoot, root) || !GameRegistration.HasGame(root) || CheckInstallTarget(root) != null) { PendingClientUpdate = null; Notify(); return; }
                 var todo = ClientInstall.Updates(m, root, HasAshita ? AshitaRoot : null);
                 PendingClientUpdate = todo.Count == 0 ? null : new ClientUpdate { Root = root, Manifest = m, Parts = todo };
                 if (PendingClientUpdate != null) Log.Info("game update ready: " + string.Join(", ", todo.Select(c => c.Name)));
@@ -440,10 +474,12 @@ namespace Vanadreams
             var vision = Catalog.Find("xi-vision");
             const string rel = @"ROM\119\51.DAT";
             var stale = new List<string>();
+            var gameFolder = FfxiFolder;
+            var gameCopy = string.IsNullOrWhiteSpace(gameFolder) ? null : Path.Combine(gameFolder, rel);
             try
             {
                 var copies = new List<string>();
-                if (!string.IsNullOrWhiteSpace(FfxiFolder)) copies.Add(Path.Combine(FfxiFolder, rel));
+                if (gameCopy != null) copies.Add(gameCopy);
                 foreach (var root in new[] { PivotConfig.OverlaysRoot(AshitaRoot), Path.Combine(AshitaRoot, "plugins", "DATs") })
                     if (Directory.Exists(root))
                         copies.AddRange(Directory.GetDirectories(root)
@@ -454,7 +490,6 @@ namespace Vanadreams
             catch (Exception ex) { Log.Warn("old Vision check " + when + ": " + ex.Message); return false; }
             if (stale.Count == 0) return false;
 
-            var gameCopy = string.IsNullOrWhiteSpace(FfxiFolder) ? null : Path.Combine(FfxiFolder, rel);
             foreach (var f in stale)
             {
                 try
@@ -466,6 +501,7 @@ namespace Vanadreams
                         try
                         {
                             await Downloader.DownloadFileAsync(vision.PatchBase, clean);
+                            await GuardWriteAsync(gameFolder);
                             string said = null;
                             await Task.Run(() => DatPatch.RepairOwnFile(f, clean, out said));
                             Log.Info("old Vision overruled " + when + ": " + said);
@@ -550,14 +586,14 @@ namespace Vanadreams
         }
 
         /// <summary>Write the startup script and the POL plugin flags from the enabled set.</summary>
-        public void ApplyEnabledAddons(Profile profile = null)
+        public bool ApplyEnabledAddons(Profile profile = null)
         {
-            if (!HasAshita) { Log.Warn("apply addons: no Ashita folder set, nothing written"); return; }
+            if (!HasAshita) { Log.Warn("apply addons: no Ashita folder set, nothing written"); return false; }
             PivotConfig.RemoveRootPath(AshitaRoot);   // a value an earlier launcher wrote that stops overlays loading
             try
             {
                 if (RetiredOverlays.Present(AshitaRoot).Count > 0)
-                    foreach (var id in RetiredOverlays.Sweep(AshitaRoot, FfxiFolder))
+                    foreach (var id in RetiredOverlays.Sweep(AshitaRoot, WritableGameFolder(true)))
                     {
                         Settings.EnabledAddons.RemoveAll(e => string.Equals(e, id, StringComparison.OrdinalIgnoreCase));
                         Settings.InstalledVersions.Remove(id);
@@ -566,7 +602,7 @@ namespace Vanadreams
                     }
             }
             catch (Exception ex) { Log.Warn("retired overlays: " + ex.Message); }
-            var entries = Catalog.ScriptEntries(Settings.EnabledAddons);
+            var entries = Catalog.ScriptEntries(AddonActions.Available(Catalog, Settings.EnabledAddons, AshitaRoot));
             var scriptPath = Path.Combine(AshitaRoot, "scripts", "vanadreams.txt");
             Directory.CreateDirectory(Path.GetDirectoryName(scriptPath));
             ScriptWriter.Write(scriptPath, entries);
@@ -585,6 +621,8 @@ namespace Vanadreams
             var pol = entries.Where(e => e.Kind == LoadKind.PolPlugin).Select(e => e.LoadName).ToList();
             foreach (var p in profile != null ? new[] { profile } : Profiles.LoadAll().Where(x => !x.IsExample).ToArray())
             {
+                // Saving the VanaDreams addon list must not rewrite another server's boot profile.
+                if (!p.IsVanadreams) continue;
                 var changed = false;
                 foreach (var name in pol) if (!p.PolPlugins.ContainsKey(name) || !p.PolPlugins[name]) { p.PolPlugins[name] = true; changed = true; }
                 foreach (var key in p.PolPlugins.Keys.ToList())
@@ -593,6 +631,7 @@ namespace Vanadreams
                 if (!string.Equals(p.Script, "vanadreams.txt", StringComparison.OrdinalIgnoreCase)) { p.Script = "vanadreams.txt"; changed = true; }
                 if (changed) p.Save();
             }
+            return true;
         }
     }
 }

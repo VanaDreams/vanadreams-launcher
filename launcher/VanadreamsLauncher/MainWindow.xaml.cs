@@ -54,10 +54,8 @@ namespace Vanadreams
             new NavItem { Label = UiText.T("Graphics"), Key = "graphics" },
             new NavItem { Label = UiText.T("Profiles"), Key = "profiles" },
             new NavItem { Label = UiText.T("Addons"), Key = "addons" },
-            new NavItem { Label = UiText.T("Fishing"), Key = "fishing" },
-            new NavItem { Label = "Vanatunes", Key = "vanatunes" },
             new NavItem { Label = UiText.T("Capture"), Key = "capture" },
-            new NavItem { Label = UiText.T("Setup"), Key = "setup" },
+            new NavItem { Label = UiText.T("Ashita setup"), Key = "setup" },
             new NavItem { Label = UiText.T("Install game"), Key = "install" },
             new NavItem { Label = UiText.T("Settings"), Key = "settings" },
             new NavItem { Label = "Discord", Key = "discord" },
@@ -165,8 +163,7 @@ namespace Vanadreams
             if (page is GraphicsPage) return "graphics";
             if (page is ProfilesPage) return "profiles";
             if (page is AddonsPage || page is SwitcherPage || page is WindowerPage) return "addons";
-            if (page is FishingPage) return "fishing";
-            if (page is VanatunesPage) return "vanatunes";
+            if (page is FishingPage || page is VanatunesPage) return "addons";
             if (page is CapturePage) return "capture";
             if (page is SetupPage) return "setup";
             if (page is InstallPage) return "install";
@@ -384,7 +381,18 @@ namespace Vanadreams
             StatusDot.Fill = dot;
             StatusDot.Effect = new System.Windows.Media.Effects.DropShadowEffect { Color = ((SolidColorBrush)dot).Color, BlurRadius = 8, ShadowDepth = 0 };
             // a game update is the Play page's Patch button now; the footer only names the version installed
-            var v = State.Version;
+            var active = State.HasAshita ? State.CurrentProfile() : null;
+            if (active != null && !active.IsVanadreams)
+            {
+                var root = ProfileClient.SelectedRoot(active, () => State.VanadreamsGameRoot(),
+                    State.OtherGameRootFor, () => GameRegistration.CurrentRoot(GameRegistration.Read(active.Command.Lang)));
+                var stamp = State.InstalledVersion(root);
+                GameVersion.Text = stamp ?? UiText.T("version unknown");
+                GameVersion.Foreground = (Brush)FindResource(stamp == null ? "Warn" : "Cream");
+                GameVersion.ToolTip = active.Name + Environment.NewLine + root;
+                return;
+            }
+            var v = State.CheckVersion();
             GameVersion.Text = string.IsNullOrEmpty(v.Installed) ? UiText.T("not found") : v.Installed;
             GameVersion.Foreground = (Brush)FindResource(!v.ExpectedIsPublished || v.Verdict == VersionVerdict.Ready ? "Cream" : v.Verdict == VersionVerdict.Unknown ? "Warn" : "Bad");
             GameVersion.ToolTip = v.Sentence;

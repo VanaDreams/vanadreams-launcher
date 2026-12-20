@@ -128,8 +128,8 @@
     "ja": "✦ スナップショット"
   },
   "t0b3473f28352": {
-    "en": "Snapshots come from the charcapture addon: load it on the character you want to bring and type /capture. Files live in config\\charcapture. Two steps: Send to Vanadreams uploads it, then Try import now asks for the import. You must first MAKE a Vanadreams character with exactly the same name (the import overwrites it) and keep it logged out.",
-    "ja": "移行元のキャラクターで charcapture アドオンを読み込み、/capture を入力します。ファイルは config\\charcapture に保存されます。「Vanadreams に送信」でアップロードし、「今すぐインポート」で取り込みを依頼します。先に Vanadreams 側で完全に同じ名前のキャラクターを作成し、ログアウトさせてください。インポートはそのキャラクターを上書きします。"
+    "en": "Run /capture in game with charcapture loaded. Choose a VanaDreams login, send the selected snapshot, then request the import.",
+    "ja": "ゲーム内で charcapture を読み込み、/capture を実行します。VanaDreams のログイン先を選び、スナップショットを送信してからインポートを依頼してください。"
   },
   "t1514b18b0a14": {
     "en": "✦ Send to Vanadreams",
@@ -176,8 +176,8 @@
     "ja": "起動時に釣りアドオンを読み込む"
   },
   "t854dae21a2f7": {
-    "en": "In game: /⁠vanafish opens the window, /⁠vanafish start fishes. Rod in the ranged slot, bait in the ammo slot, stand at a spot. What to keep, timing and the stop rules are set in the game window and kept per character.",
-    "ja": "ゲーム内で /vanafish を入力するとウィンドウが開き、/vanafish start で釣りを開始します。遠隔武器スロットに釣り竿、矢弾スロットに餌を装備し、釣り場に立ってください。残す魚、タイミング、停止条件はゲーム内のウィンドウで設定し、キャラクターごとに保存されます。"
+    "en": "Use /vanafish in game for bait, timing and stop rules. With VanaGear 0.3.1, equip fishing armor and run /vg save Fishing once. Use /vanafish gear off to fish independently.",
+    "ja": "ゲーム内で /vanafish を入力すると、餌、間隔、停止条件を設定できます。VanaGear 0.3.1 では釣り装備を着けて /vg save Fishing で保存します。単独で使う場合は /vanafish gear off を入力します。"
   },
   "t5df8a054e78b": {
     "en": "Open catch log folder",
@@ -668,8 +668,8 @@
     "ja": "4. ウィンドウ上部の My music / Game music でゲーム本来の BGM に戻すと、VanaTunes は一時停止します。"
   },
   "t4464ebb4b728": {
-    "en": "5.  New Vanadreams songs come out now and then: Get new songs fetches them.",
-    "ja": "5. 新しい Vanadreams の曲は「新しい曲を取得」でダウンロードできます。"
+    "en": "5.  Refresh VanaTunes updates the addon and its songs. Your startup choice stays the same.",
+    "ja": "5. 「VanaTunes を更新」でアドオンと曲を更新します。起動時の設定は変わりません。"
   },
   "t1ba8bcdf19e8": {
     "en": "✦ Music",
@@ -688,8 +688,8 @@
     "ja": "音楽フォルダーを開く"
   },
   "t6ea68412d83f": {
-    "en": "Get new songs",
-    "ja": "新しい曲を取得"
+    "en": "Refresh VanaTunes",
+    "ja": "VanaTunes を更新"
   },
   "taa35dc30b116": {
     "en": "La la la! Type /⁠vanatunes in game and I'll sing for you.",
@@ -2767,5 +2767,109 @@
   "t42da2c1b27b": {
     "en": "Some files in the Ashita folder are in use, so the game cannot start yet. Close the game if it is open, and any program showing the Ashita folder, then press Play again.",
     "ja": "Ashita フォルダー内のファイルが使用中のため、まだゲームを起動できません。ゲームが開いていれば閉じ、Ashita フォルダーを表示しているプログラムも閉じてから、もう一度プレイを押してください。"
+  },
+  "vlBackAddons": {
+    "en": "Back to Addons",
+    "ja": "アドオンに戻る"
+  },
+  "vlReview0": {
+    "en": "Ashita setup",
+    "ja": "Ashita 設定"
+  },
+  "vlReview1": {
+    "en": "Open Ashita setup",
+    "ja": "Ashita 設定を開く"
+  },
+  "vlReview2": {
+    "en": "Missing Ashita file. Open Ashita setup to install or repair it.",
+    "ja": "Ashita のファイルがありません。Ashita 設定でインストールまたは修復してください。"
+  },
+  "vlReview3": {
+    "en": "Ashita's retail example is missing. Open Ashita setup and choose Check and update.",
+    "ja": "製品版用のサンプルがありません。Ashita 設定で「確認して更新」を選択してください。"
+  },
+  "vlReview4": {
+    "en": "Choose a VanaDreams login.",
+    "ja": "VanaDreams のログイン先を選択してください。"
+  },
+  "vlReview5": {
+    "en": "Send this snapshot before requesting import.",
+    "ja": "インポートする前にこのスナップショットを送信してください。"
+  },
+  "vlReview6": {
+    "en": "Import uses the last upload for this character and login.",
+    "ja": "このキャラクターとログイン先に最後に送信したデータをインポートします。"
+  },
+  "vlReview7": {
+    "en": "Snapshot changed. Reopen Capture before sending.",
+    "ja": "ファイルが変更されました。キャプチャ画面を開き直してから送信してください。"
+  },
+  "vlReview8": {
+    "en": "Sent. Reference {0}.",
+    "ja": "送信しました。受付番号 {0}。"
+  },
+  "vlReview9": {
+    "en": "✦ Catch log · latest {0} entries",
+    "ja": "✦ 釣果記録 · 最新 {0} 件"
+  },
+  "vlReview10": {
+    "en": "Catch log unavailable. Reopen this page to retry.",
+    "ja": "釣果記録を読み込めません。画面を開き直してください。"
+  },
+  "vlReview11": {
+    "en": "The game folder changed. Refresh the update before patching.",
+    "ja": "ゲームフォルダーが変更されました。更新を再確認してからパッチを適用してください。"
+  },
+  "vlReview12": {
+    "en": "Play uses {0}.\nPatch targets {1}.\nCheck the game folder in Profiles or use Install game to choose a destination.",
+    "ja": "起動先は {0} です。\nパッチの適用先は {1} です。\nプロフィールのゲームフォルダーを確認するか、インストール画面で保存先を選択してください。"
+  },
+  "vlReview13": {
+    "en": "Play uses {0}.\nInstall game will write to {1}.\nContinue with this destination?",
+    "ja": "起動先は {0} です。\nインストール先は {1} です。\nこの保存先で続けますか？"
+  },
+  "vlReview14": {
+    "en": "Catch log",
+    "ja": "釣果記録"
+  },
+  "vlReview15": {
+    "en": "Manage music",
+    "ja": "楽曲管理"
+  },
+  "vlReview16": {
+    "en": "Startup blocked",
+    "ja": "起動時の読み込み不可"
+  },
+  "vlReview17": {
+    "en": "Install before enabling",
+    "ja": "有効にする前にインストールしてください"
+  },
+  "vlReview18": {
+    "en": "Startup on",
+    "ja": "起動時に読み込む"
+  },
+  "vlReview19": {
+    "en": "Startup off",
+    "ja": "起動時に読み込まない"
+  },
+  "vlReview20": {
+    "en": "Preferences and startup script saved.",
+    "ja": "設定と起動スクリプトを保存しました。"
+  },
+  "vlReview21": {
+    "en": "Preferences saved. Ashita is missing, so the startup script was not written.",
+    "ja": "設定を保存しました。Ashita がないため起動スクリプトは書き込まれていません。"
+  },
+  "vlReview22": {
+    "en": "Install VanaTunes from Addons to download music.",
+    "ja": "楽曲をダウンロードするにはアドオン画面で VanaTunes をインストールしてください。"
+  },
+  "vlReview23": {
+    "en": "VanaFish is not installed. Saved catches are still available.",
+    "ja": "VanaFish は未インストールです。保存済みの釣果記録は閲覧できます。"
+  },
+  "vlReview24": {
+    "en": "Choose the Ashita folder in Settings to view catches.",
+    "ja": "釣果を表示するには設定で Ashita フォルダーを選択してください。"
   }
 }
