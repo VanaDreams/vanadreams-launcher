@@ -2871,5 +2871,9 @@
   "vlReview24": {
     "en": "Choose the Ashita folder in Settings to view catches.",
     "ja": "釣果を表示するには設定で Ashita フォルダーを選択してください。"
+  },
+  "vlPreparingLaunch": {
+    "en": "Preparing to launch…",
+    "ja": "起動準備中…"
   }
 }
