@@ -82,6 +82,18 @@ namespace Vanadreams.Tests
         }
 
         [TestMethod]
+        public void AnotherRegionsPlayOnlineCoreNeverDecidesTheLaunch()
+        {
+            for (var lang = 0; lang < 3; lang++)
+                for (var region = 0; region < 3; region++)
+                    Assert.AreEqual(region != lang, GameRegistration.IsOtherRegionsCore(ClientInstall.PolcoreClsids[region], lang));
+            // Windows' own casing of the English class, and a class that is not PlayOnline's core
+            Assert.IsTrue(GameRegistration.IsOtherRegionsCore("{3501F5DD-7894-42df-866A-A2B6527D8049}", 0));
+            Assert.IsFalse(GameRegistration.IsOtherRegionsCore("{3501F5DD-7894-42df-866A-A2B6527D8049}", 1));
+            Assert.IsFalse(GameRegistration.IsOtherRegionsCore(ClientInstall.FfxiEntryClsid, 0));
+        }
+
+        [TestMethod]
         public void ExistingRetailProfileUsesViewerSiblingWithoutRequiringReselection()
         {
             var profile = new Profile { BootFile = Boot(_retail) };

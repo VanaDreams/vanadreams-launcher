@@ -33,6 +33,18 @@ namespace Vanadreams.Services
         public static readonly string[] DecidingComServers = { "FFXi.dll", "FFXiMain.dll", "polcore.dll", "polcoreeu.dll" };
 
         /// <summary>
+        /// PlayOnline's core has a COM class of its own per region, and xiloader creates only the one --lang names.
+        /// Registering a Japanese copy leaves an English copy's class in place, and that class never decides what a
+        /// Japanese profile starts. From 0.2.72 to 0.2.74 it counted as a stray, so a PC holding both could not start
+        /// the Japanese copy.
+        /// </summary>
+        public static bool IsOtherRegionsCore(string clsid, int lang)
+        {
+            var region = Array.FindIndex(ClientInstall.PolcoreClsids, c => string.Equals(c, clsid, StringComparison.OrdinalIgnoreCase));
+            return region >= 0 && region != lang;
+        }
+
+        /// <summary>
         /// A root holds a game we can point Windows at: the two things xiloader creates are on disk, the game's
         /// FFXi.dll with FFXiMain.dll beside it, and PlayOnline's polcore.dll. An empty PlayOnlineViewer folder
         /// is not a game, and neither is an install that stopped part way: polcore.dll is in the last part.
@@ -193,6 +205,7 @@ namespace Vanadreams.Services
                     if (clsid == null) return reg;
                     foreach (var name in clsid.GetSubKeyNames())
                     {
+                        if (IsOtherRegionsCore(name, lang)) continue;
                         string server;
                         try
                         {

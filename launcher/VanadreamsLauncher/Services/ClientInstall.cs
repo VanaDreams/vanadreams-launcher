@@ -248,7 +248,13 @@ namespace Vanadreams.Services
                 var settings = @"HKLM\SOFTWARE\PlayOnline\Square\PlayOnlineViewer\Settings";
                 lines.Add($"reg query \"{settings}\" /v Language /reg:32 >nul 2>&1 || reg add \"{settings}\" /v Language /t REG_DWORD /d 0 /f /reg:32 || exit /b {step++}");
             }
-            lines.AddRange(ComServers.Select(rel => $"\"{regsvr}\" /s \"{Path.Combine(root, rel)}\" || exit /b {step++}"));
+            lines.AddRange(ComServers.Select(rel =>
+            {
+                var dll = Path.Combine(root, rel);
+                var register = $"\"{regsvr}\" /s \"{dll}\" || exit /b {step++}";
+                // the list was read from an English install: the viewer's INT parts are registered only where the copy has them
+                return rel.EndsWith("INT.dll", StringComparison.OrdinalIgnoreCase) ? $"if exist \"{dll}\" ({register})" : register;
+            }));
             lines.Add("exit /b 0");
             return string.Join("\r\n", lines) + "\r\n";
         }
@@ -364,6 +370,14 @@ namespace Vanadreams.Services
         // decide which copy runs, whatever InstallFolder says.
         public const string FfxiEntryClsid = "{989D790D-6236-11D4-80E9-00105A81E890}";
         public const string PolcoreUsClsid = "{3501F5DD-7894-42DF-866A-A2B6527D8049}";
+
+        /// <summary>PlayOnline's core per region, in --lang order: Japanese, English, European (xiloader's CLSID_POLCoreCom).</summary>
+        public static readonly string[] PolcoreClsids =
+        {
+            "{07974581-0DF6-4EF0-BD05-604B3ADA9BE9}",
+            PolcoreUsClsid,
+            "{E5966FB3-C97B-42EB-84BF-37F95EE54A9F}",
+        };
 
         /// <summary>The four paths Windows holds for the game, 32-bit view; null where one is missing.</summary>
         public static Registration ReadRegistration()
