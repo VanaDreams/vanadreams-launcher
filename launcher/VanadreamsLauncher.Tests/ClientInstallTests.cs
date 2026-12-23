@@ -182,8 +182,8 @@ namespace Vanadreams.Tests
             Assert.IsFalse(s.Contains("PlayOnlineUS"));
             Assert.IsFalse(s.Contains("padsin000"));
             foreach (var dll in ClientInstall.ComServers) StringAssert.Contains(s, @"/s ""C:\Games\JP\" + dll + @"""");
-            StringAssert.Contains(s, "exit /b " + ClientInstall.RegisterStepsFor(0));
-            Assert.AreEqual(3 + ClientInstall.ComServers.Length, ClientInstall.RegisterStepsFor(0));
+            StringAssert.EndsWith(s, "exit /b 0\r\n");
+            Assert.AreEqual(3+ ClientInstall.ComServers.Length, ClientInstall.RegisterStepsFor(0));
         }
 
         [TestMethod]
