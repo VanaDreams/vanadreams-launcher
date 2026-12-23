@@ -187,14 +187,19 @@ namespace Vanadreams.Tests
         }
 
         [TestMethod]
-        public void RegisterScript_Japanese_SkipsOnlyTheInternationalViewerPartsACopyDoesNotHave()
+        public void RegisterScript_Japanese_OnlyThePartsTheLoaderUsesCanStopIt()
         {
-            var s = ClientInstall.RegisterScript(@"C:\Games\JP", 0);
-            StringAssert.Contains(s, @"if exist ""C:\Games\JP\PlayOnlineViewer\viewer\ax\polmvfINT.dll"" (");
-            StringAssert.Contains(s, @"if exist ""C:\Games\JP\PlayOnlineViewer\viewer\contents\polcontentsINT.dll"" (");
-            Assert.IsFalse(s.Contains(@"if exist ""C:\Games\JP\PlayOnlineViewer\viewer\com\polcore.dll"""));
-            Assert.IsFalse(s.Contains(@"if exist ""C:\Games\JP\FINAL FANTASY XI\FFXi.dll"""));
-            Assert.IsFalse(ClientInstall.RegisterScript(@"C:\Games\US").Contains("if exist"));
+            var lines = ClientInstall.RegisterScript(@"C:\Games\JP", 0).Split(new[] { "\r\n" }, StringSplitOptions.None);
+            for (var i = 0; i < ClientInstall.ComServers.Length; i++)
+            {
+                var rel = ClientInstall.ComServers[i];
+                var line = lines.Single(l => l.Contains(@"""C:\Games\JP\" + rel + @""""));
+                // a part keeps its step number whether or not the ones before it can fail
+                if (ClientInstall.LoaderNeeds.Contains(rel)) StringAssert.EndsWith(line, "|| exit /b " + (4 + i));
+                else Assert.IsFalse(line.Contains("exit"), line);
+            }
+            Assert.IsTrue(ClientInstall.LoaderNeeds.All(ClientInstall.ComServers.Contains));
+            Assert.IsFalse(ClientInstall.LoaderNeeds.Any(r => r.EndsWith("PolContents.dll")));
         }
 
         [TestMethod]

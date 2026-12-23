@@ -250,10 +250,11 @@ namespace Vanadreams.Services
             }
             lines.AddRange(ComServers.Select(rel =>
             {
-                var dll = Path.Combine(root, rel);
-                var register = $"\"{regsvr}\" /s \"{dll}\" || exit /b {step++}";
-                // the list was read from an English install: the viewer's INT parts are registered only where the copy has them
-                return rel.EndsWith("INT.dll", StringComparison.OrdinalIgnoreCase) ? $"if exist \"{dll}\" ({register})" : register;
+                var register = $"\"{regsvr}\" /s \"{Path.Combine(root, rel)}\"";
+                var number = step++;
+                // the list was read from an English install, and a Japanese copy stopped at PolContents.dll (22 Dec 2026):
+                // the parts only PlayOnline's own viewer uses are still registered, but never stop the game
+                return LoaderNeeds.Contains(rel) ? $"{register} || exit /b {number}" : register;
             }));
             lines.Add("exit /b 0");
             return string.Join("\r\n", lines) + "\r\n";
@@ -346,6 +347,14 @@ namespace Vanadreams.Services
             @"FINAL FANTASY XI\FFXi.dll",
             @"FINAL FANTASY XI\FFXiMain.dll",
             @"FINAL FANTASY XI\FFXiVersions.dll",
+        };
+
+        /// <summary>The ones a launch through xiloader uses: it creates polcore and FFXi, and FFXi creates FFXiMain.</summary>
+        public static readonly string[] LoaderNeeds =
+        {
+            @"PlayOnlineViewer\viewer\com\polcore.dll",
+            @"FINAL FANTASY XI\FFXi.dll",
+            @"FINAL FANTASY XI\FFXiMain.dll",
         };
 
         /// <summary>Runs the register script with one administrator prompt. False if the prompt was refused.</summary>
