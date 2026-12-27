@@ -10,8 +10,9 @@ server = Path(sys.argv[1]).resolve()
 lua = LuaRuntime()
 lua.globals().addon_path = str(addon_dir / 'vanatrust.lua')
 lua.globals().server_root = str(server) + '/'
+lua.globals().addon_dir = str(addon_dir) + '/'
 lua.execute(r"""
-package.path = server_root .. '?.lua;' .. package.path
+package.path = addon_dir .. '?.lua;' .. server_root .. '?.lua;' .. package.path
 addon, events, sent, buttons, texts = {}, {}, {}, {}, {}
 local picked
 local now = 100

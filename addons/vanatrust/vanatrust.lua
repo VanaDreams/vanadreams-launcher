@@ -1,12 +1,13 @@
 addon.name = 'vanatrust';
 addon.author = 'VanaDreams';
-addon.version = '0.4.2';
+addon.version = '0.5.0';
 addon.desc = 'Click-to-use controls for the VanaDreams Trust commands.';
 addon.link = 'https://github.com/VanaDreams/vanadreams-launcher';
 
 require('common');
 local imgui = require('imgui');
 local vd = require('vdstyle');
+local gambitlist = require('gambitlist');
 
 local open = { false };
 local lastSent;
@@ -41,6 +42,8 @@ local pendingSave = {};
 local gambits, pendingGambits, gambitError = {}, {}, {};
 local gambitVersion = false;
 local editorId, editorKey, draft = nil, nil, nil;
+-- 0.5.0: a server that keeps gambit lists (list1) gets the list window; older ones keep the editor below.
+local listVersion, listId, lists = false, nil, nil;
 local conditions = {
     { 0, 'Always', 0, 0 }, { 1, 'HP below %', 100, 5 }, { 2, 'HP at least %', 100, 5 },
     { 3, 'MP below %', 100, 5 }, { 4, 'MP at least %', 100, 5 },
@@ -51,6 +54,8 @@ local targets = { [0] = 'Self', [1] = 'Party', [2] = 'Enemy', [3] = 'Owner' };
 
 local function clearGambits(id)
     gambits[id], pendingGambits[id], gambitError[id] = nil, nil, nil;
+    lists.forget(id);
+    if listId == id then listId = nil; end
     if editorId == id then editorId, editorKey, draft = nil, nil, nil; end
 end
 local categories = {
@@ -89,6 +94,8 @@ local function reconcile(party)
         confirmed, pendingRoster, queue, info, asked = {}, {}, {}, {}, {};
         pendingSave = {};
         gambits, pendingGambits, gambitError, gambitVersion = {}, {}, {}, false;
+        listVersion, listId = false, nil;
+        lists.reset();
         editorId, editorKey, draft = nil, nil, nil;
         request, nextRoster, versioned, attempted, legacyAt = nil, 0, false, false, nil;
     elseif changed and (versioned or not legacyAt or os.clock() < legacyAt) then
@@ -111,6 +118,8 @@ local function enqueue(line)
     queue[#queue + 1] = line;
     sendAt = sendAt or (os.clock() + 1.2);
 end
+
+lists = gambitlist.new(enqueue);
 
 local function pump()
     if #queue > 0 and sendAt ~= nil and os.clock() >= sendAt then
@@ -202,13 +211,15 @@ local function readReply(text)
         end
         return true;
     end
-    local done, who, feature = text:match('%[VT end%] (%d+)|(%d+)|?(%w*)');
+    if lists.read(text) then return true; end
+    local done, who, feature, extra = text:match('%[VT end%] (%d+)|(%d+)|?(%w*)|?(%w*)');
     if done then
         if done == request and tonumber(who) == owner then
             for id, status in pairs(confirmed) do
                 if not pendingRoster[id] or pendingRoster[id].spell ~= status.spell then clearGambits(id); end
             end
             confirmed, versioned, gambitVersion = pendingRoster, true, feature == 'gambit1';
+            listVersion = extra == 'list1';
             if not gambitVersion then
                 gambits, pendingGambits, gambitError = {}, {}, {};
                 editorId, editorKey, draft = nil, nil, nil;
@@ -453,7 +464,27 @@ local function drawGambits(id)
     end
 end
 
+local function gearButtons()
+    imgui.Separator();
+    vd.Eyebrow('Gear');
+    imgui.TextWrapped('The server picks each Trust gear from what you carry and are not wearing.');
+    button('Auto gear on', '!trustgear auto on', true);
+    imgui.SameLine();
+    button('Auto gear off', '!trustgear auto off');
+end
+
 local function abilities(trusts)
+    if listVersion then
+        vd.Eyebrow('Gambits');
+        imgui.TextWrapped('Tell each Trust who to watch, when to act and what to do.');
+        for _, trust in ipairs(trusts) do
+            if confirmed[trust.id] and vd.Button(trust.name .. '##list' .. trust.id, nil, listId == trust.id) then
+                listId = listId ~= trust.id and trust.id or nil;
+            end
+        end
+        gearButtons();
+        return;
+    end
     vd.Eyebrow('Gambits and actions');
     imgui.TextWrapped('Enable or disable a whole action category or individual gambit actions. Choices are saved per Trust.');
     for _, trust in ipairs(trusts) do
@@ -507,14 +538,22 @@ local function abilities(trusts)
             end
         end
     end
-    imgui.Separator();
-    vd.Eyebrow('Gear');
-    imgui.TextWrapped('The server picks each Trust gear from what you carry and are not wearing.');
-    button('Auto gear on', '!trustgear auto on', true);
-    imgui.SameLine();
-    button('Auto gear off', '!trustgear auto off');
+    gearButtons();
 end
 
+-- Its own window, so the list can stay open beside a fight.
+local function drawList()
+    local status = listId and confirmed[listId];
+    if not listVersion or not status or not roster[listId] then return; end
+    local names, shown = {}, { true };
+    for id, s in pairs(confirmed) do names[id] = { name = roster[id] or '?', spell = s.spell }; end
+    imgui.SetNextWindowSize({ 520, 520 }, ImGuiCond_FirstUseEver);
+    if vd.Begin('Gambits: ' .. roster[listId] .. '###vanatrust_gambits', shown) then
+        lists.draw(listId, names[listId], names);
+    end
+    vd.End();
+    if not shown[1] then listId = nil; end
+end
 
 local function draw(party)
     vd.Eyebrow('Current lineup');
@@ -544,7 +583,7 @@ local function draw(party)
             imgui.TextWrapped(status.order .. ': ' .. status.decision);
         end
         imgui.SameLine(230);
-        if info[trust.id] then button('Lead##' .. trust.id, string.format('!trustlead %d', trust.id)); end
+        if info[trust.id] or (listVersion and status) then button('Lead##' .. trust.id, string.format('!trustlead %d', trust.id)); end
     end
     button('First called', '!trustlead first');
 
@@ -636,6 +675,7 @@ ashita.events.register('d3d_present', 'vanatrust_draw', function()
             gambitError[id] = 'No gambit response. Refresh to check the saved rules. Older servers may only support action switches.';
         end
     end
+    lists.tick();
     pump();
     if not open[1] then return; end
     imgui.SetNextWindowSize({ 410, 420 }, ImGuiCond_FirstUseEver);
@@ -647,4 +687,5 @@ ashita.events.register('d3d_present', 'vanatrust_draw', function()
         end
     end
     vd.End();
+    drawList();
 end);

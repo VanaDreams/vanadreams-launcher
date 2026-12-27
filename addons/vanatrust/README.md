@@ -4,7 +4,7 @@ Install the vanatrust folder in Ashita\\addons, then use `/addon load vanatrust`
 
 ## Trust controls and gambits
 
-**Version:** VanaTrust 0.4.2. Gambit editing requires Trust roster protocol v1 with gambit1.
+**Version:** VanaTrust 0.5.0. Gambit lists need a server with list1; an older server shows the 0.4 editor instead.
 
 **Where:** In game on VanaDreams, through the VanaTrust Ashita addon.
 
@@ -34,7 +34,27 @@ Corresponding chat commands include:
 - !trustaggro <low|farm|high|nm|defend> [protected party member ID]
 - !trustengage off|on (saved numeric 1 is legacy assist)
 
-## Gambits and actions
+## Gambit lists
+
+Press a Trust's name under **Gambits**. Its window shows what it does as a list, read from the top: it does the first thing that works, then starts again from the top. Emergencies go first, attacks last.
+
+Each rule has three parts:
+
+- **Who** to watch: any ally, the ally with the lowest HP, 3 or more allies, you, the Trust itself, the ally with hate, the tank, melee, ranged or caster allies, a KO'd player, or the enemy.
+- **When** to act: HP, MP and TP, ailments and buffs, hate, what the enemy is doing, its weaknesses, resistances, family, level and stats, magic bursts and skillchains, how many enemies are on you, jobs, a timer and more. **And...** adds up to four conditions to one rule.
+- **Do**: any spell or ability the Trust's main and support jobs have at its level, weapon skills for its weapon, and its own special moves. **Best** picks the strongest one it can cast now.
+
+Good to know:
+
+- A list starts as the Trust's normal behavior. Nothing changes until you change it, and **Back to normal** undoes it all.
+- Rules with a dash describe special behavior of that Trust. They can be moved or switched off, not edited.
+- Buffs, enfeebles and status cures only go to someone who needs them, so "Any ally: always, Haste" does not recast.
+- Weapon skills are rules too. Without one, the Trust saves its TP.
+- There are 8 sets per Trust, and ready-made plans to start from.
+- Gear follows the list: with automatic gear on, the server builds sets for what your rules use.
+- Left out: teleports, Warp, Escape and Tractor, and anything that needs a pet or a special item, unless the Trust already uses it.
+
+## Gambits and actions (older servers)
 
 Use the category and individual action checkboxes to enable or disable existing Trust spells, abilities and weapon skills. Choices apply to that Trust identity and persist when you dismiss and summon it again. A disabled category can prevent an individual action in that category even if its individual switch is on. **Reset abilities** restores all switches.
 
@@ -77,5 +97,6 @@ Valaineral retains Uriel Blade, which requires earned TP and excludes sleeping, 
 
 ## Changes
 
+- **0.5.0**: Gambit lists. Build each Trust's behavior from who, when and do, with up to four conditions a rule, 8 sets and ready-made plans (needs the server update).
 - **0.4.2**: Trusts that only use weapon skills (Maximilian, Teodor, Prishe II...) or auras say so in the gambit editor instead of showing an empty list.
 - **0.4.1**: The panel reads the server's answers again. 0.4.0 only read lines reported with chat mode 29, which the game does not use for them, so it waited on "Asking the server what ... uses" forever and never showed **Edit gambits**. Actions with hyphens in their names (Double-Up) are listed correctly, every gambit is listed (needs the server update), and a lost answer is asked again after 20 s.
