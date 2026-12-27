@@ -1,6 +1,6 @@
 addon.name = 'vanatrust';
 addon.author = 'VanaDreams';
-addon.version = '0.4.0';
+addon.version = '0.4.1';
 addon.desc = 'Click-to-use controls for the VanaDreams Trust commands.';
 addon.link = 'https://github.com/VanaDreams/vanadreams-launcher';
 
@@ -126,6 +126,11 @@ local function pump()
             local status = confirmed[gambitId];
             if not operation or operation.nonce ~= gambitNonce or operation.owner ~= owner or
                 operation.zone ~= zoneId or not status or status.spell ~= spell or not roster[gambitId] then
+                -- Dropped: never leave the editor stuck on "Waiting".
+                if operation and operation.nonce == gambitNonce then
+                    pendingGambits[gambitId] = nil;
+                    gambitError[gambitId] = 'The Trust changed before the request went out. Refresh rules to try again.';
+                end
                 return;
             end
             operation.expires = os.clock() + 15;
@@ -163,7 +168,8 @@ local function queueGambit(id, command)
     local nonce = tostring(sequence);
     pendingGambits[id] = { nonce = nonce, owner = owner, zone = zoneId, spell = status.spell, rules = {} };
     gambitError[id] = nil;
-    enqueue(string.format('!trustgambit %d %d %s %s', id, status.spell, nonce, command));
+    -- v2: the server lists every rule the Trust casts or uses, not only the simple ones.
+    enqueue(string.format('!trustgambit %d %d %s %s v2', id, status.spell, nonce, command));
 end
 
 local function matchingGambit(nonce, entity, spell)
@@ -177,8 +183,9 @@ local function matchingGambit(nonce, entity, spell)
 end
 
 local function ask(id)
-    if asked[id] or not writable(id) then return; end
-    asked[id] = true;
+    -- asked[id] is when it was asked: if no answer came within 20 s (a lost line), ask again.
+    if (asked[id] and (info[id] or os.clock() < asked[id] + 20)) or not writable(id) then return; end
+    asked[id] = os.clock();
     enqueue(string.format('!trustgear %d info', id));
     enqueue(string.format('!trustuse %d info', id));
 end
@@ -209,11 +216,38 @@ local function readReply(text)
             for id in pairs(info) do
                 if not confirmed[id] then info[id], asked[id], pendingSave[id] = nil, nil, nil; end
             end
+            for id in pairs(asked) do
+                if not confirmed[id] then asked[id] = nil; end
+            end
             for i = #queue, 1, -1 do
                 local id = tonumber(queue[i]:match('^!%w+ (%d+) '));
                 if id and not confirmed[id] then table.remove(queue, i); end
             end
         end
+        return true;
+    end
+    local vn, ve, vs, vk, vc, vcond, varg, vtarget, vorig, vprio, venabled, veditable, vaction =
+        text:match('%[VT g2%] (%d+)|(%d+)|(%d+)|([0-9a-f]+)|([01])|(%d+)|(%d+)|(%d+)|(%d+)|(%d+)|([01])|([01])|([^\r\n]*)');
+    if vn then
+        local operation = matchingGambit(vn, ve, vs);
+        if operation and #vk == 16 then
+            local rule = { key = vk, copy = vc == '1', condition = tonumber(vcond), argument = tonumber(varg),
+                target = tonumber(vtarget), originalTarget = tonumber(vorig), priority = tonumber(vprio),
+                enabled = venabled == '1', editable = veditable == '1', action = vaction };
+            local identity = ruleIdentity(rule);
+            if not operation.rules[identity] then
+                operation.count = (operation.count or 0) + 1;
+                rule.sequence = operation.count;
+                operation.rules[identity] = rule;
+            end
+        end
+        return true;
+    end
+    local wn, we, ws, wk, wc, when = text:match('%[VT g2w%] (%d+)|(%d+)|(%d+)|([0-9a-f]+)|([01])|([^\r\n]*)');
+    if wn then
+        local operation = matchingGambit(wn, we, ws);
+        local rule = operation and operation.rules[wk .. (wc == '1' and ':copy' or ':base')];
+        if rule then rule.when = when; end
         return true;
     end
     local gn, ge, gs, gk, gc, condition, argument, target, originalTarget, priority, enabled, action =
@@ -223,7 +257,7 @@ local function readReply(text)
         if operation and #gk == 16 then
             local rule = { key = gk, copy = gc == '1', condition = tonumber(condition), argument = tonumber(argument),
                 target = tonumber(target), originalTarget = tonumber(originalTarget), priority = tonumber(priority),
-                enabled = enabled == '1', action = action };
+                enabled = enabled == '1', editable = true, action = action };
             local identity = ruleIdentity(rule);
             if not operation.rules[identity] then
                 operation.count = (operation.count or 0) + 1;
@@ -285,8 +319,10 @@ local function readReply(text)
     if usesId then
         local i = info[tonumber(usesId)];
         if i and writable(tonumber(usesId)) then
-            for name, kind in list:gmatch('([%w_]+):(%a+)') do
-                i.uses[#i.uses + 1] = { name = name, kind = kind };
+            -- Split on commas: names such as double-up or hi-freq_field carry characters %w does not match.
+            for entry in list:gmatch('[^,]+') do
+                local name, kind = entry:match('^(.+):(%a+)$');
+                if name then i.uses[#i.uses + 1] = { name = name, kind = kind }; end
             end
         end
         return true;
@@ -352,13 +388,21 @@ local function drawGambits(id)
         local label = string.format('%s %s%s', rule.enabled and 'On' or 'Off',
             rule.action:gsub('_', ' '), rule.copy and ' (copy)' or '');
         if vd.Button(label .. '##rule' .. id .. identity) then selectRule(rule); end
-        imgui.TextDisabled(string.format('Priority %d | %s | %s %d', rule.priority, targets[rule.target] or '?',
-            conditions[conditionIndex(rule.condition)][2], rule.argument));
+        if rule.when then
+            imgui.TextDisabled(string.format('Priority %d | %s', rule.priority, rule.when));
+        else
+            imgui.TextDisabled(string.format('Priority %d | %s | %s %d', rule.priority, targets[rule.target] or '?',
+                conditions[conditionIndex(rule.condition)][2], rule.argument));
+        end
     end
     if not draft or not gambits[id][editorKey] then return; end
 
     vd.Eyebrow('Edit ' .. draft.action:gsub('_', ' '));
+    if draft.when then imgui.TextWrapped('When: ' .. draft.when); end
     local current = conditionIndex(draft.condition);
+    if not draft.editable then
+        imgui.TextDisabled('Its conditions and target are fixed. Switch it on or off, or change its priority.');
+    else
     if vd.Button('Condition: ' .. conditions[current][2] .. '##condition' .. id) then
         current = current % #conditions + 1;
         draft.condition = conditions[current][1];
@@ -386,6 +430,7 @@ local function drawGambits(id)
     else
         imgui.TextDisabled('Target: ' .. (targets[draft.target] or '?'));
     end
+    end
     imgui.TextUnformatted('Priority: ' .. draft.priority .. ' (lower acts sooner)');
     if vd.Button('-5##priorityDown' .. id) then draft.priority = math.max(1, draft.priority - 5); end
     imgui.SameLine();
@@ -399,7 +444,7 @@ local function drawGambits(id)
     if imgui.Checkbox('Enabled##gambitEnabled' .. id, on) then draft.enabled = on[1]; end
     if vd.Button('Save rule##gambitSave' .. id, nil, true) then saveRule(id, draft, draft.copy); end
     imgui.SameLine();
-    if not draft.copy and not gambits[id][draft.key .. ':copy'] and
+    if draft.editable and not draft.copy and not gambits[id][draft.key .. ':copy'] and
         vd.Button('Create copy##gambitCopy' .. id) then saveRule(id, draft, true); end
     if vd.Button((draft.copy and 'Remove copy' or 'Restore default') .. '##gambitRemove' .. id) then
         queueGambit(id, string.format('remove %s %s', draft.key, draft.copy and 'copy' or 'base'));
@@ -554,10 +599,22 @@ ashita.events.register('command', 'vanatrust_command', function(e)
     e.blocked = true;
 end);
 
+-- The server's lines start with the tag. A player's chat ("Name : [VT ...") has letters before it, so it is
+-- ignored; only a timestamp or colour codes may come first. (0.4.0 checked e.mode == 29 here, but the game
+-- does not report server text with that mode, so every answer was thrown away and the panel waited forever.)
+local function serverLine(text)
+    local at = text:find('[V', 1, true);
+    if not at then return nil; end
+    local before = text:sub(1, at - 1):gsub('[AaPp][Mm]', '');
+    if before:find('%a') then return nil; end
+    return text:sub(at);
+end
+
 ashita.events.register('text_in', 'vanatrust_text', function(e)
-    if e.mode ~= 29 then return; end -- SYSTEM_3: ignore player-authored chat lookalikes.
+    local line = serverLine(e.message_modified or e.message or '');
+    if not line then return; end
     reconcile(AshitaCore:GetMemoryManager():GetParty());
-    if readReply(e.message_modified or e.message or '') then e.blocked = true; end
+    if readReply(line) then e.blocked = true; end
 end);
 
 ashita.events.register('d3d_present', 'vanatrust_draw', function()
