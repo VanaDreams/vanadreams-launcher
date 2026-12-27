@@ -4,7 +4,7 @@ Install the vanatrust folder in Ashita\\addons, then use `/addon load vanatrust`
 
 ## Trust controls and gambits
 
-**Version:** VanaTrust 0.4.1. Gambit editing requires Trust roster protocol v1 with gambit1.
+**Version:** VanaTrust 0.4.2. Gambit editing requires Trust roster protocol v1 with gambit1.
 
 **Where:** In game on VanaDreams, through the VanaTrust Ashita addon.
 
@@ -77,4 +77,5 @@ Valaineral retains Uriel Blade, which requires earned TP and excludes sleeping, 
 
 ## Changes
 
+- **0.4.2**: Trusts that only use weapon skills (Maximilian, Teodor, Prishe II...) or auras say so in the gambit editor instead of showing an empty list.
 - **0.4.1**: The panel reads the server's answers again. 0.4.0 only read lines reported with chat mode 29, which the game does not use for them, so it waited on "Asking the server what ... uses" forever and never showed **Edit gambits**. Actions with hyphens in their names (Double-Up) are listed correctly, every gambit is listed (needs the server update), and a lost answer is asked again after 20 s.
