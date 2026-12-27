@@ -1,6 +1,6 @@
 addon.name = 'vanatrust';
 addon.author = 'VanaDreams';
-addon.version = '0.4.1';
+addon.version = '0.4.2';
 addon.desc = 'Click-to-use controls for the VanaDreams Trust commands.';
 addon.link = 'https://github.com/VanaDreams/vanadreams-launcher';
 
@@ -382,7 +382,9 @@ local function drawGambits(id)
         if a.priority == b.priority then return a.sequence < b.sequence; end
         return a.priority < b.priority;
     end);
-    if #ordered == 0 then imgui.TextDisabled('No editable gambit templates for this Trust.'); end
+    if #ordered == 0 then
+        imgui.TextWrapped('This Trust has no spell or ability rules. Its weapon skills are in the action switches below.');
+    end
     for _, rule in ipairs(ordered) do
         local identity = ruleIdentity(rule);
         local label = string.format('%s %s%s', rule.enabled and 'On' or 'Off',
