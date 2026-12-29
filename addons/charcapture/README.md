@@ -20,7 +20,7 @@ Log in on the character you want to bring with charcapture already loaded, and z
 /capture
 ```
 
-It writes `config\charcapture\<YourName>.json` in the Ashita folder and prints a one-line summary. `/capture show` prints the summary again.
+It waits automatically for the inventory-completion packet and all accessible bags to finish loading, then checks each bag's occupied item count before writing the character JSON into `config/charcapture/` in the Ashita folder. You do not need to open normal Mog Safe, Storage, Locker, Satchel, Sack or Case just to capture them. If the addon was loaded after login, zone once while waiting. A two-minute timeout leaves the previous snapshot untouched; the message names any bag that did not finish. `/capture show` prints the previous summary; `/capture cancel` cancels a pending capture. The snapshot includes inventory-sync diagnostics and explicitly identifies optional locked or unavailable bags whose contents could not be confirmed.
 
 Then open the Vanadreams Launcher, go to Capture, pick the snapshot and press **Send to Vanadreams**. The server side imports it onto your Vanadreams account after a look.
 

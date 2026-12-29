@@ -10,7 +10,7 @@
 
 addon.name    = 'charcapture';
 addon.author  = 'Vanadreams';
-addon.version = '0.1.11';
+addon.version = '0.1.12';
 addon.desc    = 'Captures a character snapshot for porting to Vanadreams.';
 addon.link    = 'https://github.com/VanaDreams/vanadreams-launcher';
 
@@ -307,19 +307,119 @@ end
 -- is skipped. Returns the items found and the reported size.
 local CONTAINER_SLOTS = 80;
 
+-- Inventory arrives asynchronously. 0x01D flag 0 completes an individual bag;
+-- flag 1, bag 0x12, completes the inventory transfer. The bitfield at offset 8
+-- contains additional positive per-bag completion evidence. Absence of a bit
+-- in one packet does NOT undo a previous completion.
+-- Source: Windower packet field definitions (0x01D), Ashita SDK inventory_t.
+local INVENTORY_FINISH = 0x01D;
+local INVENTORY_SETTLE_SECONDS = 2;
+local CAPTURE_TIMEOUT_SECONDS = 120;
+local inventory_sync = { owner = nil, complete_at = nil, last_packet = nil, bags = {} };
+local pending_capture = nil;
+
+local function reset_inventory_sync(owner)
+    inventory_sync = { owner = owner, complete_at = nil, last_packet = os.time(), bags = {} };
+end
+
+local function observe_inventory_packet(e)
+    if e.blocked then return; end
+    if e.id == 0x00B then
+        reset_inventory_sync(nil);
+        inventory_sync.awaiting_zone = true;
+        return;
+    end
+    if e.id == 0x00A then
+        local owner = type(e.data) == 'string' and #e.data >= 8 and struct.unpack('<I', e.data, 5) or nil;
+        reset_inventory_sync(owner and owner > 0 and owner or nil);
+        if pending_capture and inventory_sync.owner and pending_capture.owner ~= inventory_sync.owner then
+            pending_capture = nil;
+            say('capture cancelled: character changed; no snapshot was replaced.');
+        end
+        return;
+    end
+    if e.id ~= 0x01C and e.id ~= INVENTORY_FINISH and e.id ~= 0x01E and e.id ~= 0x01F and e.id ~= 0x020 then return; end
+    -- An addon loaded after zoning cannot rely on packets it never observed.
+    -- A witnessed completion can still be used if the logged-in identity is known.
+    if inventory_sync.awaiting_zone then return; end
+    if not inventory_sync.owner then
+        local owner = own_id();
+        if not owner or owner <= 0 then return; end
+        if AshitaCore:GetMemoryManager():GetPlayer():GetLoginStatus() ~= 2 then return; end
+        inventory_sync.owner = owner;
+    end
+    inventory_sync.last_packet = os.time();
+    if e.id ~= INVENTORY_FINISH or type(e.data) ~= 'string' or #e.data < 12 then return; end
+    local flag, bag = e.data:byte(5, 6);
+    if flag == 0 and bag <= 16 then
+        inventory_sync.bags[bag] = true;
+    elseif flag ~= 1 or bag ~= 0x12 then
+        return;
+    end
+    for c = 0, 16 do
+        local mask = e.data:byte(9 + math.floor(c / 8));
+        if bit.band(mask, bit.lshift(1, c % 8)) ~= 0 then inventory_sync.bags[c] = true; end
+    end
+    if flag == 1 and bag == 0x12 then inventory_sync.complete_at = os.time(); end
+end
+
 local function read_container(inv, c)
-    local max = safe(function() return inv:GetContainerCountMax(c); end, 0) or 0;
+    local max = safe(function() return inv:GetContainerCountMax(c); end, nil);
+    local reported = safe(function() return inv:GetContainerCount(c); end, nil);
+    if type(max) ~= 'number' or max < 0 or max > CONTAINER_SLOTS or max % 1 ~= 0 then
+        return nil, 'invalid bag capacity';
+    end
+    if c == 0 and max == 0 then return nil, 'inventory capacity is zero'; end
+    -- The global completion packet is also sent for ordinary inventory actions
+    -- (e.g. purchases). Require a positive, accumulated bag-completion flag for
+    -- accessible storage and the always-present normal bags before trusting it.
+    -- Temporary items are not persistent. Bags with no access (e.g. unpaid
+    -- wardrobes/unopened or unowned optional storage) remain explicitly unknown.
+    if c ~= 3 and (max > 0 or c == 0 or c == 1 or c == 7 or c == 8) and not inventory_sync.bags[c] then
+        return nil, 'individual bag completion not observed';
+    end
     local list = T{};
-    for slot = 1, math.max(max, CONTAINER_SLOTS) do
-        local it = safe(function() return inv:GetContainerItem(c, slot); end, nil);
-        if it and it.Id ~= 0 and it.Id ~= 65535 and it.Count > 0 then
+    local failures = 0;
+    for slot = 1, CONTAINER_SLOTS do
+        local ok, it = pcall(function() return inv:GetContainerItem(c, slot); end);
+        if not ok then failures = failures + 1;
+        elseif it and it.Id ~= 0 and it.Id ~= 65535 and it.Count > 0 then
             list:append(T{ slot = slot, id = it.Id, count = it.Count, flags = it.Flags, price = it.Price, extra = hex(it.Extra) });
         end
     end
-    return list, max;
+    -- Locked storage may report zero capacity/count while still containing gear.
+    -- Keep those items. For a usable bag a count mismatch is evidence to wait,
+    -- not to save a partial list. Inventory slot 0 is gil, not an item slot.
+    local gil_slot = c == 0 and safe(function() return inv:GetContainerItem(0, 0); end, nil) or nil;
+    local count_matches = reported == #list or (gil_slot and gil_slot.Id == 65535 and reported == #list + 1);
+    if max > 0 and (failures > 0 or not count_matches) then
+        return nil, ('read %d items, client reports %s; %d failed reads'):format(#list, tostring(reported), failures);
+    end
+    if max == 0 and type(reported) == 'number' and reported > #list then
+        return nil, ('locked bag read %d items, client reports %d'):format(#list, reported);
+    end
+    local state = (max == 0 and #list == 0 and not inventory_sync.bags[c]) and 'unavailable'
+        or (max == 0 and #list > 0 and 'locked_items_read' or 'read');
+    return list, {capacity = max, reported = reported, captured = #list, read_failures = failures,
+        completion_seen = inventory_sync.bags[c] == true, state = state};
 end
 
-local function capture()
+local function read_all_bags(inv)
+    local bags, diagnostics, problems = T{}, T{}, T{};
+    for _, c in ipairs(CONTAINERS) do
+        local list, result = read_container(inv, c);
+        if not list then
+            problems:append(('%s (%s)'):format(STORAGE_NAME[c], result));
+        else
+            bags[tostring(c)] = list;
+            diagnostics[tostring(c)] = result;
+        end
+    end
+    if #problems > 0 then return nil, table.concat(problems, '; '); end
+    return bags, diagnostics;
+end
+
+local function capture(bags, diagnostics)
     local mm = AshitaCore:GetMemoryManager();
     local player = mm:GetPlayer();
     local inv = mm:GetInventory();
@@ -359,7 +459,8 @@ local function capture()
         skills = T{ combat = T{}, craft = T{}, by_job = T{} },
         spells = T{}, abilities = T{}, weaponskills = T{}, traits = T{}, key_items = T{},
         gil = 0,
-        inventory = T{},
+        inventory = bags,
+        inventory_sync = T{ complete_at = inventory_sync.complete_at, containers = diagnostics },
         equipment = T{},
         look = T{
             hair = safe(function() return ent:GetLookHair(idx); end, 0),
@@ -430,8 +531,11 @@ local function capture()
     local item_count = 0;
     local container_unsynced = T{};    -- bags the game gave nothing for (not opened this session, or locked)
     local container_locked = T{};      -- bags the game reports as size 0 but whose items were read anyway
+    local unavailable = T{};
     for _, c in ipairs(CONTAINERS) do
-        local list, max = read_container(inv, c);
+        local list, info = bags[tostring(c)], diagnostics[tostring(c)];
+        local max = info.capacity;
+        if info.state == 'unavailable' then unavailable:append(STORAGE_NAME[c]); end
         if c == 0 then
             -- slot 0 of the inventory is gil
             local g = safe(function() return inv:GetContainerItem(0, 0); end, nil);
@@ -441,6 +545,9 @@ local function capture()
         end
         item_count = item_count + #list;
         snap.inventory[tostring(c)] = list;
+    end
+    if #unavailable > 0 then
+        snap.not_captured:append(('Unavailable or locked storage (no items and no individual completion observed): %s. These bags were not confirmed empty.'):format(table.concat(unavailable, ', ')));
     end
     if #container_locked > 0 then
         local names = T{};
@@ -490,8 +597,57 @@ local function capture()
         for _, c in ipairs(unsynced_worn) do names:append(STORAGE_NAME[c] or ('storage ' .. c)); end
         say(('Open %s once from the main menu (Ashita has not loaded it this session, so the gear you have worn from it came out blank; a wardrobe that is not paid for this month still shows its gear there), then /capture again.'):format(table.concat(names, ', ')));
     end
+    if #unavailable > 0 then say(('Unavailable or locked bags (not confirmed empty): %s.'):format(table.concat(unavailable, ', '))); end
     say('now send it from the launcher: Capture > Send to Vanadreams.');
     return path;
+end
+
+-- Never execute the capture from the packet callback: Ashita delivers packet
+-- events before the client has necessarily applied all of its inventory work.
+-- The render callback waits for completion plus a quiet interval, then checks
+-- the actual bag scan. On timeout, leave any previous snapshot untouched.
+local function try_pending_capture()
+    if not pending_capture then return; end
+    local now = os.time();
+    if now >= pending_capture.deadline then
+        say('capture timed out waiting for inventory: ' .. (pending_capture.problem or 'inventory completion not observed') .. '. No snapshot was replaced. Zone once with charcapture loaded and retry.');
+        pending_capture = nil;
+        return;
+    end
+    local player = AshitaCore:GetMemoryManager():GetPlayer();
+    if player:GetLoginStatus() ~= 2 then return; end
+    local owner = own_id();
+    if not owner or owner <= 0 then return; end
+    if owner ~= pending_capture.owner then
+        pending_capture = nil;
+        say('capture cancelled: character changed; no snapshot was replaced.');
+        return;
+    end
+    if inventory_sync.owner ~= owner or not inventory_sync.complete_at then return; end
+    if now - (inventory_sync.last_packet or now) < INVENTORY_SETTLE_SECONDS then return; end
+    if pending_capture.next_check and now < pending_capture.next_check then return; end
+    pending_capture.next_check = now + 1;
+    local ok_scan, bags, diagnostics = pcall(read_all_bags, AshitaCore:GetMemoryManager():GetInventory());
+    if not ok_scan or not bags then
+        pending_capture.problem = tostring(ok_scan and diagnostics or bags);
+        return;
+    end
+    pending_capture = nil;
+    local ok, err = pcall(capture, bags, diagnostics);
+    if not ok then say('capture failed: ' .. tostring(err)); end
+end
+
+local function request_capture()
+    local player = AshitaCore:GetMemoryManager():GetPlayer();
+    local owner = own_id();
+    if player:GetLoginStatus() ~= 2 or not owner or owner <= 0 then say('log in first'); return; end
+    if pending_capture and pending_capture.owner == owner then say('capture already waiting for inventory'); return; end
+    pending_capture = {owner = owner, deadline = os.time() + CAPTURE_TIMEOUT_SECONDS};
+    if inventory_sync.owner ~= owner or not inventory_sync.complete_at then
+        say('waiting for inventory to finish loading. If you loaded charcapture after logging in, zone once; the capture will finish automatically.');
+    else
+        say('checking inventory synchronization before saving...');
+    end
 end
 
 ashita.events.register('command', 'charcapture_cmd', function (e)
@@ -501,12 +657,16 @@ ashita.events.register('command', 'charcapture_cmd', function (e)
     local sub = (args[2] or ''):lower();
     if sub == 'show' then
         say(last_summary or 'nothing captured yet; /capture to take a snapshot');
+    elseif sub == 'cancel' then
+        pending_capture = nil;
+        say('capture cancelled; no snapshot was replaced.');
     else
-        capture();
+        request_capture();
     end
 end);
 
 ashita.events.register('packet_in', 'charcapture_packet_in', function (e)
+    observe_inventory_packet(e);
     -- A fresh zone/character initialization invalidates the previous sample.
     if e.id == 0x00A and seen.mastery_rank_owner ~= own_id() then
         seen.mastery_rank_owner = nil;
@@ -525,6 +685,7 @@ ashita.events.register('packet_in', 'charcapture_packet_in', function (e)
 end);
 
 ashita.events.register('d3d_present', 'charcapture_present', function ()
+    try_pending_capture();
     if seen.skills_due and os.clock() >= seen.skills_due then
         seen.skills_due = nil;
         pcall(read_job_skills);
@@ -532,5 +693,5 @@ ashita.events.register('d3d_present', 'charcapture_present', function ()
 end);
 
 ashita.events.register('load', 'charcapture_load', function ()
-    say('loaded. Zone once, open the Merit Points, Job Points and both Currencies menus, then /capture writes your character snapshot. The game only shows the skills of the job you are on: switch to your other jobs in your Mog House first and their skills come too.');
+    say('loaded. Zone once, open the Merit Points, Job Points and both Currencies menus, then /capture waits for inventory synchronization and writes your character snapshot. The game only shows the skills of the job you are on: switch to your other jobs in your Mog House first and their skills come too.');
 end);
