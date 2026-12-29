@@ -81,7 +81,7 @@
         "path": "addons/charcapture",
         "branch": "main"
       },
-      "version": "0.1.12",
+      "version": "0.1.13",
       "install": "copy-to-addons",
       "load": "/addon load charcapture",
       "config": "config\\charcapture\\",
