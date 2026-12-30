@@ -16,6 +16,7 @@ namespace Vanadreams.Services
         public long Done { get; set; }
         public long Total { get; set; }
         public string Label { get; set; }
+        public bool Reconnecting { get; set; }
         public double Fraction => Total > 0 ? Math.Min(1.0, (double)Done / Total) : 0;
     }
 
@@ -39,7 +40,12 @@ namespace Vanadreams.Services
             public DateTimeOffset Expires;
         }
 
-        public Downloader(HttpClient http = null) { _http = http ?? Http.Shared; }
+        private readonly Func<TimeSpan, CancellationToken, Task> _retryDelay;
+        public Downloader(HttpClient http = null, Func<TimeSpan, CancellationToken, Task> retryDelay = null)
+        {
+            _http = http ?? Http.Shared;
+            _retryDelay = retryDelay ?? ((delay, token) => Task.Delay(delay, token));
+        }
 
         public async Task<string> GetStringAsync(string url, CancellationToken ct = default(CancellationToken))
         {
@@ -74,30 +80,124 @@ namespace Vanadreams.Services
             }
         }
 
-        /// <summary>Download to a file, resuming a partial file if the server allows it.</summary>
+        private const int DownloadAttempts = 4;
+        private sealed class InterruptedTransfer : IOException
+        {
+            public InterruptedTransfer(string message, Exception inner = null) : base(message, inner) { }
+        }
+
+        private static bool IsNetworkFailure(Exception ex, CancellationToken ct) =>
+            !ct.IsCancellationRequested && (ex is IOException || ex is HttpRequestException ||
+                ex is System.Net.WebException || ex is System.Security.Authentication.AuthenticationException ||
+                ex is OperationCanceledException);
+
+        private static string ErrorChain(Exception ex)
+        {
+            var parts = new List<string>();
+            for (var e = ex; e != null; e = e.InnerException)
+                parts.Add(e.GetType().Name + " (0x" + e.HResult.ToString("X8") + "): " + e.Message);
+            return string.Join(" | ", parts);
+        }
+
+        /// <summary>Reconnect automatically to an interrupted file transfer, preserving the downloaded prefix.
+        /// HTTP errors such as 403/429, local filesystem failures and cancellations never trigger retry storms.</summary>
         public async Task DownloadFileAsync(string url, string destination, IProgress<DownloadProgress> progress = null, string label = null, long expectedSize = 0, CancellationToken ct = default(CancellationToken))
         {
             Directory.CreateDirectory(Path.GetDirectoryName(destination));
             var partial = destination + ".part";
+            var name = label ?? Path.GetFileName(destination);
+            for (var attempt = 1; ; attempt++)
+            {
+                ct.ThrowIfCancellationRequested();
+                try
+                {
+                    await TransferOnceAsync(url, partial, progress, name, expectedSize, ct).ConfigureAwait(false);
+                    break;
+                }
+                catch (InterruptedTransfer ex) when (!ct.IsCancellationRequested)
+                {
+                    var detail = ErrorChain(ex);
+                    Log.Warn("Download " + name + " attempt " + attempt + "/" + DownloadAttempts + ": " + detail);
+                    if (attempt == DownloadAttempts)
+                        throw new IOException(name + ": download interrupted after " + DownloadAttempts +
+                            " attempts. Partial file retained. Last error: " + detail, ex);
+                    long have = File.Exists(partial) ? new FileInfo(partial).Length : 0;
+                    progress?.Report(new DownloadProgress { Done = have, Total = expectedSize, Label = name, Reconnecting = true });
+                    await _retryDelay(TimeSpan.FromSeconds(1 << (attempt - 1)), ct).ConfigureAwait(false);
+                }
+            }
+            ct.ThrowIfCancellationRequested();
+            if (File.Exists(destination)) File.Delete(destination);
+            File.Move(partial, destination);
+        }
+
+        private async Task TransferOnceAsync(string url, string partial, IProgress<DownloadProgress> progress,
+            string label, long expectedSize, CancellationToken ct)
+        {
             long already = File.Exists(partial) ? new FileInfo(partial).Length : 0;
+            // The previous attempt may have written the entire response before the connection closed.
+            // The manifest/hash checks in the callers still apply before extraction or installation.
+            if (expectedSize > 0 && already == expectedSize) return;
+            if (expectedSize > 0 && already > expectedSize)
+            {
+                File.Delete(partial);
+                already = 0;
+            }
             using (var req = new HttpRequestMessage(HttpMethod.Get, url))
             {
                 if (already > 0) req.Headers.Range = new System.Net.Http.Headers.RangeHeaderValue(already, null);
-                using (var resp = await _http.SendAsync(req, HttpCompletionOption.ResponseHeadersRead, ct).ConfigureAwait(false))
+                HttpResponseMessage response;
+                try { response = await _http.SendAsync(req, HttpCompletionOption.ResponseHeadersRead, ct).ConfigureAwait(false); }
+                catch (Exception ex) when (IsNetworkFailure(ex, ct)) { throw new InterruptedTransfer("Connection failed", ex); }
+                using (var resp = response)
                 {
-                    if (already > 0 && resp.StatusCode != System.Net.HttpStatusCode.PartialContent) { already = 0; File.Delete(partial); }
+                    var status = (int)resp.StatusCode;
+                    if (status == 408 || status == 500 || status == 502 || status == 503 || status == 504)
+                        throw new InterruptedTransfer("HTTP " + status + " " + resp.ReasonPhrase);
+                    // Check status before touching the partial file. A denied or rate-limited request
+                    // must not erase the bytes already downloaded.
                     resp.EnsureSuccessStatusCode();
-                    var total = (resp.Content.Headers.ContentLength ?? 0) + already;
-                    if (total == 0) total = expectedSize;
-                    using (var src = await resp.Content.ReadAsStreamAsync().ConfigureAwait(false))
+                    var contentLength = resp.Content.Headers.ContentLength;
+                    long total;
+                    if (resp.StatusCode == System.Net.HttpStatusCode.PartialContent)
+                    {
+                        var range = resp.Content.Headers.ContentRange;
+                        if (range == null || !string.Equals(range.Unit, "bytes", StringComparison.OrdinalIgnoreCase) ||
+                            range.From != already || !range.To.HasValue || !range.Length.HasValue ||
+                            range.To.Value < already || range.To.Value >= range.Length.Value ||
+                            (contentLength.HasValue && contentLength.Value != range.To.Value - already + 1) ||
+                            (expectedSize > 0 && range.Length.Value != expectedSize))
+                            throw new InvalidDataException(label + ": invalid download range; partial file retained.");
+                        total = range.Length.Value;
+                        contentLength = range.To.Value - already + 1;
+                    }
+                    else
+                    {
+                        // The server ignored the Range header; start this file, not the installation, again.
+                        already = 0;
+                        total = contentLength ?? expectedSize;
+                        if (expectedSize > 0 && contentLength.HasValue && contentLength.Value != expectedSize)
+                            throw new InterruptedTransfer(label + ": server returned an unexpected file size.");
+                    }
+                    Stream source;
+                    try { source = await resp.Content.ReadAsStreamAsync().ConfigureAwait(false); }
+                    catch (Exception ex) when (IsNetworkFailure(ex, ct)) { throw new InterruptedTransfer("Cannot open download stream", ex); }
+                    using (var src = source)
                     using (var dst = new FileStream(partial, already > 0 ? FileMode.Append : FileMode.Create, FileAccess.Write, FileShare.None, 1 << 16))
                     {
                         var buf = new byte[1 << 16];
                         long done = already;
-                        int n;
                         var last = DateTime.UtcNow;
-                        while ((n = await src.ReadAsync(buf, 0, buf.Length, ct).ConfigureAwait(false)) > 0)
+                        while (true)
                         {
+                            int n;
+                            try { n = await src.ReadAsync(buf, 0, buf.Length, ct).ConfigureAwait(false); }
+                            catch (Exception ex) when (IsNetworkFailure(ex, ct)) { throw new InterruptedTransfer("Download stream interrupted", ex); }
+                            if (n == 0) break;
+                            if ((total > 0 && n > total - done) ||
+                                (contentLength.HasValue && n > contentLength.Value - (done - already)))
+                                throw new InvalidDataException(label + ": server sent more bytes than advertised.");
+                            // Disk and permission errors deliberately remain outside the network retry catch.
                             await dst.WriteAsync(buf, 0, n, ct).ConfigureAwait(false);
                             done += n;
                             if (progress != null && (DateTime.UtcNow - last).TotalMilliseconds > 100)
@@ -107,16 +207,12 @@ namespace Vanadreams.Services
                             }
                         }
                         progress?.Report(new DownloadProgress { Done = done, Total = total, Label = label });
+                        if ((contentLength.HasValue && done - already != contentLength.Value) ||
+                            (total > 0 && done != total) || (expectedSize > 0 && done != expectedSize))
+                            throw new InterruptedTransfer(label + ": connection ended before all bytes arrived.");
                     }
                 }
             }
-            if (expectedSize > 0 && new FileInfo(partial).Length != expectedSize)
-            {
-                File.Delete(partial);
-                throw new IOException($"{label ?? Path.GetFileName(destination)} came down the wrong size; press the button again to retry.");
-            }
-            if (File.Exists(destination)) File.Delete(destination);
-            File.Move(partial, destination);
         }
 
         /// <summary>
