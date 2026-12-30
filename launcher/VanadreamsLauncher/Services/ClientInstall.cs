@@ -186,7 +186,7 @@ namespace Vanadreams.Services
                 var c = todo[i];
                 var zip = Path.Combine(staging, c.Name);
                 var part = m.Chunks.IndexOf(c) + 1;
-                var dl = new Progress<DownloadProgress>(p => progress?.Report(new InstallProgress { Part = part, Parts = m.Chunks.Count, Done = before + p.Done, Total = total, Stage = "Downloading" }));
+                var dl = new Progress<DownloadProgress>(p => progress?.Report(new InstallProgress { Part = part, Parts = m.Chunks.Count, Done = before + p.Done, Total = total, Stage = p.Reconnecting ? "Reconnecting" : "Downloading" }));
                 if (!File.Exists(zip) || new FileInfo(zip).Length != c.Size)
                     await downloader.DownloadFileAsync(ChunkUrl(m.Version, c.Name), zip, dl, c.Name, c.Size, ct).ConfigureAwait(false);
                 progress?.Report(new InstallProgress { Part = part, Parts = m.Chunks.Count, Done = before + c.Size, Total = total, Stage = "Checking and unpacking" });
