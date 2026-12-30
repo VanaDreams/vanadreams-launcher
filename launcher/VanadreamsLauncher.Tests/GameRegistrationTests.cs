@@ -236,14 +236,5 @@ namespace Vanadreams.Tests
             Assert.IsNull(GameRegistration.RestoreTarget(@"Z:\nowhere", Ours, @"Y:\nothing"));
         }
 
-        [TestMethod]
-        public void Watcher_script_waits_for_the_loader_then_registers_elevated()
-        {
-            var ps = GameRegistration.WatcherScript(new[] { 12, 34, 12 }, @"C:\Users\O'Neil\restore.cmd");
-            StringAssert.StartsWith(ps, "while (Get-Process -Id 12,34 ");
-            StringAssert.Contains(ps, "-Verb RunAs");
-            StringAssert.Contains(ps, "O''Neil");
-            StringAssert.StartsWith(GameRegistration.WatcherScript(new int[0], "x.cmd"), "Start-Process");
-        }
     }
 }

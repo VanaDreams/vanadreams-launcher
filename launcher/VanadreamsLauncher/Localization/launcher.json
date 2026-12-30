@@ -456,8 +456,8 @@
     "ja": "Vanadreams 終了後に Windows の参照先を別の FFXI に戻す"
   },
   "tc0e59692ad24": {
-    "en": "Windower and PlayOnline find the game through the one location Windows keeps. Play moves it to Vanadreams; this puts it back afterwards, with a Windows permission prompt.",
-    "ja": "Windower と PlayOnline は Windows に登録された場所からゲームを探します。プレイ時に参照先を Vanadreams に変更し、終了後に元に戻します。Windows の許可を求めます。"
+    "en": "Windower and PlayOnline find the game through the one location Windows keeps. Windows asks for permission before switching games. The launcher restores the previous registration when the game closes.",
+    "ja": "Windower と PlayOnline は Windows に登録された場所からゲームを探します。ゲームの切り替え前に Windows の許可を求め、ゲームの終了後に元の登録を復元します。"
   },
   "t1f8073f0bb19": {
     "en": "Give my other game back now",

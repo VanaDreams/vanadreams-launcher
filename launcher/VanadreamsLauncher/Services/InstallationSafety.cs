@@ -38,17 +38,18 @@ namespace Vanadreams.Services
         public static string Choose(string registered, string installed, string pinned, IEnumerable<string> fallback,
             string[] protectedRoots, Func<string, bool> hasGame, Func<string, bool> fits)
         {
-            // Prefer a compatible dedicated install to a compatible registered game.
-            return GameRegistration.Choose(installed, new[] { registered }.Concat(fallback),
+            // A recorded install owns VanaDreams Play, even when its version is unknown.
+            // A missing or unsafe install needs repair, never a fallback to retail.
+            if (!string.IsNullOrWhiteSpace(installed))
+                return hasGame(installed) && Separate(installed, protectedRoots) ? installed : null;
+            return GameRegistration.Choose(registered, fallback,
                 root => hasGame(root) && Separate(root, protectedRoots), fits, pinned);
         }
 
         // Leave another game's registration in place. Play handles a temporary switch and restore.
-        public static bool DeferRegistration(string root)
+        public static bool DeferRegistration()
         {
-            var current = GameRegistration.CurrentRoot(GameRegistration.Read(1));
-            return RetailClientIsolation.GameProcessActive() ||
-                (GameRegistration.HasGame(current) && !GameRegistration.SameFolder(current, root));
+            return RetailClientIsolation.GameProcessActive() || GameRegistration.HasExistingRegistration();
         }
     }
 }

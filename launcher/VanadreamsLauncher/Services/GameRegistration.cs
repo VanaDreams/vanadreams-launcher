@@ -140,57 +140,21 @@ namespace Vanadreams.Services
             return null;
         }
 
-        // Only a switch needs exclusive access. An already registered client can multibox.
-        public static bool LaunchWithRegistration(string root, string previous, Func<string, bool> matches,
-            Func<bool> busy, Func<string, bool> register, Action launch)
+        // Even an old, incomplete or differently regional registration belongs to the player.
+        public static bool HasExistingRegistration()
         {
-            if (root == null || matches(root)) { launch(); return false; }
-            if (busy()) throw new InvalidOperationException(RetailClientIsolation.CloseGames);
-            try
+            using (var machine = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, RegistryView.Registry32))
+            using (var classes = RegistryKey.OpenBaseKey(RegistryHive.ClassesRoot, RegistryView.Registry32))
             {
-                if (!register(root)) throw new InvalidOperationException("Windows needs permission to switch game copies. Press Play again and choose Yes.");
-                if (!matches(root)) throw new InvalidOperationException("Windows still points to different game files. Launch stopped to protect both copies.");
-                launch();
-                return true;
+                foreach (var vendor in ClientInstall.VendorKeys(1))
+                    using (var key = machine.OpenSubKey(@"SOFTWARE\" + vendor))
+                        if (key != null) return true;
+                foreach (var id in ClientInstall.PolcoreClsids.Concat(new[] { ClientInstall.FfxiEntryClsid,
+                    RegistrationChanges.MainClass, RegistrationChanges.AliasClass, RegistrationChanges.VersionsClass }))
+                    using (var key = classes.OpenSubKey(@"CLSID\" + id))
+                        if (key != null) return true;
+                return false;
             }
-            catch
-            {
-                try
-                {
-                    if (previous != null && !SameFolder(previous, root) && !busy() && !matches(previous) &&
-                        (!register(previous) || !matches(previous)))
-                        Log.Warn("Could not restore the previous game after a failed launch.");
-                }
-                catch (Exception ex) { Log.Warn("Game registration recovery failed: " + ex.Message); }
-                throw;
-            }
-        }
-
-        /// <summary>
-        /// The PowerShell script that waits for the loader to close, then runs the register script for the other copy
-        /// with one administrator prompt. It is run as a file by a hidden PowerShell that outlives the launcher, which
-        /// closes after Play. Polls by id: the loader runs elevated, and Get-Process can see an elevated process
-        /// that Wait-Process cannot open.
-        /// </summary>
-        public static string WatcherScript(IEnumerable<int> loaderIds, string registerScript, string startedRoot = null, int lang = 1)
-        {
-            var ids = string.Join(",", (loaderIds ?? Enumerable.Empty<int>()).Distinct());
-            var s = registerScript.Replace("'", "''");
-            if (ids.Length == 0 && startedRoot == null)
-                return $"Start-Process -FilePath cmd.exe -ArgumentList '/c','\"{s}\"' -Verb RunAs -WindowStyle Hidden -Wait\r\n";
-            var names = string.Join(",", RetailClientIsolation.GameProcessNames.Select(n => "'" + n + "'"));
-            var guards = $"while (Get-Process -Name {names} -ErrorAction SilentlyContinue) {{ Start-Sleep -Seconds 3 }}\r\n";
-            if (!string.IsNullOrWhiteSpace(startedRoot))
-            {
-                var key = ClientInstall.VendorKey(lang);
-                var game = ClientInstall.GameFolder(startedRoot).Replace("'", "''");
-                var viewer = ClientInstall.ViewerFolder(startedRoot).Replace("'", "''");
-                guards += $"$key = [Microsoft.Win32.RegistryKey]::OpenBaseKey('LocalMachine','Registry32').OpenSubKey('SOFTWARE\\{key}\\InstallFolder')\r\n" +
-                          $"if (!$key -or (([string]$key.GetValue('0001')).TrimEnd('\\') -ine '{game}') -or (([string]$key.GetValue('1000')).TrimEnd('\\') -ine '{viewer}')) {{ exit 0 }}\r\n";
-            }
-            return (ids.Length > 0 ? $"while (Get-Process -Id {ids} -ErrorAction SilentlyContinue) {{ Start-Sleep -Seconds 3 }}\r\n" : "") +
-                   "try {\r\n" + guards + $"Start-Process -FilePath cmd.exe -ArgumentList '/c','\"{s}\"' -Verb RunAs -WindowStyle Hidden -Wait\r\n" +
-                   $"}} finally {{ Remove-Item -LiteralPath '{s}',$PSCommandPath -Force -ErrorAction SilentlyContinue }}\r\n";
         }
 
         /// <summary>Read the registration as a 32-bit process sees it, which is how xiloader and the game see it.</summary>

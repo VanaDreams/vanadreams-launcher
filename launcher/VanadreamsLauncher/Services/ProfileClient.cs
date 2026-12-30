@@ -14,6 +14,13 @@ namespace Vanadreams.Services
             return GameRegistration.RootOf(profile.GameFolder) ?? other(profile) ?? registered();
         }
 
+        public static string OtherGameRoot(Profile profile, string remembered)
+        {
+            var selected = GameRegistration.RootOf(profile?.GameFolder);
+            if (GameRegistration.HasGame(selected)) return selected;
+            return GameRegistration.HasGame(remembered) ? remembered : null;
+        }
+
         public static bool Different(string play, string target) =>
             !string.IsNullOrWhiteSpace(play) && !GameRegistration.SameFolder(play, target);
 

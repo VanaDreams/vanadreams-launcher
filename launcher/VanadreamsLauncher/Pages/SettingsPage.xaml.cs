@@ -24,7 +24,15 @@ namespace Vanadreams.Pages
             foreach (ComboBoxItem choice in LanguageBox.Items)
                 if ((string)choice.Tag == UiLanguage.Normalize(s.UiLanguage)) LanguageBox.SelectedItem = choice;
             MusicBox.IsChecked = s.MusicOn;
-            RestoreBox.IsChecked = s.RestoreOtherGame;
+            var managed = !string.IsNullOrWhiteSpace(s.GameInstallRoot);
+            if (managed)
+            {
+                FfxiBox.Text = ClientInstall.GameFolder(s.GameInstallRoot);
+                FfxiBox.ToolTip = "VanaDreams uses the folder recorded by Install game.";
+            }
+            FfxiBox.IsReadOnly = managed;
+            RestoreBox.IsEnabled = !managed;
+            RestoreBox.IsChecked = managed || s.RestoreOtherGame;
             MusicCredit.Text = UiText.T("made for Vanadreams with SoundBreak");
             About.Text = UiText.T("Vanadreams Launcher ") + typeof(App).Assembly.GetName().Version + UiText.T(" · github.com/VanaDreams/vanadreams-launcher · no telemetry");
             ShowLayout();
@@ -52,9 +60,11 @@ namespace Vanadreams.Pages
         private void ShowPlays()
         {
             var plays = App.State.VanadreamsGameRoot();
-            DetectedBox.Text = plays != null ? ClientInstall.GameFolder(plays) : UiText.T("no game found yet; Play starts what Windows has");
+            var managed = !string.IsNullOrWhiteSpace(App.State.Settings.GameInstallRoot);
+            DetectedBox.Text = plays != null ? ClientInstall.GameFolder(plays) :
+                managed ? "Check your VanaDreams folder under Install game." : UiText.T("no game found yet; Play starts what Windows has");
             DetectedBox.ToolTip = UiText.T("Windows starts now: ") + (ClientVersion.FindFfxiFolder() ?? UiText.T("nothing registered by PlayOnline")) +
-                                  UiText.T("\nTo always play one copy, put its FINAL FANTASY XI folder in Vanadreams game folder above.");
+                                  (managed ? "" : UiText.T("\nTo always play one copy, put its FINAL FANTASY XI folder in Vanadreams game folder above."));
         }
 
         /// <summary>The corner mute changed the setting; show it.</summary>
@@ -65,18 +75,21 @@ namespace Vanadreams.Pages
             var s = App.State.Settings;
             var error = App.State.CheckInstallTarget(FfxiBox.Text.Trim());
             if (error != null) { Note.Text = error; return; }
-            s.AshitaRoot = AshitaBox.Text.Trim(); s.FfxiFolderOverride = FfxiBox.Text.Trim(); s.CatalogUrl = CatalogBox.Text.Trim(); s.StatusUrl = StatusBox.Text.Trim();
+            s.AshitaRoot = AshitaBox.Text.Trim();
+            if (!FfxiBox.IsReadOnly) s.FfxiFolderOverride = FfxiBox.Text.Trim();
+            s.CatalogUrl = CatalogBox.Text.Trim();
+            s.StatusUrl = StatusBox.Text.Trim();
             var language = UiLanguage.Normalize((LanguageBox.SelectedItem as ComboBoxItem)?.Tag as string);
             var languageChanged = language != UiLanguage.Normalize(s.UiLanguage);
             s.UiLanguage = language;
             s.MusicOn = MusicBox.IsChecked == true;
-            s.RestoreOtherGame = RestoreBox.IsChecked == true;
+            if (RestoreBox.IsEnabled) s.RestoreOtherGame = RestoreBox.IsChecked == true;
             s.Save();
             if (s.MusicOn) Music.Start(); else Music.Stop();
             _win.RefreshMute();
             App.State.CheckVersion();
             ShowPlays();
-            Note.Text = !string.IsNullOrWhiteSpace(s.FfxiFolderOverride) && !GameRegistration.HasGame(GameRegistration.RootOf(s.FfxiFolderOverride))
+            Note.Text = !FfxiBox.IsReadOnly && !string.IsNullOrWhiteSpace(s.FfxiFolderOverride) && !GameRegistration.HasGame(GameRegistration.RootOf(s.FfxiFolderOverride))
                 ? UiText.T("Saved, but there is no game in that Vanadreams game folder: pick FINAL FANTASY XI, with PlayOnlineViewer beside it.")
                 : languageChanged ? UiText.T("Language saved. Restart the launcher to apply it.") : UiText.T("Saved.");
             App.State.Notify();

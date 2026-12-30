@@ -78,34 +78,24 @@ namespace Vanadreams
         }
         public string AshitaRoot => Settings.AshitaRoot;
         public bool HasAshita => Settings.HasAshita;
-        /// <summary>
-        /// The Vanadreams game folder, the one the version check and the guide read: the copy Play would start
-        /// (VanadreamsGameRoot), else the folder set in Settings, else whatever Windows has registered.
-        /// </summary>
+        /// <summary>Use the same copy for version checks, the guide and Play.</summary>
         public string FfxiFolder
         {
             get
             {
                 var root = VanadreamsGameRoot();
                 if (root != null) return ClientInstall.GameFolder(root);
+                if (!string.IsNullOrWhiteSpace(Settings.GameInstallRoot)) return null;
                 var fallback = !string.IsNullOrWhiteSpace(Settings.FfxiFolderOverride) ? Settings.FfxiFolderOverride : ClientVersion.FindFfxiFolder();
                 return CheckInstallTarget(fallback) == null ? fallback : null;
             }
         }
 
-        /// <summary>
-        /// The copy of the game a Vanadreams profile starts, looked for across every copy this PC is known to hold:
-        /// the one Windows starts now, the one this launcher installed, one beside Ashita or in the default folder,
-        /// the folder set in Settings, and the copy the registration was once taken from. GameRegistration.Choose
-        /// picks the one that fits the server, unless the player picked a Vanadreams game folder (Profiles or
-        /// Settings): that one is always started while it holds a game. Play passes the registered root read from the COM servers; the
-        /// pages that only show a version use the registered folder, which is quicker to read.
-        /// 4 Oct 2026: 0.2.27 always took the launcher's copy when one was there, whatever state it was in, and
-        /// a player whose game had been starting from another copy logged in and watched the console close.
-        /// </summary>
+        /// <summary>Only search for an existing client before the launcher has installed its own.</summary>
         public string VanadreamsGameRoot(string registeredRoot = null)
         {
-            if (registeredRoot == null) registeredRoot = GameRegistration.RootOf(ClientVersion.FindFfxiFolder());
+            if (registeredRoot == null && string.IsNullOrWhiteSpace(Settings.GameInstallRoot))
+                registeredRoot = GameRegistration.RootOf(ClientVersion.FindFfxiFolder());
             var expected = ExpectedClientVer;
             var lockMode = VerLock;
             return InstallationSafety.Choose(registeredRoot, Settings.GameInstallRoot, GameRegistration.RootOf(Settings.FfxiFolderOverride),
@@ -167,12 +157,7 @@ namespace Vanadreams
         /// The copy of the game a profile for another server plays: its own game folder, else the copy Windows had
         /// before this launcher took the registration. Null when neither holds a game; the registration is then left as it is.
         /// </summary>
-        public string OtherGameRootFor(Profile p)
-        {
-            var own = GameRegistration.RootOf(p?.GameFolder);
-            if (GameRegistration.HasGame(own)) return own;
-            return GameRegistration.HasGame(Settings.OtherGameRoot) ? Settings.OtherGameRoot : null;
-        }
+        public string OtherGameRootFor(Profile p) => ProfileClient.OtherGameRoot(p, Settings.OtherGameRoot);
 
         public void Notify() => Changed?.Invoke();
 
@@ -301,7 +286,7 @@ namespace Vanadreams
             XIPivotBundle.Ensure(ashita);
             GiveOverlays();
             string said = null;
-            if (!updateOnly && !InstallationSafety.DeferRegistration(root) && !await Task.Run(() => ClientInstall.RunRegister(root, Settings.DownloadsFolder)))
+            if (!updateOnly && !InstallationSafety.DeferRegistration() && !await Task.Run(() => ClientInstall.RunRegister(root, Settings.DownloadsFolder)))
                 said = UiText.T("The files are in, but the permission prompt was refused, so Windows doesn't know where the game is yet. Press Patch again to finish; nothing downloads twice.");
             await CheckClientUpdateAsync();
             CheckVersion();

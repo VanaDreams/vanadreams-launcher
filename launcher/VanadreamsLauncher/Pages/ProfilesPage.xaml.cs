@@ -102,10 +102,8 @@ namespace Vanadreams.Pages
         }
 
         /// <summary>
-        /// Vanadreams profiles share one game folder, kept in Settings (FfxiFolderOverride). Left blank, Play looks
-        /// across every copy on the PC for the one that fits the server; a folder picked here is always the one
-        /// started. Any other server's profile names the copy that works with that server.
-        /// 7 Oct 2026: the box was locked for Vanadreams, so a player whose other copy kept being picked could not fix it.
+        /// VanaDreams profiles share the recorded install, or the manual selection before installation.
+        /// Each other server can select its own game folder.
         /// </summary>
         private void ShowGameFolder(Profile p)
         {
@@ -114,6 +112,14 @@ namespace Vanadreams.Pages
             GameBrowse.IsEnabled = true;
             if (p.IsVanadreams)
             {
+                if (!string.IsNullOrWhiteSpace(state.Settings.GameInstallRoot))
+                {
+                    GameBox.Text = ClientInstall.GameFolder(state.Settings.GameInstallRoot);
+                    GameBox.IsReadOnly = true;
+                    GameBrowse.IsEnabled = false;
+                    GameBox.ToolTip = "VanaDreams uses the folder recorded by Install game.";
+                    return;
+                }
                 GameBox.Text = state.Settings.FfxiFolderOverride;
                 var auto = state.VanadreamsGameRoot();
                 GameBox.ToolTip = UiText.T("The copy of Final Fantasy XI every Vanadreams profile plays. Windows is pointed at it when you press Play.") +
@@ -180,7 +186,10 @@ namespace Vanadreams.Pages
             p.Name = NameBox.Text.Trim();
             p.Command = command;
             p.BootFile = BootBox.Text.Trim();
-            if (p.IsVanadreams) App.State.Settings.FfxiFolderOverride = GameBox.Text.Trim();
+            if (p.IsVanadreams)
+            {
+                if (!GameBox.IsReadOnly) App.State.Settings.FfxiFolderOverride = GameBox.Text.Trim();
+            }
             else p.GameFolder = GameBox.Text.Trim();
             // the window's mode and size belong to the Graphics page, which saves them as they are picked
             // a size typed on an older launcher that matches no scale stays as it was until another scale is picked
@@ -197,7 +206,7 @@ namespace Vanadreams.Pages
             App.State.Settings.LastProfile = p.Id;
             App.State.Settings.Save();
             Reload(p.Id);
-            var picked = p.IsVanadreams ? App.State.Settings.FfxiFolderOverride : p.GameFolder;
+            var picked = p.IsVanadreams ? GameBox.Text.Trim() : p.GameFolder;
             Note.Text = !string.IsNullOrWhiteSpace(picked) && !GameRegistration.HasGame(GameRegistration.RootOf(picked))
                 ? UiText.T("Saved, but there is no game in that folder: pick FINAL FANTASY XI, with PlayOnlineViewer beside it.")
                 : UiText.T("Saved.");

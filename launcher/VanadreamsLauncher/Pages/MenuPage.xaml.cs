@@ -230,9 +230,8 @@ namespace Vanadreams.Pages
             ClientVersion.IsUnderProgramFiles(App.State.AshitaRoot) || ClientVersion.IsUnderProgramFiles(gameRoot);
 
         /// <summary>
-        /// The copy of the game this profile should start. Vanadreams looks across every copy on the PC for the one
-        /// that fits the server (AppState.VanadreamsGameRoot); any other server, retail included, plays the profile's
-        /// own game folder or the copy Windows had before we took it.
+        /// VanaDreams uses its recorded install. Other servers use their profile folder or the remembered copy.
+        /// Retail validates its own folder separately before Play.
         /// Null when there is nothing known to point at, and the registration is left alone.
         /// </summary>
         private string GameRootFor(Profile profile, RegisteredGame reg)
@@ -242,21 +241,10 @@ namespace Vanadreams.Pages
 
             var registered = GameRegistration.CurrentRoot(reg);
             var root = state.VanadreamsGameRoot(registered ?? "");
-            Log.Info("play: the copy to start is " + (root ?? "whatever Windows has") +
+            Log.Info("play: the copy to start is " + (root ?? "no usable game folder") +
                      (root == null ? "" : ", version " + (state.InstalledVersion(root) ?? "unknown")) +
                      "; Windows starts " + (registered ?? "nothing") + "; installed here " +
                      (string.IsNullOrWhiteSpace(state.Settings.GameInstallRoot) ? "not recorded" : state.Settings.GameInstallRoot));
-            // Nothing recorded? Anyone who installed before the folder was remembered has this empty, and his game
-            // may be sitting beside his Ashita. Record it so the Install page opens on the real folder.
-            if (root != null && !GameRegistration.HasGame(state.Settings.GameInstallRoot) &&
-                (GameRegistration.SameFolder(root, state.Settings.AshitaRoot) || GameRegistration.SameFolder(root, ClientInstall.DefaultRoot)))
-            {
-                state.Settings.GameInstallRoot = root;
-                state.Settings.Save();
-                Log.Info("found the game beside " + root + " and recorded it");
-            }
-            // Null: nothing found to point at - which is not the same as nothing being there. A game put somewhere
-            // this launcher does not know to look is still a game, so the launch goes ahead with what Windows has.
             return root;
         }
 
@@ -369,7 +357,8 @@ namespace Vanadreams.Pages
             var lang = _profile.Command.Lang;
             var reg = GameRegistration.Read(lang);
             var pinned = GameRegistration.RootOf(state.Settings.FfxiFolderOverride);
-            if (_profile.IsVanadreams && !string.IsNullOrWhiteSpace(state.Settings.FfxiFolderOverride) &&
+            var managed = _profile.IsVanadreams && !string.IsNullOrWhiteSpace(state.Settings.GameInstallRoot);
+            if (_profile.IsVanadreams && !managed && !string.IsNullOrWhiteSpace(state.Settings.FfxiFolderOverride) &&
                 (!GameRegistration.HasGame(pinned) || !InstallationSafety.Separate(pinned, state.ProtectedGameRoots())))
             {
                 MessageBox.Show("The selected VanaDreams installation is missing or shared with another profile. Check the game folder in Settings.");
@@ -394,6 +383,11 @@ namespace Vanadreams.Pages
                      !GameRegistration.HasGame(GameRegistration.RootOf(_profile.GameFolder)))
             {
                 MessageBox.Show("Select a valid game folder for this profile before playing.");
+                return;
+            }
+            if (managed && (root == null || LaunchDiagnosis.MissingGameFiles(ClientInstall.GameFolder(root)).Count != 0))
+            {
+                MessageBox.Show("Your VanaDreams installation is missing, incomplete or shared with another profile. Check the folder under Install game and repair it before playing.");
                 return;
             }
             if (_profile.IsVanadreams && root == null)
@@ -458,15 +452,11 @@ namespace Vanadreams.Pages
             {
                 var previousRoot = GameRegistration.CurrentRoot(GameRegistration.Read(lang));
                 if (!GameRegistration.HasGame(previousRoot)) previousRoot = null;
-                var switched = GameRegistration.LaunchWithRegistration(root, previousRoot,
-                    candidate => RetailClientIsolation.RegistrationMatches(GameRegistration.Read(lang, exactVendor: true), candidate),
-                    RetailClientIsolation.GameProcessActive,
-                    candidate => ClientInstall.RunRegister(candidate, state.Settings.DownloadsFolder, lang),
-                    () => GameLauncher.Launch(state.AshitaRoot, launchProfile, login,
-                        NeedsAdmin(launchProfile, root ?? previousRoot), root ?? previousRoot));
-                try
+                using (var session = RegistrationSession.Begin(root, lang, loaderName, managed || state.Settings.RestoreOtherGame))
                 {
-                    if (switched && previousRoot != null && !GameRegistration.SameFolder(previousRoot, state.Settings.GameInstallRoot))
+                    GameLauncher.Launch(state.AshitaRoot, launchProfile, login,
+                        NeedsAdmin(launchProfile, root ?? previousRoot), root ?? previousRoot);
+                    if (session != null && previousRoot != null && !GameRegistration.SameFolder(previousRoot, state.Settings.GameInstallRoot))
                         state.Settings.OtherGameRoot = previousRoot;
                     Music.FadeOut(3);
                     state.Settings.LastProfile = _profile.Id;
@@ -477,44 +467,12 @@ namespace Vanadreams.Pages
                     var opened = await WatchLaunch(state, launchProfile, loaderName, before, launchedAt, root, lang);
                     if (autoClose && opened && !_win.HideToTray()) Application.Current.Shutdown();
                 }
-                finally
-                {
-                    if (switched) GiveOtherGameBack(state, root, previousRoot, loaderName, before, lang);
-                }
             }
             catch (Exception ex)
             {
                 Log.Error("launch failed", ex);
                 MessageBox.Show(ex.Message, UiText.T("Vanadreams Launcher"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
-        }
-
-        /// <summary>
-        /// Windows' one Final Fantasy XI location was moved to the copy this profile starts. Windower and PlayOnline read
-        /// that same location, so a player who keeps an older client elsewhere would find them starting ours (18 Oct 2026).
-        /// Once the loader closes, a hidden PowerShell registers the copy Windows had before; Play moves it back next time.
-        /// </summary>
-        private void GiveOtherGameBack(AppState state, string root, string previousRoot, string loaderName, HashSet<int> before, int lang)
-        {
-            if (!state.Settings.RestoreOtherGame) return;
-            try
-            {
-                var back = GameRegistration.RestoreTarget(previousRoot, root, state.Settings.OtherGameRoot);
-                if (back == null) return;
-                var ids = PlayCheck.RunningIds(loaderName);
-                ids.ExceptWith(before ?? new HashSet<int>());
-                var downloads = state.Settings.DownloadsFolder;
-                Directory.CreateDirectory(downloads);
-                var name = "restore-other-game-" + Guid.NewGuid().ToString("N");
-                var cmd = Path.Combine(downloads, name + ".cmd");
-                var ps1 = Path.Combine(downloads, name + ".ps1");
-                File.WriteAllText(cmd, ClientInstall.RegisterScript(back, lang));
-                File.WriteAllText(ps1, GameRegistration.WatcherScript(ids, cmd, root, lang));
-                Process.Start(new ProcessStartInfo("powershell.exe", "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"" + ps1 + "\"")
-                    { UseShellExecute = false, CreateNoWindow = true });
-                Log.Info("when the loader closes, Windows is pointed back at " + back);
-            }
-            catch (Exception ex) { Log.Warn("restore of the other game not set up: " + ex.Message); }
         }
 
         /// <summary>False, after telling the player, when antivirus or anything else has taken a file the launch needs.</summary>

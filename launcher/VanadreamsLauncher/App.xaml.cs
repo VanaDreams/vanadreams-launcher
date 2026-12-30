@@ -18,6 +18,11 @@ namespace Vanadreams
             base.OnStartup(e);
             // test hook: VanadreamsLauncher.exe --snapshot <png> [page] renders the window to a file and exits
             var args = e.Args;
+            if (args.Length > 0 && args[0] == "--registration-session")
+            {
+                Shutdown(RegistrationSession.Run(args));
+                return;
+            }
             // test hook: --data <folder> must be read before anything opens the settings
             for (var i = 0; i + 1 < args.Length; i++)
                 if (args[i] == "--data") LauncherSettings.DataOverride = args[i + 1];
@@ -66,6 +71,7 @@ namespace Vanadreams
 
         protected override void OnExit(ExitEventArgs e)
         {
+            if (State == null) { base.OnExit(e); return; }
             Music.Stop();
             Switcher?.Dispose();
             GameLauncher.Sweep(State?.AshitaRoot);   // a launch copy must not outlive the launcher
