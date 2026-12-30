@@ -25,6 +25,10 @@ namespace Vanadreams.Services
     {
         public const string Repo = "LandSandBoat/xiloader";
         public const string Tag = "v2.2.0";
+        // Asset metadata published with the pinned official release. Update these with Tag.
+        public const long AssetSize = 1302016;
+        public const string AssetSha256 = "aec6c0686cf3b2fe65247b818fe44f89fb18fc175e8ebd3ba3b7cf099988f504";
+        public static string AssetUrl => "https://github.com/" + Repo + "/releases/download/" + Tag + "/xiloader.exe";
         public const int RequiredMajor = 2;
         public const int RequiredMinor = 2;
 
@@ -49,6 +53,10 @@ namespace Vanadreams.Services
 
         public static string Describe(Version v) => v == null ? "missing" : v.ToString();
 
+        private static bool MatchesPinnedAsset(string path) => File.Exists(path) &&
+            new FileInfo(path).Length == AssetSize &&
+            string.Equals(ClientInstall.Sha256Of(path), AssetSha256, StringComparison.OrdinalIgnoreCase);
+
         /// <summary>
         /// Put the pinned loader in bootloader\. With force it is written regardless (Setup, Repair);
         /// without, only when what is there is not one the server accepts. True when a file was written.
@@ -56,15 +64,22 @@ namespace Vanadreams.Services
         public static async Task<bool> InstallAsync(Downloader downloader, string downloadsFolder, string ashitaRoot, bool force, IProgress<DownloadProgress> progress = null)
         {
             if (!force && IsSupported(Installed(ashitaRoot))) return false;
-            var asset = await downloader.ReleaseAssetAsync(Repo, Tag, "xiloader.exe").ConfigureAwait(false);
-            if (asset == null) throw new InvalidOperationException("xiloader " + Tag + " is not on LandSandBoat's releases.");
-            var tmp = Path.Combine(downloadsFolder, "xiloader-" + asset.Tag + ".exe");
-            if (!File.Exists(tmp) || new FileInfo(tmp).Length != asset.Size)
-                await downloader.DownloadFileAsync(asset.Url, tmp, progress, "xiloader " + asset.Tag, asset.Size).ConfigureAwait(false);
+            var tmp = Path.Combine(downloadsFolder, "xiloader-" + Tag + ".exe");
+            // Setup must still fetch the required loader when GitHub's REST API allowance is exhausted.
+            // Use the official pinned asset directly and verify it before replacing the installed loader.
+            if (!MatchesPinnedAsset(tmp))
+            {
+                await downloader.DownloadFileAsync(AssetUrl, tmp, progress, "xiloader " + Tag, AssetSize).ConfigureAwait(false);
+                if (!MatchesPinnedAsset(tmp))
+                {
+                    File.Delete(tmp);
+                    throw new IOException("The xiloader " + Tag + " download did not match the pinned release. Retry Setup; your installed loader was not changed.");
+                }
+            }
             var dest = PathIn(ashitaRoot);
             Directory.CreateDirectory(Path.GetDirectoryName(dest));
             File.Copy(tmp, dest, true);
-            Log.Info("xiloader " + asset.Tag + " written to " + dest);
+            Log.Info("xiloader " + Tag + " written to " + dest);
             return true;
         }
     }

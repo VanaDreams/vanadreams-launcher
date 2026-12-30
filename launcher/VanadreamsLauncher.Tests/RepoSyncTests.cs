@@ -2,6 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Threading;
+using System.Threading.Tasks;
 using System.Text;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Vanadreams.Services;
@@ -116,6 +120,83 @@ namespace Vanadreams.Tests
             CollectionAssert.AreEqual(new[] { "vanatunes/README.md", "vanatunes/vanatunes.lua" }, files.Select(f => f.Rel).ToList());
             Assert.AreEqual("123", files[1].Sha);
             Assert.AreEqual(4096, files[1].Size);
+        }
+
+        private const string TreeJson = @"{ ""truncated"": false, ""tree"": [
+ { ""path"": ""addons/one"", ""type"": ""tree"", ""mode"": ""040000"" },
+ { ""path"": ""addons/one/one.lua"", ""type"": ""blob"", ""mode"": ""100644"", ""sha"": ""ce013625030ba8dba906f756967f9e9ca394464a"", ""size"": 6 },
+ { ""path"": ""addons/one/data/nested #1.lua"", ""type"": ""blob"", ""mode"": ""100644"", ""sha"": ""ce013625030ba8dba906f756967f9e9ca394464a"", ""size"": 6 },
+ { ""path"": ""addons/two/two.lua"", ""type"": ""blob"", ""mode"": ""100644"", ""sha"": ""ce013625030ba8dba906f756967f9e9ca394464a"", ""size"": 6 },
+ { ""path"": ""addons/one-more/other.lua"", ""type"": ""blob"", ""mode"": ""100644"", ""sha"": ""ce013625030ba8dba906f756967f9e9ca394464a"", ""size"": 6 }
+]}";
+
+        private sealed class ScriptedHttp : HttpMessageHandler
+        {
+            public readonly List<string> Requests = new List<string>();
+            public Func<HttpRequestMessage, HttpResponseMessage> Respond;
+            protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+            {
+                Requests.Add(request.RequestUri.AbsoluteUri);
+                return Task.FromResult(Respond(request));
+            }
+        }
+
+        private static HttpResponseMessage Ok(string text) =>
+            new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(text) };
+
+        [TestMethod]
+        public async Task RepoTree_OneLookupForMultipleFoldersAndCorrectRawUrls()
+        {
+            var handler = new ScriptedHttp { Respond = _ => Ok(TreeJson) };
+            using (var http = new HttpClient(handler))
+            {
+                var downloader = new Downloader(http);
+                var first = await downloader.ListRepoFolderAsync("VanaDreams/test", "addons/one", "main");
+                var second = await downloader.ListRepoFolderAsync("VanaDreams/test", "addons/two", "main");
+                CollectionAssert.AreEqual(new[] { "one.lua", "data/nested #1.lua" }, first.Select(f => f.Rel).ToList());
+                Assert.AreEqual("ce013625030ba8dba906f756967f9e9ca394464a", first[0].Sha);
+                Assert.AreEqual(6L, first[0].Size);
+                Assert.AreEqual("https://raw.githubusercontent.com/VanaDreams/test/main/addons/one/data/nested%20%231.lua", first[1].Url);
+                Assert.AreEqual("two.lua", second.Single().Rel);
+                CollectionAssert.AreEqual(new[] { "https://api.github.com/repos/VanaDreams/test/git/trees/main?recursive=1" }, handler.Requests);
+                await downloader.ListRepoFolderAsync("VanaDreams/test", "addons/one", "other");
+                Assert.AreEqual(2, handler.Requests.Count);
+            }
+        }
+
+        [TestMethod]
+        public void RepoTree_RejectsIncompleteOrUnsupportedListings()
+        {
+            Assert.ThrowsException<InvalidDataException>(() =>
+                Downloader.ParseTreeListing(TreeJson.Replace("false", "true"), "owner/repo", "addons/one", "main"));
+            Assert.ThrowsException<InvalidDataException>(() =>
+                Downloader.ParseTreeListing(TreeJson.Replace("100644", "120000"), "owner/repo", "addons/one", "main"));
+            Assert.ThrowsException<InvalidDataException>(() =>
+                Downloader.ParseTreeListing(TreeJson, "owner/repo", "missing", "main"));
+        }
+
+        [TestMethod]
+        public async Task RepoTree_RateLimitDoesNotCacheFailureOrRetryAutomatically()
+        {
+            var handler = new ScriptedHttp();
+            handler.Respond = _ =>
+            {
+                var response = new HttpResponseMessage(HttpStatusCode.Forbidden);
+                response.Headers.Add("X-RateLimit-Remaining", "0");
+                response.Headers.Add("X-RateLimit-Reset", "1798603200");
+                return response;
+            };
+            using (var http = new HttpClient(handler))
+            {
+                var downloader = new Downloader(http);
+                var ex = await Assert.ThrowsExceptionAsync<HttpRequestException>(() =>
+                    downloader.ListRepoFolderAsync("owner/repo", "addons/one", "main"));
+                StringAssert.Contains(ex.Message, "GitHub is limiting");
+                Assert.AreEqual(1, handler.Requests.Count);
+                handler.Respond = _ => Ok(TreeJson);
+                Assert.AreEqual(2, (await downloader.ListRepoFolderAsync("owner/repo", "addons/one", "main")).Count);
+                Assert.AreEqual(2, handler.Requests.Count);
+            }
         }
 
         [TestMethod]

@@ -1,5 +1,9 @@
 using System;
 using System.IO;
+using System.Net;
+using System.Net.Http;
+using System.Threading;
+using System.Threading.Tasks;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Vanadreams.Services;
 
@@ -26,6 +30,40 @@ namespace Vanadreams.Tests
         public void Pinned_tag_is_a_version_the_server_accepts()
         {
             Assert.IsTrue(Loader.Tag.StartsWith("v" + Loader.RequiredMajor + "." + Loader.RequiredMinor + "."), Loader.Tag);
+        }
+
+        private sealed class WrongAsset : HttpMessageHandler
+        {
+            public Uri Url;
+            protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+            {
+                Url = request.RequestUri;
+                return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
+                {
+                    Content = new ByteArrayContent(new byte[(int)Loader.AssetSize])
+                });
+            }
+        }
+
+        [TestMethod]
+        public async Task PinnedLoaderUsesDirectUrlAndRejectsWrongHashWithoutReplacingInstalledFile()
+        {
+            var dir = Path.Combine(Path.GetTempPath(), "vdl-" + Guid.NewGuid().ToString("N"));
+            var installed = Loader.PathIn(dir);
+            Directory.CreateDirectory(Path.GetDirectoryName(installed));
+            File.WriteAllText(installed, "previous loader");
+            try
+            {
+                var handler = new WrongAsset();
+                using (var http = new HttpClient(handler))
+                {
+                    await Assert.ThrowsExceptionAsync<IOException>(() =>
+                        Loader.InstallAsync(new Downloader(http), Path.Combine(dir, "downloads"), dir, true));
+                    Assert.AreEqual(Loader.AssetUrl, handler.Url.AbsoluteUri);
+                    Assert.AreEqual("previous loader", File.ReadAllText(installed));
+                }
+            }
+            finally { Directory.Delete(dir, true); }
         }
 
         [TestMethod]

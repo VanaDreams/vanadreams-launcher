@@ -31,12 +31,44 @@ namespace Vanadreams.Services
     public sealed class Downloader
     {
         private readonly HttpClient _http;
+        private readonly SemaphoreSlim _treeGate = new SemaphoreSlim(1, 1);
+        private readonly Dictionary<string, CachedTree> _trees = new Dictionary<string, CachedTree>(StringComparer.Ordinal);
+        private sealed class CachedTree
+        {
+            public string Json;
+            public DateTimeOffset Expires;
+        }
+
         public Downloader(HttpClient http = null) { _http = http ?? Http.Shared; }
 
         public async Task<string> GetStringAsync(string url, CancellationToken ct = default(CancellationToken))
         {
             using (var resp = await _http.GetAsync(url, ct).ConfigureAwait(false))
             {
+                if (Uri.TryCreate(url, UriKind.Absolute, out var uri) &&
+                    string.Equals(uri.Host, "api.github.com", StringComparison.OrdinalIgnoreCase))
+                {
+                    var status = (int)resp.StatusCode;
+                    if (status == 403 || status == 429)
+                    {
+                        var remaining = resp.Headers.TryGetValues("X-RateLimit-Remaining", out var remainingValues)
+                            ? remainingValues.FirstOrDefault() : null;
+                        if (status == 429 || remaining == "0" || resp.Headers.RetryAfter != null ||
+                            (resp.ReasonPhrase ?? "").IndexOf("rate limit", StringComparison.OrdinalIgnoreCase) >= 0)
+                        {
+                            DateTimeOffset reset;
+                            var retry = resp.Headers.RetryAfter;
+                            if (retry?.Date != null) reset = retry.Date.Value;
+                            else if (retry?.Delta != null) reset = DateTimeOffset.UtcNow.Add(retry.Delta.Value);
+                            else if (resp.Headers.TryGetValues("X-RateLimit-Reset", out var resetValues) &&
+                                     long.TryParse(resetValues.FirstOrDefault(), out var seconds) && seconds > 0 && seconds < 253402300799L)
+                                reset = DateTimeOffset.FromUnixTimeSeconds(seconds);
+                            else reset = DateTimeOffset.UtcNow.AddMinutes(1);
+                            throw new HttpRequestException("GitHub is limiting addon/update requests. Retry after " +
+                                reset.ToLocalTime().ToString("g") + " (local time). Your existing game and addons are not removed.");
+                        }
+                    }
+                }
                 resp.EnsureSuccessStatusCode();
                 return await resp.Content.ReadAsStringAsync().ConfigureAwait(false);
             }
@@ -97,7 +129,12 @@ namespace Vanadreams.Services
         public async Task<ReleaseAsset> LatestReleaseAssetAsync(string repo, string assetGlob, CancellationToken ct = default(CancellationToken))
         {
             var text = await GetStringAsync($"https://api.github.com/repos/{repo}/releases?per_page=10", ct).ConfigureAwait(false);
-            return LatestReleaseAsset(text, assetGlob);
+            var asset = LatestReleaseAsset(text, assetGlob);
+            // Public source archives do not need another REST API request.
+            if (asset != null && string.Equals(assetGlob, SourceZip, StringComparison.OrdinalIgnoreCase) &&
+                !string.IsNullOrEmpty(asset.Tag))
+                asset.Url = "https://github.com/" + EscapePath(repo) + "/archive/refs/tags/" + Uri.EscapeDataString(asset.Tag) + ".zip";
+            return asset;
         }
 
         /// <summary>The asset LatestReleaseAssetAsync picks from GitHub's release list. A source zip has no size listed.</summary>
@@ -149,17 +186,63 @@ namespace Vanadreams.Services
         /// <summary>Every file under a folder of a GitHub repo, with the content hash and size GitHub lists for it.</summary>
         public async Task<List<RepoFile>> ListRepoFolderAsync(string repo, string path, string branch, CancellationToken ct = default(CancellationToken))
         {
-            var result = new List<RepoFile>();
-            await WalkAsync(repo, (path ?? "").Trim('/'), branch, "", result, ct).ConfigureAwait(false);
-            return result;
+            branch = string.IsNullOrWhiteSpace(branch) ? "main" : branch;
+            var key = repo + "|" + branch;
+            await _treeGate.WaitAsync(ct).ConfigureAwait(false);
+            try
+            {
+                if (_trees.TryGetValue(key, out var cached) && cached.Expires > DateTimeOffset.UtcNow)
+                    return ParseTreeListing(cached.Json, repo, path, branch);
+                // One complete root tree per repository/ref, instead of one request for every folder.
+                var text = await GetStringAsync("https://api.github.com/repos/" + EscapePath(repo) +
+                    "/git/trees/" + Uri.EscapeDataString(branch) + "?recursive=1", ct).ConfigureAwait(false);
+                var files = ParseTreeListing(text, repo, path, branch);
+                // Only a successfully parsed complete tree may be cached; never cache a rate-limit response.
+                _trees[key] = new CachedTree { Json = text, Expires = DateTimeOffset.UtcNow.AddMinutes(5) };
+                return files;
+            }
+            finally { _treeGate.Release(); }
         }
 
-        private async Task WalkAsync(string repo, string path, string branch, string rel, List<RepoFile> into, CancellationToken ct)
+        private static string EscapePath(string path) =>
+            string.Join("/", path.Split('/').Select(Uri.EscapeDataString));
+
+        /// <summary>A complete Git tree filtered to the requested folder, with raw-file URLs that use no API allowance.
+        /// Refuse truncated, malformed or unsupported listings before RepoSync can remove any old files.</summary>
+        public static List<RepoFile> ParseTreeListing(string json, string repo, string path, string branch)
         {
-            var text = await GetStringAsync($"https://api.github.com/repos/{repo}/contents/{path}?ref={branch}", ct).ConfigureAwait(false);
-            into.AddRange(ParseFolderListing(text, rel, out var folders));
-            foreach (var name in folders)
-                await WalkAsync(repo, path + "/" + name, branch, string.IsNullOrEmpty(rel) ? name : rel + "/" + name, into, ct).ConfigureAwait(false);
+            var tree = Json.ParseObject(json);
+            if (tree == null || !tree.ContainsKey("truncated") || Json.Bool(tree, "truncated") ||
+                !tree.TryGetValue("tree", out var entries) || Json.List(entries).Count == 0)
+                throw new InvalidDataException("GitHub did not return a complete addon file list. Existing files were not changed.");
+
+            path = (path ?? "").Trim('/');
+            var prefix = path.Length == 0 ? "" : path + "/";
+            var files = new List<RepoFile>();
+            var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            var raw = "https://raw.githubusercontent.com/" + EscapePath(repo) + "/" + Uri.EscapeDataString(branch) + "/";
+            foreach (var entry in Json.List(entries))
+            {
+                var item = Json.Obj(entry);
+                var full = Json.Str(item, "path");
+                if (string.IsNullOrEmpty(full))
+                    throw new InvalidDataException("GitHub returned an invalid addon file list.");
+                if (!full.StartsWith(prefix, StringComparison.Ordinal)) continue;
+                var type = Json.Str(item, "type");
+                if (type == "tree") continue;
+                var rel = full.Substring(prefix.Length);
+                var sha = Json.Str(item, "sha");
+                var size = Json.Long(item, "size", -1);
+                var mode = Json.Str(item, "mode");
+                if (type != "blob" || (mode != "100644" && mode != "100755") ||
+                    !RepoSync.IsSafeRel(rel) || !seen.Add(rel) || size < 0 ||
+                    string.IsNullOrEmpty(sha) || !Regex.IsMatch(sha, "^[0-9a-fA-F]{40}$"))
+                    throw new InvalidDataException("GitHub returned an unsupported addon file entry: " + full);
+                files.Add(new RepoFile { Rel = rel, Sha = sha, Size = size, Url = raw + EscapePath(full) });
+            }
+            if (files.Count == 0)
+                throw new InvalidDataException("Nothing found at " + repo + "/" + path + ".");
+            return files;
         }
 
         /// <summary>One page of GitHub's contents listing: the files in it, and the names of the folders to go into.</summary>
