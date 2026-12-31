@@ -2264,6 +2264,25 @@
       "docs": "https://github.com/VanaDreams/vanadreams-player-addons/tree/main/addons/roehelper",
       "description": "Browse Records of Eminence objectives, organize them into profiles, and activate saved profiles. Type /roehelper to open. Ashita v4. Thanks to Arkine for sharing the Lite build. Original by Cair, ported by Commandobill, with UI credit to Adamantking.",
       "category": "VanaDreams"
+    },
+    {
+      "id": "journal",
+      "name": "Journal",
+      "kind": "addon",
+      "maintainer": "Kxteel",
+      "source": {
+        "type": "repo-folder",
+        "repo": "Kxteel/ffxi-journal",
+        "path": "",
+        "branch": "5bdabb675b82fba8e984d15b06a52bd585fa9dd4"
+      },
+      "version": "0.3.7",
+      "install": "copy-to-addons",
+      "load": "/addon load journal",
+      "config": "config\\addons\\journal\\",
+      "docs": "https://github.com/Kxteel/ffxi-journal/tree/5bdabb675b82fba8e984d15b06a52bd585fa9dd4",
+      "description": "Mission and quest journal with progression tracking, pinned objectives and NPC guidance. Type /journal to open; zone once after first load to populate quest and mission state. Ashita v4.",
+      "category": "Tools & automation"
     }
   ]
 }
