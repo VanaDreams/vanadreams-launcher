@@ -14,11 +14,17 @@ namespace Vanadreams.Services
             return profiles.Where(p => !p.IsExample && !p.IsVanadreams)
                 // A player may deliberately use the same existing client on two private servers.
                 // A retail profile is always protected, even when a stale setting points at it.
-                .Where(p => p.IsRetail || !GameRegistration.SameFolder(GameRegistration.RootOf(p.GameFolder),
-                    string.IsNullOrWhiteSpace(installRoot) ? pinned : installRoot))
+                .Where(p => p.IsRetail || !SharesPrivateClient(p.GameFolder, installRoot, pinned))
                 .Select(p => p.IsRetail ? RetailClientIsolation.ProfileRoot(p) : GameRegistration.RootOf(p.GameFolder))
                 .Where(r => !string.IsNullOrWhiteSpace(r) && Path.IsPathRooted(r))
                 .Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
+        }
+
+        private static bool SharesPrivateClient(string folder, string installRoot, string pinned)
+        {
+            var root = GameRegistration.RootOf(folder)?.Replace('/', '\\');
+            return GameRegistration.SameFolder(root, installRoot?.Replace('/', '\\')) ||
+                   GameRegistration.SameFolder(root, pinned?.Replace('/', '\\'));
         }
 
         public static string[] OtherVersions(IEnumerable<Profile> profiles, Func<string, string> readVersion)

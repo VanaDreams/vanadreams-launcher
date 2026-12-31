@@ -172,7 +172,7 @@ namespace Vanadreams.Pages
             }
             if (proposed.IsVanadreams)
             {
-                var conflict = App.State.CheckInstallTarget(proposed.GameFolder);
+                var conflict = App.State.CheckInstallTarget(proposed.GameFolder, selectingGame: true);
                 if (conflict != null) { Note.Text = conflict; return; }
             }
             p.Name = NameBox.Text.Trim();

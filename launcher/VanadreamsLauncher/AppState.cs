@@ -103,13 +103,15 @@ namespace Vanadreams
                 ProtectedGameRoots(), GameRegistration.HasGame, root => ClientVersion.Fits(InstalledVersion(root), expected, lockMode));
         }
 
-        public string[] ProtectedGameRoots() => string.IsNullOrWhiteSpace(AshitaRoot) ? Array.Empty<string>() :
-            InstallationSafety.ProtectedRoots(Profiles.LoadAll(), Settings.GameInstallRoot, GameRegistration.RootOf(Settings.FfxiFolderOverride));
+        public string[] ProtectedGameRoots(string selection = null) => string.IsNullOrWhiteSpace(AshitaRoot) ? Array.Empty<string>() :
+            InstallationSafety.ProtectedRoots(Profiles.LoadAll(), Settings.GameInstallRoot,
+                GameRegistration.RootOf(selection ?? Settings.FfxiFolderOverride));
 
-        public string CheckInstallTarget(string root, bool checkTree = false)
+        public string CheckInstallTarget(string root, bool checkTree = false, bool selectingGame = false)
         {
             if (string.IsNullOrWhiteSpace(root)) return null;
-            return InstallationSafety.Separate(GameRegistration.RootOf(root), ProtectedGameRoots(), checkTree) ? null :
+            var protectedRoots = ProtectedGameRoots(selectingGame ? root : null);
+            return InstallationSafety.Separate(GameRegistration.RootOf(root), protectedRoots, checkTree) ? null :
                 UiText.T("Choose a separate VanaDreams folder. This location may share files with retail or another server.");
         }
 

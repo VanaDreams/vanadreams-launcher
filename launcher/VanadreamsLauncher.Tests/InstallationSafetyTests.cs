@@ -39,7 +39,7 @@ namespace Vanadreams.Tests
             Assert.IsFalse(InstallationSafety.Separate(Path.Combine(Other, "child"), roots));
             Assert.IsFalse(InstallationSafety.Separate(parent, roots));
             Assert.IsFalse(InstallationSafety.Separate(Retail, roots));
-            Assert.IsFalse(InstallationSafety.Separate(Other, InstallationSafety.ProtectedRoots(new[] { Private(Other) }, Ours, Other)));
+            Assert.IsFalse(InstallationSafety.Separate(Other, InstallationSafety.ProtectedRoots(new[] { Private(Other) }, Ours, null)));
             Assert.IsTrue(InstallationSafety.Separate(Ours, roots));
         }
 
@@ -49,6 +49,27 @@ namespace Vanadreams.Tests
             var roots = InstallationSafety.ProtectedRoots(new[] { Private(Ours) }, Ours, null);
             Assert.AreEqual(0, roots.Length);
             Assert.IsTrue(InstallationSafety.Separate(Ours, roots));
+        }
+
+        [TestMethod]
+        public void ExplicitPrivateFolderCanBeSharedEvenWithAnExistingLauncherInstall()
+        {
+            var profiles = new[] { Private(Other), Private(Ours) };
+            var selected = GameRegistration.RootOf(ClientInstall.GameFolder(Other).Replace('\\', '/'));
+            var roots = InstallationSafety.ProtectedRoots(profiles, Ours, selected);
+            Assert.IsTrue(InstallationSafety.Separate(Other, roots, true));
+            Assert.AreEqual(selected, InstallationSafety.Choose(Retail, Ours, selected, Array.Empty<string>(),
+                roots, x => true, x => false));
+        }
+
+        [TestMethod]
+        public void APrivateProfileCannotExemptTheSameFolderFromRetailProtection()
+        {
+            var retail = new Profile { Path = "retail.ini", BootFile = Path.Combine(ClientInstall.ViewerFolder(Other), "pol.exe") };
+            var roots = InstallationSafety.ProtectedRoots(new[] { Private(Other), retail }, Ours, Other);
+            CollectionAssert.AreEqual(new[] { Other }, roots);
+            Assert.IsFalse(InstallationSafety.Separate(Other, roots));
+            Assert.IsFalse(InstallationSafety.Separate(Path.Combine(Other, "child"), roots));
         }
     }
 }

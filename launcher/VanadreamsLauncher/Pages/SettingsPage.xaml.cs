@@ -67,7 +67,7 @@ namespace Vanadreams.Pages
         private void Save_Click(object sender, RoutedEventArgs e)
         {
             var s = App.State.Settings;
-            var error = App.State.CheckInstallTarget(FfxiBox.Text.Trim());
+            var error = App.State.CheckInstallTarget(FfxiBox.Text.Trim(), selectingGame: true);
             if (error != null) { Note.Text = error; return; }
             s.AshitaRoot = AshitaBox.Text.Trim();
             s.FfxiFolderOverride = FfxiBox.Text.Trim();
