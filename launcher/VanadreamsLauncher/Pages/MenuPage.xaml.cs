@@ -358,7 +358,7 @@ namespace Vanadreams.Pages
             var reg = GameRegistration.Read(lang);
             var pinned = GameRegistration.RootOf(state.Settings.FfxiFolderOverride);
             var managed = _profile.IsVanadreams && !string.IsNullOrWhiteSpace(state.Settings.GameInstallRoot);
-            if (_profile.IsVanadreams && !managed && !string.IsNullOrWhiteSpace(state.Settings.FfxiFolderOverride) &&
+            if (_profile.IsVanadreams && !string.IsNullOrWhiteSpace(state.Settings.FfxiFolderOverride) &&
                 (!GameRegistration.HasGame(pinned) || !InstallationSafety.Separate(pinned, state.ProtectedGameRoots())))
             {
                 MessageBox.Show("The selected VanaDreams installation is missing or shared with another profile. Check the game folder in Settings.");
@@ -385,7 +385,7 @@ namespace Vanadreams.Pages
                 MessageBox.Show("Select a valid game folder for this profile before playing.");
                 return;
             }
-            if (managed && (root == null || LaunchDiagnosis.MissingGameFiles(ClientInstall.GameFolder(root)).Count != 0))
+            if (managed && pinned == null && (root == null || LaunchDiagnosis.MissingGameFiles(ClientInstall.GameFolder(root)).Count != 0))
             {
                 MessageBox.Show("Your VanaDreams installation is missing, incomplete or shared with another profile. Check the folder under Install game and repair it before playing.");
                 return;

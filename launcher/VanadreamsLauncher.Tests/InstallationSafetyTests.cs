@@ -17,13 +17,13 @@ namespace Vanadreams.Tests
             Command = new LoaderCommand { Server = "other.example.com" } };
 
         [TestMethod]
-        public void PreferDedicatedInstallAndHonorPinOnlyWithoutAnInstall()
+        public void HonorExplicitChoiceAndDefaultToDedicatedInstall()
         {
             var none = Array.Empty<string>();
             Assert.AreEqual(Ours, InstallationSafety.Choose(Retail, Ours, null, none, none, x => true, x => true));
-            Assert.AreEqual(Ours, InstallationSafety.Choose(Retail, Ours, Other, none, none, x => true, x => x == Retail));
+            Assert.AreEqual(Other, InstallationSafety.Choose(Retail, Ours, Other, none, none, x => true, x => x == Retail));
             Assert.AreEqual(Other, InstallationSafety.Choose(Retail, null, Other, none, none, x => true, x => true));
-            Assert.IsNull(InstallationSafety.Choose(Retail, Ours, Other, none, none, x => x != Ours, x => true));
+            Assert.IsNull(InstallationSafety.Choose(Retail, Ours, null, none, none, x => x != Ours, x => true));
             Assert.IsNull(InstallationSafety.Choose(Retail, Ours, null, none, new[] { Ours }, x => true, x => true));
             Assert.AreEqual(Retail, InstallationSafety.Choose(Retail, null, null, none, none, x => true, x => true));
         }

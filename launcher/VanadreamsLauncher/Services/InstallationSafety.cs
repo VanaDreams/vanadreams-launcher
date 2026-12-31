@@ -38,12 +38,14 @@ namespace Vanadreams.Services
         public static string Choose(string registered, string installed, string pinned, IEnumerable<string> fallback,
             string[] protectedRoots, Func<string, bool> hasGame, Func<string, bool> fits)
         {
-            // A recorded install owns VanaDreams Play, even when its version is unknown.
+            // An explicit folder choice takes precedence over automatic install selection.
+            if (!string.IsNullOrWhiteSpace(pinned) && hasGame(pinned) && Separate(pinned, protectedRoots))
+                return pinned;
             // A missing or unsafe install needs repair, never a fallback to retail.
             if (!string.IsNullOrWhiteSpace(installed))
                 return hasGame(installed) && Separate(installed, protectedRoots) ? installed : null;
             return GameRegistration.Choose(registered, fallback,
-                root => hasGame(root) && Separate(root, protectedRoots), fits, pinned);
+                root => hasGame(root) && Separate(root, protectedRoots), fits);
         }
 
         // Leave another game's registration in place. Play handles a temporary switch and restore.

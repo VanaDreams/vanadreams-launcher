@@ -112,14 +112,6 @@ namespace Vanadreams.Pages
             GameBrowse.IsEnabled = true;
             if (p.IsVanadreams)
             {
-                if (!string.IsNullOrWhiteSpace(state.Settings.GameInstallRoot))
-                {
-                    GameBox.Text = ClientInstall.GameFolder(state.Settings.GameInstallRoot);
-                    GameBox.IsReadOnly = true;
-                    GameBrowse.IsEnabled = false;
-                    GameBox.ToolTip = "VanaDreams uses the folder recorded by Install game.";
-                    return;
-                }
                 GameBox.Text = state.Settings.FfxiFolderOverride;
                 var auto = state.VanadreamsGameRoot();
                 GameBox.ToolTip = UiText.T("The copy of Final Fantasy XI every Vanadreams profile plays. Windows is pointed at it when you press Play.") +
@@ -186,10 +178,7 @@ namespace Vanadreams.Pages
             p.Name = NameBox.Text.Trim();
             p.Command = command;
             p.BootFile = BootBox.Text.Trim();
-            if (p.IsVanadreams)
-            {
-                if (!GameBox.IsReadOnly) App.State.Settings.FfxiFolderOverride = GameBox.Text.Trim();
-            }
+            if (p.IsVanadreams) App.State.Settings.FfxiFolderOverride = GameBox.Text.Trim();
             else p.GameFolder = GameBox.Text.Trim();
             // the window's mode and size belong to the Graphics page, which saves them as they are picked
             // a size typed on an older launcher that matches no scale stays as it was until another scale is picked

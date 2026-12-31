@@ -25,12 +25,6 @@ namespace Vanadreams.Pages
                 if ((string)choice.Tag == UiLanguage.Normalize(s.UiLanguage)) LanguageBox.SelectedItem = choice;
             MusicBox.IsChecked = s.MusicOn;
             var managed = !string.IsNullOrWhiteSpace(s.GameInstallRoot);
-            if (managed)
-            {
-                FfxiBox.Text = ClientInstall.GameFolder(s.GameInstallRoot);
-                FfxiBox.ToolTip = "VanaDreams uses the folder recorded by Install game.";
-            }
-            FfxiBox.IsReadOnly = managed;
             RestoreBox.IsEnabled = !managed;
             RestoreBox.IsChecked = managed || s.RestoreOtherGame;
             MusicCredit.Text = UiText.T("made for Vanadreams with SoundBreak");
@@ -64,7 +58,7 @@ namespace Vanadreams.Pages
             DetectedBox.Text = plays != null ? ClientInstall.GameFolder(plays) :
                 managed ? "Check your VanaDreams folder under Install game." : UiText.T("no game found yet; Play starts what Windows has");
             DetectedBox.ToolTip = UiText.T("Windows starts now: ") + (ClientVersion.FindFfxiFolder() ?? UiText.T("nothing registered by PlayOnline")) +
-                                  (managed ? "" : UiText.T("\nTo always play one copy, put its FINAL FANTASY XI folder in Vanadreams game folder above."));
+                                  UiText.T("\nTo always play one copy, put its FINAL FANTASY XI folder in Vanadreams game folder above.");
         }
 
         /// <summary>The corner mute changed the setting; show it.</summary>
@@ -76,7 +70,7 @@ namespace Vanadreams.Pages
             var error = App.State.CheckInstallTarget(FfxiBox.Text.Trim());
             if (error != null) { Note.Text = error; return; }
             s.AshitaRoot = AshitaBox.Text.Trim();
-            if (!FfxiBox.IsReadOnly) s.FfxiFolderOverride = FfxiBox.Text.Trim();
+            s.FfxiFolderOverride = FfxiBox.Text.Trim();
             s.CatalogUrl = CatalogBox.Text.Trim();
             s.StatusUrl = StatusBox.Text.Trim();
             var language = UiLanguage.Normalize((LanguageBox.SelectedItem as ComboBoxItem)?.Tag as string);
@@ -89,7 +83,7 @@ namespace Vanadreams.Pages
             _win.RefreshMute();
             App.State.CheckVersion();
             ShowPlays();
-            Note.Text = !FfxiBox.IsReadOnly && !string.IsNullOrWhiteSpace(s.FfxiFolderOverride) && !GameRegistration.HasGame(GameRegistration.RootOf(s.FfxiFolderOverride))
+            Note.Text = !string.IsNullOrWhiteSpace(s.FfxiFolderOverride) && !GameRegistration.HasGame(GameRegistration.RootOf(s.FfxiFolderOverride))
                 ? UiText.T("Saved, but there is no game in that Vanadreams game folder: pick FINAL FANTASY XI, with PlayOnlineViewer beside it.")
                 : languageChanged ? UiText.T("Language saved. Restart the launcher to apply it.") : UiText.T("Saved.");
             App.State.Notify();
