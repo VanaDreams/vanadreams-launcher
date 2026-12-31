@@ -153,7 +153,7 @@ namespace Vanadreams.Pages
             });
             try
             {
-                var error = await Task.Run(() => state.CheckInstallTarget(_root, true));
+                var error = chapterOnly ? null : await Task.Run(() => state.CheckInstallTarget(_root, true));   // Chapter I only reads this copy
                 if (error != null) { ProgressText.Text = error; return; }
                 _cancel.Token.ThrowIfCancellationRequested();
                 await ClientInstall.InstallFilesAsync(state.Downloader, _manifest, _root, state.Settings.DownloadsFolder, progress, _cancel.Token,
@@ -166,7 +166,7 @@ namespace Vanadreams.Pages
                 // the look and title packs land as XIPivot overlays: XIPivot in place and the overlays listed, once
                 XIPivotBundle.Ensure(AshitaFolder);
                 if (state.GiveOverlays()) state.ApplyEnabledAddons();
-                if (chapterOnly || updateOnly || InstallationSafety.DeferRegistration()) ProgressText.Text = UiText.T("Updated. Press Play.");
+                if (chapterOnly || updateOnly || InstallationSafety.DeferRegistration(_root)) ProgressText.Text = UiText.T("Updated. Press Play.");
                 else
                 {
                     ProgressText.Text = UiText.T("Files in place. Windows will ask for permission to register the game…");

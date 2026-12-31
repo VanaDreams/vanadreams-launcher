@@ -20,13 +20,9 @@ namespace Vanadreams.Services
         /// </summary>
         public static async Task<RepoSync.Plan> InstallRepoFolderAsync(Downloader downloader, LauncherSettings settings, string ashitaRoot, CatalogItem item, Action<string, int, int> report = null, string gameFolder = null)
         {
-            if (!string.IsNullOrEmpty(item.PatchFile) && !string.IsNullOrWhiteSpace(gameFolder))
-            {
-                var roots = InstallationSafety.ProtectedRoots(new ProfileStore(ashitaRoot).LoadAll(),
-                    settings.GameInstallRoot, GameRegistration.RootOf(settings.FfxiFolderOverride));
-                if (!await Task.Run(() => InstallationSafety.Separate(GameRegistration.RootOf(gameFolder), roots, true)).ConfigureAwait(false))
-                    throw new InvalidOperationException("Select a separate VanaDreams game folder before repairing interface files.");
-            }
+            // the item itself goes under Ashita; the player's game file is only put right in the copy this launcher installed
+            var canRepair = !string.IsNullOrEmpty(item.PatchFile) && !string.IsNullOrWhiteSpace(gameFolder) &&
+                await Task.Run(() => InstallationSafety.CanWrite(GameRegistration.RootOf(gameFolder), new ProfileStore(ashitaRoot).LoadAll(), settings.GameInstallRoot)).ConfigureAwait(false);
             var listed = await downloader.ListRepoFolderAsync(item.Repo, item.Path, item.Branch).ConfigureAwait(false);
             var files = RepoSync.Skipping(listed, item.Skip);
             if (files.Count == 0) throw new InvalidOperationException("Nothing found at " + item.Repo + "/" + item.Path + ".");
@@ -47,7 +43,7 @@ namespace Vanadreams.Services
                 catch (Exception ex) { Log.Warn("could not remove " + rel + ": " + ex.Message); }
             }
             RepoSync.WriteManifest(target, files.Where(f => RepoSync.IsSafeRel(f.Rel)).Select(f => f.Rel));
-            await PatchOwnFileAsync(downloader, listed, item, target, gameFolder).ConfigureAwait(false);
+            await PatchOwnFileAsync(downloader, listed, item, target, gameFolder, canRepair).ConfigureAwait(false);
 
             settings.InstalledVersions[item.Id] = item.Version ?? DateTime.Now.ToString("yyyy-MM-dd");
             if (item.Install == InstallAction.PivotOverlay) PivotConfig.AddOverlay(ashitaRoot, item.Id);
@@ -59,7 +55,7 @@ namespace Vanadreams.Services
         /// listed chunks are laid over the player's own current file (DatPatch), and the result goes into the overlay.
         /// A failure here is logged and never fails the install: the rest of the pack still works.
         /// </summary>
-        private static async Task PatchOwnFileAsync(Downloader downloader, List<RepoFile> listed, CatalogItem item, string target, string gameFolder)
+        private static async Task PatchOwnFileAsync(Downloader downloader, List<RepoFile> listed, CatalogItem item, string target, string gameFolder, bool canRepair)
         {
             if (string.IsNullOrEmpty(item.PatchFile) || item.PatchChunks.Count == 0 || string.IsNullOrWhiteSpace(gameFolder)) return;
             var temp = Path.Combine(Path.GetTempPath(), "vdl-donor-" + Guid.NewGuid().ToString("N"));
@@ -70,7 +66,7 @@ namespace Vanadreams.Services
                 if (donor == null || !RepoSync.IsSafeRel(item.PatchFile)) { Log.Warn(item.Id + ": " + item.PatchFile + " is not in the repo folder"); return; }
                 await downloader.DownloadFileAsync(donor.Url, temp).ConfigureAwait(false);
                 var own = Path.Combine(gameFolder, item.PatchFile.Replace('/', '\\'));
-                var onto = await CleanBaseAsync(downloader, item, own, clean).ConfigureAwait(false);
+                var onto = await CleanBaseAsync(downloader, item, own, clean, canRepair).ConfigureAwait(false);
                 var said = await Task.Run(() => DatPatch.ApplyToFile(onto, temp, RepoSync.LocalPath(target, item.PatchFile), item.PatchChunks)).ConfigureAwait(false);
                 Log.Info(item.Id + ": " + said);
             }
@@ -85,14 +81,16 @@ namespace Vanadreams.Services
         /// <summary>
         /// The file the patch builds on: the player's own, unless the item names a clean base (source.patch.base) and their
         /// own is missing or an old mod's copy. Then the clean one is fetched to clean, put back in the game folder
-        /// (DatPatch.RepairOwnFile) and built on instead. Without a base, or offline, the player's own file is used.
+        /// (DatPatch.RepairOwnFile, only when canRepair) and built on instead. Without a base, or offline, the player's own file is used.
         /// </summary>
-        private static async Task<string> CleanBaseAsync(Downloader downloader, CatalogItem item, string own, string clean)
+        private static async Task<string> CleanBaseAsync(Downloader downloader, CatalogItem item, string own, string clean, bool canRepair)
         {
             if (string.IsNullOrWhiteSpace(item.PatchBase)) return own;
             try
             {
                 await downloader.DownloadFileAsync(item.PatchBase, clean).ConfigureAwait(false);
+                if (!canRepair)
+                    return await Task.Run(() => File.Exists(own) && DatPatch.HasLayoutOf(File.ReadAllBytes(own), File.ReadAllBytes(clean))).ConfigureAwait(false) ? own : clean;
                 string said = null;
                 var stale = await Task.Run(() => DatPatch.RepairOwnFile(own, clean, out said)).ConfigureAwait(false);
                 if (stale) Log.Info(item.Id + ": " + said);

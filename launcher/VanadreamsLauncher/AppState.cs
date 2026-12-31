@@ -87,7 +87,7 @@ namespace Vanadreams
                 if (root != null) return ClientInstall.GameFolder(root);
                 if (!string.IsNullOrWhiteSpace(Settings.GameInstallRoot)) return null;
                 var fallback = !string.IsNullOrWhiteSpace(Settings.FfxiFolderOverride) ? Settings.FfxiFolderOverride : ClientVersion.FindFfxiFolder();
-                return CheckInstallTarget(fallback) == null ? fallback : null;
+                return CheckInstallTarget(fallback, selectingGame: true) == null ? fallback : null;
             }
         }
 
@@ -110,17 +110,11 @@ namespace Vanadreams
         public string CheckInstallTarget(string root, bool checkTree = false, bool selectingGame = false)
         {
             if (string.IsNullOrWhiteSpace(root)) return null;
-            var protectedRoots = ProtectedGameRoots(selectingGame ? root : null);
+            // picking a game to play may share a private server's copy; writing to one never may
+            var protectedRoots = selectingGame ? ProtectedGameRoots(root) : string.IsNullOrWhiteSpace(AshitaRoot) ? Array.Empty<string>() :
+                InstallationSafety.ProtectedRoots(Profiles.LoadAll(), Settings.GameInstallRoot, null);
             return InstallationSafety.Separate(GameRegistration.RootOf(root), protectedRoots, checkTree) ? null :
                 UiText.T("Choose a separate VanaDreams folder. This location may share files with retail or another server.");
-        }
-
-        public string WritableGameFolder(bool checkTree = false)
-        {
-            var folder = FfxiFolder;
-            var error = CheckInstallTarget(folder, checkTree);
-            if (error != null) throw new IOException(error);
-            return folder;
         }
 
         private async Task GuardWriteAsync(string root)
@@ -183,7 +177,8 @@ namespace Vanadreams
         /// server runs. Unknown (no game found) is not a patch; Play explains that one and Install game handles it.
         /// </summary>
         public bool PatchNeeded => PendingClientUpdate != null || OverlayMigrationDue ||
-                                   (Version.ExpectedIsPublished && Version.Verdict == VersionVerdict.ClientTooOld);
+                                   (Version.ExpectedIsPublished && Version.Verdict == VersionVerdict.ClientTooOld &&
+                                    !ProfileClient.Different(VanadreamsGameRoot(), GameInstallTarget));   // Patch only ever updates our own copy
 
         /// <summary>List the shipped overlays on disk in pivot.ini, once each (LookOverlays.GiveOnce). True when it listed any.</summary>
         public bool GiveOverlays()
@@ -246,8 +241,8 @@ namespace Vanadreams
             if (update?.ChapterOnlyExternal == true)
             {
                 // An independently installed client receives only the overlay, never a fresh game or Windows registration.
+                // It reads that client and writes under Ashita.
                 var external = update.Root;
-                await GuardWriteAsync(external);
                 await ClientInstall.InstallFilesAsync(Downloader, m, external, Settings.DownloadsFolder, progress, ct, ashita, chapterOnly: true);
                 GiveOverlays();
                 await CheckClientUpdateAsync();
@@ -288,7 +283,7 @@ namespace Vanadreams
             XIPivotBundle.Ensure(ashita);
             GiveOverlays();
             string said = null;
-            if (!updateOnly && !InstallationSafety.DeferRegistration() && !await Task.Run(() => ClientInstall.RunRegister(root, Settings.DownloadsFolder)))
+            if (!updateOnly && !InstallationSafety.DeferRegistration(root) && !await Task.Run(() => ClientInstall.RunRegister(root, Settings.DownloadsFolder)))
                 said = UiText.T("The files are in, but the permission prompt was refused, so Windows doesn't know where the game is yet. Press Patch again to finish; nothing downloads twice.");
             await CheckClientUpdateAsync();
             CheckVersion();
@@ -483,12 +478,13 @@ namespace Vanadreams
                 {
                     if (string.Equals(f, gameCopy, StringComparison.OrdinalIgnoreCase))
                     {
+                        // someone else's copy is left as it is; our XI-Vision overlay below covers the file while Vanadreams plays
+                        if (!await Task.Run(() => InstallationSafety.CanWrite(GameRegistration.RootOf(gameFolder), Profiles.LoadAll(), Settings.GameInstallRoot))) continue;
                         if (string.IsNullOrWhiteSpace(vision?.PatchBase)) { Log.Warn("old interface file in the game folder, but no clean base in the catalogue"); continue; }
                         var clean = Path.Combine(Path.GetTempPath(), "vdl-clean-" + Guid.NewGuid().ToString("N"));
                         try
                         {
                             await Downloader.DownloadFileAsync(vision.PatchBase, clean);
-                            await GuardWriteAsync(gameFolder);
                             string said = null;
                             await Task.Run(() => DatPatch.RepairOwnFile(f, clean, out said));
                             Log.Info("old Vision overruled " + when + ": " + said);
@@ -580,7 +576,7 @@ namespace Vanadreams
             try
             {
                 if (RetiredOverlays.Present(AshitaRoot).Count > 0)
-                    foreach (var id in RetiredOverlays.Sweep(AshitaRoot, WritableGameFolder(true)))
+                    foreach (var id in RetiredOverlays.Sweep(AshitaRoot, FfxiFolder))
                     {
                         Settings.EnabledAddons.RemoveAll(e => string.Equals(e, id, StringComparison.OrdinalIgnoreCase));
                         Settings.InstalledVersions.Remove(id);

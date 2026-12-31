@@ -41,6 +41,13 @@ namespace Vanadreams.Services
         public static bool Separate(string root, IEnumerable<string> protectedRoots, bool checkTree = false) =>
             protectedRoots.All(other => RetailClientIsolation.IsSeparate(root, other, checkTree));
 
+        /// <summary>
+        /// The launcher changes game files in one place: the copy it installed. A folder saved in a profile, or picked
+        /// for Vanadreams, says which game to start and never that its files may be changed.
+        /// </summary>
+        public static bool CanWrite(string root, IEnumerable<Profile> profiles, string installRoot) =>
+            GameRegistration.SameFolder(root, installRoot) && Separate(root, ProtectedRoots(profiles, installRoot, null), true);
+
         public static string Choose(string registered, string installed, string pinned, IEnumerable<string> fallback,
             string[] protectedRoots, Func<string, bool> hasGame, Func<string, bool> fits)
         {
@@ -55,9 +62,9 @@ namespace Vanadreams.Services
         }
 
         // Leave another game's registration in place. Play handles a temporary switch and restore.
-        public static bool DeferRegistration()
+        public static bool DeferRegistration(string root)
         {
-            return RetailClientIsolation.GameProcessActive() || GameRegistration.HasExistingRegistration();
+            return RetailClientIsolation.GameProcessActive() || GameRegistration.HoldsAnotherGame(root);
         }
     }
 }

@@ -140,22 +140,17 @@ namespace Vanadreams.Services
             return null;
         }
 
-        // Even an old, incomplete or differently regional registration belongs to the player.
-        public static bool HasExistingRegistration()
-        {
-            using (var machine = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, RegistryView.Registry32))
-            using (var classes = RegistryKey.OpenBaseKey(RegistryHive.ClassesRoot, RegistryView.Registry32))
-            {
-                foreach (var vendor in ClientInstall.VendorKeys(1))
-                    using (var key = machine.OpenSubKey(@"SOFTWARE\" + vendor))
-                        if (key != null) return true;
-                foreach (var id in ClientInstall.PolcoreClsids.Concat(new[] { ClientInstall.FfxiEntryClsid,
-                    RegistrationChanges.MainClass, RegistrationChanges.AliasClass, RegistrationChanges.VersionsClass }))
-                    using (var key = classes.OpenSubKey(@"CLSID\" + id))
-                        if (key != null) return true;
-                return false;
-            }
-        }
+        /// <summary>
+        /// Windows points at some other game that is really on this PC, in any region, so it has to be given back after
+        /// Play. Keys left behind by a deleted game are nothing to give back.
+        /// </summary>
+        public static bool HoldsAnotherGame(string root) => HoldsAnotherGame(root, lang => Read(lang, exactVendor: true));
+
+        public static bool HoldsAnotherGame(string root, Func<int, RegisteredGame> read) =>
+            Enumerable.Range(0, 3).Select(read).Any(reg =>
+                reg.ComServers.Any(p => !IsUnder(p, root)) ||
+                (!string.IsNullOrWhiteSpace(reg.GameFolder) && !SameFolder(reg.GameFolder, ClientInstall.GameFolder(root)) &&
+                 File.Exists(Path.Combine(reg.GameFolder, "FFXi.dll"))));
 
         /// <summary>Read the registration as a 32-bit process sees it, which is how xiloader and the game see it.</summary>
         public static RegisteredGame Read(int lang = 1, bool exactVendor = false)

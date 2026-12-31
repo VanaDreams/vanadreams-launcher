@@ -245,6 +245,16 @@ namespace Vanadreams.Pages
                      (root == null ? "" : ", version " + (state.InstalledVersion(root) ?? "unknown")) +
                      "; Windows starts " + (registered ?? "nothing") + "; installed here " +
                      (string.IsNullOrWhiteSpace(state.Settings.GameInstallRoot) ? "not recorded" : state.Settings.GameInstallRoot));
+            // Nothing recorded? Anyone who installed before the folder was remembered has this empty, and his game
+            // may be sitting beside his Ashita. Record it, when our own install record is in it, so updates reach it.
+            if (root != null && string.IsNullOrWhiteSpace(state.Settings.GameInstallRoot) && string.IsNullOrWhiteSpace(state.Settings.FfxiFolderOverride) &&
+                (GameRegistration.SameFolder(root, state.Settings.AshitaRoot) || GameRegistration.SameFolder(root, ClientInstall.DefaultRoot)) &&
+                File.Exists(ClientInstall.RecordPath(root)))
+            {
+                state.Settings.GameInstallRoot = root;
+                state.Settings.Save();
+                Log.Info("found the game beside " + root + " and recorded it");
+            }
             return root;
         }
 
@@ -453,7 +463,8 @@ namespace Vanadreams.Pages
                 var previousRoot = GameRegistration.CurrentRoot(GameRegistration.Read(lang));
                 if (!GameRegistration.HasGame(previousRoot)) previousRoot = null;
                 var previousLang = previousRoot == null ? -1 : GameRegistration.RegistrationLanguage(previousRoot);
-                using (var session = RegistrationSession.Begin(root, lang, loaderName, managed || state.Settings.RestoreOtherGame))
+                using (var session = RegistrationSession.Begin(root, lang, loaderName,
+                    (managed || state.Settings.RestoreOtherGame) && GameRegistration.HoldsAnotherGame(root)))
                 {
                     GameLauncher.Launch(state.AshitaRoot, launchProfile, login,
                         NeedsAdmin(launchProfile, root ?? previousRoot), root ?? previousRoot);

@@ -63,6 +63,38 @@ namespace Vanadreams.Tests
         }
 
         [TestMethod]
+        public void OnlyTheLaunchersOwnInstallIsEverWritten()
+        {
+            var none = Array.Empty<Profile>();
+            Assert.IsTrue(InstallationSafety.CanWrite(Ours, none, Ours));
+            Assert.IsTrue(InstallationSafety.CanWrite(Ours, new[] { Private(Ours), Private(Other) }, Ours));
+            Assert.IsFalse(InstallationSafety.CanWrite(Other, new[] { Private(Other) }, Ours));
+            Assert.IsFalse(InstallationSafety.CanWrite(Other, none, Ours));   // picked for Vanadreams, no profile names it
+            Assert.IsFalse(InstallationSafety.CanWrite(Other, none, ""));
+            Assert.IsFalse(InstallationSafety.CanWrite(null, none, null));
+            var retail = new Profile { Path = "retail.ini", BootFile = Path.Combine(ClientInstall.ViewerFolder(Ours), "pol.exe") };
+            Assert.IsFalse(InstallationSafety.CanWrite(Ours, new[] { retail }, Ours));
+        }
+
+        [TestMethod]
+        public void OnlyARealGameElsewhereIsGivenBackAfterPlay()
+        {
+            var steam = ClientInstall.GameFolder(Retail);
+            RegisteredGame At(string folder) => new RegisteredGame { GameFolder = folder };
+            Assert.IsFalse(GameRegistration.HoldsAnotherGame(Ours, lang => At(null)));
+            Assert.IsFalse(GameRegistration.HoldsAnotherGame(Ours, lang => At(steam)));   // leftovers of a deleted game
+            Assert.IsFalse(GameRegistration.HoldsAnotherGame(Ours, lang => At(ClientInstall.GameFolder(Ours) + "\\")));
+            Directory.CreateDirectory(steam);
+            try
+            {
+                File.WriteAllText(Path.Combine(steam, "FFXi.dll"), "");
+                Assert.IsTrue(GameRegistration.HoldsAnotherGame(Ours, lang => At(lang == 1 ? steam + "\\" : null)));
+                Assert.IsTrue(GameRegistration.HoldsAnotherGame(Ours, lang => At(lang == 2 ? steam : null)));
+            }
+            finally { Directory.Delete(parent, true); }
+        }
+
+        [TestMethod]
         public void APrivateProfileCannotExemptTheSameFolderFromRetailProtection()
         {
             var retail = new Profile { Path = "retail.ini", BootFile = Path.Combine(ClientInstall.ViewerFolder(Other), "pol.exe") };
