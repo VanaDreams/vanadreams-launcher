@@ -452,12 +452,17 @@ namespace Vanadreams.Pages
             {
                 var previousRoot = GameRegistration.CurrentRoot(GameRegistration.Read(lang));
                 if (!GameRegistration.HasGame(previousRoot)) previousRoot = null;
+                var previousLang = previousRoot == null ? -1 : GameRegistration.RegistrationLanguage(previousRoot);
                 using (var session = RegistrationSession.Begin(root, lang, loaderName, managed || state.Settings.RestoreOtherGame))
                 {
                     GameLauncher.Launch(state.AshitaRoot, launchProfile, login,
                         NeedsAdmin(launchProfile, root ?? previousRoot), root ?? previousRoot);
-                    if (session != null && previousRoot != null && !GameRegistration.SameFolder(previousRoot, state.Settings.GameInstallRoot))
-                        state.Settings.OtherGameRoot = previousRoot;
+                    if (session != null && previousRoot != null && !GameRegistration.SameFolder(previousRoot, root) &&
+                        !GameRegistration.SameFolder(previousRoot, state.Settings.GameInstallRoot))
+                    {
+                        state.Settings.PreviousRegistrationRoot = previousRoot;
+                        state.Settings.PreviousRegistrationLang = previousLang;
+                    }
                     Music.FadeOut(3);
                     state.Settings.LastProfile = _profile.Id;
                     state.Settings.LastPlayed[_profile.Id] = DateTime.Now.ToString("o");

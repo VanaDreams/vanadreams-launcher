@@ -222,8 +222,13 @@ namespace Vanadreams.Tests
                 var settingsPath = Path.Combine(dir, "settings.json");
                 var s = LauncherSettings.Load(settingsPath);
                 s.OtherGameRoot = Old;
+                s.PreviousRegistrationRoot = Ours;
+                s.PreviousRegistrationLang = 0;
                 s.Save();
-                Assert.AreEqual(Old, LauncherSettings.Load(settingsPath).OtherGameRoot);
+                var saved = LauncherSettings.Load(settingsPath);
+                Assert.AreEqual(Old, saved.OtherGameRoot);
+                Assert.AreEqual(Ours, saved.PreviousRegistrationRoot);
+                Assert.AreEqual(0, saved.PreviousRegistrationLang);
             }
             finally { try { Directory.Delete(dir, true); } catch { } }
         }
@@ -236,5 +241,29 @@ namespace Vanadreams.Tests
             Assert.IsNull(GameRegistration.RestoreTarget(@"Z:\nowhere", Ours, @"Y:\nothing"));
         }
 
+        [TestMethod]
+        public void FreshInstallSupersedesOldChoiceButAnUpdatePreservesALaterChoice()
+        {
+            var settings = new LauncherSettings { FfxiFolderOverride = Old };
+            settings.RecordInstall(Ours, fresh: true);
+            Assert.AreEqual(Ours, settings.GameInstallRoot);
+            Assert.AreEqual("", settings.FfxiFolderOverride);
+            settings.FfxiFolderOverride = Old;
+            settings.RecordInstall(Ours, fresh: false);
+            Assert.AreEqual(Old, settings.FfxiFolderOverride);
+        }
+
+        [TestMethod]
+        public void ManualRestoreUsesThePreviousGamesRegionAndNeverGuessesUS()
+        {
+            foreach (var region in new[] { 0, 1, 2 })
+                Assert.AreEqual(region, GameRegistration.RegistrationLanguage(Old,
+                    lang => RegisteredAt(lang == region ? Old : Ours), -1));
+            Assert.AreEqual(-1, GameRegistration.RegistrationLanguage(Old, lang => RegisteredAt(Ours), -1));
+            Assert.AreEqual(-1, GameRegistration.RegistrationLanguage(Old, lang => RegisteredAt(Old), -1));
+            Assert.AreEqual(0, GameRegistration.RegistrationLanguage(Old, lang => RegisteredAt(Ours), 0));
+            Assert.AreEqual(-1, GameRegistration.RegistrationLanguage(Old,
+                lang => RegisteredAt(lang == 1 ? Old : Ours), 2));
+        }
     }
 }

@@ -93,10 +93,8 @@ namespace Vanadreams.Pages
         private void GiveBack_Click(object sender, RoutedEventArgs e)
         {
             var s = App.State.Settings;
-            var lang = 1;
-            var current = GameRegistration.CurrentRoot(GameRegistration.Read(lang));
-            var back = GameRegistration.RestoreTarget(null, current, s.OtherGameRoot);
-            if (back == null)
+            var back = GameRegistration.HasGame(s.PreviousRegistrationRoot) ? s.PreviousRegistrationRoot : s.OtherGameRoot;
+            if (!GameRegistration.HasGame(back))
             {
                 Note.Text = UiText.T("No other game is remembered. Install or play the other client once, or pick its FINAL FANTASY XI folder on the Profiles page.");
                 return;
@@ -104,10 +102,26 @@ namespace Vanadreams.Pages
             try
             {
                 if (RetailClientIsolation.GameProcessActive()) { Note.Text = UiText.T(RetailClientIsolation.CloseGames); return; }
-                Note.Text = ClientInstall.RunRegister(back, s.DownloadsFolder, lang)
-                    && GameRegistration.PointsAt(GameRegistration.Read(lang), back)
+                var remembered = GameRegistration.SameFolder(back, s.PreviousRegistrationRoot) ? s.PreviousRegistrationLang : -1;
+                var lang = GameRegistration.RegistrationLanguage(back, remembered);
+                if (lang < 0)
+                {
+                    Note.Text = "The previous game's region is unknown or ambiguous. Windows registration was left alone.";
+                    return;
+                }
+                if (RetailClientIsolation.RegistrationMatches(GameRegistration.Read(lang, exactVendor: true), back))
+                {
+                    Note.Text = UiText.T("Windows already points at ") + ClientInstall.GameFolder(back);
+                    return;
+                }
+                if (!ClientInstall.RunRegister(back, s.DownloadsFolder, lang))
+                {
+                    Note.Text = UiText.T("Windows did not get permission; nothing changed.");
+                    return;
+                }
+                Note.Text = RetailClientIsolation.RegistrationMatches(GameRegistration.Read(lang, exactVendor: true), back)
                     ? UiText.T("Windows now points at ") + ClientInstall.GameFolder(back) + UiText.T(". Play moves it back to Vanadreams when you press it.")
-                    : UiText.T("Windows did not get permission; nothing changed.");
+                    : "Windows could not verify the restored game registration.";
             }
             catch (Exception ex) { Note.Text = ex.Message; }
         }

@@ -28,12 +28,23 @@ namespace Vanadreams.Services
         /// could not be put right without finding the folder himself.
         /// </summary>
         public string GameInstallRoot { get; set; } = "";
+
+        // Only a completed fresh install supersedes an earlier manual selection.
+        // Updates and patching must preserve a folder the player picked afterwards.
+        public void RecordInstall(string root, bool fresh)
+        {
+            GameInstallRoot = root;
+            if (fresh) FfxiFolderOverride = "";
+        }
+
         /// <summary>
-        /// The copy of the game Windows pointed at before this launcher took the registration for its own: most
-        /// often an older copy kept for another server. A profile for any other server with no game folder of its
-        /// own plays this one, so taking the registration for Vanadreams never strands the player's other game.
+        /// The remembered fallback for other server profiles with no game folder of their own.
         /// </summary>
         public string OtherGameRoot { get; set; } = "";
+
+        // Manual registration recovery is independent of the default for other servers.
+        public string PreviousRegistrationRoot { get; set; } = "";
+        public int PreviousRegistrationLang { get; set; } = -1;
         public string LastProfile { get; set; } = "";
         public string CatalogUrl { get; set; } = "https://raw.githubusercontent.com/VanaDreams/vanadreams-launcher/main/catalog.json";
         public string StatusUrl { get; set; } = ServerStatusClient.DefaultUrl;
@@ -94,6 +105,8 @@ namespace Vanadreams.Services
                 s.FfxiFolderOverride = Json.Str(d, "ffxiFolderOverride", "");
                 s.GameInstallRoot = Json.Str(d, "gameInstallRoot", "");
                 s.OtherGameRoot = Json.Str(d, "otherGameRoot", "");
+                s.PreviousRegistrationRoot = Json.Str(d, "previousRegistrationRoot", "");
+                s.PreviousRegistrationLang = Json.Int(d, "previousRegistrationLang", -1);
                 s.LastProfile = Json.Str(d, "lastProfile", "");
                 s.CatalogUrl = Json.Str(d, "catalogUrl", s.CatalogUrl);
                 s.StatusUrl = Json.Str(d, "statusUrl", s.StatusUrl);
@@ -145,6 +158,8 @@ namespace Vanadreams.Services
                 { "ffxiFolderOverride", FfxiFolderOverride ?? "" },
                 { "gameInstallRoot", GameInstallRoot ?? "" },
                 { "otherGameRoot", OtherGameRoot ?? "" },
+                { "previousRegistrationRoot", PreviousRegistrationRoot ?? "" },
+                { "previousRegistrationLang", PreviousRegistrationLang },
                 { "lastProfile", LastProfile ?? "" },
                 { "catalogUrl", CatalogUrl },
                 { "statusUrl", StatusUrl },

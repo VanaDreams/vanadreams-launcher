@@ -192,6 +192,22 @@ namespace Vanadreams.Services
             return reg;
         }
 
+        // A loader's language describes the game being started, not the one being replaced.
+        // Only a matching pair of folders under a specific vendor identifies the old region.
+        public static int RegistrationLanguage(string root, int remembered = -1)
+        {
+            return RegistrationLanguage(root, ReadExactFolders, remembered);
+        }
+
+        public static int RegistrationLanguage(string root, Func<int, RegisteredGame> read, int remembered)
+        {
+            var matches = Enumerable.Range(0, 3).Where(lang => PointsAt(read(lang), root)).ToArray();
+            if (remembered >= 0 && remembered <= 2)
+                return matches.Length == 0 || matches.Contains(remembered) ? remembered : -1;
+            if (matches.Length == 1) return matches[0];
+            return -1;
+        }
+
         private static RegisteredGame ReadExactFolders(int lang)
         {
             var result = new RegisteredGame();

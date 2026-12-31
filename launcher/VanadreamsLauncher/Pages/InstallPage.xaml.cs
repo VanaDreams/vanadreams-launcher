@@ -129,7 +129,8 @@ namespace Vanadreams.Pages
                     UiText.T("Install game"), MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) != MessageBoxResult.Yes) return;
             var drive = new DriveInfo(Path.GetPathRoot(_root));
             var todo = ClientInstall.Remaining(_manifest, ClientInstall.Done(_root, _manifest.Version, AshitaFolder));
-            var chapterOnly = Pending?.ChapterOnlyExternal == true;
+            var pending = Pending;
+            var chapterOnly = pending?.ChapterOnlyExternal == true;
             if (chapterOnly) todo = todo.Where(c => c.ChapterOne).ToList();
             var needed = todo.Sum(c => c.Size + c.Unpacked);
             // only new parts for a copy that is already registered: no permission prompt at the end
@@ -159,7 +160,7 @@ namespace Vanadreams.Pages
                     AshitaFolder, state.Settings.LowSpec, chapterOnly);
                 if (!chapterOnly)
                 {
-                    state.Settings.GameInstallRoot = _root;
+                    state.Settings.RecordInstall(_root, fresh: pending == null);
                     state.Settings.Save();
                 }
                 // the look and title packs land as XIPivot overlays: XIPivot in place and the overlays listed, once
