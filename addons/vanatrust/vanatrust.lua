@@ -1,6 +1,6 @@
 addon.name = 'vanatrust';
 addon.author = 'VanaDreams';
-addon.version = '0.5.0';
+addon.version = '0.6.0';
 addon.desc = 'Click-to-use controls for the VanaDreams Trust commands.';
 addon.link = 'https://github.com/VanaDreams/vanadreams-launcher';
 
@@ -480,6 +480,7 @@ local function abilities(trusts)
         for _, trust in ipairs(trusts) do
             if confirmed[trust.id] and vd.Button(trust.name .. '##list' .. trust.id, nil, listId == trust.id) then
                 listId = listId ~= trust.id and trust.id or nil;
+                if listId then lists.refresh(listId); end
             end
         end
         gearButtons();
@@ -543,14 +544,12 @@ end
 
 -- Its own window, so the list can stay open beside a fight.
 local function drawList()
-    local status = listId and confirmed[listId];
-    if not listVersion or not status or not roster[listId] then return; end
+    if not listVersion or not listId then return; end
     local names, shown = {}, { true };
-    for id, s in pairs(confirmed) do names[id] = { name = roster[id] or '?', spell = s.spell }; end
-    imgui.SetNextWindowSize({ 520, 520 }, ImGuiCond_FirstUseEver);
-    if vd.Begin('Gambits: ' .. roster[listId] .. '###vanatrust_gambits', shown) then
-        lists.draw(listId, names[listId], names);
-    end
+    for id, s in pairs(confirmed) do if roster[id] then names[id] = { name = roster[id], spell = s.spell }; end end
+    if not names[listId] then return; end
+    imgui.SetNextWindowSize({ 780, 540 }, ImGuiCond_FirstUseEver);
+    if vd.Begin('Gambits###vanatrust_gambits2', shown) then listId = lists.draw(listId, names); end
     vd.End();
     if not shown[1] then listId = nil; end
 end

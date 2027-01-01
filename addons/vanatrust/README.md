@@ -4,7 +4,7 @@ Install the vanatrust folder in Ashita\\addons, then use `/addon load vanatrust`
 
 ## Trust controls and gambits
 
-**Version:** VanaTrust 0.5.0. Gambit lists need a server with list1; an older server shows the 0.4 editor instead.
+**Version:** VanaTrust 0.6.0. Gambit lists need a server with list1; an older server shows the 0.4 editor instead.
 
 **Where:** In game on VanaDreams, through the VanaTrust Ashita addon.
 
@@ -36,18 +36,25 @@ Corresponding chat commands include:
 
 ## Gambit lists
 
-Press a Trust's name under **Gambits**. Its window shows what it does as a list, read from the top: it does the first thing that works, then starts again from the top. Emergencies go first, attacks last.
+Press a Trust's name under **Gambits**. The window works like the gambits in Final Fantasy XII. Each line is one rule: a **target** on the left and an **action** on the right.
 
-Each rule has three parts:
+"Ally: HP < 33%" with "Best cure" means: when someone in the party is below 33% HP, cure them. If nobody is, the Trust tries the next line. It does the first rule that works, then starts again from the top. Emergencies go first, attacks last.
 
-- **Who** to watch: any ally, the ally with the lowest HP, 3 or more allies, you, the Trust itself, the ally with hate, the tank, melee, ranged or caster allies, a KO'd player, or the enemy.
-- **When** to act: HP, MP and TP, ailments and buffs, hate, what the enemy is doing, its weaknesses, resistances, family, level and stats, magic bursts and skillchains, how many enemies are on you, jobs, a timer and more. **And...** adds up to four conditions to one rule.
-- **Do**: any spell or ability the Trust's main and support jobs have at its level, weapon skills for its weapon, and its own special moves. **Best** picks the strongest one it can cast now.
+- **Change a rule:** click its target or its action, then pick from the choices beside the list. It is saved at once.
+- **Add a rule:** click **Add a target** on the last line, then pick an action.
+- **Move up, Move down, Remove:** click a rule first. **Undo** takes back your last changes.
+- **On / Off** beside a rule skips it without losing it. **Gambits: On** switches the whole list.
+- **Another Trust:** use the tabs at the top.
+- **Set:** each Trust keeps 8 lists, so a boss can have its own.
+- **Start from:** fill the list with a ready-made plan, the Trust's normal behavior, or nothing. If you made your own list, it asks before replacing it, because that can't be undone.
+- **More choices:** **Show** lists HP, MP and TP, ailments, buffs, weaknesses, the fight, the party and more. **Custom number...** sets an exact value. **Add condition** makes a rule need up to four things at once.
+- An orange number with **!** marks a rule that will hardly ever run because a rule above it covers the same case.
 
 Good to know:
 
-- A list starts as the Trust's normal behavior. Nothing changes until you change it, and **Back to normal** undoes it all.
-- Rules with a dash describe special behavior of that Trust. They can be moved or switched off, not edited.
+- A list starts as the Trust's normal behavior. Nothing changes until you change it, and **Start from: Normal behavior** undoes it all.
+- Some rules are special behavior of that Trust. They can be moved or switched off, not changed or removed.
+- High and low attack, defense and so on are compared with the Trust itself.
 - Buffs, enfeebles and status cures only go to someone who needs them, so "Any ally: always, Haste" does not recast.
 - Weapon skills are rules too. Without one, the Trust saves its TP.
 - There are 8 sets per Trust, and ready-made plans to start from.
@@ -97,6 +104,7 @@ Valaineral retains Uriel Blade, which requires earned TP and excludes sleeping, 
 
 ## Changes
 
+- **0.6.0**: The gambit window is laid out like Final Fantasy XII: one line a rule, target on the left, action on the right, choices beside the list. Trust tabs, Undo, quicker clicks, and a question before your own list is replaced.
 - **0.5.0**: Gambit lists. Build each Trust's behavior from who, when and do, with up to four conditions a rule, 8 sets and ready-made plans (needs the server update).
 - **0.4.2**: Trusts that only use weapon skills (Maximilian, Teodor, Prishe II...) or auras say so in the gambit editor instead of showing an empty list.
 - **0.4.1**: The panel reads the server's answers again. 0.4.0 only read lines reported with chat mode 29, which the game does not use for them, so it waited on "Asking the server what ... uses" forever and never showed **Edit gambits**. Actions with hyphens in their names (Double-Up) are listed correctly, every gambit is listed (needs the server update), and a lost answer is asked again after 20 s.

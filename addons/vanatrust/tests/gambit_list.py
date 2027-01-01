@@ -1,4 +1,4 @@
-"""VanaTrust 0.5.0: the gambit list window against the server's real !trustlist, line for line.
+"""VanaTrust 0.6.0: the gambit window against the server's real !trustlist, line for line.
 Usage: gambit_list.py <server repo>   (needs lupa)"""
 from pathlib import Path
 import re
@@ -24,6 +24,7 @@ function require(name) if package.preload[name] or package.loaded[name] then ret
 local command = dofile(root .. 'scripts/commands/trustlist.lua')
 
 now, sent, buttons, texts, events, picks = 100, {}, {}, {}, {}, {}
+styles, pushed, tips, choices = {}, {}, {}, {}
 os.clock = function() return now end
 addon = {}
 package.preload.common = function() return {} end
@@ -31,15 +32,29 @@ package.preload.imgui = function()
     local noop = function() end
     local function text(s) assert(type(s) == 'string'); texts[#texts + 1] = s end
     local depth = 0
-    return { TextWrapped = text, TextUnformatted = text, TextDisabled = text, SameLine = noop, Separator = noop, SetNextWindowSize = noop,
+    for _, name in ipairs({ 'PushStyleColor', 'PopStyleColor', 'PushStyleVar', 'PopStyleVar', 'BeginChild', 'EndChild', 'SetCursorPosX', 'AlignTextToFramePadding' }) do
+        styles[name] = function(n) pushed[name] = (pushed[name] or 0) + (name:find('^Pop') and n or 1) end
+    end
+    local more = {
+        CalcTextSize = function(s) return #s * 7, 16 end, GetWindowSize = function() return wide or 780, 500 end, GetFrameHeight = function() return 22 end,
+        GetStyle = function() return { WindowPadding = { x = 8 } } end, IsItemHovered = function() return true end,
+        SetTooltip = function(s) assert(type(s) == 'string'); tips[#tips + 1] = s end,
+        Button = function(label) buttons[label] = true; return press == label end,
+        InputInt = function(_, v) if typed then v[1] = typed end return false end,
+            TextWrapped = text, TextUnformatted = text, TextDisabled = text, SameLine = noop, Separator = noop, SetNextWindowSize = noop,
         PushItemWidth = function() depth = depth + 1 end, PopItemWidth = function() depth = depth - 1; assert(depth >= 0) end,
         BeginCombo = function(label, preview) assert(type(preview) == 'string'); combos[label] = preview; return open == label end,
         EndCombo = function() assert(open); end,
-        Selectable = function(label) options[#options + 1] = label; return pick == label:match('^(.-)##') end,
+        Selectable = function(label) if open then options[#options + 1] = label end return open ~= nil and pick == label end,
         Checkbox = function(label, on) buttons[label] = true; if press == label then on[1] = not on[1]; return true end return false end }
+    for k, v in pairs(more) do styles[k] = v end
+    return styles
 end
 package.preload.vdstyle = function()
-    return { Begin = function(title) windows[title] = true; return true end, End = function() end,
+    return { colors = setmetatable({}, { __index = function() return { 0, 0, 0, 1 } end }), Warn = {},
+        Status = function(s) texts[#texts + 1] = s end,
+        Selectable = function(label) choices[#choices + 1] = label:match('^(.-)##') or label; return choose == label:match('^(.-)##') end,
+        Begin = function(title) windows[title] = true; return true end, End = function() end,
         Eyebrow = function(s) texts[#texts + 1] = s end,
         Button = function(label) buttons[label] = true; return press == label end }
 end
@@ -74,92 +89,205 @@ function deliver()
     end
 end
 requests = {}
-function frame(button, menu, choice)
+function frame(button, menu, choice, chosen)
     press, open, pick, buttons, texts, combos, options, windows = button, menu, choice, {}, {}, {}, {}, {}
+    choose, choices, tips = chosen, {}, {}
     now = now + 0.1
     events.d3d_present()
-    deliver()
+    assert(pushed.PushStyleVar == pushed.PopStyleVar and pushed.PushStyleColor == pushed.PopStyleColor and pushed.BeginChild == pushed.EndChild)
+    press, choose, pick, open, typed = nil, nil, nil, nil, nil
+    if not hold then deliver() end
 end
 function wait() for _ = 1, 30 do frame() end end
 function screen() return table.concat(texts, '\n') end
 """)
 frame, wait, screen = g.frame, g.wait, g.screen
 last = lambda: list(g.requests.values())[-1]
+saved = lambda: [(r['who'], [tuple(c.values()) for c in r['when'].values()]) if r['when'] else r['builtin'] for r in lua.eval("(package.loaded['scripts/globals/trust_list'].rows(serverPlayer, trust, 1))").values()]
+
+
+def choose(words):
+    frame(None, None, None, words)
+
+
+def cells(kind):
+    # what each row of the list says, by row
+    out = {}
+    for label in g.buttons:
+        m = re.match(r'(.*)##' + kind + r'(\d+)$', label)
+        if m:
+            out[int(m[2])] = m[1]
+    return [out[i] for i in sorted(out)]
+
 
 lua.execute("events.command({ command = '/vanatrust show' })")
 wait()
 assert g.buttons['Kupipi##list16777300'], 'no gambit button'
 frame('Kupipi##list16777300')
 wait()
-assert g.windows['Gambits: Kupipi###vanatrust_gambits']
-assert 'Acting as it normally does' in screen() and 'Any ally: HP below 50%' in screen() and 'Its own pick' in screen(), screen()
-assert 'Enemy: does not have Slow' in screen()
+assert g.windows['Gambits###vanatrust_gambits2']
+assert cells('target')[:3] == ['Self: TP >= 1000', 'Ally: HP < 50%', 'Foe: No Slow'], cells('target')
+assert cells('action')[:3] == ['Its own pick', 'Best cure', 'Slow'] and cells('target')[-1] == 'Add a target'
+assert g.combos['##plan'] == 'Start from: normal behavior' and g.combos['##set'] == 'Set: Normal'
 
-# Move a rule up: the server saves it and the window shows the server's answer.
-frame('^##up2')
-wait()
-assert last() == 'move 2 1' and 'Your own list' in screen() and '1. Any ally: HP below 50%' in screen(), screen()
-
-# Build a rule with two conditions from the menus.
-frame('Start empty##clear')
-wait()
-assert 'only swings its weapon' in screen()
-frame('Add rule##add')
-frame(None, 'Who##who', 'Enemy')
-frame(None, 'When##when1', 'has high ... for this Trust')
-frame(None, '##value1', 'defense')
-frame('And...##and')
-frame(None, 'And##when2', 'has ... HP or more')
-frame('+10##v2_2')
-frame(None, 'Do##kind', 'Enfeebling')
-frame(None, '##action', 'Slow')
-frame('Save rule##save')
-wait()
-assert last() == 'add 1 1 2 2 2 56 61 2 56 110', last()
-assert '1. Enemy: has high defense for this Trust and has 11000 HP or more' in screen(), screen()
-assert list(g.ran[1][2].values())[0][1] == 61
-
-# A cure cannot be aimed at an enemy: the menu does not offer it, and changing Who drops it.
-frame('Edit##edit1')
-frame(None, 'Do##kind')
-assert not [o for o in g.options.values() if o.startswith('Healing')]
-frame('Cancel##cancel')
-
-# Every condition can be drawn, saved and read back.
-frame('Add rule##add')
-frame(None, 'When##when1')
-labels = [o.split('##')[0] for o in g.options.values()]
-frame('Cancel##cancel')
-assert len(labels) >= 40
-for label in labels:
-    frame('Add rule##add')
-    frame(None, 'When##when1', label)
-    frame(None, 'Do##kind', 'Healing')
-    frame(None, '##action', 'Cure')
-    frame('Save rule##save')
-    wait()
-    assert 'error' not in screen().lower() and "can't be saved" not in screen(), (label, last(), screen())
-assert 'special condition' not in screen() and '%s' not in screen()
-
-# The emergency rule hidden below a wider one is pointed out.
-frame('Start empty##clear'); wait()
-for value in ('+5##v1_2', None):
-    frame('Add rule##add')
-    if value:
-        frame(None, 'When##when1', 'HP below ...%')
-        for _ in range(8): frame('-5##v1_1')
-    frame(None, 'Do##kind', 'Healing'); frame(None, '##action', 'Cure'); frame('Save rule##save'); wait()
-assert 'Rule 2 will hardly ever run' in screen(), screen()
-
-frame('Gambits on##power'); wait()
-assert last() == 'power 0'
-frame('Back to normal##normal'); wait()
-assert 'Acting as it normally does' in screen()
-
-# No answer: it says so rather than waiting forever.
-lua.execute("deliver = function() sent = {} end")
-frame('Start empty##clear')
-g.now = g.now + 25
+# Looking changes nothing. The first edit shows before the server has answered, and Undo brings back the normal list.
+frame('Ally: HP < 50%##target2')
 frame()
-assert 'did not answer' in screen()
-print('VanaTrust 0.5.0: list, menus, two conditions, every condition, warnings, sets and lost answers all work with the real server scripts.')
+assert 'Ally: HP < 33%' in list(g.choices.values()) and not dict(g.vars)
+before = saved()
+g.hold = True
+frame('Move up##up')
+frame()
+assert cells('target')[0] == 'Ally: HP < 50%' and 'Saving...' in screen() and not dict(g.vars)
+g.hold = False
+wait()
+assert last() == 'move 2 1' and g.combos['##plan'] == 'Start from: your own list' and 'Saved' in screen()
+frame('Undo##undo')
+wait()
+assert last() == 'normal' and saved() == before and g.combos['##plan'] == 'Start from: normal behavior' and not dict(g.vars)
+
+# Change a target with one click, then the action.
+frame('Ally: HP < 50%##target2')
+choose('Ally: HP < 33%')
+wait()
+assert last() == 'put 2 1 1 2 0 1 1 33' and cells('target')[1] == 'Ally: HP < 33%', last()
+frame('Best cure##action2')
+choose('Cure')
+wait()
+assert last() == 'put 2 1 1 2 2 1 1 33' and cells('action')[1] == 'Cure'
+
+# Quick clicks are all sent, in order, and every one can be undone.
+mine = saved()
+frame('Foe: No Slow##target3')
+frame('Move up##up')
+frame('Move up##up')
+frame('On##on2')
+frame('Remove##remove')
+wait(); wait(); wait()
+assert list(g.requests.values())[-4:] == ['move 3 2', 'move 2 1', 'on 2 0', 'del 1'], list(g.requests.values())
+for _ in range(4):
+    frame('Undo##undo')
+wait(); wait(); wait()
+assert saved() == mine and cells('target')[2] == 'Foe: No Slow', saved()
+
+# The Trust's own rules can be moved and switched, never removed.
+own = [i for i, row in enumerate(saved(), 1) if isinstance(row, int)]
+assert own
+frame(cells('target')[own[0] - 1] + f'##target{own[0]}')
+count = len(g.requests)
+frame('Remove##remove')
+assert "can't be removed" in '\n'.join(g.tips.values())
+wait()
+assert len(g.requests) == count and 'special rules Kupipi comes with' in screen()
+
+# Replacing a list the player made asks first.
+frame(None, '##plan', 'Empty list')
+frame()
+assert "can't be brought back" in screen()
+frame('Keep my list##no')
+wait()
+assert saved() == mine
+frame(None, '##plan', 'Empty list')
+frame('Replace##yes')
+wait()
+assert last() == 'clear' and 'only swings its weapon' in screen() and saved() == []
+
+# A new rule: target, then action, then a second condition and an exact number.
+frame('Add a target##target1')
+frame('Foe##group2')
+frame(None, '##show', 'Strengths and weaknesses')
+frame()
+choose('Foe: High defense')
+frame()
+assert 'Choose an action for rule 1' in screen() and 'Not saved yet' in screen() and saved() == []
+assert not g.buttons['Healing##kindcure'], 'a cure was offered for an enemy'
+frame('Enfeebling##kindenfeebling')
+choose('Slow')
+wait()
+assert last() == 'add 1 1 2 2 2 56 61 2', last()
+frame('Foe: High defense##target1')
+frame('Add condition##and')
+choose('Custom number...')
+frame(None, '##customwhen', 'Has ... HP or more')
+g.typed = 11000
+frame('Use it##customuse')
+wait()
+assert last() == 'put 1 1 2 2 2 56 61 2 56 110' and '(+1 more)' in cells('target')[0], (last(), cells('target'))
+assert list(g.ran[1][2].values())[1][1] == 56
+frame('Foe: High defense  (+1 more)##target1')
+frame('x##drop1')
+wait()
+assert last() == 'put 1 1 2 2 2 56 56 110' and cells('target')[0] == 'Foe: Has 11000 HP or more'
+
+# A target the action can't be used on: it asks for another action, and the saved rule stays until then.
+frame('Foe: Has 11000 HP or more##target1')
+frame('Ally##group1')
+frame(None, '##which', "A KO'd player")
+choose("Ally: KO'd")
+frame()
+assert cells('action')[0] == 'Choose an action' and saved()[0][0] == 2
+frame('Undo##undo')
+frame()
+assert cells('action')[0] == 'Slow'
+
+# Every condition the 0.5.0 window had is still offered somewhere, and the server takes every choice.
+ui = lua.eval("dofile(addon_dir .. 'gambitlist.lua')")
+made = ui.new(lambda line: None)
+people = lua.eval("{ [1] = { name = 'Kupipi', spell = 898 }, [2] = { name = 'Ajido', spell = 904 } }")
+offered, refused = set(), []
+valid = lua.eval("function(who, c, a) return package.loaded['scripts/globals/trust_list'].valid({ who = who, when = { { c, a } }, reaction = 2, selector = 2, action = 1 }) end")
+for who in (1, 14, 11, 3, 8, 4, 5, 6, 7, 10, 0, 2):
+    group = who if who in (0, 2) else 1
+    for heading in ui.SHOW.values():
+        if (heading['only'] is not None and heading['only'] != group) or heading['never'] == group:
+            continue
+        for condition in made.choicesFor(heading[1], who, people, 1).values():
+            offered.add(condition[1])
+            if not valid(who, condition[1], condition[2]):
+                refused.append((who, condition[1], condition[2]))
+assert not refused, refused
+assert offered == {w[1] for w in ui.WHEN.values()}, {w[1] for w in ui.WHEN.values()} - offered
+
+# The emergency rule hidden below a wider one is marked.
+frame(None, '##plan', 'Empty list'); frame('Replace##yes'); wait()
+for row, words in ((1, 'Ally: HP < 75%'), (2, 'Ally: HP < 25%')):
+    frame(f'Add a target##target{row}')
+    choose(words)
+    frame('Healing##kindcure')
+    choose('Cure')
+    wait()
+frame()
+assert 'Rule 2 will hardly ever run' in '\n'.join(g.tips.values())
+
+# Sets, the main switch and a narrow window.
+frame('Gambits: On##power'); wait()
+assert last() == 'power 0' and g.buttons['Gambits: Off##power']
+frame('Gambits: Off##power'); wait()
+frame(None, '##set', 'Boss'); wait()
+assert last() == 'set 2' and g.combos['##set'] == 'Set: Boss'
+g.wide = 420
+frame('Undo##undo'); wait()
+assert last() == 'set 1' and cells('target')[0] == 'Ally: HP < 75%'
+g.wide = None
+
+# The server says no: say why, show what is saved. No answer: say so, and offer to try again.
+lua.execute("kept = trust.getTrustListActions; real_valid = package.loaded['scripts/globals/trust_list'].valid; package.loaded['scripts/globals/trust_list'].valid = function() return false end")
+frame('Ally: HP < 75%##target1')
+choose('Ally: HP < 50%')
+for _ in range(14):
+    frame()
+lua.execute("package.loaded['scripts/globals/trust_list'].valid = real_valid")
+wait()
+assert "can't be saved" in screen() and cells('target')[0] == 'Ally: HP < 75%', screen()
+g.hold = True
+frame('On##on1')
+for _ in range(15):
+    frame()
+g.now = g.now + 25
+frame(); frame()
+assert 'did not answer' in screen() and g.buttons['Try again##again']
+lua.execute('sent = {}')
+g.hold = False
+frame('Try again##again'); wait()
+assert 'Saved' in screen()
+print('VanaTrust 0.6.0: targets, actions, quick clicks, undo, two conditions, exact numbers, every choice, sets, warnings and lost answers work with the real server scripts.')
