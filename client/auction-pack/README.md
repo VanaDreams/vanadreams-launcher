@@ -4,7 +4,7 @@ The game's own auction house menus, changed for buy orders:
 
 - **Wanted** is a tenth row in the category window, and opens the items players have orders in for
 - **Bid** can always be chosen, even when nobody is selling
-- the Bid question says the gil is held when nobody sells
+- the Bid question is two short lines, so a long item name still fits above Yes and No
 - a buy order in Sales Status is light blue and has its own help text
 
 ## What is in them

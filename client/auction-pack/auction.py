@@ -11,8 +11,7 @@ LETTERS = {"W": (9, 11, 63, 52, 0, 9), "a": (8, 9, 49, 67, 2, 7), "n": (9, 9, 56
 
 BID_TEXT, ORDER_TEXT = 0x1E, 0x7C
 BID_WAS = b"Make a bid of \xfa@\x8c\x03\x80\x80 gil\nfor the \xfa@\x8e\x01\x81\x01\x82\x03\x81\x80?"
-BID_NOW = (b"Bid \xfa@\x8c\x03\x80\x80 gil\non the \xfa@\x8e\x01\x81\x01\x82\x03\x81\x80?\n"
-           b"If nobody sells, your gil is held\nuntil they do, or you cancel.")
+BID_NOW = b"Bid \xfa@\x8c\x03\x80\x80 gil\non the \xfa@\x8e\x01\x81\x01\x82\x03\x81\x80?"
 ORDER_NOW = b"Buy order: your gil is held until someone sells you this. Press the confirm button to cancel."
 
 
