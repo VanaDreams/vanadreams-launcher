@@ -1,9 +1,13 @@
 r"""Build FFXiMain.dll with longer chat, on top of the hair pack's copy. Installs and publishes nothing.
 
     python build.py <hair-pack FFXiMain.dll> <output folder> --xi-tools <xi-tools src folder> [--cl <x86 cl.exe>]
+                    [--also ../auction-pack/ffximain_auction.patch]
 
 Writes FFXiMain.dll (packed, for the game) and FFXiMain.unpacked.dll (for reading and tests). Every byte it
 replaces is checked first, so a game update stops the build instead of producing a broken file.
+
+--also adds another feature's edits to the same file. Players have one FFXiMain.dll, so features that change it must
+be built together: the last pack sent replaces the whole file.
 """
 
 import argparse
@@ -125,12 +129,14 @@ def main(work):
     parser.add_argument("output", type=Path)
     parser.add_argument("--xi-tools", required=True)
     parser.add_argument("--cl")
+    parser.add_argument("--also", type=Path, action="append", default=[], help="an xi-tools address patch to add")
     args = parser.parse_args()
 
     sys.dont_write_bytecode = True
     sys.path.insert(0, args.xi_tools)
     import pefile
     from xi.dll.pol1_io import pack_dll, unpack_dll
+    from xi.dll.sig import parse_addr_patch
 
     base = args.base.read_bytes()
     require(hashlib.sha256(base).hexdigest() == BASE_SHA256, "this is not the hair pack's FFXiMain.dll")
@@ -153,6 +159,7 @@ def main(work):
     def offset(address):
         return pe.get_offset_from_rva(address - IMAGE)
 
+    ours = set()
     for at, original, kind, name in REDIRECTS:
         if original is None:
             original = (b"\xe8" + rel32(at, GAME["_game_queue"])).hex()
@@ -163,6 +170,14 @@ def main(work):
         new += b"\x90" * (len(old) - len(new))
         require(not fixed & set(range(at, at + len(new))), f"{at:08x} is rewritten by the loader")
         image[here : here + len(new)] = new
+        ours.update(range(at, at + len(new)))
+    for patch in args.also:
+        for at, old, new, note in parse_addr_patch(patch.read_text(encoding="utf-8")):
+            here = offset(at)
+            require(len(old) == len(new) and image[here : here + len(old)] == old, f"{at:08x} does not hold the expected bytes")
+            require(not ours & set(range(at, at + len(new))), f"{at:08x} is changed twice")
+            image[here : here + len(new)] = new
+            ours.update(range(at, at + len(new)))
     (work / "unpacked.dll").write_bytes(image)
 
     info = pack_dll(args.base, work / "packed.dll", unpacked=work / "unpacked.dll")

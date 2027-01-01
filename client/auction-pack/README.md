@@ -30,6 +30,13 @@ When that happens, a newer pack or game update changed it: check the change, bui
 - `ffximain_auction.patch`: the edits to the unpacked program, in xi-tools' patch format
 - `auction.py`: the edits to the menu and text files
 
+## Together with longer chat
+
+Longer chat (`client/chat-pack`) changes `FFXiMain.dll` too, and the last pack sent replaces the whole file. So build
+the program once, with both, and use it in place of the `FFXiMain.dll` in `vanadreams-auction-01.zip`:
+
+    python ../chat-pack/build.py <hair pack FFXiMain.dll> <out folder> --xi-tools <xi-tools>/src --also ffximain_auction.patch
+
 ## Shipping
 
 Both packs replace files that are also in `base`, `vanadreams-hair-01`, `vanadreams-client-patch-01` and `looks-14`, so
