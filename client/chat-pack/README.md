@@ -32,7 +32,7 @@ Its first lines say how to build it. Run it on every new build.
 
 ## Ship
 
-1. Zip `FINAL FANTASY XI/FFXiMain.dll`, laid out like the hair pack's zip.
+1. Zip `FFXiMain.dll` at the top level of the zip, as in the hair pack.
 2. Add it to the client list after the hair pack with `tools/clientpack/add_chunk.py`, so it is installed last.
 3. Upload the zip, then the list.
 
