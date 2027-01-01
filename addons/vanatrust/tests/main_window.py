@@ -116,7 +116,12 @@ end
 function wait(n) for _ = 1, n or 30 do frame() end end
 function screen() return table.concat(texts, '\n') end
 function litNow() local t = {}; for k in pairs(lit) do t[#t + 1] = k end table.sort(t); return table.concat(t, ' ') end
-events.command({ command = '/vanatrust show' })
+for _, case in ipairs({ { '/vt', true }, { ' /VT hide ', true }, { '/vanatrust hide', true }, { '/vtx', false }, { '/vt2 show', false }, { '/say /vt', false } }) do
+    local e = { command = case[1] }
+    events.command(e)
+    assert((e.blocked or false) == case[2], case[1])
+end
+events.command({ command = '/vt show' })
 """
 
 

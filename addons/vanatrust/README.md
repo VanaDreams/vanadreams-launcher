@@ -8,7 +8,7 @@ Install the vanatrust folder in Ashita\\addons, then use `/addon load vanatrust`
 
 **Where:** In game on VanaDreams, through the VanaTrust Ashita addon.
 
-**How:** Type /vanatrust to open or close the panel. You can also use /vanatrust show and /vanatrust hide. Summon a Trust first to see its available controls.
+**How:** Type /vanatrust, or /vt for short, to open or close the panel. You can also use /vanatrust show and /vanatrust hide. Summon a Trust first to see its available controls.
 
 ## Main window
 
@@ -145,7 +145,7 @@ Valaineral retains Uriel Blade, which requires earned TP and excludes sleeping, 
 
 ## Changes
 
-- **0.8.1**: Clicks go straight to the server. No wait between them, and VanaTrust's own commands no longer show in chat.
+- **0.8.1**: Clicks go straight to the server. No wait between them, and VanaTrust's own commands no longer show in chat. `/vt` opens the window too.
 - **0.8.0**: A **Gear** window for each Trust: what it wears for each kind of action, and your own choice for any slot, with descriptions, augments and the bag each piece is in (needs the server update).
 - **0.7.0**: A new main window. What is on is gold, each order says what it does, and only the choices that matter for it are shown. Rarely used buttons are under **More options**.
 - **0.6.0**: The gambit window is laid out like Final Fantasy XII: one line a rule, target on the left, action on the right, choices beside the list. Trust tabs, Undo, quicker clicks, and a question before your own list is replaced. The panel also works with the Timestamp addon on.

@@ -663,7 +663,7 @@ local function draw(party)
 end
 
 ashita.events.register('command', 'vanatrust_command', function(e)
-    local command = (e.command or ''):match('^%s*(.-)%s*$'):lower();
+    local command = (e.command or ''):match('^%s*(.-)%s*$'):lower():gsub('^/vt%f[%s%z]', '/vanatrust');
     if command == '/vanatrust' then
         open[1] = not open[1];
     elseif command == '/vanatrust show' then
