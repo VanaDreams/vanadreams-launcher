@@ -431,6 +431,14 @@ namespace Vanadreams.Pages
                     if (overruled) state.ApplyEnabledAddons();
                 }
                 catch (Exception ex) { Log.Warn("addon update on play: " + ex.Message); }
+                try
+                {
+                    var hides = state.MatchOverlaysToMenus();
+                    if (hides != null)
+                        MessageBox.Show(UiText.F("Your interface pack \"{0}\" has its own copy of the game's menus, so you will not see the Wanted button at the auction house. Everything else works. To see it, switch that pack off or ask its author for an update.", hides),
+                            UiText.T("Vanadreams Launcher"), MessageBoxButton.OK, MessageBoxImage.Information);
+                }
+                catch (Exception ex) { Log.Warn("overlay menus on play: " + ex.Message); }
             }
 
             // macros and config live only in the game's USER folder; a copy before every launch lets a lost set come back.

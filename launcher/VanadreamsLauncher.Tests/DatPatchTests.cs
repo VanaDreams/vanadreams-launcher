@@ -46,6 +46,35 @@ namespace Vanadreams.Tests
             Assert.AreEqual(1, own[16]);      // the input is not modified
         }
 
+        static byte[] Window(string name, byte rows, int units)
+        {
+            var c = Chunk(name, 48, units, 0);
+            c[33] = rows;
+            return c;
+        }
+
+        [TestMethod]
+        public void RefreshTakesTheNewMenusAndKeepsThePacksOwnArt()
+        {
+            var dir = Path.Combine(Path.GetTempPath(), "dp" + Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(dir);
+            try
+            {
+                var rest = DatPatch.CurrentLayouts.Select(n => Window(n.PadRight(4), 2, 4)).ToArray();
+                var own = Path.Combine(dir, "own.dat"); var overlay = Path.Combine(dir, "overlay.dat");
+                File.WriteAllBytes(own, Dat(new[] { Chunk("font", 32, 2, 1), Window("auc2", 11, 8) }.Concat(rest).ToArray()));
+                File.WriteAllBytes(overlay, Dat(new[] { Chunk("font", 32, 2, 9), Window("auc2", 10, 4) }.Concat(rest).ToArray()));
+                Assert.IsTrue(DatPatch.HidesAuctionRows(File.ReadAllBytes(own), File.ReadAllBytes(overlay)));
+                Assert.IsTrue(DatPatch.RefreshFile(own, overlay, new[] { "font:32" }));
+                var now = File.ReadAllBytes(overlay);
+                Assert.AreEqual(11, DatPatch.MenuRows(now, "auc2"));
+                Assert.AreEqual(9, now[16]);
+                Assert.IsFalse(DatPatch.HidesAuctionRows(File.ReadAllBytes(own), now));
+                Assert.IsFalse(DatPatch.RefreshFile(own, overlay, new[] { "font:32" }));   // already right: not written again
+            }
+            finally { Directory.Delete(dir, true); }
+        }
+
         [TestMethod]
         public void SkipsAChunkOfADifferentSizeOrOneMissingFromEitherFile()
         {

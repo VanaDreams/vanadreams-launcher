@@ -1559,6 +1559,10 @@
     "en": "\n\nInstall game, on the menu, fetches the version the server runs.",
     "ja": "\n\nメニューのゲームのインストールから、サーバー対応版を取得できます。"
   },
+  "tc5957024d5a8": {
+    "en": "Your interface pack \"{0}\" has its own copy of the game's menus, so you will not see the Wanted button at the auction house. Everything else works. To see it, switch that pack off or ask its author for an update.",
+    "ja": "インターフェースパック「{0}」には独自のメニューファイルが含まれているため、競売所の「Wanted」ボタンは表示されません。他の機能はそのまま使えます。表示するには、そのパックをオフにするか、作者に更新を依頼してください。"
+  },
   "t04d07deafc24": {
     "en": "before play",
     "ja": "プレイ前"

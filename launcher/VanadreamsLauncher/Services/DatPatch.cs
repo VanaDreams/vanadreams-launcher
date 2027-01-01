@@ -142,5 +142,39 @@ namespace Vanadreams.Services
             File.Move(temp, outFile);
             return copied + " interface chunk(s) carried onto your file" + (skipped.Count > 0 ? "; left as they were: " + string.Join("; ", skipped) : "") + ".";
         }
+
+        /// <summary>
+        /// Builds an overlay's patched file again from the game's current one, keeping the pack's own chunks. Our client packs
+        /// change menus in the game's file after the overlay was made; without this the overlay would go on showing the old
+        /// menus. The overlay's own file already holds the pack's chunks, so nothing is downloaded. Returns whether it wrote.
+        /// </summary>
+        public static bool RefreshFile(string ownFile, string overlayFile, IEnumerable<string> specs)
+        {
+            if (!File.Exists(ownFile) || !File.Exists(overlayFile)) return false;
+            var own = File.ReadAllBytes(ownFile);
+            var was = File.ReadAllBytes(overlayFile);
+            if (IsOldInterface(own)) return false;
+            var now = Transplant(own, was, specs, out var copied, out _);
+            if (copied == 0 || now.SequenceEqual(was)) return false;
+            var temp = overlayFile + ".vdtmp";
+            File.WriteAllBytes(temp, now);
+            File.Delete(overlayFile);
+            File.Move(temp, overlayFile);
+            return true;
+        }
+
+        /// <summary>How many rows a menu window has (the title counts as one); 0 when the file has no such window.</summary>
+        public static int MenuRows(byte[] d, string window)
+        {
+            var c = Chunks(d).FirstOrDefault(x => x.Type == 48 && x.Name == window);
+            return c == null || c.Size < 64 ? 0 : d[c.Pos + 33];
+        }
+
+        /// <summary>True when pack has the auction house's category window with fewer rows than the game's: it would hide Wanted.</summary>
+        public static bool HidesAuctionRows(byte[] own, byte[] pack)
+        {
+            var theirs = MenuRows(pack, "auc2");
+            return theirs > 0 && theirs < MenuRows(own, "auc2");
+        }
     }
 }
