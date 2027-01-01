@@ -82,7 +82,8 @@ function deliver()
             command.onTrigger(serverPlayer, line:match('!trustlist (.*)$'))
         end
         for _, text in ipairs(said) do
-            local e = { message = text, message_modified = text }
+            -- as the Timestamp addon leaves it: the colour code before the time ends in a Q
+            local e = { message = text, message_modified = stamped and '\30\81[12:34:56]\30\01 ' .. text or text }
             events.text_in(e)
             assert(e.blocked, 'shown in chat: ' .. text)
         end
@@ -290,4 +291,11 @@ lua.execute('sent = {}')
 g.hold = False
 frame('Try again##again'); wait()
 assert 'Saved' in screen()
+# With the Timestamp addon on, the answers are still read and hidden. A player can't fake one.
+g.stamped = True
+frame('On##on1'); wait()
+assert 'Saved' in screen() and cells('on')[0] == 'Off', screen()
+lua.execute(r"""for _, before in ipairs({ 'Bob : ', '\30\81[12:34:56]\30\01 Bob : ' }) do
+    local e = { message = before .. '[VT L end] 1|16777300|898', message_modified = before .. '[VT L end] 1|16777300|898' }
+    events.text_in(e); assert(not e.blocked, 'a player line was read as the server') end""")
 print('VanaTrust 0.6.0: targets, actions, quick clicks, undo, two conditions, exact numbers, every choice, sets, warnings and lost answers work with the real server scripts.')

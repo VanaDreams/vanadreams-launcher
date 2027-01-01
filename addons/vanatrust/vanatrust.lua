@@ -645,7 +645,7 @@ end);
 local function serverLine(text)
     local at = text:find('[V', 1, true);
     if not at then return nil; end
-    local before = text:sub(1, at - 1):gsub('[AaPp][Mm]', '');
+    local before = text:sub(1, at - 1):gsub('[\30\31].', ''):gsub('[AaPp][Mm]', ''); -- a colour code is two bytes, and the second can be a letter
     if before:find('%a') then return nil; end
     return text:sub(at);
 end
