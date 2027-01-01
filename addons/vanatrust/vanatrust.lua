@@ -1,6 +1,6 @@
 addon.name = 'vanatrust';
 addon.author = 'VanaDreams';
-addon.version = '0.8.0';
+addon.version = '0.8.1';
 addon.desc = 'Click-to-use controls for the VanaDreams Trust commands.';
 addon.link = 'https://github.com/VanaDreams/vanadreams-launcher';
 
@@ -22,8 +22,17 @@ local function active(value)
     return value == 1 or value == true;
 end
 
+-- Straight to the server, in the packet a typed line travels in (0x0B5: kind 0, a zero, the text). It never passes through
+-- the game's chat, so nothing is shown there and the game's wait between chat lines does not apply.
+local function transmit(line)
+    local size = math.ceil((6 + #line + 1) / 4) * 4;
+    local packet = { 0xB5, size / 2, 0, 0, 0, 0, line:byte(1, -1) };
+    for i = #packet + 1, size do packet[i] = 0; end
+    AshitaCore:GetPacketManager():AddOutgoingPacket(0xB5, packet);
+end
+
 local function send(command)
-    AshitaCore:GetChatManager():QueueCommand(-1, '/say ' .. command);
+    transmit(command);
     lastSent = command;
 end
 
@@ -33,9 +42,8 @@ end
 
 -- Trust abilities: what each of your Trusts uses, with a switch each. The server answers !trustgear <id> info and
 -- !trustuse <id> info with hidden [VG ...] lines (the same ones VanaGear read); a switch sends !trustuse <id> on|off
--- <action>. One line every 1.2 s, as VanaGear does, so chat is never flooded.
+-- <action>.
 local info, asked, queue = {}, {}, {};
-local sendAt = nil;
 local roster, owner, zoneId = {}, nil, nil;
 local confirmed, pendingRoster = {}, {};
 local request, sequence, nextRoster = nil, 0, 0;
@@ -124,16 +132,17 @@ local function enqueue(line)
         if q == line then return; end
     end
     queue[#queue + 1] = line;
-    sendAt = sendAt or (os.clock() + 1.2);
 end
 
 lists = gambitlist.new(enqueue);
 wear = gearwindow.new(enqueue);
 main = mainwindow.new(send, enqueue);
 
+-- Everything waiting goes out on the next frame.
 local function pump()
-    if #queue > 0 and sendAt ~= nil and os.clock() >= sendAt then
+    while #queue > 0 do
         local line = table.remove(queue, 1);
+        local dropped = false;
         if line:match('^!trustroster ') and not versioned then legacyAt = os.clock() + 5; end
         local id, nonce = line:match('^!trustuse (%d+) @%d+:(%d+) ');
         local save = id and pendingSave[tonumber(id)];
@@ -150,14 +159,12 @@ local function pump()
                     pendingGambits[gambitId] = nil;
                     gambitError[gambitId] = 'The Trust changed before the request went out. Refresh rules to try again.';
                 end
-                return;
+                dropped = true;
+            else
+                operation.expires = os.clock() + 15;
             end
-            operation.expires = os.clock() + 15;
         end
-        AshitaCore:GetChatManager():QueueCommand(-1, '/say ' .. line);
-        sendAt = os.clock() + 1.2;
-    elseif #queue == 0 and sendAt ~= nil and os.clock() >= sendAt then
-        sendAt = nil;
+        if not dropped then transmit(line); end
     end
 end
 

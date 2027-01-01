@@ -68,6 +68,7 @@ local party = {
     GetMemberName = function(_, i) return i == 0 and 'Tester' or 'Kupipi' end }
 AshitaCore = { GetMemoryManager = function() return { GetParty = function() return party end } end,
     GetChatManager = function() return { QueueCommand = function(_, _, line) sent[#sent + 1] = line end } end }
+dofile(addon_dir .. 'tests/wire.lua')(function(line) sent[#sent + 1] = line end)
 dofile(addon_dir .. 'vanatrust.lua')
 
 -- The server's side of the chat: answers go back through the addon's own text event.
@@ -277,8 +278,7 @@ g.wide = None
 lua.execute("kept = trust.getTrustListActions; real_valid = package.loaded['scripts/globals/trust_list'].valid; package.loaded['scripts/globals/trust_list'].valid = function() return false end")
 frame('Ally: HP < 75%##target1')
 choose('Ally: HP < 50%')
-for _ in range(14):
-    frame()
+frame()  # the change goes out and is refused; the question after it is answered normally
 lua.execute("package.loaded['scripts/globals/trust_list'].valid = real_valid")
 wait()
 assert "can't be saved" in screen() and cells('target')[0] == 'Ally: HP < 75%', screen()

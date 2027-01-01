@@ -1,7 +1,7 @@
 {
   "what": "What the Gear window (gearwindow.lua) and the server say to each other. The server side is scripts/commands/trustwear.lua and modules/vanadreams/lua/trust_auto_gear.lua. The window only asks and shows: the server decides what a Trust wears.",
   "offered": "The server supports it when !trustroster ends with [VT end] request|player|gambit1|list1|gear1. Otherwise there is no Gear button.",
-  "limits": { "server_line": 150, "request": 128, "seconds_between_requests": 1.2 },
+  "limits": { "server_line": 150, "request": 128 },
   "ask": "!trustwear <entity id> <trust id> <request number> <verb>",
   "verbs": {
     "sets": "the sets this Trust has or can have",

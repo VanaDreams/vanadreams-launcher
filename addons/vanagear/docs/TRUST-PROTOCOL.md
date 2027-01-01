@@ -4,7 +4,7 @@ The vanatrust addon (addons/vanatrust) talks to the server's Trust commands thro
 way to reach the server. The server half is `scripts/commands/trustgear.lua`, `trustuse.lua` and
 `modules/vanadreams/lua/trust_use.lua` in the server repo. The client half is `addons/vanatrust/vanatrust.lua` (VanaGear's old `vg/trusts.lua`, which sent sets, was removed in 0.3.0). Change one side, change the other.
 
-## Client to server (sent as `/say`, one line every 1.2 s)
+## Client to server (VanaTrust 0.8.1+: chat packet 0x0B5, kind 0, sent at once and never shown; older versions and VanaGear: `/say`, one line every 1.2 s)
 
 | Line | Meaning |
 |---|---|

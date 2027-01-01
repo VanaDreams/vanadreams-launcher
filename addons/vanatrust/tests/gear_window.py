@@ -35,8 +35,7 @@ local inventory = { GetContainerCountMax = function(_, bag) return bags[bag] and
 local memory = AshitaCore.GetMemoryManager()
 AshitaCore.GetMemoryManager = function() return { GetParty = memory.GetParty, GetInventory = function() return inventory end } end
 AshitaCore.GetResourceManager = function() return resources end
-local queue = AshitaCore.GetChatManager().QueueCommand
-AshitaCore.GetChatManager = function() return { QueueCommand = function(a, b, l) assert(#l <= 120, l); queue(a, b, l) end } end
+dofile(addon_dir .. 'tests/wire.lua')(function(line) assert(#line <= 120, line); sent[#sent + 1] = line end)
 -- piece(id, name, words, bag, place, slots, level, stats, kind)
 function piece(id, name, words, bag, at, slots, level, stats, kind)
     descriptions[id] = { name, words }

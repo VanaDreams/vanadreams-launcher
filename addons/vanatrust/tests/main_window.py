@@ -102,6 +102,7 @@ package.preload.gambitlist = function()
 end
 package.preload.mainwindow = function() return dofile(addon_dir .. 'mainwindow.lua') end
 for _, n in ipairs({ 'gearwindow', 'controls', 'pieces', 'augments' }) do package.preload[n] = function() return dofile(addon_dir .. n .. '.lua') end end
+dofile(addon_dir .. 'tests/wire.lua')(function(line) sent[#sent + 1] = line end)
 dofile(addon_dir .. 'vanatrust.lua')
 function frame(button)
     press, buttons, texts, lit = button, {}, {}, {}
