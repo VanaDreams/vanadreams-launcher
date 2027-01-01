@@ -15,3 +15,7 @@ patch the game exe or dll).
 
 Current packs: `30260904_1/vanadreams-hair-01.zip`, pink and platinum hair for the Stylist Moogle (see
 `client/hair-pack/README.md`). Keep `xi.stylist.HAIR_COLOURS_OPEN` off on the server until players have it.
+
+`30260904_1/vanadreams-text-ambuscade-01.zip`: the Ambuscade Tome's fight menu in Mhaura (one event file, and the
+English and Japanese text). Built by `tools/vanadreams/ambuscade_menu/build.py` in the server repo, and kept in step
+with that repo's `modules/vanadreams/lib/ambuscade_menu.lua`. With a server that has no menu, retail's windows play.
