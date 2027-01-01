@@ -60,6 +60,7 @@ package.preload.vdstyle = function()
 end
 package.preload.gambitlist = function() return dofile(addon_dir .. 'gambitlist.lua') end
 package.preload.mainwindow = function() return dofile(addon_dir .. 'mainwindow.lua') end
+for _, n in ipairs({ 'gearwindow', 'controls', 'pieces', 'augments' }) do package.preload[n] = function() return dofile(addon_dir .. n .. '.lua') end end
 ashita = { events = { register = function(name, _, cb) events[name] = cb end } }
 local party = {
     GetMemberIsActive = function(_, i) return i < 2 and 1 or 0 end, GetMemberZone = function() return 100 end,

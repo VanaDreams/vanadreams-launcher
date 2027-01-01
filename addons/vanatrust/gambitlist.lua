@@ -16,6 +16,8 @@
 ]]
 local imgui = require('imgui');
 local vd = require('vdstyle');
+local controls = require('controls');
+local tip, fitted, cell, pills = controls.tip, controls.fitted, controls.cell, controls.pills;
 
 local list = {};
 
@@ -376,46 +378,6 @@ function list.new(send)
     -----------------------------------
     -- Drawing
     -----------------------------------
-    local function tip(text)
-        if text and imgui.IsItemHovered() then imgui.SetTooltip(text); end
-    end
-
-    -- Cut to fit, with dots, so a long rule never runs into the next column.
-    local function fitted(text, width)
-        if imgui.CalcTextSize(text) <= width then return text, false; end
-        repeat text = text:sub(1, -2); until #text <= 1 or imgui.CalcTextSize(text .. '...') <= width;
-        return text .. '...', true;
-    end
-
-    -- A box in the list: dark, gold when picked, faded when it does nothing now.
-    local function cell(label, key, width, picked, faded, hint, centred)
-        local C = vd.colors;
-        local back, words = picked and C.gold or C.boxmid, picked and C.ink or C.cream;
-        imgui.PushStyleColor(ImGuiCol_Button, back);
-        imgui.PushStyleColor(ImGuiCol_ButtonHovered, picked and C.goldsoft or C.velvet);
-        imgui.PushStyleColor(ImGuiCol_ButtonActive, C.goldsoft);
-        imgui.PushStyleColor(ImGuiCol_Text, { words[1], words[2], words[3], faded and 0.5 or 1 });
-        imgui.PushStyleVar(ImGuiStyleVar_ButtonTextAlign, { centred and 0.5 or 0, 0.5 });
-        imgui.PushStyleVar(ImGuiStyleVar_FramePadding, { 8, 4 });
-        local text, short = fitted(label, width - 16);
-        local clicked = imgui.Button(text .. '##' .. key, { width, 0 });
-        imgui.PopStyleVar(2);
-        imgui.PopStyleColor(4);
-        tip(hint or (short and label) or nil);
-        return clicked;
-    end
-
-    -- A row of pills that wraps, the picked one gold.
-    local function pills(options, current, key, width)
-        local picked, used = nil, 0;
-        for i, o in ipairs(options) do
-            local w = imgui.CalcTextSize(o[2]) + 24;
-            if i > 1 and used + w + 8 <= width then imgui.SameLine(); used = used + w + 8; else used = w; end
-            if vd.Button(o[2] .. '##' .. key .. tostring(o[1]), nil, o[1] == current) then picked = o[1]; end
-        end
-        return picked;
-    end
-
     local function combo(label, preview, options, current, width)
         local picked;
         imgui.PushItemWidth(width);

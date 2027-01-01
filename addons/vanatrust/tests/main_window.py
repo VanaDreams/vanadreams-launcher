@@ -24,7 +24,7 @@ xi = { settings = { main = { ENABLE_TRUST_CUSTOM_ENGAGEMENT = 1 } }, objType = {
 trusts = {}
 friend = { getID = function() return 671 end, getZoneID = function() return 100 end, getObjType = function() return 1 end, getName = function() return 'Stacey' end }
 player = { getID = function() return 670 end, getZoneID = function() return 100 end, getMainJob = function() return 1 end, getJobLevel = function() return 99 end,
-    setCharVar = function(_, k, v) vars[k] = v end, getCharVar = function(_, k) return vars[k] or 0 end, getCharVarsWithPrefix = function(_, p) return ownGear and { [p .. 'idle_0'] = 1 } or {} end,
+    setCharVar = function(_, k, v) vars[k] = v end, getCharVar = function(_, k) return vars[k] or 0 end, getCharVarsWithPrefix = function(_, p) return ownGear and p:find('[TrustGear]', 1, true) and { [p .. 'idle_0'] = 1 } or {} end,
     getLocalVar = function(_, k) return vars[k] or 0 end, getParty = function() return { player, friend } end,
     getPartyWithTrusts = function() return { player, friend, unpack(trusts) } end, getObjType = function() return 1 end, getMaster = function() end,
     printToPlayer = function(_, s) said[#said + 1] = s end }
@@ -101,6 +101,7 @@ package.preload.gambitlist = function()
         refresh = function(id) opened = id end, draw = function(id) return id end } end }
 end
 package.preload.mainwindow = function() return dofile(addon_dir .. 'mainwindow.lua') end
+for _, n in ipairs({ 'gearwindow', 'controls', 'pieces', 'augments' }) do package.preload[n] = function() return dofile(addon_dir .. n .. '.lua') end end
 dofile(addon_dir .. 'vanatrust.lua')
 function frame(button)
     press, buttons, texts, lit = button, {}, {}, {}

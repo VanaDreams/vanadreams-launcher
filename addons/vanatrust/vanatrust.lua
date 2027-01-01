@@ -1,6 +1,6 @@
 addon.name = 'vanatrust';
 addon.author = 'VanaDreams';
-addon.version = '0.7.0';
+addon.version = '0.8.0';
 addon.desc = 'Click-to-use controls for the VanaDreams Trust commands.';
 addon.link = 'https://github.com/VanaDreams/vanadreams-launcher';
 
@@ -9,6 +9,7 @@ local imgui = require('imgui');
 local vd = require('vdstyle');
 local gambitlist = require('gambitlist');
 local mainwindow = require('mainwindow');
+local gearwindow = require('gearwindow');
 
 local open = { false };
 local lastSent;
@@ -45,6 +46,7 @@ local gambitVersion = false;
 local editorId, editorKey, draft = nil, nil, nil;
 -- 0.5.0: a server that keeps gambit lists (list1) gets the list window; older ones keep the editor below.
 local listVersion, listId, lists = false, nil, nil;
+local wearVersion, gearId, wear = false, nil, nil; -- 0.8.0: a server with gear1 also gets the Gear window.
 local main; -- 0.7.0: the same servers get the new main window; older ones keep the buttons below.
 local conditions = {
     { 0, 'Always', 0, 0 }, { 1, 'HP below %', 100, 5 }, { 2, 'HP at least %', 100, 5 },
@@ -57,7 +59,9 @@ local targets = { [0] = 'Self', [1] = 'Party', [2] = 'Enemy', [3] = 'Owner' };
 local function clearGambits(id)
     gambits[id], pendingGambits[id], gambitError[id] = nil, nil, nil;
     lists.forget(id);
+    wear.forget(id);
     if listId == id then listId = nil; end
+    if gearId == id then gearId = nil; end
     if editorId == id then editorId, editorKey, draft = nil, nil, nil; end
 end
 local categories = {
@@ -96,8 +100,9 @@ local function reconcile(party)
         confirmed, pendingRoster, queue, info, asked = {}, {}, {}, {}, {};
         pendingSave = {};
         gambits, pendingGambits, gambitError, gambitVersion = {}, {}, {}, false;
-        listVersion, listId = false, nil;
+        listVersion, listId, wearVersion, gearId = false, nil, false, nil;
         lists.reset();
+        wear.reset();
         main.reset(owner == player);
         editorId, editorKey, draft = nil, nil, nil;
         request, nextRoster, versioned, attempted, legacyAt = nil, 0, false, false, nil;
@@ -123,6 +128,7 @@ local function enqueue(line)
 end
 
 lists = gambitlist.new(enqueue);
+wear = gearwindow.new(enqueue);
 main = mainwindow.new(send, enqueue);
 
 local function pump()
@@ -215,15 +221,15 @@ local function readReply(text)
         end
         return true;
     end
-    if lists.read(text) then return true; end
-    local done, who, feature, extra = text:match('%[VT end%] (%d+)|(%d+)|?(%w*)|?(%w*)');
+    if lists.read(text) or wear.read(text) then return true; end
+    local done, who, feature, extra, more = text:match('%[VT end%] (%d+)|(%d+)|?(%w*)|?(%w*)|?(%w*)');
     if done then
         if done == request and tonumber(who) == owner then
             for id, status in pairs(confirmed) do
                 if not pendingRoster[id] or pendingRoster[id].spell ~= status.spell then clearGambits(id); end
             end
             confirmed, versioned, gambitVersion = pendingRoster, true, feature == 'gambit1';
-            listVersion = extra == 'list1';
+            listVersion, wearVersion = extra == 'list1', more == 'gear1';
             main.roster(confirmed);
             if not gambitVersion then
                 gambits, pendingGambits, gambitError = {}, {}, {};
@@ -535,16 +541,29 @@ local function abilities(trusts)
     gearButtons();
 end
 
--- Its own window, so the list can stay open beside a fight.
+-- Their own windows, so they can stay open beside a fight.
+local function names()
+    local out = {};
+    for id, s in pairs(confirmed) do if roster[id] then out[id] = { name = roster[id], spell = s.spell }; end end
+    return out;
+end
+
 local function drawList()
-    if not listVersion or not listId then return; end
-    local names, shown = {}, { true };
-    for id, s in pairs(confirmed) do if roster[id] then names[id] = { name = roster[id], spell = s.spell }; end end
-    if not names[listId] then return; end
+    local trusts, shown = names(), { true };
+    if not listVersion or not listId or not trusts[listId] then return; end
     imgui.SetNextWindowSize({ 780, 540 }, ImGuiCond_FirstUseEver);
-    if vd.Begin('Gambits###vanatrust_gambits2', shown) then listId = lists.draw(listId, names); end
+    if vd.Begin('Gambits###vanatrust_gambits2', shown) then listId = lists.draw(listId, trusts); end
     vd.End();
     if not shown[1] then listId = nil; end
+end
+
+local function drawGear()
+    local trusts, shown = names(), { true };
+    if not wearVersion or not gearId or not trusts[gearId] then return; end
+    imgui.SetNextWindowSize({ 900, 700 }, ImGuiCond_FirstUseEver);
+    if vd.Begin('Gear###vanatrust_gear1', shown) then gearId = wear.draw(gearId, trusts, main.autoGear()); end
+    vd.End();
+    if not shown[1] then gearId = nil; end
 end
 
 local function draw(party)
@@ -565,10 +584,16 @@ local function draw(party)
     end
     if listVersion then
         for _, trust in ipairs(trusts) do trust.status = confirmed[trust.id]; end
-        local picked = main.draw(trusts, players, listId);
+        local gear = nil;
+        if wearVersion then gear = gearId or false; end
+        local picked, dressed = main.draw(trusts, players, listId, gear);
         if picked then
             listId = listId ~= picked and picked or nil;
             if listId then lists.refresh(listId); end
+        end
+        if dressed then
+            gearId = gearId ~= dressed and dressed or nil;
+            if gearId then wear.refresh(gearId); end
         end
         return;
     elseif not versioned and not (legacyAt and os.clock() >= legacyAt) then
@@ -684,6 +709,7 @@ ashita.events.register('d3d_present', 'vanatrust_draw', function()
         end
     end
     lists.tick();
+    wear.tick();
     main.tick();
     pump();
     if not open[1] then return; end
@@ -697,4 +723,5 @@ ashita.events.register('d3d_present', 'vanatrust_draw', function()
     end
     vd.End();
     drawList();
+    drawGear();
 end);

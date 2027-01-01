@@ -236,8 +236,8 @@ function window.new(send, later)
         end
     end
 
-    local function drawTrusts(trusts, listId, width)
-        local picked;
+    local function drawTrusts(trusts, listId, gearId, width)
+        local picked, gear;
         vd.Eyebrow('Your Trusts');
         for _, t in ipairs(trusts) do
             local roles, all = {}, t.status.roles;
@@ -248,24 +248,32 @@ function window.new(send, later)
             local why = current('why') and WHY[t.status.decision];
             imgui.TextDisabled(why or ((roles[1] or 'Trust') .. ', level ' .. t.status.level));
             tip((why or #roles > 1) and table.concat(roles, ', ') .. ', level ' .. t.status.level or nil);
+            if gearId ~= nil then
+                imgui.SameLine(width - 92 - 78);
+                if box('Gear', 'wear' .. t.id, 70, gearId == t.id, 'See what ' .. t.name .. ' wears, and choose pieces yourself.') then gear = t.id; end
+            end
             imgui.SameLine(width - 92);
             if box('Gambits', 'list' .. t.id, 100, listId == t.id, 'Choose what ' .. t.name .. ' does, and when.') then picked = t.id; end
         end
-        return picked;
+        return picked, gear;
     end
 
-    -- Returns the Trust whose Gambits button was pressed.
-    function ui.draw(trusts, players, listId)
+    -- Is automatic gear on? nil until the server has said.
+    function ui.autoGear() return current('gear'); end
+
+    -- listId and gearId: the Trusts whose windows are open. gearId is false when none is, nil when the server has no Gear window.
+    -- Returns the Trust whose Gambits button was pressed, and the one whose Gear button was.
+    function ui.draw(trusts, players, listId, gearId)
         question('gear', '!trustgear auto');
         local width = imgui.GetWindowSize() - imgui.GetStyle().WindowPadding.x * 2 - 12;
-        local picked;
+        local picked, gear;
         if notice then vd.Status(notice, vd.Warn); end
         if #trusts == 0 then
             imgui.TextWrapped('Call a Trust to begin. Your choices will show up here.');
         else
             drawOrders(trusts, players, width);
             imgui.Separator();
-            picked = drawTrusts(trusts, listId, width);
+            picked, gear = drawTrusts(trusts, listId, gearId, width);
         end
         imgui.Separator();
         onOff('Pick their gear for them', 'The server dresses each Trust from gear you carry and are not wearing. Sets you made yourself stay.', 'gear', '!trustgear auto');
@@ -283,7 +291,7 @@ function window.new(send, later)
             end
             tip('Follow, protect you, hunt easy enemies, first Trust called goes first. Gambits and gear stay.');
         end
-        return picked;
+        return picked, gear;
     end
 
     return ui;

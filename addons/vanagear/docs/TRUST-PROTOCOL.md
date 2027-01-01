@@ -24,6 +24,9 @@ way to reach the server. The server half is `scripts/commands/trustgear.lua`, `t
 | `[VG off] <entity>\|<key>,...` | Actions you switched off. |
 | `[VG saved] <entity>\|<trust id>\|<request>` | A save with that request id was kept. |
 
+The newer windows of VanaTrust have their own lines, written down in `addons/vanatrust/contracts/`: `orders.json` (main window),
+`trustlist.json` (gambits) and `trustwear.json` (gear).
+
 ## Rules
 
 - A server whose `[VG trust]` line has no `save1` is older. The client still sends sets, says so in chat

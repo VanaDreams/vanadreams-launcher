@@ -4,7 +4,7 @@ Install the vanatrust folder in Ashita\\addons, then use `/addon load vanatrust`
 
 ## Trust controls and gambits
 
-**Version:** VanaTrust 0.7.0. The new windows need a server with list1; an older server shows the 0.4 buttons and editor instead.
+**Version:** VanaTrust 0.8.0. The main and Gambits windows need a server with list1, and the Gear window one with gear1. An older server shows what it can do.
 
 **Where:** In game on VanaDreams, through the VanaTrust Ashita addon.
 
@@ -33,7 +33,7 @@ Some orders ask one or two more things:
 - **Who to protect** (Defend and Camp): you, or a player in your party who is in the same zone.
 - **Who goes first** (Defend, Camp and Hunt): the Trust that leads. The others follow it.
 
-**Your Trusts** lists who is out, what each one is good at, and a **Gambits** button for each.
+**Your Trusts** lists who is out, what each one is good at, and a **Gear** and a **Gambits** button for each.
 
 **Pick their gear for them:** the server dresses each Trust from gear you carry and are not wearing. Sets you made yourself stay.
 
@@ -84,6 +84,24 @@ Good to know:
 - Gear follows the list: with automatic gear on, the server builds sets for what your rules use.
 - Left out: teleports, Warp, Escape and Tractor, and anything that needs a pet or a special item, unless the Trust already uses it.
 
+## Gear
+
+Press **Gear** beside a Trust to see what it really wears, slot by slot. The server dresses it from gear you carry and are not wearing. The gear stays yours.
+
+- **Show what they wear for:** Fighting is worn for the whole fight. Weapon skills, cures, nukes and the rest go on for a moment, then come off. Only what this Trust uses is listed.
+- **Choose a piece:** click a slot, then a piece. It is saved at once, and the server fills the other slots around it.
+- **Compare:** point at a piece. Its description and your own copy's augments show beside what is worn now, with the bag each one is in.
+- **Automatic:** gives the slot back to the server. **All automatic again** does it for the whole set. **Undo** takes back your last changes.
+
+The word beside each slot says who chose it: **Automatic**, **Your pick**, **Saved by you** (a set saved by hand) or **Fighting** (the Fighting piece stays on). **Waiting** means your pick can't be worn now. Point at it to see why.
+
+Good to know:
+
+- Grey pieces can't be used now. The line under them says why: you are wearing it, another Trust has it, or the Trust's level is too low.
+- If two Trusts want the same piece, the one you called first keeps it. The other wears its next best until it is free.
+- Picks are kept for each Trust, also after you dismiss it.
+- Pieces in your Mog Safe, Satchel and other storage are not listed. A Trust can use your Inventory and Wardrobes.
+
 ## Gambits and actions (older servers)
 
 Use the category and individual action checkboxes to enable or disable existing Trust spells, abilities and weapon skills. Choices apply to that Trust identity and persist when you dismiss and summon it again. A disabled category can prevent an individual action in that category even if its individual switch is on. **Reset abilities** restores all switches.
@@ -127,6 +145,7 @@ Valaineral retains Uriel Blade, which requires earned TP and excludes sleeping, 
 
 ## Changes
 
+- **0.8.0**: A **Gear** window for each Trust: what it wears for each kind of action, and your own choice for any slot, with descriptions, augments and the bag each piece is in (needs the server update).
 - **0.7.0**: A new main window. What is on is gold, each order says what it does, and only the choices that matter for it are shown. Rarely used buttons are under **More options**.
 - **0.6.0**: The gambit window is laid out like Final Fantasy XII: one line a rule, target on the left, action on the right, choices beside the list. Trust tabs, Undo, quicker clicks, and a question before your own list is replaced. The panel also works with the Timestamp addon on.
 - **0.5.0**: Gambit lists. Build each Trust's behavior from who, when and do, with up to four conditions a rule, 8 sets and ready-made plans (needs the server update).

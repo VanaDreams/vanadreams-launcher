@@ -592,12 +592,12 @@
         "path": "addons/vanatrust",
         "branch": "main"
       },
-      "version": "0.7.0",
+      "version": "0.8.0",
       "install": "copy-to-addons",
       "load": "/addon load vanatrust",
       "config": "config\\addons\\vanatrust\\",
       "docs": "https://github.com/VanaDreams/vanadreams-launcher/tree/main/addons/vanatrust",
-      "description": "Control your Trust lineup, orders, actions and gambits. Type /vanatrust in game.",
+      "description": "Control your Trust lineup, orders, gear and gambits. Type /vanatrust in game.",
       "category": "VanaDreams"
     },
     {
