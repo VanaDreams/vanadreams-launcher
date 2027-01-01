@@ -1,6 +1,6 @@
 addon.name = 'vanatrust';
 addon.author = 'VanaDreams';
-addon.version = '0.6.0';
+addon.version = '0.7.0';
 addon.desc = 'Click-to-use controls for the VanaDreams Trust commands.';
 addon.link = 'https://github.com/VanaDreams/vanadreams-launcher';
 
@@ -8,6 +8,7 @@ require('common');
 local imgui = require('imgui');
 local vd = require('vdstyle');
 local gambitlist = require('gambitlist');
+local mainwindow = require('mainwindow');
 
 local open = { false };
 local lastSent;
@@ -44,6 +45,7 @@ local gambitVersion = false;
 local editorId, editorKey, draft = nil, nil, nil;
 -- 0.5.0: a server that keeps gambit lists (list1) gets the list window; older ones keep the editor below.
 local listVersion, listId, lists = false, nil, nil;
+local main; -- 0.7.0: the same servers get the new main window; older ones keep the buttons below.
 local conditions = {
     { 0, 'Always', 0, 0 }, { 1, 'HP below %', 100, 5 }, { 2, 'HP at least %', 100, 5 },
     { 3, 'MP below %', 100, 5 }, { 4, 'MP at least %', 100, 5 },
@@ -96,6 +98,7 @@ local function reconcile(party)
         gambits, pendingGambits, gambitError, gambitVersion = {}, {}, {}, false;
         listVersion, listId = false, nil;
         lists.reset();
+        main.reset(owner == player);
         editorId, editorKey, draft = nil, nil, nil;
         request, nextRoster, versioned, attempted, legacyAt = nil, 0, false, false, nil;
     elseif changed and (versioned or not legacyAt or os.clock() < legacyAt) then
@@ -120,6 +123,7 @@ local function enqueue(line)
 end
 
 lists = gambitlist.new(enqueue);
+main = mainwindow.new(send, enqueue);
 
 local function pump()
     if #queue > 0 and sendAt ~= nil and os.clock() >= sendAt then
@@ -220,6 +224,7 @@ local function readReply(text)
             end
             confirmed, versioned, gambitVersion = pendingRoster, true, feature == 'gambit1';
             listVersion = extra == 'list1';
+            main.roster(confirmed);
             if not gambitVersion then
                 gambits, pendingGambits, gambitError = {}, {}, {};
                 editorId, editorKey, draft = nil, nil, nil;
@@ -474,18 +479,6 @@ local function gearButtons()
 end
 
 local function abilities(trusts)
-    if listVersion then
-        vd.Eyebrow('Gambits');
-        imgui.TextWrapped('Tell each Trust who to watch, when to act and what to do.');
-        for _, trust in ipairs(trusts) do
-            if confirmed[trust.id] and vd.Button(trust.name .. '##list' .. trust.id, nil, listId == trust.id) then
-                listId = listId ~= trust.id and trust.id or nil;
-                if listId then lists.refresh(listId); end
-            end
-        end
-        gearButtons();
-        return;
-    end
     vd.Eyebrow('Gambits and actions');
     imgui.TextWrapped('Enable or disable a whole action category or individual gambit actions. Choices are saved per Trust.');
     for _, trust in ipairs(trusts) do
@@ -555,8 +548,6 @@ local function drawList()
 end
 
 local function draw(party)
-    vd.Eyebrow('Current lineup');
-    imgui.TextWrapped('Choose Lead beside a summoned Trust, or use First called.');
     local zone = party:GetMemberZone(0);
     local ownId = party:GetMemberServerId(0);
     local players, trusts = {}, {};
@@ -572,6 +563,20 @@ local function draw(party)
             end
         end
     end
+    if listVersion then
+        for _, trust in ipairs(trusts) do trust.status = confirmed[trust.id]; end
+        local picked = main.draw(trusts, players, listId);
+        if picked then
+            listId = listId ~= picked and picked or nil;
+            if listId then lists.refresh(listId); end
+        end
+        return;
+    elseif not versioned and not (legacyAt and os.clock() >= legacyAt) then
+        imgui.TextDisabled('Asking the server about your Trusts...');
+        return;
+    end
+    vd.Eyebrow('Current lineup');
+    imgui.TextWrapped('Choose Lead beside a summoned Trust, or use First called.');
     if #trusts == 0 then imgui.TextUnformatted('No summoned Trusts in this party.'); end
     for _, trust in ipairs(trusts) do
         imgui.TextUnformatted(trust.name);
@@ -582,7 +587,7 @@ local function draw(party)
             imgui.TextWrapped(status.order .. ': ' .. status.decision);
         end
         imgui.SameLine(230);
-        if info[trust.id] or (listVersion and status) then button('Lead##' .. trust.id, string.format('!trustlead %d', trust.id)); end
+        if info[trust.id] then button('Lead##' .. trust.id, string.format('!trustlead %d', trust.id)); end
     end
     button('First called', '!trustlead first');
 
@@ -651,8 +656,12 @@ local function serverLine(text)
 end
 
 ashita.events.register('text_in', 'vanatrust_text', function(e)
-    local line = serverLine(e.message_modified or e.message or '');
-    if not line then return; end
+    local text = e.message_modified or e.message or '';
+    local line = serverLine(text);
+    if not line then
+        if main.read(text) then e.blocked = true; end
+        return;
+    end
     reconcile(AshitaCore:GetMemoryManager():GetParty());
     if readReply(line) then e.blocked = true; end
 end);
@@ -675,10 +684,11 @@ ashita.events.register('d3d_present', 'vanatrust_draw', function()
         end
     end
     lists.tick();
+    main.tick();
     pump();
     if not open[1] then return; end
-    imgui.SetNextWindowSize({ 410, 420 }, ImGuiCond_FirstUseEver);
-    if vd.Begin('VanaTrust', open) then
+    imgui.SetNextWindowSize({ 540, 560 }, ImGuiCond_FirstUseEver);
+    if vd.Begin('VanaTrust###vanatrust_main2', open) then
         if party == nil or not active(party:GetMemberIsActive(0)) then
             imgui.TextWrapped('Enter the game on VanaDreams to use Trust controls.');
         else

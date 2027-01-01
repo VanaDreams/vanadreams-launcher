@@ -4,30 +4,53 @@ Install the vanatrust folder in Ashita\\addons, then use `/addon load vanatrust`
 
 ## Trust controls and gambits
 
-**Version:** VanaTrust 0.6.0. Gambit lists need a server with list1; an older server shows the 0.4 editor instead.
+**Version:** VanaTrust 0.7.0. The new windows need a server with list1; an older server shows the 0.4 buttons and editor instead.
 
 **Where:** In game on VanaDreams, through the VanaTrust Ashita addon.
 
 **How:** Type /vanatrust to open or close the panel. You can also use /vanatrust show and /vanatrust hide. Summon a Trust first to see its available controls.
 
-## Your lineup
+## Main window
 
-The panel shows your own active summons when the server supports protocol v1, along with the Trust's effective level, your unrestricted job level, role, gear source and current orders. A Classic restriction or independent Trust cap can change the effective Trust level. Choose **Lead** beside one of your summons, or **First called** for the default leader.
+A gold button is on. The line of words under the buttons says what the order you picked does.
 
-## Orders
+**Fight**
 
-- **Follow** – standard engagement while your party travels.
-- **Assist** – Trusts react when you engage.
-- **Defend** – respond to threats against the selected player without initiating free pulls.
-- **Hunt** – the chosen Trust leads eligible fights and others follow.
-- **Camp** – defend from the party's camp behavior.
-- **Hold** – hold position/order.
-- **Retreat** – disengage and withdraw.
-- **Reset** – restore standard engagement and clear the saved leader and pull/defend selections.
+- **Follow:** they follow you, and attack after you land your first hit.
+- **Assist:** they follow you, and attack as soon as you start a fight.
+- **Defend:** they follow you, and fight anything that attacks the one they protect.
+- **Camp:** the same as Defend, but they stay where they are.
+- **Hunt:** they look for enemies and start fights on their own.
 
-Choose the pull difficulty while hunting. Low accepts Easy Prey through ordinary Even Match. Farm also accepts Too Weak. High accepts high Even Match and tougher enemies. NM uses the impossible-to-gauge classification. Defend can target you or a same-zone party member. New autonomous pulls pause during serious injury, when the selected protected player is unavailable, or when the explicitly selected leader disappears. Choose a new leader or First called to resume once conditions permit. Sleeping enemies are avoided during autonomous target acquisition.
+**Stop fighting**
 
-Corresponding chat commands include:
+- **Hold:** they stop and stay where they are.
+- **Retreat:** they stop and follow you.
+
+Some orders ask one or two more things:
+
+- **What to hunt** (Hunt): **Easy** is Easy Prey up to a normal Even Match. **Farm** adds Too Weak. **Tough** is a strong Even Match and up. **NM** is only enemies that are impossible to gauge. If none is gold, your last choice is still used.
+- **Who to protect** (Defend and Camp): you, or a player in your party who is in the same zone.
+- **Who goes first** (Defend, Camp and Hunt): the Trust that leads. The others follow it.
+
+**Your Trusts** lists who is out, what each one is good at, and a **Gambits** button for each.
+
+**Pick their gear for them:** the server dresses each Trust from gear you carry and are not wearing. Sets you made yourself stay.
+
+**More options**
+
+- **Team up on skillchains:** they time weapon skills and magic bursts together. Healing still comes first.
+- **Show what they wait for:** says beside each Trust what it is doing or waiting for.
+- **First Trust called goes first:** forgets who you picked to lead.
+- **Back to normal:** Follow, protect you, easy enemies, first Trust called leads. Gambits and gear stay.
+
+Good to know:
+
+- Hunting pauses when someone is badly hurt, when the player they protect is gone, or when the Trust you picked to lead is gone.
+- They leave sleeping enemies alone.
+- A level limit can lower a Trust's level.
+
+Chat commands that do the same:
 
 - !trustorder follow|assist|defend|hunt|camp|hold|retreat|reset
 - !trustlead <Trust name or ID|first>
@@ -36,7 +59,7 @@ Corresponding chat commands include:
 
 ## Gambit lists
 
-Press a Trust's name under **Gambits**. The window works like the gambits in Final Fantasy XII. Each line is one rule: a **target** on the left and an **action** on the right.
+Press **Gambits** beside a Trust. The window works like the gambits in Final Fantasy XII. Each line is one rule: a **target** on the left and an **action** on the right.
 
 "Ally: HP < 33%" with "Best cure" means: when someone in the party is below 33% HP, cure them. If nobody is, the Trust tries the next line. It does the first rule that works, then starts again from the top. Emergencies go first, attacks last.
 
@@ -104,6 +127,7 @@ Valaineral retains Uriel Blade, which requires earned TP and excludes sleeping, 
 
 ## Changes
 
+- **0.7.0**: A new main window. What is on is gold, each order says what it does, and only the choices that matter for it are shown. Rarely used buttons are under **More options**.
 - **0.6.0**: The gambit window is laid out like Final Fantasy XII: one line a rule, target on the left, action on the right, choices beside the list. Trust tabs, Undo, quicker clicks, and a question before your own list is replaced. The panel also works with the Timestamp addon on.
 - **0.5.0**: Gambit lists. Build each Trust's behavior from who, when and do, with up to four conditions a rule, 8 sets and ready-made plans (needs the server update).
 - **0.4.2**: Trusts that only use weapon skills (Maximilian, Teodor, Prishe II...) or auras say so in the gambit editor instead of showing an empty list.

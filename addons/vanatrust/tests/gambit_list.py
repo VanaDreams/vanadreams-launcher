@@ -59,6 +59,7 @@ package.preload.vdstyle = function()
         Button = function(label) buttons[label] = true; return press == label end }
 end
 package.preload.gambitlist = function() return dofile(addon_dir .. 'gambitlist.lua') end
+package.preload.mainwindow = function() return dofile(addon_dir .. 'mainwindow.lua') end
 ashita = { events = { register = function(name, _, cb) events[name] = cb end } }
 local party = {
     GetMemberIsActive = function(_, i) return i < 2 and 1 or 0 end, GetMemberZone = function() return 100 end,
@@ -123,8 +124,8 @@ def cells(kind):
 
 lua.execute("events.command({ command = '/vanatrust show' })")
 wait()
-assert g.buttons['Kupipi##list16777300'], 'no gambit button'
-frame('Kupipi##list16777300')
+assert g.buttons['Gambits##list16777300'], 'no gambit button'
+frame('Gambits##list16777300')
 wait()
 assert g.windows['Gambits###vanatrust_gambits2']
 assert cells('target')[:3] == ['Self: TP >= 1000', 'Ally: HP < 50%', 'Foe: No Slow'], cells('target')
