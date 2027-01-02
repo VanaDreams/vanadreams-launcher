@@ -22,7 +22,7 @@
 
 addon.name    = 'vanafish';
 addon.author  = 'Vanadreams';
-addon.version = '0.1.5';
+addon.version = '0.1.6';
 addon.desc    = 'Fishing bot for the Vanadreams server.';
 addon.link    = 'https://github.com/VanaDreams/vanadreams-launcher';
 
@@ -66,6 +66,12 @@ local defaults = T{
 };
 
 local cfg = settings.load(defaults);
+
+-- At login and logout the settings library switches to another table (the character's own). Follow it,
+-- or every later change goes to the old table and is never saved.
+settings.register('settings', 'vanafish_settings', function (new)
+    if new ~= nil then cfg = new; end
+end);
 
 -- ---------------------------------------------------------------------------
 -- state
@@ -651,16 +657,27 @@ local function gear_combo(label, list, slot, equipped)
     end
 end
 
+-- Clients draw their text in different fonts, so the window is never narrower than its longest line.
+local function text_width(s) return (imgui.CalcTextSize(s)) or 0; end
+local function slider_width(label)
+    local room = imgui.GetContentRegionAvail();
+    return math.max(60, math.min(room * 0.65, room - text_width(label) - 8));
+end
+
 ashita.events.register('d3d_present', 'vanafish_present', function ()
     tick();
     if not cfg.window_open[1] then return; end
     imgui.SetNextWindowSize({ 360, 0 }, ImGuiCond_FirstUseEver);
+    local widest = math.max(text_width('Lost 99  Breaks 99  Nothing 99  Skill-ups 99'), 268 + text_width('Bait / lure'),
+                            text_width("Release when you don't have the skill") + 32);
+    imgui.SetNextWindowSizeConstraints({ widest + 24, 0 }, { FLT_MAX, FLT_MAX });
     if vd.Begin('Vanadreams fishing', cfg.window_open) then
         local c = bot.counters;
+        local wide = math.max(120, text_width('Start fishing') + 20);
         if bot.running then
-            if vd.Button('Stop', { 120, 26 }, true) then stop('by button'); end
+            if vd.Button('Stop', { wide, 26 }, true) then stop('by button'); end
         else
-            if vd.Button('Start fishing', { 120, 26 }, true) then start(); end
+            if vd.Button('Start fishing', { wide, 26 }, true) then start(); end
         end
         imgui.SameLine();
         vd.Eyebrow(bot.state .. (bot.stop_reason ~= '' and not bot.running and (': ' .. bot.stop_reason) or ''));
@@ -683,6 +700,7 @@ ashita.events.register('d3d_present', 'vanafish_present', function ()
         end
         if bot.last_result ~= '' then imgui.TextDisabled('Last: ' .. bot.last_result); end
         imgui.Separator();
+        imgui.PushItemWidth(slider_width('Release anyway, % of bites'));
         if imgui.CollapsingHeader('What to keep') then
             local changed = false;
             changed = imgui.Checkbox('Small fish', cfg.catch_small_fish) or changed;
@@ -715,6 +733,7 @@ ashita.events.register('d3d_present', 'vanafish_present', function ()
             changed = imgui.InputText('Command when stopped', cfg.alert_command, 128) or changed;
             if changed then settings.save(); end
         end
+        imgui.PopItemWidth();
     end
     vd.End();
 end);

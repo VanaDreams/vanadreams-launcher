@@ -35,6 +35,7 @@ package.preload['settings'] = function()
     return {
         load = function(defaults) defaults.window_open[1] = false; return defaults end,
         save = function() end,
+        register = function(_, _, fn) settings_switched = fn end,
     }
 end
 
