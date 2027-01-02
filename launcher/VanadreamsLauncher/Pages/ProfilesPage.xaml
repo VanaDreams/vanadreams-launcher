@@ -90,8 +90,6 @@
                             <ComboBoxItem Content="Ashita"/>
                             <ComboBoxItem Content="{lang:Text Key=t81fc653255cc}"/>
                         </ComboBox>
-                        <Button x:Name="RemoveVanaCore" Style="{StaticResource GhostButton}" Content="{lang:Text Key=t5b5ce0ea6c45}" FontSize="12.5" Padding="10,1" Margin="10,0,0,0"
-                                VerticalAlignment="Center" Click="RemoveVanaCore_Click"/>
                     </StackPanel>
                     <TextBlock Grid.Row="2" Text="{lang:Text Key=t8be89710b2f1}" Style="{StaticResource Muted}" VerticalAlignment="Center"/>
                     <Grid Grid.Row="2" Grid.Column="1">
@@ -139,6 +137,8 @@
                         </CheckBox>
                         <CheckBox x:Name="AdminBox" Content="{lang:Text Key=tfe9ae39c8769}" VerticalAlignment="Center" Margin="0,0,0,4"
                                   ToolTip="{lang:Text Key=t76649a3d515a}"/>
+                        <Button x:Name="RemoveVanaCore" Style="{StaticResource GhostButton}" Content="{lang:Text Key=t5b5ce0ea6c45}" FontSize="12.5" Padding="10,1" Margin="0,2,0,0"
+                                Click="RemoveVanaCore_Click"/>
                     </WrapPanel>
                 </Grid>
                 <DockPanel Grid.Row="2" Margin="0,6,0,0">

@@ -85,7 +85,7 @@ namespace Vanadreams.Pages
             var offered = p != null && p.IsVanadreams && !p.IsExample && OfferedVanaCore() != null;
             ClientLabel.Visibility = ClientRow.Visibility = offered ? Visibility.Visible : Visibility.Collapsed;
             ClientBox.SelectedIndex = p != null && p.UsesVanaCore ? 1 : 0;
-            RemoveVanaCore.Visibility = VanaCore.InstalledVersion(VanaCore.Root) != null ? Visibility.Visible : Visibility.Collapsed;
+            RemoveVanaCore.Visibility = offered && VanaCore.InstalledVersion(VanaCore.Root) != null ? Visibility.Visible : Visibility.Collapsed;
         }
 
         public bool CanLeave()
