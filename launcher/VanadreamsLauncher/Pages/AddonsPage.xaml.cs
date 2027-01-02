@@ -32,7 +32,9 @@ namespace Vanadreams.Pages
         public Visibility HandVisibility => Selected ? Visibility.Visible : Visibility.Hidden;
         public string Label => Item.Name + (string.IsNullOrEmpty(Item.Version) ? "" : " " + Item.Version) + (!Item.HasV4 && !string.IsNullOrEmpty(Item.Replacement) ? " → " + Item.Replacement : "");
         public double Opacity => Item.HasV4 && _blockedBy == null ? 1.0 : 0.5;
-        public string Tag => IsSwitcher ? "launcher" : Item.SourceTag;
+        /// <summary>The profile plays with VanaCore and this addon goes there, so the row says that in place of its author.</summary>
+        public bool ForVanaCore { get; set; }
+        public string Tag => IsSwitcher ? "launcher" : ForVanaCore ? "VanaCore" : Item.SourceTag;
         public Brush TagBrush => IsSwitcher ? (Brush)Application.Current.FindResource("GoldSoft") : Item.Source == SourceType.None ? (Brush)Application.Current.FindResource("Bad") : Item.Source == SourceType.Bundled ? (Brush)Application.Current.FindResource("Mist") : (Brush)Application.Current.FindResource("GoldSoft");
         public event PropertyChangedEventHandler PropertyChanged;
         private void Raise(string n) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(n));
@@ -122,12 +124,15 @@ namespace Vanadreams.Pages
             var selectedId = _current?.Item.Id;
             _rows.Clear();
             _rows.Add(new AddonRow { Item = SwitcherItem, IsSwitcher = true, Installed = true, Enabled = state.Settings.SwitcherOn });
+            var client = OtherClient.For(state.CurrentProfile());
+            var shared = client?.Id == VanaCore.ClientId && client.Offered(state.Catalog) != null ? VanaCoreAddons.Offered(state.Catalog) : new List<CatalogItem>();
             foreach (var item in state.Catalog.Items)
             {
                 string ver; state.Settings.InstalledVersions.TryGetValue(item.Id, out ver);
                 _rows.Add(new AddonRow
                 {
                     Item = item,
+                    ForVanaCore = shared.Contains(item),
                     Installed = item.IsInstalled(state.AshitaRoot),
                     InstalledVersion = ver,
                     Enabled = state.Settings.EnabledAddons.Contains(item.Id, StringComparer.OrdinalIgnoreCase),
@@ -141,10 +146,9 @@ namespace Vanadreams.Pages
                 .ThenBy(s => s.Name, StringComparer.OrdinalIgnoreCase).ToList();
             List.ItemsSource = null; List.ItemsSource = sections;
             RefreshCount();
-            var client = OtherClient.For(state.CurrentProfile());
             if (client?.Offered(state.Catalog) != null)
             {
-                Footer.Text = UiText.F(client.OwnAddons, string.Join(", ", VanaCoreAddons.Offered(state.Catalog).Select(i => i.Name)));
+                Footer.Text = UiText.T(client.OwnAddons);
                 Footer.Foreground = (Brush)FindResource("GoldSoft");
             }
             var sel = _rows.FirstOrDefault(r => r.Item.Id == selectedId) ?? _rows.FirstOrDefault(r => !r.IsSwitcher) ?? _rows.FirstOrDefault();
@@ -210,7 +214,7 @@ namespace Vanadreams.Pages
                     row.BlockedBy != null || !string.IsNullOrEmpty(i.HeldBack));
             ItemState.Text += string.IsNullOrEmpty(i.Load) ? "" : UiText.T("\nLoads as ") + (i.LoadKind == LoadKind.PolPlugin ? UiText.T("POL plugin ") + i.LoadName + UiText.T(" (boot ini)") : i.Load);
             if (i.HasV4 && OtherClient.For(App.State.CurrentProfile())?.Id == VanaCore.ClientId)
-                ItemState.Text += UiText.T(VanaCoreAddons.Offered(App.State.Catalog).Contains(i) ? "\nAlso loads in VanaCore" : "\nNot for VanaCore");
+                ItemState.Text += UiText.T(row.ForVanaCore ? "\nAlso loads in VanaCore" : "\nNot for VanaCore");
             if (row.BlockedBy != null)
             {
                 ItemState.Text += UiText.T("\nUnticked and greyed out while ") + row.BlockedBy.Name + UiText.T(" is ticked: ") + row.BlockedBy.Name + UiText.T(" does its job, and the two cannot load together.");

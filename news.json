@@ -4,6 +4,12 @@
     {
       "date": "2027-01-01",
       "by": "VanaDreams",
+      "title": "Your addons in VanaCore",
+      "body": "With launcher 0.2.86, VanaFish, VanaTunes, VanaTrust, VanaGear, VanaCam and MeritFix also work in VanaCore. Tick them on the Addons page, press Save, then Play. The launcher copies them over and keeps them up to date. Settings are separate, so set them up once in VanaCore. Type /vana in the game for VanaCore's own addons."
+    },
+    {
+      "date": "2027-01-01",
+      "by": "VanaDreams",
       "title": "Play with VanaClient (beta)",
       "body": "Launcher 0.2.84 adds a third way to play. VanaClient is a new game program with its own look and its own addons. On Profiles, set Play with to VanaClient (beta) and press Save. It is a 60 MB download. Press Play, then type your password on its login screen. Ashita stays installed, and you can switch back at any time."
     },

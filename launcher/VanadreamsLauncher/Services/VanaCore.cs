@@ -258,7 +258,7 @@ namespace Vanadreams.Services
         public const string SwitchedOff = "VanaCore is switched off for now, so this profile plays with Ashita.";
         public const string CloseFirst = "VanaCore is still running. Close the game, then try again.";
         public const string NeedsLogin = "VanaCore needs your username and password. Type them in, then press Play again.";
-        public const string OwnAddons = "This profile plays with VanaCore. From this list it loads {0}, when they are ticked. Type /vana in the game for its own addons.";
+        public const string OwnAddons = "This profile plays with VanaCore. It loads the ticked addons marked VanaCore.";
 
         public static string Sentence(VanaCoreOutcome outcome)
         {
