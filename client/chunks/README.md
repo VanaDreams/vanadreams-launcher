@@ -21,3 +21,8 @@ Current packs: `30260904_1/vanadreams-hair-01.zip`, pink and platinum hair for t
 server repo, and kept in step with that repo's `modules/vanadreams/lib/ambuscade_menu.lua` and `gorpa_shop.lua`:
 build it again when a fight, a reward, a short name or a price there changes. With an older server, retail's windows
 play.
+
+`30260904_1/vanadreams-text-magian-01.zip`: the Magian Moogles' and the Delivery Crate's trial windows in Ru'Lude Gardens
+(one event file, and the English and Japanese text). Built by `tools/vanadreams/magian_menu/build_magian.py` in the
+server repo, and kept in step with that repo's `scripts/globals/magian_data.lua` and `magian_menu.lua`: build it again
+when a trial changes there. With an older server, retail's windows play.
