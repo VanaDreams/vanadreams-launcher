@@ -8,6 +8,13 @@
       "100.114.52.41": "100.93.179.33"
     }
   },
+  "vanacore": {
+    "enabled": true,
+    "version": "0.9.117",
+    "url": "https://github.com/CatsAndBoats/VanaCore/releases/download/v0.9.117/VanaCore-0.9.117.zip",
+    "sha256": "0d30c68018ff18a958c5c7417dbd0cff1a001105a1731e731f30c3fc13d7e9a1",
+    "size": 109759883
+  },
   "blockedAddons": [
     { "name": "casper2", "reason": "Casper2 removes collision with NPCs and monsters. The original casper (players only) is still allowed." },
     { "name": "autows", "reason": "Uses weaponskills by itself." },
@@ -25,7 +32,7 @@
         "path": "addons/meritfix",
         "branch": "main"
       },
-      "version": "0.1.0",
+      "version": "0.1.1",
       "install": "copy-to-addons",
       "load": "/addon load meritfix",
       "docs": "https://github.com/VanaDreams/vanadreams-launcher/tree/main/addons/meritfix",
