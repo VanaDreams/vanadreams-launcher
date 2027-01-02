@@ -4,6 +4,12 @@
     {
       "date": "2027-01-01",
       "by": "VanaDreams",
+      "title": "VanaTunes and VanaFish remember your settings",
+      "body": "VanaTunes 0.3.11 and VanaFish 0.1.6 now keep the settings you change in the game, such as your volume, your album and which fish to keep. Until now they went back to how they were the next time you logged in. Set them once more and they stay. The text in both windows no longer gets cut off in VanaCore. VanaTunes also keeps your song playing properly when you get on a mount. Update both on the Addons page."
+    },
+    {
+      "date": "2027-01-01",
+      "by": "VanaDreams",
       "title": "Play with VanaCore (beta)",
       "body": "Launcher 0.2.83 adds a second way to play, with newer graphics. On Profiles, set Play with to VanaCore (beta) and press Save. It is a 110 MB download with its own addons; type /vana in the game for its menu. Ashita stays installed, and you can switch back at any time. MeritFix 0.1.1 works in both."
     },

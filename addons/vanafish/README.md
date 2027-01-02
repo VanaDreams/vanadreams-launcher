@@ -22,7 +22,7 @@ Stand at a fishing spot with a rod in the ranged slot and bait in the ammo slot,
 
 `/vanafish` opens and closes the window, `/vanafish stop` stops, `/vanafish status` prints the counters.
 
-## VanaGear integration (0.1.5)
+## VanaGear integration
 
 When VanaGear is installed, load VanaGear 0.3.1 or newer and save a nonempty set once. Equip your fishing armor and run `/vg save Fishing`. Select the rod and bait in VanaFish or leave their slots empty for auto-equip. Remove any gun, ammunition, animator or pet supply first. Occupied slots are checked before starting and again while fishing.
 
