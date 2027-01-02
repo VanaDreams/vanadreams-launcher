@@ -1,0 +1,18 @@
+# ffximain_auction.patch
+# Auction house buy orders, for the UNPACKED FFXiMain.dll of client 30260904_1 (image base 0x10000000).
+# build.py applies it. Format and tools: xi-tools, docs/ffximain.
+#
+# <va> <expect_hex> <replace_hex>  ; <note>
+
+# --- Bid can always be chosen, even when none are for sale
+0x101d9294 7507 eb13  ; item menu: skip the test that greys out Bid
+
+# --- Categories: button 10, Wanted, asks the search server for category 27 (0x1b)
+0x101da77b a9000000 82ffffff  ; buttons past 9 go to the new code below instead of doing nothing
+0x101da701 909090909090909090909090909090 83f80975076a1be907010000c20400  ; if button 10: push 27, go to the code every category uses
+
+# --- Sales Status: a row with item category 3 is a buy order. It gets its own colour and help line
+#     (ROM/97/38, text 0x7c). The address at 0x101d7f5e stays where it is: the loader relocates it.
+0x101d7f62 8b8850c3030051e812f3ffff8b751c83c4042bf0f7de1bf681e6f0afefff81c650905080 807d17037458ffb050c30300e80df3ffff5939451cbe509050807405be40404080909090  ; orders branch off; the test for "listed at this counter" is the same as before, only shorter
+0x101d7fbe e82daff7ff83c408eb58 ebeb6a7c6a0aeb0d9090  ; "sale in progress" shares the next block's ending; the room holds: push text 0x7c, table 10
+0x101d7fd1 e81aaff7ff83c408eb45 ebd8bea0806080ebd190  ; "sold, gil collected" does the same; the room holds: light blue, go to the shared ending

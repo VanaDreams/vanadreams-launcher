@@ -515,6 +515,38 @@ namespace Vanadreams
         }
 
         /// <summary>
+        /// After a client pack changes the game's menu file: our XI-Vision is built again on the new one, and the name of
+        /// any overlay the player added that would hide the auction house's Wanted row is returned, once per overlay, so
+        /// Play can say so. A player's own overlay is never changed. Null when there is nothing to say.
+        /// </summary>
+        public string MatchOverlaysToMenus()
+        {
+            if (!HasAshita || string.IsNullOrWhiteSpace(FfxiFolder)) return null;
+            const string rel = @"ROM\119\51.DAT";
+            var own = Path.Combine(FfxiFolder, rel);
+            if (!File.Exists(own)) return null;
+            var root = PivotConfig.OverlaysRoot(AshitaRoot);
+            var patched = Catalog.Items.Where(i => i.Install == InstallAction.PivotOverlay && !string.IsNullOrEmpty(i.PatchFile) && Settings.InstalledVersions.ContainsKey(i.Id)).ToList();
+            foreach (var item in patched)
+                if (DatPatch.RefreshFile(Path.Combine(FfxiFolder, item.PatchFile.Replace('/', '\\')), RepoSync.LocalPath(Path.Combine(root, item.Id), item.PatchFile), item.PatchChunks))
+                    Log.Info(item.Id + ": its menu file was built again on the game's current one");
+
+            var game = File.ReadAllBytes(own);
+            foreach (var name in PivotConfig.ReadOverlays(AshitaRoot))
+            {
+                var file = Path.Combine(root, name, rel);
+                var told = "wanted-hidden:" + name;
+                if (Settings.GivenDefaults.Contains(told, StringComparer.OrdinalIgnoreCase) || !File.Exists(file) ||
+                    name.StartsWith("vanadreams-", StringComparison.OrdinalIgnoreCase) || !DatPatch.HidesAuctionRows(game, File.ReadAllBytes(file))) continue;
+                Settings.GivenDefaults.Add(told);
+                Settings.Save();
+                Log.Info("overlay " + name + " has its own menu file and hides the Wanted row");
+                return name;
+            }
+            return null;
+        }
+
+        /// <summary>
         /// Any installed repo-folder addon the catalogue has moved past: its files are brought up to date now, so
         /// a fix reaches every player without the Update button. Their tick is left alone. Run at start and again
         /// on every Play, because the launcher sits in the tray for days and a start alone missed a whole day's
