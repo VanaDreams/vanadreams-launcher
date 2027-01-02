@@ -20,9 +20,8 @@ namespace Vanadreams.Services
         /// <summary>A Vanadreams profile: it always plays the game this launcher installed.</summary>
         public bool IsVanadreams => !IsRetail && Command.IsVanadreams;
 
-        /// <summary>What Play starts a Vanadreams profile with: "ashita", or "vanacore" (Services\VanaCore.cs). Missing means ashita.</summary>
+        /// <summary>What Play starts a Vanadreams profile with: "ashita", "vanacore" or "vanaclient" (Services\OtherClient.cs). Missing means ashita.</summary>
         public string Client { get; set; } = "ashita";
-        public bool UsesVanaCore => IsVanadreams && string.Equals(Client, VanaCore.ClientId, StringComparison.OrdinalIgnoreCase);
 
         public string Name { get; set; } = "";
         public bool AutoClose { get; set; } = true;

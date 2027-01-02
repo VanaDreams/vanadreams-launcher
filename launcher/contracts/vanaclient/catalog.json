@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "vanaclient": {
+    "enabled": true,
+    "version": "1.0.17",
+    "url": "https://github.com/lenonk/vana-client/releases/download/v1.0.17/vana-client-windows-x86_64.exe",
+    "sha256": "dbafa44d8d50166fd75c46049757a7e9fc4b5b49296de583a75136592079a041",
+    "size": 62523392
+  },
+  "items": []
+}

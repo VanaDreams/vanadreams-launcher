@@ -73,51 +73,58 @@ namespace Vanadreams.Pages
 
         private System.Threading.CancellationTokenSource _downloading;
 
-        private static VanaCoreRelease OfferedVanaCore()
-        {
-            var release = App.State.Catalog?.VanaCore;
-            return release != null && release.Enabled ? release : null;
-        }
+        private OtherClient _downloadingClient;
 
-        /// <summary>"Play with": for a Vanadreams profile, while the catalogue offers VanaCore.</summary>
+        /// <summary>"Play with": for a Vanadreams profile, Ashita and each client the catalogue offers now.</summary>
         private void ShowClient(Profile p)
         {
-            var offered = p != null && p.IsVanadreams && !p.IsExample && OfferedVanaCore() != null;
-            ClientLabel.Visibility = ClientRow.Visibility = offered ? Visibility.Visible : Visibility.Collapsed;
-            ClientBox.SelectedIndex = p != null && p.UsesVanaCore ? 1 : 0;
-            RemoveVanaCore.Visibility = offered && VanaCore.InstalledVersion(VanaCore.Root) != null ? Visibility.Visible : Visibility.Collapsed;
+            var offered = p != null && p.IsVanadreams && !p.IsExample
+                ? OtherClient.All.Where(c => c.Offered(App.State.Catalog) != null).ToList() : new List<OtherClient>();
+            ClientLabel.Visibility = ClientRow.Visibility = offered.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+            ClientBox.Items.Clear();
+            ClientBox.Items.Add(new ComboBoxItem { Content = "Ashita" });
+            foreach (var c in offered) ClientBox.Items.Add(new ComboBoxItem { Content = UiText.T(c.Title), Tag = c });
+            ClientBox.SelectedIndex = offered.IndexOf(OtherClient.For(p)) + 1;
+            RemoveButtons.Children.Clear();
+            foreach (var c in offered.Where(c => c.IsInstalled))
+            {
+                var remove = new Button { Style = (Style)FindResource("GhostButton"), Content = UiText.T(c.RemoveTitle), FontSize = 12.5, Padding = new Thickness(10, 1, 10, 1), Margin = new Thickness(0, 2, 8, 0), Tag = c };
+                remove.Click += RemoveClient_Click;
+                RemoveButtons.Children.Add(remove);
+            }
         }
 
         public bool CanLeave()
         {
             if (_downloading == null) return true;
-            Note.Text = UiText.T("VanaCore is downloading. Wait for it to finish, or press Cancel.");
+            Note.Text = UiText.T(_downloadingClient.Wait);
             return false;
         }
 
         private void CancelDownload_Click(object sender, RoutedEventArgs e) => _downloading?.Cancel();
 
-        /// <summary>The first time VanaCore is picked: say what it is, then fetch it. False leaves the profile on Ashita.</summary>
-        private async System.Threading.Tasks.Task<bool> InstallVanaCoreAsync(VanaCoreRelease release)
+        /// <summary>The first time a client is picked: say what it is, then fetch it. False leaves the profile on Ashita.</summary>
+        private async System.Threading.Tasks.Task<bool> InstallClientAsync(OtherClient client, ClientRelease release)
         {
-            if (VanaCore.InstalledVersion(VanaCore.Root) != null) return true;   // Play brings an older one up to date
-            if (MessageBox.Show(UiText.T(VanaCore.FirstTime) + UiText.T("\n\nDownload it now?"), UiText.T("VanaCore (beta)"),
+            if (client.IsInstalled) return true;   // Play brings an older one up to date
+            if (MessageBox.Show(UiText.T(client.FirstTime) + UiText.T("\n\nDownload it now?"), UiText.T(client.Title),
                     MessageBoxButton.OKCancel, MessageBoxImage.Information) != MessageBoxResult.OK) return false;
+            _downloadingClient = client;
             var source = _downloading = new System.Threading.CancellationTokenSource();
             List.IsEnabled = Form.IsEnabled = SaveButton.IsEnabled = false;
             DownloadPanel.Visibility = Visibility.Visible;
             DownloadBar.Value = 0;
-            Note.Text = UiText.F("Downloading VanaCore · {0:0} of {1:0} MB", 0, release.Size / 1048576.0);
+            Note.Text = UiText.F(client.Downloading, 0, release.Size / 1048576.0);
             var progress = new Progress<DownloadProgress>(d =>
             {
                 if (_downloading != source) return;
                 DownloadBar.Value = 100 * d.Fraction;
-                Note.Text = d.Fraction < 1 ? UiText.F("Downloading VanaCore · {0:0} of {1:0} MB", d.Done / 1048576.0, release.Size / 1048576.0)
-                                           : UiText.T("Installing VanaCore…");
+                Note.Text = d.Fraction < 1 ? UiText.F(client.Downloading, d.Done / 1048576.0, release.Size / 1048576.0)
+                                           : UiText.T(client.Installing);
             });
             try
             {
-                await VanaCore.InstallAsync(App.State.Downloader, App.State.Settings.DownloadsFolder, VanaCore.Root, release, progress, source.Token);
+                await client.Install(App.State.Downloader, App.State.Settings.DownloadsFolder, client.Root, release, progress, source.Token);
                 return true;
             }
             finally
@@ -128,19 +135,19 @@ namespace Vanadreams.Pages
             }
         }
 
-        private void RemoveVanaCore_Click(object sender, RoutedEventArgs e)
+        private void RemoveClient_Click(object sender, RoutedEventArgs e)
         {
-            if (MessageBox.Show(UiText.T("Remove VanaCore, with its settings and any addons you put in it? Profiles that play with it go back to Ashita."),
-                    UiText.T("Remove VanaCore"), MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes) return;
+            var client = (OtherClient)((Button)sender).Tag;
+            if (MessageBox.Show(UiText.T(client.RemoveAsk), UiText.T(client.RemoveTitle), MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes) return;
             try
             {
-                VanaCore.Remove(VanaCore.Root);
-                foreach (var p in App.State.Profiles.LoadAll().Where(p => p.UsesVanaCore)) { p.Client = "ashita"; p.Save(); }
+                client.Delete(client.Root);
+                foreach (var p in App.State.Profiles.LoadAll().Where(p => OtherClient.For(p) == client)) { p.Client = "ashita"; p.Save(); }
                 Reload(Current?.Id);
-                Note.Text = UiText.T("VanaCore removed. Every profile plays with Ashita.");
+                Note.Text = UiText.T(client.Removed);
                 App.State.Notify();
             }
-            catch (Exception ex) { Log.Error("remove VanaCore", ex); Note.Text = ex.Message; }
+            catch (Exception ex) { Log.Error("remove " + client.Id, ex); Note.Text = ex.Message; }
         }
 
         /// <summary>One row of the Menu scale box. Scale 0 is a menu size typed on an older launcher, kept as it is.</summary>
@@ -263,9 +270,12 @@ namespace Vanadreams.Pages
             p.BackgroundHeight = int.TryParse(BgHBox.Text, out bh) && bh > 0 ? bh : -1;
             p.AutoClose = AutoCloseBox.IsChecked == true;
             p.RunAsAdmin = AdminBox.IsChecked == true;
-            var release = ClientRow.Visibility == Visibility.Visible && p.IsVanadreams ? OfferedVanaCore() : null;
-            var wantsVanaCore = release != null && ClientBox.SelectedIndex == 1;
-            if (release != null && !wantsVanaCore) p.Client = "ashita";
+            var client = (ClientBox.SelectedItem as ComboBoxItem)?.Tag as OtherClient;
+            var choosing = ClientRow.Visibility == Visibility.Visible && p.IsVanadreams;
+            var release = choosing ? client?.Offered(App.State.Catalog) : null;
+            var ready = release != null && OtherClient.For(p) == client && client.IsInstalled;
+            // a client that is switched off for now is not in the list, and saving something else must not forget it
+            if (choosing && release == null && OtherClient.For(p)?.Offered(App.State.Catalog) != null) p.Client = "ashita";
             p.Save();
             App.State.Credentials.Set(p.Id, UserBox.Text.Trim(), PassBox.Password);
             App.State.Settings.LastProfile = p.Id;
@@ -276,24 +286,24 @@ namespace Vanadreams.Pages
                 ? UiText.T("Saved, but there is no game in that folder: pick FINAL FANTASY XI, with PlayOnlineViewer beside it.")
                 : UiText.T("Saved.");
             App.State.Notify();
-            if (wantsVanaCore && !(p.UsesVanaCore && VanaCore.InstalledVersion(VanaCore.Root) != null)) await UseVanaCoreAsync(p.Id, release);
+            if (release != null && !ready) await UseClientAsync(p.Id, client, release);
         }
 
         /// <summary>The rest of the form is saved by now, so a download that is cancelled or fails loses nothing else.</summary>
-        private async System.Threading.Tasks.Task UseVanaCoreAsync(string id, VanaCoreRelease release)
+        private async System.Threading.Tasks.Task UseClientAsync(string id, OtherClient client, ClientRelease release)
         {
             var p = Current;
             if (p == null || p.Id != id) return;
             string failed = null;
             var ready = false;
-            try { ready = await InstallVanaCoreAsync(release); }
+            try { ready = await InstallClientAsync(client, release); }
             catch (OperationCanceledException) { }
-            catch (Exception ex) { Log.Error("install VanaCore", ex); failed = ex is InvalidDataException || ex is System.Net.Http.HttpRequestException ? UiText.T(VanaCore.WrongFile) : ex.Message; }
-            p.Client = ready ? VanaCore.ClientId : "ashita";
+            catch (Exception ex) { Log.Error("install " + client.Id, ex); failed = ex is InvalidDataException || ex is System.Net.Http.HttpRequestException ? UiText.T(client.WrongFile) : ex.Message; }
+            p.Client = ready ? client.Id : "ashita";
             p.Save();
             Reload(id);
-            if (ready && Note.Text.Length == 0) Note.Text = UiText.T("Saved. This profile plays with VanaCore.");
-            else if (!ready) Note.Text = failed ?? UiText.T("VanaCore was not installed. This profile plays with Ashita.");
+            if (ready && Note.Text.Length == 0) Note.Text = UiText.T(client.Saved);
+            else if (!ready) Note.Text = failed ?? UiText.T(client.NotInstalled);
             App.State.Notify();
         }
 

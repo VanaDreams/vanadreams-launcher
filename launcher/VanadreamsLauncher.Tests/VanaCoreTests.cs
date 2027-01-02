@@ -131,16 +131,16 @@ namespace Vanadreams.Tests
         {
             var path = Put("one.ini", "[ashita.launcher]\r\nname = One\r\n[ashita.boot]\r\ncommand = --server vanadreams.online\r\n");
             var p = Profile.Load(path);
-            Assert.IsFalse(p.UsesVanaCore);
+            Assert.IsNull(OtherClient.For(p));
             p.Save();
             Assert.IsFalse(File.ReadAllText(path).Contains("client"), "an Ashita profile's file is left as it was");
             p.Client = VanaCore.ClientId;
             p.Save();
-            Assert.IsTrue(Profile.Load(path).UsesVanaCore);
-            Assert.IsFalse(new Profile { Client = "vanacore", Command = new LoaderCommand { Server = "elsewhere.example" } }.UsesVanaCore);
+            Assert.IsNotNull(OtherClient.For(Profile.Load(path)));
+            Assert.IsNull(OtherClient.For(new Profile { Client = "vanacore", Command = new LoaderCommand { Server = "elsewhere.example" } }));
         }
 
-        private VanaCoreRelease Release(string version, params string[] files)
+        private ClientRelease Release(string version, params string[] files)
         {
             var downloads = Path.Combine(_dir, "downloads");
             Directory.CreateDirectory(downloads);
@@ -148,7 +148,7 @@ namespace Vanadreams.Tests
             using (var z = ZipFile.Open(zip, ZipArchiveMode.Create))
                 foreach (var f in files)
                     using (var w = new StreamWriter(z.CreateEntry("VanaCore/" + f).Open())) w.Write(version);
-            return new VanaCoreRelease { Enabled = true, Version = version, Url = VanaCoreRelease.OfficialReleases + "x.zip", Size = new FileInfo(zip).Length, Sha256 = ClientInstall.Sha256Of(zip) };
+            return new ClientRelease { Enabled = true, Version = version, Url = VanaCore.OfficialReleases + "x.zip", Size = new FileInfo(zip).Length, Sha256 = ClientInstall.Sha256Of(zip) };
         }
 
         [TestMethod]
