@@ -1,6 +1,6 @@
 addon.name = 'vanatrust';
 addon.author = 'VanaDreams';
-addon.version = '0.5.0';
+addon.version = '0.8.1';
 addon.desc = 'Click-to-use controls for the VanaDreams Trust commands.';
 addon.link = 'https://github.com/VanaDreams/vanadreams-launcher';
 
@@ -8,6 +8,8 @@ require('common');
 local imgui = require('imgui');
 local vd = require('vdstyle');
 local gambitlist = require('gambitlist');
+local mainwindow = require('mainwindow');
+local gearwindow = require('gearwindow');
 
 local open = { false };
 local lastSent;
@@ -20,8 +22,17 @@ local function active(value)
     return value == 1 or value == true;
 end
 
+-- Straight to the server, in the packet a typed line travels in (0x0B5: kind 0, a zero, the text). It never passes through
+-- the game's chat, so nothing is shown there and the game's wait between chat lines does not apply.
+local function transmit(line)
+    local size = math.ceil((6 + #line + 1) / 4) * 4;
+    local packet = { 0xB5, size / 2, 0, 0, 0, 0, line:byte(1, -1) };
+    for i = #packet + 1, size do packet[i] = 0; end
+    AshitaCore:GetPacketManager():AddOutgoingPacket(0xB5, packet);
+end
+
 local function send(command)
-    AshitaCore:GetChatManager():QueueCommand(-1, '/say ' .. command);
+    transmit(command);
     lastSent = command;
 end
 
@@ -31,9 +42,8 @@ end
 
 -- Trust abilities: what each of your Trusts uses, with a switch each. The server answers !trustgear <id> info and
 -- !trustuse <id> info with hidden [VG ...] lines (the same ones VanaGear read); a switch sends !trustuse <id> on|off
--- <action>. One line every 1.2 s, as VanaGear does, so chat is never flooded.
+-- <action>.
 local info, asked, queue = {}, {}, {};
-local sendAt = nil;
 local roster, owner, zoneId = {}, nil, nil;
 local confirmed, pendingRoster = {}, {};
 local request, sequence, nextRoster = nil, 0, 0;
@@ -44,6 +54,8 @@ local gambitVersion = false;
 local editorId, editorKey, draft = nil, nil, nil;
 -- 0.5.0: a server that keeps gambit lists (list1) gets the list window; older ones keep the editor below.
 local listVersion, listId, lists = false, nil, nil;
+local wearVersion, gearId, wear = false, nil, nil; -- 0.8.0: a server with gear1 also gets the Gear window.
+local main; -- 0.7.0: the same servers get the new main window; older ones keep the buttons below.
 local conditions = {
     { 0, 'Always', 0, 0 }, { 1, 'HP below %', 100, 5 }, { 2, 'HP at least %', 100, 5 },
     { 3, 'MP below %', 100, 5 }, { 4, 'MP at least %', 100, 5 },
@@ -55,7 +67,9 @@ local targets = { [0] = 'Self', [1] = 'Party', [2] = 'Enemy', [3] = 'Owner' };
 local function clearGambits(id)
     gambits[id], pendingGambits[id], gambitError[id] = nil, nil, nil;
     lists.forget(id);
+    wear.forget(id);
     if listId == id then listId = nil; end
+    if gearId == id then gearId = nil; end
     if editorId == id then editorId, editorKey, draft = nil, nil, nil; end
 end
 local categories = {
@@ -94,8 +108,10 @@ local function reconcile(party)
         confirmed, pendingRoster, queue, info, asked = {}, {}, {}, {}, {};
         pendingSave = {};
         gambits, pendingGambits, gambitError, gambitVersion = {}, {}, {}, false;
-        listVersion, listId = false, nil;
+        listVersion, listId, wearVersion, gearId = false, nil, false, nil;
         lists.reset();
+        wear.reset();
+        main.reset(owner == player);
         editorId, editorKey, draft = nil, nil, nil;
         request, nextRoster, versioned, attempted, legacyAt = nil, 0, false, false, nil;
     elseif changed and (versioned or not legacyAt or os.clock() < legacyAt) then
@@ -116,14 +132,17 @@ local function enqueue(line)
         if q == line then return; end
     end
     queue[#queue + 1] = line;
-    sendAt = sendAt or (os.clock() + 1.2);
 end
 
 lists = gambitlist.new(enqueue);
+wear = gearwindow.new(enqueue);
+main = mainwindow.new(send, enqueue);
 
+-- Everything waiting goes out on the next frame.
 local function pump()
-    if #queue > 0 and sendAt ~= nil and os.clock() >= sendAt then
+    while #queue > 0 do
         local line = table.remove(queue, 1);
+        local dropped = false;
         if line:match('^!trustroster ') and not versioned then legacyAt = os.clock() + 5; end
         local id, nonce = line:match('^!trustuse (%d+) @%d+:(%d+) ');
         local save = id and pendingSave[tonumber(id)];
@@ -140,14 +159,12 @@ local function pump()
                     pendingGambits[gambitId] = nil;
                     gambitError[gambitId] = 'The Trust changed before the request went out. Refresh rules to try again.';
                 end
-                return;
+                dropped = true;
+            else
+                operation.expires = os.clock() + 15;
             end
-            operation.expires = os.clock() + 15;
         end
-        AshitaCore:GetChatManager():QueueCommand(-1, '/say ' .. line);
-        sendAt = os.clock() + 1.2;
-    elseif #queue == 0 and sendAt ~= nil and os.clock() >= sendAt then
-        sendAt = nil;
+        if not dropped then transmit(line); end
     end
 end
 
@@ -211,15 +228,16 @@ local function readReply(text)
         end
         return true;
     end
-    if lists.read(text) then return true; end
-    local done, who, feature, extra = text:match('%[VT end%] (%d+)|(%d+)|?(%w*)|?(%w*)');
+    if lists.read(text) or wear.read(text) then return true; end
+    local done, who, feature, extra, more = text:match('%[VT end%] (%d+)|(%d+)|?(%w*)|?(%w*)|?(%w*)');
     if done then
         if done == request and tonumber(who) == owner then
             for id, status in pairs(confirmed) do
                 if not pendingRoster[id] or pendingRoster[id].spell ~= status.spell then clearGambits(id); end
             end
             confirmed, versioned, gambitVersion = pendingRoster, true, feature == 'gambit1';
-            listVersion = extra == 'list1';
+            listVersion, wearVersion = extra == 'list1', more == 'gear1';
+            main.roster(confirmed);
             if not gambitVersion then
                 gambits, pendingGambits, gambitError = {}, {}, {};
                 editorId, editorKey, draft = nil, nil, nil;
@@ -474,17 +492,6 @@ local function gearButtons()
 end
 
 local function abilities(trusts)
-    if listVersion then
-        vd.Eyebrow('Gambits');
-        imgui.TextWrapped('Tell each Trust who to watch, when to act and what to do.');
-        for _, trust in ipairs(trusts) do
-            if confirmed[trust.id] and vd.Button(trust.name .. '##list' .. trust.id, nil, listId == trust.id) then
-                listId = listId ~= trust.id and trust.id or nil;
-            end
-        end
-        gearButtons();
-        return;
-    end
     vd.Eyebrow('Gambits and actions');
     imgui.TextWrapped('Enable or disable a whole action category or individual gambit actions. Choices are saved per Trust.');
     for _, trust in ipairs(trusts) do
@@ -541,23 +548,32 @@ local function abilities(trusts)
     gearButtons();
 end
 
--- Its own window, so the list can stay open beside a fight.
+-- Their own windows, so they can stay open beside a fight.
+local function names()
+    local out = {};
+    for id, s in pairs(confirmed) do if roster[id] then out[id] = { name = roster[id], spell = s.spell }; end end
+    return out;
+end
+
 local function drawList()
-    local status = listId and confirmed[listId];
-    if not listVersion or not status or not roster[listId] then return; end
-    local names, shown = {}, { true };
-    for id, s in pairs(confirmed) do names[id] = { name = roster[id] or '?', spell = s.spell }; end
-    imgui.SetNextWindowSize({ 520, 520 }, ImGuiCond_FirstUseEver);
-    if vd.Begin('Gambits: ' .. roster[listId] .. '###vanatrust_gambits', shown) then
-        lists.draw(listId, names[listId], names);
-    end
+    local trusts, shown = names(), { true };
+    if not listVersion or not listId or not trusts[listId] then return; end
+    imgui.SetNextWindowSize({ 780, 540 }, ImGuiCond_FirstUseEver);
+    if vd.Begin('Gambits###vanatrust_gambits2', shown) then listId = lists.draw(listId, trusts); end
     vd.End();
     if not shown[1] then listId = nil; end
 end
 
+local function drawGear()
+    local trusts, shown = names(), { true };
+    if not wearVersion or not gearId or not trusts[gearId] then return; end
+    imgui.SetNextWindowSize({ 900, 700 }, ImGuiCond_FirstUseEver);
+    if vd.Begin('Gear###vanatrust_gear1', shown) then gearId = wear.draw(gearId, trusts, main.autoGear()); end
+    vd.End();
+    if not shown[1] then gearId = nil; end
+end
+
 local function draw(party)
-    vd.Eyebrow('Current lineup');
-    imgui.TextWrapped('Choose Lead beside a summoned Trust, or use First called.');
     local zone = party:GetMemberZone(0);
     local ownId = party:GetMemberServerId(0);
     local players, trusts = {}, {};
@@ -573,6 +589,26 @@ local function draw(party)
             end
         end
     end
+    if listVersion then
+        for _, trust in ipairs(trusts) do trust.status = confirmed[trust.id]; end
+        local gear = nil;
+        if wearVersion then gear = gearId or false; end
+        local picked, dressed = main.draw(trusts, players, listId, gear);
+        if picked then
+            listId = listId ~= picked and picked or nil;
+            if listId then lists.refresh(listId); end
+        end
+        if dressed then
+            gearId = gearId ~= dressed and dressed or nil;
+            if gearId then wear.refresh(gearId); end
+        end
+        return;
+    elseif not versioned and not (legacyAt and os.clock() >= legacyAt) then
+        imgui.TextDisabled('Asking the server about your Trusts...');
+        return;
+    end
+    vd.Eyebrow('Current lineup');
+    imgui.TextWrapped('Choose Lead beside a summoned Trust, or use First called.');
     if #trusts == 0 then imgui.TextUnformatted('No summoned Trusts in this party.'); end
     for _, trust in ipairs(trusts) do
         imgui.TextUnformatted(trust.name);
@@ -583,7 +619,7 @@ local function draw(party)
             imgui.TextWrapped(status.order .. ': ' .. status.decision);
         end
         imgui.SameLine(230);
-        if info[trust.id] or (listVersion and status) then button('Lead##' .. trust.id, string.format('!trustlead %d', trust.id)); end
+        if info[trust.id] then button('Lead##' .. trust.id, string.format('!trustlead %d', trust.id)); end
     end
     button('First called', '!trustlead first');
 
@@ -627,7 +663,7 @@ local function draw(party)
 end
 
 ashita.events.register('command', 'vanatrust_command', function(e)
-    local command = (e.command or ''):match('^%s*(.-)%s*$'):lower();
+    local command = (e.command or ''):match('^%s*(.-)%s*$'):lower():gsub('^/vt%f[%s%z]', '/vanatrust');
     if command == '/vanatrust' then
         open[1] = not open[1];
     elseif command == '/vanatrust show' then
@@ -646,14 +682,18 @@ end);
 local function serverLine(text)
     local at = text:find('[V', 1, true);
     if not at then return nil; end
-    local before = text:sub(1, at - 1):gsub('[AaPp][Mm]', '');
+    local before = text:sub(1, at - 1):gsub('[\30\31].', ''):gsub('[AaPp][Mm]', ''); -- a colour code is two bytes, and the second can be a letter
     if before:find('%a') then return nil; end
     return text:sub(at);
 end
 
 ashita.events.register('text_in', 'vanatrust_text', function(e)
-    local line = serverLine(e.message_modified or e.message or '');
-    if not line then return; end
+    local text = e.message_modified or e.message or '';
+    local line = serverLine(text);
+    if not line then
+        if main.read(text) then e.blocked = true; end
+        return;
+    end
     reconcile(AshitaCore:GetMemoryManager():GetParty());
     if readReply(line) then e.blocked = true; end
 end);
@@ -676,10 +716,12 @@ ashita.events.register('d3d_present', 'vanatrust_draw', function()
         end
     end
     lists.tick();
+    wear.tick();
+    main.tick();
     pump();
     if not open[1] then return; end
-    imgui.SetNextWindowSize({ 410, 420 }, ImGuiCond_FirstUseEver);
-    if vd.Begin('VanaTrust', open) then
+    imgui.SetNextWindowSize({ 540, 560 }, ImGuiCond_FirstUseEver);
+    if vd.Begin('VanaTrust###vanatrust_main2', open) then
         if party == nil or not active(party:GetMemberIsActive(0)) then
             imgui.TextWrapped('Enter the game on VanaDreams to use Trust controls.');
         else
@@ -688,4 +730,5 @@ ashita.events.register('d3d_present', 'vanatrust_draw', function()
     end
     vd.End();
     drawList();
+    drawGear();
 end);

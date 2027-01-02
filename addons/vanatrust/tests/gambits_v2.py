@@ -45,6 +45,7 @@ AshitaCore = {
     GetMemoryManager = function() return { GetParty = function() return party end } end,
     GetChatManager = function() return { QueueCommand = function(_, _, line) sent[#sent + 1] = line end } end,
 }
+dofile(addon_dir .. 'tests/wire.lua')(function(line) sent[#sent + 1] = line end)
 dofile(addon_path)
 
 -- Server side: the real command with a stub Trust carrying Kupipi-like rules.

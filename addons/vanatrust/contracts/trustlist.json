@@ -1,0 +1,49 @@
+{
+  "what": "What the gambit window (gambitlist.lua) and the server's !trustlist command say to each other. Taken from scripts/commands/trustlist.lua and scripts/globals/trust_list.lua, live since 27 December 2026. The window uses only what is listed here.",
+  "ask": {
+    "form": "!trustlist <entity id> <trust spell id> <request number> <request>",
+    "example": "!trustlist 16777300 898 7 put 2 1 1 2 0 1 1 50",
+    "requests": {
+      "get": "send the list",
+      "actions": "send everything this Trust can do at its level",
+      "put <row> <rule>": "replace a rule",
+      "add <row> <rule>": "insert a rule at that row",
+      "del <row>": "remove a rule",
+      "move <from> <to>": "move a rule",
+      "on <row> <0|1>": "switch a rule off or on",
+      "power <0|1>": "switch all gambits of this Trust off or on",
+      "set <1-8>": "change to another saved set",
+      "plan <healer|tank|fighter|nuker|burst>": "replace the set with a ready-made plan",
+      "clear": "replace the set with an empty list",
+      "normal": "forget the set: the Trust acts as it always has"
+    },
+    "rule": "<on 0|1> <who> <reaction> <selector> <action> <condition> <argument> [up to 4 conditions in all]"
+  },
+  "answers": {
+    "list": [
+      "[VT L] 7|16777300|898|1|0|1|2",
+      "[VT Lr] 7|16777300|898|1|1|1|2.0.1|1|1.50|best_cure",
+      "[VT Lb] 7|16777300|898|2|1|1|Provoke - self: always",
+      "[VT L end] 7|16777300|898"
+    ],
+    "actions": [
+      "[VT La] 7|16777300|898|0|cure|2.2.1=cure,2.0.1=best_cure",
+      "[VT L end] 7|16777300|898"
+    ],
+    "error": "[VT L error] 7|16777300|898|That rule can't be saved.",
+    "fields": {
+      "[VT L]": "request|entity|trust|set|all gambits off|changed by the player|number of rules",
+      "[VT Lr]": "request|entity|trust|row|on|who|reaction.selector.action|usable now|condition.argument;...|action name",
+      "[VT Lb]": "request|entity|trust|row|on|usable now|name - what it does",
+      "[VT La]": "request|entity|trust|side|kind|reaction.selector.action=name,...",
+      "side": "where an action lands: 0 ally, 1 self, 2 enemy, 3 KO'd player"
+    }
+  },
+  "always": [
+    "Every saved change is answered with the whole list.",
+    "Every change is saved at once.",
+    "The server has no undo. A list replaced by plan, clear or normal is gone.",
+    "One of the Trust's own rules ([VT Lb]) can be moved or switched, but not added back once removed, so the window never removes one.",
+    "A rule the Trust can't use at its level stays saved and works again later."
+  ]
+}

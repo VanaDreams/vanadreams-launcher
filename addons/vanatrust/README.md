@@ -4,30 +4,53 @@ Install the vanatrust folder in Ashita\\addons, then use `/addon load vanatrust`
 
 ## Trust controls and gambits
 
-**Version:** VanaTrust 0.5.0. Gambit lists need a server with list1; an older server shows the 0.4 editor instead.
+**Version:** VanaTrust 0.8.1. The main and Gambits windows need a server with list1, and the Gear window one with gear1. An older server shows what it can do.
 
 **Where:** In game on VanaDreams, through the VanaTrust Ashita addon.
 
-**How:** Type /vanatrust to open or close the panel. You can also use /vanatrust show and /vanatrust hide. Summon a Trust first to see its available controls.
+**How:** Type /vanatrust, or /vt for short, to open or close the panel. You can also use /vanatrust show and /vanatrust hide. Summon a Trust first to see its available controls.
 
-## Your lineup
+## Main window
 
-The panel shows your own active summons when the server supports protocol v1, along with the Trust's effective level, your unrestricted job level, role, gear source and current orders. A Classic restriction or independent Trust cap can change the effective Trust level. Choose **Lead** beside one of your summons, or **First called** for the default leader.
+A gold button is on. The line of words under the buttons says what the order you picked does.
 
-## Orders
+**Fight**
 
-- **Follow** – standard engagement while your party travels.
-- **Assist** – Trusts react when you engage.
-- **Defend** – respond to threats against the selected player without initiating free pulls.
-- **Hunt** – the chosen Trust leads eligible fights and others follow.
-- **Camp** – defend from the party's camp behavior.
-- **Hold** – hold position/order.
-- **Retreat** – disengage and withdraw.
-- **Reset** – restore standard engagement and clear the saved leader and pull/defend selections.
+- **Follow:** they follow you, and attack after you land your first hit.
+- **Assist:** they follow you, and attack as soon as you start a fight.
+- **Defend:** they follow you, and fight anything that attacks the one they protect.
+- **Camp:** the same as Defend, but they stay where they are.
+- **Hunt:** they look for enemies and start fights on their own.
 
-Choose the pull difficulty while hunting. Low accepts Easy Prey through ordinary Even Match. Farm also accepts Too Weak. High accepts high Even Match and tougher enemies. NM uses the impossible-to-gauge classification. Defend can target you or a same-zone party member. New autonomous pulls pause during serious injury, when the selected protected player is unavailable, or when the explicitly selected leader disappears. Choose a new leader or First called to resume once conditions permit. Sleeping enemies are avoided during autonomous target acquisition.
+**Stop fighting**
 
-Corresponding chat commands include:
+- **Hold:** they stop and stay where they are.
+- **Retreat:** they stop and follow you.
+
+Some orders ask one or two more things:
+
+- **What to hunt** (Hunt): **Easy** is Easy Prey up to a normal Even Match. **Farm** adds Too Weak. **Tough** is a strong Even Match and up. **NM** is only enemies that are impossible to gauge. If none is gold, your last choice is still used.
+- **Who to protect** (Defend and Camp): you, or a player in your party who is in the same zone.
+- **Who goes first** (Defend, Camp and Hunt): the Trust that leads. The others follow it.
+
+**Your Trusts** lists who is out, what each one is good at, and a **Gear** and a **Gambits** button for each.
+
+**Pick their gear for them:** the server dresses each Trust from gear you carry and are not wearing. Sets you made yourself stay.
+
+**More options**
+
+- **Team up on skillchains:** they time weapon skills and magic bursts together. Healing still comes first.
+- **Show what they wait for:** says beside each Trust what it is doing or waiting for.
+- **First Trust called goes first:** forgets who you picked to lead.
+- **Back to normal:** Follow, protect you, easy enemies, first Trust called leads. Gambits and gear stay.
+
+Good to know:
+
+- Hunting pauses when someone is badly hurt, when the player they protect is gone, or when the Trust you picked to lead is gone.
+- They leave sleeping enemies alone.
+- A level limit can lower a Trust's level.
+
+Chat commands that do the same:
 
 - !trustorder follow|assist|defend|hunt|camp|hold|retreat|reset
 - !trustlead <Trust name or ID|first>
@@ -36,23 +59,48 @@ Corresponding chat commands include:
 
 ## Gambit lists
 
-Press a Trust's name under **Gambits**. Its window shows what it does as a list, read from the top: it does the first thing that works, then starts again from the top. Emergencies go first, attacks last.
+Press **Gambits** beside a Trust. The window works like the gambits in Final Fantasy XII. Each line is one rule: a **target** on the left and an **action** on the right.
 
-Each rule has three parts:
+"Ally: HP < 33%" with "Best cure" means: when someone in the party is below 33% HP, cure them. If nobody is, the Trust tries the next line. It does the first rule that works, then starts again from the top. Emergencies go first, attacks last.
 
-- **Who** to watch: any ally, the ally with the lowest HP, 3 or more allies, you, the Trust itself, the ally with hate, the tank, melee, ranged or caster allies, a KO'd player, or the enemy.
-- **When** to act: HP, MP and TP, ailments and buffs, hate, what the enemy is doing, its weaknesses, resistances, family, level and stats, magic bursts and skillchains, how many enemies are on you, jobs, a timer and more. **And...** adds up to four conditions to one rule.
-- **Do**: any spell or ability the Trust's main and support jobs have at its level, weapon skills for its weapon, and its own special moves. **Best** picks the strongest one it can cast now.
+- **Change a rule:** click its target or its action, then pick from the choices beside the list. It is saved at once.
+- **Add a rule:** click **Add a target** on the last line, then pick an action.
+- **Move up, Move down, Remove:** click a rule first. **Undo** takes back your last changes.
+- **On / Off** beside a rule skips it without losing it. **Gambits: On** switches the whole list.
+- **Another Trust:** use the tabs at the top.
+- **Set:** each Trust keeps 8 lists, so a boss can have its own.
+- **Start from:** fill the list with a ready-made plan, the Trust's normal behavior, or nothing. If you made your own list, it asks before replacing it, because that can't be undone.
+- **More choices:** **Show** lists HP, MP and TP, ailments, buffs, weaknesses, the fight, the party and more. **Custom number...** sets an exact value. **Add condition** makes a rule need up to four things at once.
+- An orange number with **!** marks a rule that will hardly ever run because a rule above it covers the same case.
 
 Good to know:
 
-- A list starts as the Trust's normal behavior. Nothing changes until you change it, and **Back to normal** undoes it all.
-- Rules with a dash describe special behavior of that Trust. They can be moved or switched off, not edited.
+- A list starts as the Trust's normal behavior. Nothing changes until you change it, and **Start from: Normal behavior** undoes it all.
+- Some rules are special behavior of that Trust. They can be moved or switched off, not changed or removed.
+- High and low attack, defense and so on are compared with the Trust itself.
 - Buffs, enfeebles and status cures only go to someone who needs them, so "Any ally: always, Haste" does not recast.
 - Weapon skills are rules too. Without one, the Trust saves its TP.
 - There are 8 sets per Trust, and ready-made plans to start from.
 - Gear follows the list: with automatic gear on, the server builds sets for what your rules use.
 - Left out: teleports, Warp, Escape and Tractor, and anything that needs a pet or a special item, unless the Trust already uses it.
+
+## Gear
+
+Press **Gear** beside a Trust to see what it really wears, slot by slot. The server dresses it from gear you carry and are not wearing. The gear stays yours.
+
+- **Show what they wear for:** Fighting is worn for the whole fight. Weapon skills, cures, nukes and the rest go on for a moment, then come off. Only what this Trust uses is listed.
+- **Choose a piece:** click a slot, then a piece. It is saved at once, and the server fills the other slots around it.
+- **Compare:** point at a piece. Its description and your own copy's augments show beside what is worn now, with the bag each one is in.
+- **Automatic:** gives the slot back to the server. **All automatic again** does it for the whole set. **Undo** takes back your last changes.
+
+The word beside each slot says who chose it: **Automatic**, **Your pick**, **Saved by you** (a set saved by hand) or **Fighting** (the Fighting piece stays on). **Waiting** means your pick can't be worn now. Point at it to see why.
+
+Good to know:
+
+- Grey pieces can't be used now. The line under them says why: you are wearing it, another Trust has it, or the Trust's level is too low.
+- If two Trusts want the same piece, the one you called first keeps it. The other wears its next best until it is free.
+- Picks are kept for each Trust, also after you dismiss it.
+- Pieces in your Mog Safe, Satchel and other storage are not listed. A Trust can use your Inventory and Wardrobes.
 
 ## Gambits and actions (older servers)
 
@@ -97,6 +145,10 @@ Valaineral retains Uriel Blade, which requires earned TP and excludes sleeping, 
 
 ## Changes
 
+- **0.8.1**: Clicks go straight to the server. No wait between them, and VanaTrust's own commands no longer show in chat. `/vt` opens the window too.
+- **0.8.0**: A **Gear** window for each Trust: what it wears for each kind of action, and your own choice for any slot, with descriptions, augments and the bag each piece is in (needs the server update).
+- **0.7.0**: A new main window. What is on is gold, each order says what it does, and only the choices that matter for it are shown. Rarely used buttons are under **More options**.
+- **0.6.0**: The gambit window is laid out like Final Fantasy XII: one line a rule, target on the left, action on the right, choices beside the list. Trust tabs, Undo, quicker clicks, and a question before your own list is replaced. The panel also works with the Timestamp addon on.
 - **0.5.0**: Gambit lists. Build each Trust's behavior from who, when and do, with up to four conditions a rule, 8 sets and ready-made plans (needs the server update).
 - **0.4.2**: Trusts that only use weapon skills (Maximilian, Teodor, Prishe II...) or auras say so in the gambit editor instead of showing an empty list.
 - **0.4.1**: The panel reads the server's answers again. 0.4.0 only read lines reported with chat mode 29, which the game does not use for them, so it waited on "Asking the server what ... uses" forever and never showed **Edit gambits**. Actions with hyphens in their names (Double-Up) are listed correctly, every gambit is listed (needs the server update), and a lost answer is asked again after 20 s.

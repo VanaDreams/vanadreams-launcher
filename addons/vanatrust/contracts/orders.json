@@ -1,0 +1,35 @@
+{
+  "what": "What the main window (mainwindow.lua) and the server say to each other. Taken from scripts/commands/trustroster.lua, trustorder.lua, trustaggro.lua, trustlead.lua, trustcoord.lua, trustgear.lua and truststatus.lua. A button is lit only for what the server has said, or for a press it has not answered yet.",
+  "roster": {
+    "ask": "!trustroster 1 <request number>",
+    "answer": "[VT 1] request|player|entity|trust|level|name|player level|roles|order|gear|reason",
+    "end": "[VT end] request|player|gambit1|list1",
+    "order": ["follow", "assist", "defend", "hunt", "camp", "hold", "retreat"],
+    "roles": ["tank", "primary healing", "secondary healing", "ranged", "magic", "support", "melee", "aura", "puller"],
+    "puller": "the Trust that leads now, chosen or by default",
+    "gear": "auto, mixed: automatic gear is on. off: it is off. manual: can't tell, so ask !trustgear auto"
+  },
+  "buttons": {
+    "!trustorder <order>": "Trust order: hunt",
+    "!trustorder reset": "Trust order: follow",
+    "!trustaggro <low|farm|high|nm> [player id]": "Aggro order: farm; defend me.",
+    "!trustaggro defend [player id]": "Aggro order: defend; defend 671.",
+    "!trustlead <entity id>": "Aggro: Apururu.",
+    "!trustlead first": "Aggro: the first trust you called.",
+    "!trustcoord on|off": "Trust coordination: on",
+    "!trustgear auto on": "Trust gear: the server picks sets for your trusts when you call them.",
+    "!trustgear auto off": "Trust gear: the server will not pick sets for your trusts.",
+    "!truststatus on": "Trust diagnostics enabled. (no answer when it was already on)",
+    "!truststatus off": "Trust diagnostics disabled."
+  },
+  "questions": {
+    "!trustgear auto": "Trust gear auto-pick is on. !trustgear auto on|off",
+    "!trustcoord": "Trust coordination: off"
+  },
+  "always": [
+    "!trustaggro turns Camp into Defend, so the window sends !trustorder camp again after it.",
+    "!trustaggro without a player id protects you again, so the window names the protected player.",
+    "Reset puts the pull back to low and protects you.",
+    "The server does not report the pull difficulty or the protected player. Until one is pressed or typed, none is lit."
+  ]
+}

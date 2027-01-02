@@ -1,0 +1,57 @@
+{
+  "what": "What the Gear window (gearwindow.lua) and the server say to each other. The server side is scripts/commands/trustwear.lua and modules/vanadreams/lua/trust_auto_gear.lua. The window only asks and shows: the server decides what a Trust wears.",
+  "offered": "The server supports it when !trustroster ends with [VT end] request|player|gambit1|list1|gear1. Otherwise there is no Gear button.",
+  "limits": { "server_line": 150, "request": 128 },
+  "ask": "!trustwear <entity id> <trust id> <request number> <verb>",
+  "verbs": {
+    "sets": "the sets this Trust has or can have",
+    "show <set>": "what one set really uses now",
+    "can <set> <slot>": "the pieces that could go in one slot, best first",
+    "pick <set> <slot> <item id>": "keep this piece in this slot. Answers as show",
+    "auto <set> <slot>": "give one slot back to the server. Answers as show",
+    "auto <set>": "give the whole set back to the server. Answers as show"
+  },
+  "answers": {
+    "sets": "[VT Ws] request|entity|trust|set,set,... (more than one line when they don't fit)",
+    "set": "[VT W] request|entity|trust|set|first slot (0 or 8)|8 entries. Always two lines",
+    "not_worn": "[VT Wx] request|entity|trust|set|slot|item id|reason|holder. One for each chosen or saved piece that can't be worn now",
+    "choices": "[VT Wc] request|entity|trust|set|slot|item:reason:holder,... (more than one line when they don't fit; empty when there are none)",
+    "end": "[VT W end] request|entity|trust",
+    "error": "[VT W error] request|entity|trust|words to show the player. No end line follows"
+  },
+  "entry": {
+    "form": "a letter and an item id, or n alone",
+    "p": "the player's pick for this set",
+    "k": "the player's pick for the kind this action belongs to: a Cure pick, worn for Cursna too",
+    "h": "saved by hand with !trustgear or an old VanaGear",
+    "a": "the server picked it",
+    "n": "nothing: what the Trust wears for Fighting (engaged) stays on"
+  },
+  "reasons": {
+    "0": "can be used. A holder here is another Trust that wears it now and would give it up",
+    "1": "the player is wearing it",
+    "2": "a Trust called earlier keeps it. The holder says which",
+    "3": "not in the player's bags, or the only one is in another slot of this set",
+    "4": "the Trust's level is too low",
+    "5": "can't go with a two-handed weapon",
+    "6": "not for this Trust's jobs"
+  },
+  "holder": "a Trust's spell id, or 0",
+  "slots": ["main", "sub", "range", "ammo", "head", "body", "hands", "legs", "feet", "neck", "waist", "ear1", "ear2", "ring1", "ring2", "back"],
+  "sets": {
+    "always": ["engaged"],
+    "when_used": ["weaponskill", "ability", "cure", "nuke", "enfeebling", "enhancing", "song", "dark", "divine", "precast"],
+    "actions": "one spell, ability or weapon skill by its own name, such as cursna or berserk: listed when something is kept for it"
+  },
+  "always": [
+    "A pick changes one slot. The server fills the others, counting it.",
+    "Picks are kept for each Trust and set, also after the Trust is dismissed.",
+    "Picks come before automatic gear on every Trust that is out. Between two picks, the Trust called first gets the piece; the other keeps its pick and wears its next choice.",
+    "A pick is an item, not one exact copy. With two copies, the better free one is used.",
+    "The same single piece can't be in two slots: picking it again moves it.",
+    "Changing one slot of a set saved by hand turns its pieces into picks. Until then it is left alone.",
+    "With automatic gear off, picks still work and the server adds nothing else.",
+    "Saving or clearing a whole set with !trustgear removes that set's picks."
+  ],
+  "saved_as": "[TrustPick]<trust id>_<set>_<slot> = item id, in the player's character variables"
+}
