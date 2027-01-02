@@ -20,6 +20,10 @@ namespace Vanadreams.Services
         /// <summary>A Vanadreams profile: it always plays the game this launcher installed.</summary>
         public bool IsVanadreams => !IsRetail && Command.IsVanadreams;
 
+        /// <summary>What Play starts a Vanadreams profile with: "ashita", or "vanacore" (Services\VanaCore.cs). Missing means ashita.</summary>
+        public string Client { get; set; } = "ashita";
+        public bool UsesVanaCore => IsVanadreams && string.Equals(Client, VanaCore.ClientId, StringComparison.OrdinalIgnoreCase);
+
         public string Name { get; set; } = "";
         public bool AutoClose { get; set; } = true;
         /// <summary>Start Ashita as administrator, behind Windows' permission prompt. Off: it runs as the player, with no prompt.</summary>
@@ -130,6 +134,7 @@ namespace Vanadreams.Services
             if (string.IsNullOrWhiteSpace(p.Name)) p.Name = p.Id;
             p.AutoClose = ini.Get("ashita.launcher", "autoclose", "1") != "0";
             p.RunAsAdmin = ini.Get("ashita.launcher", "admin", "0") == "1";
+            p.Client = ini.Get("ashita.launcher", "client", "ashita");
             p.GameFolder = UnescapePath(ini.Get("ashita.launcher", "game", ""));
             p.BootFile = UnescapePath(ini.Get("ashita.boot", "file", ""));
             p.Script = ini.Get("ashita.boot", "script", "");
@@ -157,6 +162,7 @@ namespace Vanadreams.Services
             Ini.Set("ashita.launcher", "name", Name);
             Ini.Set("ashita.launcher", "autoclose", AutoClose ? "1" : "0");
             if (RunAsAdmin || Ini.Has("ashita.launcher", "admin")) Ini.Set("ashita.launcher", "admin", RunAsAdmin ? "1" : "0");
+            if (Client != "ashita" || Ini.Has("ashita.launcher", "client")) Ini.Set("ashita.launcher", "client", Client);
             if (!string.IsNullOrWhiteSpace(GameFolder) || Ini.Has("ashita.launcher", "game")) Ini.Set("ashita.launcher", "game", EscapePath(GameFolder));
             Ini.Set("ashita.boot", "file", EscapePath(BootFile));
             Ini.Set("ashita.boot", "command", Command.ToIniCommand());

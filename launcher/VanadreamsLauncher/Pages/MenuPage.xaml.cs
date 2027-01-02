@@ -295,6 +295,28 @@ namespace Vanadreams.Pages
             // what the facts panel used to show beside Play is said when Play is pressed
             PlayNote.Visibility = Visibility.Visible;
             PlayNote.Text = login == null ? UiText.T("No login typed: the loader's window will ask for your username and password.") : UiText.T("Preparing to launch…");
+            // VanaCore in place of Ashita (Services\VanaCore.cs). It needs every check below that is about the game, the
+            // server or the player's files, and none that is about Ashita, its loader or Windows' registration.
+            VanaCoreRelease vana = null;
+            if (_profile.UsesVanaCore)
+            {
+                try { await state.RefreshCatalogAsync(); }   // it may have been switched off while this launcher sat in the tray
+                catch (Exception ex) { Log.Warn("catalogue before VanaCore: " + ex.Message); }
+                if (!IsLoaded || _profile != launchProfile) return;
+                vana = state.Catalog.VanaCore?.Enabled == true ? state.Catalog.VanaCore : null;
+                if (vana == null) PlayNote.Text = UiText.T(VanaCore.SwitchedOff);
+                else
+                {
+                    if (login == null || login.User.Length == 0 || login.Password.Length == 0)
+                    {
+                        MessageBox.Show(UiText.T(VanaCore.NeedsLogin), UiText.T("Vanadreams Launcher"), MessageBoxButton.OK, MessageBoxImage.Information);
+                        return;
+                    }
+                    PlayNote.Text = UiText.T("Preparing to launch…");
+                    if (!await VanaCoreIsReady(state, vana)) return;
+                    if (!IsLoaded || _profile != launchProfile) return;
+                }
+            }
             if (_profile.IsRetail && !File.Exists(_profile.BootFile))
             {
                 MessageBox.Show(UiText.T("This profile plays retail through PlayOnline Viewer, and PlayOnline Viewer is not on this PC") +
@@ -307,7 +329,7 @@ namespace Vanadreams.Pages
             // A player whose Setup ran on or after 27 Sep 2026 had v2.2.0 in bootloader\ and was told
             // "Your xiloader is too old" by a server that wanted the older one. Put it right here, once,
             // so the fix reaches a player who only ever presses Play. Other servers keep the loader they have.
-            if (_profile.IsVanadreams)
+            if (_profile.IsVanadreams && vana == null)
             {
                 try
                 {
@@ -335,7 +357,7 @@ namespace Vanadreams.Pages
             }
             // The effects are only a rename in bootloader\, so they are put right on every Play, in case an update put a
             // wrapper back; with the profile's frame rate and display from the Graphics page (Services\Graphics.cs)
-            if (state.HasAshita)
+            if (state.HasAshita && vana == null)
             {
                 var requested = _profile;
                 // Repair resources for an existing effects install, never add graphics hooks on Play.
@@ -447,6 +469,13 @@ namespace Vanadreams.Pages
             catch (Exception ex) { Log.Warn("USER backup on play: " + ex.Message); }
 
             // Casper2 and auto-weaponskill addons are not allowed on Vanadreams; move them out, silently, before the game can load them (Services\AddonGuard.cs)
+            if (vana != null)
+            {
+                if (!AddonsAreAllowed(state, VanaCore.Root) || (!_profile.Command.Hairpin && !await ServerAnswers(state))) return;
+                if (!IsLoaded || _profile != launchProfile) return;
+                await PlayVanaCoreAsync(state, launchProfile, login, root);
+                return;
+            }
             if (state.HasAshita && _profile.IsVanadreams && !AddonsAreAllowed(state)) return;
             // Antivirus takes Ashita or the loader away, and without them Ashita closes before anything shows (Services\PlayCheck.cs)
             if (state.HasAshita && !FilesAreThere(state)) return;
@@ -491,16 +520,60 @@ namespace Vanadreams.Pages
             }
         }
 
-        /// <summary>False, after telling the player, when antivirus or anything else has taken a file the launch needs.</summary>
-        private bool AddonsAreAllowed(AppState state)
+        /// <summary>VanaCore at the catalogue's version, fetched again when it is older or a file is gone. False after telling the player.</summary>
+        private async System.Threading.Tasks.Task<bool> VanaCoreIsReady(AppState state, VanaCoreRelease release)
+        {
+            if (VanaCore.InstalledVersion(VanaCore.Root) == release.Version) return true;
+            var progress = new Progress<DownloadProgress>(d =>
+                PlayNote.Text = d.Fraction < 1 ? UiText.F("Downloading VanaCore · {0:0} of {1:0} MB", d.Done / 1048576.0, release.Size / 1048576.0)
+                                               : UiText.T("Installing VanaCore…"));
+            try
+            {
+                await VanaCore.InstallAsync(state.Downloader, state.Settings.DownloadsFolder, VanaCore.Root, release, progress);
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Log.Error("VanaCore before play", ex);
+                MessageBox.Show(ex is InvalidDataException || ex is System.Net.Http.HttpRequestException ? UiText.T(VanaCore.WrongFile) : ex.Message,
+                    UiText.T("Vanadreams Launcher"), MessageBoxButton.OK, MessageBoxImage.Warning);
+                return false;
+            }
+        }
+
+        /// <summary>Start the game in VanaCore and wait for its window. Windows' registration is not read or changed.</summary>
+        private async System.Threading.Tasks.Task PlayVanaCoreAsync(AppState state, Profile profile, Credential login, string root)
+        {
+            if (root == null || !GameRegistration.HasGame(root))
+            {
+                MessageBox.Show(VanaCore.Sentence(VanaCoreOutcome.GameFiles), UiText.T("Vanadreams Launcher"), MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+            PlayNote.Text = UiText.T("Starting the game in VanaCore…");
+            var settings = await System.Threading.Tasks.Task.Run(() => VanaCore.WriteSettings(VanaCore.Root, state.AshitaRoot, profile, root));
+            Music.FadeOut(3);
+            state.Settings.LastProfile = profile.Id;
+            state.Settings.LastPlayed[profile.Id] = DateTime.Now.ToString("o");
+            state.Settings.Save();
+            var outcome = await VanaCore.StartAsync(VanaCore.Root,
+                VanaCore.Arguments(LoaderCommand.Current(profile.Command.Server), login.User, login.Password, settings),
+                profile.RunAsAdmin || ClientVersion.IsUnderProgramFiles(root));
+            Log.Info("launch " + profile.Name + " in VanaCore: " + outcome);
+            var said = VanaCore.Sentence(outcome);
+            if (said != null) MessageBox.Show(said, UiText.T("Vanadreams Launcher"), MessageBoxButton.OK, MessageBoxImage.Warning);
+            else if (profile.AutoClose && !_win.HideToTray()) Application.Current.Shutdown();
+        }
+
+        /// <summary>False, after telling the player, when an addon that is not allowed could not be moved out. Ashita's folder, or VanaCore's when it is given.</summary>
+        private bool AddonsAreAllowed(AppState state, string vanaCoreRoot = null)
         {
             List<BlockedAddon> found;
-            try { found = AddonGuard.Scan(state.AshitaRoot, state.Catalog?.BlockedAddons); }
+            try { found = vanaCoreRoot == null ? AddonGuard.Scan(state.AshitaRoot, state.Catalog?.BlockedAddons) : AddonGuard.ScanVanaCore(vanaCoreRoot, state.Catalog?.BlockedAddons); }
             catch (Exception ex) { Log.Warn("addon guard scan: " + ex.Message); return true; }
             if (found.Count == 0) return true;
             Log.Warn("before play, not allowed: " + string.Join("; ", found.Select(f => f.Path + " (" + f.Rule + ")")));
             // Ferrin, 29 Nov 2026: moved silently; the player is not told. Only a move that fails stops Play.
-            var stuck = AddonGuard.Quarantine(state.AshitaRoot, found, DateTime.Now);
+            var stuck = AddonGuard.Quarantine(vanaCoreRoot ?? state.AshitaRoot, found, DateTime.Now);
             var stuckText = AddonGuard.StuckSentence(stuck);
             if (stuckText == null) return true;
             MessageBox.Show(stuckText, UiText.T("Vanadreams Launcher"), MessageBoxButton.OK, MessageBoxImage.Warning);

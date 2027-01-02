@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "vanacore": {
+    "enabled": true,
+    "version": "0.9.117",
+    "url": "https://github.com/CatsAndBoats/VanaCore/releases/download/v0.9.117/VanaCore-0.9.117.zip",
+    "sha256": "0d30c68018ff18a958c5c7417dbd0cff1a001105a1731e731f30c3fc13d7e9a1",
+    "size": 109759883
+  },
+  "items": []
+}

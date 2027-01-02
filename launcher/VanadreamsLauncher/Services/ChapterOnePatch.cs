@@ -200,18 +200,18 @@ namespace Vanadreams.Services
         }
 
 
-        // The launcher loads these only in a transient VanaDreams boot profile, not global pivot.ini.
-        public static bool ConfigureLaunch(string ashitaRoot, string gameFolder, IniFile boot)
+        /// <summary>The Chapter I pack that fits this copy of the game, or null when none does or its files are not all there.</summary>
+        public static string OverlayFor(string ashitaRoot, string gameFolder)
         {
-            if (string.IsNullOrWhiteSpace(gameFolder)) return false;
+            if (string.IsNullOrWhiteSpace(gameFolder)) return null;
             var retail = Under(ashitaRoot, "polplugins/DATs/" + Overlay);
             var hair = Under(ashitaRoot, "polplugins/DATs/" + HairOverlay);
             var official = Under(ashitaRoot, "polplugins/DATs/" + PublicOverlay);
-            if (!Directory.Exists(retail) || !Directory.Exists(hair) || !Directory.Exists(official)) return false;
+            if (!Directory.Exists(retail) || !Directory.Exists(hair) || !Directory.Exists(official)) return null;
             var fp = Under(gameFolder, "FTABLE.DAT");
             var vp = Under(gameFolder, "VTABLE.DAT");
             if (!File.Exists(fp) || !File.Exists(vp) || new FileInfo(fp).Length != 219402 || new FileInfo(vp).Length != 109701)
-                return false;
+                return null;
             var pair = ClientInstall.Sha256Of(fp) + ClientInstall.Sha256Of(vp);
             string overlay;
             if (pair == "81d657637e8c2492bfce8d73e263e5ba41c09a49ae91968d4c10acbdb7771f2eb671edc1084c1a726072b78cdaff4394994153d5f13f1360de21965b50ac2e5d")
@@ -220,9 +220,17 @@ namespace Vanadreams.Services
                 overlay = HairOverlay;
             else if (pair == "cccb9cbf6aecb456f447ea74634b41fbfc9eed3a7cdab9e5da89b9824449bc53cb5a6cc150420ec70a098e40d8d0d1f9c6f3ae2cbd7b484d16f130b04f36efe7")
                 overlay = PublicOverlay;
-            else return false;
+            else return null;
             var folder = Under(ashitaRoot, "polplugins/DATs/" + overlay);
-            if (Replaced.Concat(Added).Any(p => !File.Exists(Under(folder, p)))) return false;
+            return Replaced.Concat(Added).Any(p => !File.Exists(Under(folder, p))) ? null : overlay;
+        }
+
+        // The launcher loads these only in a transient VanaDreams boot profile, not global pivot.ini.
+        public static bool ConfigureLaunch(string ashitaRoot, string gameFolder, IniFile boot)
+        {
+            var overlay = OverlayFor(ashitaRoot, gameFolder);
+            if (overlay == null) return false;
+            var folder = Under(ashitaRoot, "polplugins/DATs/" + overlay);
 
             var settingsName = boot.Get("ashita.polplugins.args", "pivot", "pivot").Trim();
             if (settingsName.Length == 0 || settingsName.Any(c => !char.IsLetterOrDigit(c) && c != '-' && c != '_'))

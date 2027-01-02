@@ -17,6 +17,7 @@ namespace Vanadreams.Services
         public string Rule { get; set; }        // AddonGuard.NpcCollision | AddonGuard.AutoWeaponskill | AddonGuard.ByName
         public string Reason { get; set; }
         public bool IsProfile { get; set; }
+        public string BoxPath { get; set; }     // where it goes under blocked-addons\, for a find in VanaCore's folder; null for Ashita's
         public string MovedTo { get; set; }     // where Quarantine put it; null when it could not be moved
     }
 
@@ -70,7 +71,7 @@ namespace Vanadreams.Services
         private static readonly Regex WsCommand = new Regex(@"['""]\s*(input\s+)?/(ws|weaponskill)\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
         private static readonly Regex TpTest = new Regex(@"((\btp\b|get\w*tp\s*\([^)]*\))\s*(>=|>))|((<=|<)\s*(\w+[.:])*(tp\b|get\w*tp\s*\())", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
         private static readonly Regex NewFunction = new Regex(@"\bfunction\b", RegexOptions.CultureInvariant);
-        private static readonly Regex Send = new Regex(@"QueueCommand|send_command|chat\.input|AddOutgoingPacket", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+        private static readonly Regex Send = new Regex(@"QueueCommand|vana\.(chat\.)?(run|command|send|say)\w*|send_command|chat\.input|AddOutgoingPacket", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
         /// <summary>The folders under addons\ that are Ashita's own shared code, never an addon of their own.</summary>
         private static readonly HashSet<string> NotAddons = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "libs" };
@@ -118,44 +119,85 @@ namespace Vanadreams.Services
         {
             var found = new List<BlockedAddon>();
             if (string.IsNullOrWhiteSpace(ashitaRoot)) return found;
+            ScanAddons(Path.Combine(ashitaRoot, "addons"), NamesWith(extraNames), found);
+            ScanProfiles(Path.Combine(ashitaRoot, "config", "addons", "luashitacast"), found);
+            return found;
+        }
+
+        /// <summary>
+        /// The same rules over VanaCore's folder, where Ashita and Windower addons each have their own place and a
+        /// plugin is one .dll. GearSwap's player files are checked one by one, like LuAshitacast's: a bad one must not
+        /// take GearSwap with it.
+        /// </summary>
+        public static List<BlockedAddon> ScanVanaCore(string root, IReadOnlyDictionary<string, string> extraNames = null)
+        {
+            var found = new List<BlockedAddon>();
+            if (string.IsNullOrWhiteSpace(root)) return found;
+            var names = NamesWith(extraNames);
+            var gearswap = Path.Combine(root, "addons", "windower", "gearswap");
+            var playerFiles = Path.Combine(gearswap, "data") + "\\";
+            foreach (var kind in new[] { "ashita", "windower", "vanacore" })
+            {
+                ScanAddons(Path.Combine(root, "addons", kind), names, found, playerFiles);
+                var plugins = Path.Combine(root, "plugins", kind);
+                if (!Directory.Exists(plugins)) continue;
+                foreach (var dll in SafeFiles(plugins, "*.dll"))
+                {
+                    string reason;
+                    if (names.TryGetValue(Normalise(Path.GetFileNameWithoutExtension(dll)), out reason))
+                        found.Add(new BlockedAddon { Name = Path.GetFileName(dll), Path = dll, Rule = ByName, Reason = reason });
+                }
+            }
+            ScanProfiles(playerFiles.TrimEnd('\\'), found);
+            ScanProfiles(Path.Combine(root, "config", "addons", "luashitacast"), found);
+            foreach (var b in found) b.BoxPath = b.Path.Substring(root.TrimEnd('\\').Length + 1);
+            return found;
+        }
+
+        private static Dictionary<string, string> NamesWith(IReadOnlyDictionary<string, string> extraNames)
+        {
             var names = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
             foreach (var kv in BuiltInNames) names[Normalise(kv.Key)] = kv.Value;
             if (extraNames != null)
                 foreach (var kv in extraNames)
                     if (!string.IsNullOrWhiteSpace(kv.Key)) names[Normalise(kv.Key)] = string.IsNullOrWhiteSpace(kv.Value) ? ReasonFor(ByName) : kv.Value;
+            return names;
+        }
 
-            var addons = Path.Combine(ashitaRoot, "addons");
-            if (Directory.Exists(addons))
-                foreach (var dir in SafeDirs(addons))
+        private static void ScanAddons(string addons, Dictionary<string, string> names, List<BlockedAddon> found, string except = null)
+        {
+            if (!Directory.Exists(addons)) return;
+            foreach (var dir in SafeDirs(addons))
+            {
+                var name = Path.GetFileName(dir);
+                if (NotAddons.Contains(name)) continue;
+                string reason;
+                if (names.TryGetValue(Normalise(name), out reason))
                 {
-                    var name = Path.GetFileName(dir);
-                    if (NotAddons.Contains(name)) continue;
-                    string reason;
-                    if (names.TryGetValue(Normalise(name), out reason))
-                    {
-                        found.Add(new BlockedAddon { Name = name, Path = dir, Rule = ByName, Reason = reason });
-                        continue;
-                    }
-                    foreach (var file in LuaFiles(dir).Take(MaxFilesPerAddon))
-                    {
-                        int line;
-                        var rule = Check(Read(file), out line);
-                        if (rule == null) continue;
-                        found.Add(new BlockedAddon { Name = name, Path = dir, File = file, Line = line, Rule = rule, Reason = ReasonFor(rule) });
-                        break;
-                    }
+                    found.Add(new BlockedAddon { Name = name, Path = dir, Rule = ByName, Reason = reason });
+                    continue;
                 }
-
-            var profiles = Path.Combine(ashitaRoot, "config", "addons", "luashitacast");
-            if (Directory.Exists(profiles))
-                foreach (var file in LuaFiles(profiles))
+                foreach (var file in LuaFiles(dir).Where(f => except == null || !f.StartsWith(except, StringComparison.OrdinalIgnoreCase)).Take(MaxFilesPerAddon))
                 {
                     int line;
                     var rule = Check(Read(file), out line);
                     if (rule == null) continue;
-                    found.Add(new BlockedAddon { Name = Path.GetFileName(file), Path = file, File = file, Line = line, Rule = rule, Reason = ReasonFor(rule), IsProfile = true });
+                    found.Add(new BlockedAddon { Name = name, Path = dir, File = file, Line = line, Rule = rule, Reason = ReasonFor(rule) });
+                    break;
                 }
-            return found;
+            }
+        }
+
+        private static void ScanProfiles(string profiles, List<BlockedAddon> found)
+        {
+            if (!Directory.Exists(profiles)) return;
+            foreach (var file in LuaFiles(profiles))
+            {
+                int line;
+                var rule = Check(Read(file), out line);
+                if (rule == null) continue;
+                found.Add(new BlockedAddon { Name = Path.GetFileName(file), Path = file, File = file, Line = line, Rule = rule, Reason = ReasonFor(rule), IsProfile = true });
+            }
         }
 
         /// <summary>
@@ -172,7 +214,14 @@ namespace Vanadreams.Services
                 try
                 {
                     string target;
-                    if (b.IsProfile)
+                    if (b.BoxPath != null)
+                    {
+                        target = Free(Path.Combine(box, b.BoxPath), now);
+                        Directory.CreateDirectory(Path.GetDirectoryName(target));
+                        if (System.IO.File.Exists(b.Path)) System.IO.File.Move(b.Path, target);
+                        else Directory.Move(b.Path, target);
+                    }
+                    else if (b.IsProfile)
                     {
                         var rel = b.Path.Substring(profiles.Length).TrimStart('\\', '/');
                         target = Free(Path.Combine(box, "luashitacast", rel), now);
@@ -201,6 +250,8 @@ namespace Vanadreams.Services
         public static string StuckSentence(IList<BlockedAddon> stuck)
         {
             if (stuck == null || stuck.Count == 0) return null;
+            if (stuck[0].BoxPath != null)
+                return UiText.T("Some files in the VanaCore folder are in use, so the game cannot start yet. Close the game if it is open, then press Play again.");
             return UiText.T("Some files in the Ashita folder are in use, so the game cannot start yet. Close the game if it is open, and any program showing the Ashita folder, then press Play again.");
         }
 
@@ -220,6 +271,12 @@ namespace Vanadreams.Services
         private static IEnumerable<string> SafeDirs(string dir)
         {
             try { return Directory.GetDirectories(dir); }
+            catch (Exception ex) { Log.Warn("addon guard: " + ex.Message); return new string[0]; }
+        }
+
+        private static IEnumerable<string> SafeFiles(string dir, string pattern)
+        {
+            try { return Directory.GetFiles(dir, pattern); }
             catch (Exception ex) { Log.Warn("addon guard: " + ex.Message); return new string[0]; }
         }
 

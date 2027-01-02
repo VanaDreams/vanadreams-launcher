@@ -78,43 +78,53 @@
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
                     <Grid.RowDefinitions>
-                        <RowDefinition Height="30"/><RowDefinition Height="30"/><RowDefinition Height="30"/><RowDefinition Height="30"/><RowDefinition Height="30"/>
+                        <RowDefinition Height="30"/><RowDefinition Height="Auto"/><RowDefinition Height="30"/><RowDefinition Height="30"/><RowDefinition Height="30"/><RowDefinition Height="30"/>
                         <RowDefinition Height="30"/><RowDefinition Height="30"/><RowDefinition Height="30"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <TextBlock Text="{lang:Text Key=tdcd1d5223f73}" Style="{StaticResource Muted}" VerticalAlignment="Center"/>
                     <TextBox Grid.Column="1" x:Name="NameBox" VerticalAlignment="Center"/>
-                    <TextBlock Grid.Row="1" Text="{lang:Text Key=t8be89710b2f1}" Style="{StaticResource Muted}" VerticalAlignment="Center"/>
-                    <Grid Grid.Row="1" Grid.Column="1">
+                    <!-- only for a Vanadreams profile, and only while the catalogue offers VanaCore -->
+                    <TextBlock Grid.Row="1" x:Name="ClientLabel" Text="{lang:Text Key=t8a4a62dd74d7}" Style="{StaticResource Muted}" VerticalAlignment="Center"/>
+                    <StackPanel Grid.Row="1" Grid.Column="1" x:Name="ClientRow" Orientation="Horizontal" Height="32">
+                        <ComboBox x:Name="ClientBox" MinWidth="170" FontSize="14" VerticalAlignment="Center" ToolTip="{lang:Text Key=t058a895a898e}">
+                            <ComboBoxItem Content="Ashita"/>
+                            <ComboBoxItem Content="{lang:Text Key=t81fc653255cc}"/>
+                        </ComboBox>
+                        <Button x:Name="RemoveVanaCore" Style="{StaticResource GhostButton}" Content="{lang:Text Key=t5b5ce0ea6c45}" FontSize="12.5" Padding="10,1" Margin="10,0,0,0"
+                                VerticalAlignment="Center" Click="RemoveVanaCore_Click"/>
+                    </StackPanel>
+                    <TextBlock Grid.Row="2" Text="{lang:Text Key=t8be89710b2f1}" Style="{StaticResource Muted}" VerticalAlignment="Center"/>
+                    <Grid Grid.Row="2" Grid.Column="1">
                         <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                         <TextBox x:Name="ServerBox" VerticalAlignment="Center"/>
                         <CheckBox Grid.Column="1" x:Name="TailscaleBox" Content="{lang:Text Key=tfc68d0cff199}" VerticalAlignment="Center" Margin="10,0,0,0"
                                   Checked="Tailscale_Changed" Unchecked="Tailscale_Changed"
                                   ToolTip="{lang:Text Key=tbf1117ab696c}"/>
                     </Grid>
-                    <TextBlock Grid.Row="2" Text="{lang:Text Key=te3b89e9d33f8}" Style="{StaticResource Muted}" VerticalAlignment="Center"/>
-                    <TextBox Grid.Row="2" Grid.Column="1" x:Name="UserBox" VerticalAlignment="Center"/>
-                    <TextBlock Grid.Row="3" Text="{lang:Text Key=te7cf3ef4f17c}" Style="{StaticResource Muted}" VerticalAlignment="Center"/>
-                    <PasswordBox Grid.Row="3" Grid.Column="1" x:Name="PassBox" VerticalAlignment="Center"/>
-                    <TextBlock Grid.Row="4" Text="{lang:Text Key=tfdaf6244773d}" Style="{StaticResource Muted}" VerticalAlignment="Center"/>
-                    <Grid Grid.Row="4" Grid.Column="1">
+                    <TextBlock Grid.Row="3" Text="{lang:Text Key=te3b89e9d33f8}" Style="{StaticResource Muted}" VerticalAlignment="Center"/>
+                    <TextBox Grid.Row="3" Grid.Column="1" x:Name="UserBox" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Row="4" Text="{lang:Text Key=te7cf3ef4f17c}" Style="{StaticResource Muted}" VerticalAlignment="Center"/>
+                    <PasswordBox Grid.Row="4" Grid.Column="1" x:Name="PassBox" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Row="5" Text="{lang:Text Key=tfdaf6244773d}" Style="{StaticResource Muted}" VerticalAlignment="Center"/>
+                    <Grid Grid.Row="5" Grid.Column="1">
                         <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                         <TextBox x:Name="BootBox" VerticalAlignment="Center"/>
                         <Button Grid.Column="1" Style="{StaticResource GhostButton}" Content="…" Padding="10,2" Margin="6,0,0,0" Click="Browse_Click"/>
                     </Grid>
-                    <TextBlock Grid.Row="5" Text="{lang:Text Key=t5ba13e9bd4c7}" Style="{StaticResource Muted}" VerticalAlignment="Center"/>
-                    <Grid Grid.Row="5" Grid.Column="1">
+                    <TextBlock Grid.Row="6" Text="{lang:Text Key=t5ba13e9bd4c7}" Style="{StaticResource Muted}" VerticalAlignment="Center"/>
+                    <Grid Grid.Row="6" Grid.Column="1">
                         <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                         <TextBox x:Name="GameBox" VerticalAlignment="Center"/>
                         <Button Grid.Column="1" x:Name="GameBrowse" Style="{StaticResource GhostButton}" Content="…" Padding="10,2" Margin="6,0,0,0" Click="GameBrowse_Click"/>
                     </Grid>
-                    <TextBlock Grid.Row="6" Text="{lang:Text Key=t941a1dda2cd3}" Style="{StaticResource Muted}" VerticalAlignment="Center"/>
-                    <TextBox Grid.Row="6" Grid.Column="1" x:Name="ExtraBox" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Row="7" Text="{lang:Text Key=t941a1dda2cd3}" Style="{StaticResource Muted}" VerticalAlignment="Center"/>
+                    <TextBox Grid.Row="7" Grid.Column="1" x:Name="ExtraBox" VerticalAlignment="Center"/>
                     <!-- window mode and size are on the Graphics page; the menu is drawn at a scale of the window -->
-                    <TextBlock Grid.Row="7" Text="{lang:Text Key=t6d06791f7c70}" Style="{StaticResource Muted}" VerticalAlignment="Center"/>
-                    <ComboBox Grid.Row="7" Grid.Column="1" x:Name="MenuScaleBox" HorizontalAlignment="Left" MinWidth="170" FontSize="14" VerticalAlignment="Center"
+                    <TextBlock Grid.Row="8" Text="{lang:Text Key=t6d06791f7c70}" Style="{StaticResource Muted}" VerticalAlignment="Center"/>
+                    <ComboBox Grid.Row="8" Grid.Column="1" x:Name="MenuScaleBox" HorizontalAlignment="Left" MinWidth="170" FontSize="14" VerticalAlignment="Center"
                               ToolTip="{lang:Text Key=t076b840600f4}"/>
-                    <TextBlock Grid.Row="8" Text="{lang:Text Key=tea2b8a878841}" Style="{StaticResource Muted}" VerticalAlignment="Top" Margin="0,6,0,0"/>
-                    <WrapPanel Grid.Row="8" Grid.Column="1"
+                    <TextBlock Grid.Row="9" Text="{lang:Text Key=tea2b8a878841}" Style="{StaticResource Muted}" VerticalAlignment="Top" Margin="0,6,0,0"/>
+                    <WrapPanel Grid.Row="9" Grid.Column="1"
                                 ToolTip="{lang:Text Key=t44bb255b9c24}">
                         <StackPanel Orientation="Horizontal" Height="30" Margin="0,0,12,0">
                             <TextBox x:Name="BgWBox" Width="64" VerticalAlignment="Center"/>
@@ -123,7 +133,7 @@
                         </StackPanel>
                         <TextBlock Text="{lang:Text Key=tc1895571ecd1}" Style="{StaticResource Muted}" FontSize="13.5" VerticalAlignment="Center" Height="30" Padding="0,6,0,0"/>
                     </WrapPanel>
-                    <WrapPanel Grid.Row="9" Grid.Column="1" Margin="0,4,0,0">
+                    <WrapPanel Grid.Row="10" Grid.Column="1" Margin="0,4,0,0">
                         <CheckBox x:Name="AutoCloseBox" VerticalAlignment="Center" Margin="0,0,18,4">
                             <TextBlock Text="{lang:Text Key=te3bed3579ecb}" TextWrapping="Wrap"/>
                         </CheckBox>
@@ -132,7 +142,11 @@
                     </WrapPanel>
                 </Grid>
                 <DockPanel Grid.Row="2" Margin="0,6,0,0">
-                    <Button DockPanel.Dock="Left" Style="{StaticResource GoldButton}" Content="{lang:Text Key=t1509f561f241}" Click="Save_Click" VerticalAlignment="Center"/>
+                    <DockPanel DockPanel.Dock="Top" x:Name="DownloadPanel" Margin="0,0,0,8" Visibility="Collapsed">
+                        <Button DockPanel.Dock="Right" x:Name="CancelDownload" Style="{StaticResource GhostButton}" Content="{lang:Text Key=t19766ed6ccb2}" FontSize="12.5" Padding="10,1" Margin="10,0,0,0" Click="CancelDownload_Click"/>
+                        <ProgressBar x:Name="DownloadBar" VerticalAlignment="Center"/>
+                    </DockPanel>
+                    <Button DockPanel.Dock="Left" x:Name="SaveButton" Style="{StaticResource GoldButton}" Content="{lang:Text Key=t1509f561f241}" Click="Save_Click" VerticalAlignment="Center"/>
                     <TextBlock x:Name="Note" Style="{StaticResource Muted}" FontSize="14" VerticalAlignment="Center" Margin="12,0,0,0" Foreground="{StaticResource Warn}" TextWrapping="Wrap"/>
                 </DockPanel>
             </Grid>

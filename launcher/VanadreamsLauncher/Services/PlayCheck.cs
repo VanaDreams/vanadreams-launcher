@@ -235,6 +235,24 @@ namespace Vanadreams.Services
         [DllImport("user32.dll")] private static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint processId);
         [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern int GetClassName(IntPtr hWnd, StringBuilder name, int max);
 
+        /// <summary>Every game window open now, whichever program owns it.</summary>
+        public static HashSet<IntPtr> GameWindows()
+        {
+            var found = new HashSet<IntPtr>();
+            try
+            {
+                EnumWindows((h, l) =>
+                {
+                    var sb = new StringBuilder(64);
+                    GetClassName(h, sb, sb.Capacity);
+                    if (string.Equals(sb.ToString(), GameWindowClass, StringComparison.Ordinal)) found.Add(h);
+                    return true;
+                }, IntPtr.Zero);
+            }
+            catch (Exception) { }
+            return found;
+        }
+
         private static bool HasGameWindow(HashSet<int> ids)
         {
             var found = false;

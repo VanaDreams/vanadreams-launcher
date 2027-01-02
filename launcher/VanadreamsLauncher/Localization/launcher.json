@@ -2875,5 +2875,101 @@
   "vlPreparingLaunch": {
     "en": "Preparing to launch…",
     "ja": "起動準備中…"
+  },
+  "t8a4a62dd74d7": {
+    "en": "Play with",
+    "ja": "使用クライアント"
+  },
+  "t81fc653255cc": {
+    "en": "VanaCore (beta)",
+    "ja": "VanaCore（ベータ版）"
+  },
+  "t5b5ce0ea6c45": {
+    "en": "Remove VanaCore",
+    "ja": "VanaCore を削除"
+  },
+  "t058a895a898e": {
+    "en": "What opens the game for this profile. Each one keeps its own addons and settings.",
+    "ja": "このプロファイルでゲームを起動するクライアントです。アドオンと設定はそれぞれ別に保存されます。"
+  },
+  "t599b0b563d96": {
+    "en": "VanaCore is a beta with newer graphics. It is a 110 MB download and has its own addons. Ashita stays installed.",
+    "ja": "VanaCore は新しいグラフィックに対応したベータ版です。ダウンロードは 110 MB で、専用のアドオンを使います。Ashita はそのまま残ります。"
+  },
+  "t86a3e74f4937": {
+    "en": "\n\nDownload it now?",
+    "ja": "\n\n今すぐダウンロードしますか？"
+  },
+  "t18e51c974574": {
+    "en": "VanaCore didn't download correctly, so it was not installed. Try again.",
+    "ja": "VanaCore を正しくダウンロードできなかったため、インストールしませんでした。もう一度お試しください。"
+  },
+  "t175f2855f546": {
+    "en": "VanaCore is switched off for now, so this profile plays with Ashita.",
+    "ja": "VanaCore は現在利用できないため、このプロファイルは Ashita で起動します。"
+  },
+  "tdc183aa9cbb6": {
+    "en": "VanaCore is still running. Close the game, then try again.",
+    "ja": "VanaCore がまだ実行中です。ゲームを終了してから、もう一度お試しください。"
+  },
+  "t2568178f3108": {
+    "en": "VanaCore needs your username and password. Type them in, then press Play again.",
+    "ja": "VanaCore にはユーザー名とパスワードが必要です。入力してから、もう一度プレイを押してください。"
+  },
+  "t234240310cc2": {
+    "en": "This profile plays with VanaCore, which has its own addons. Type /vana in the game to choose them. The list here is for Ashita.",
+    "ja": "このプロファイルは VanaCore で起動し、専用のアドオンを使います。ゲーム内で /vana と入力して選んでください。この一覧は Ashita 用です。"
+  },
+  "td057972f1d55": {
+    "en": "The server did not accept that name and password.",
+    "ja": "サーバーがユーザー名とパスワードを受け付けませんでした。"
+  },
+  "t5833495ba230": {
+    "en": "VanaCore could not reach the server.",
+    "ja": "VanaCore がサーバーに接続できませんでした。"
+  },
+  "t8e5891b5f419": {
+    "en": "VanaCore could not open the game files. Use Install game to check them.",
+    "ja": "VanaCore がゲームファイルを開けませんでした。「ゲームをインストール」で確認してください。"
+  },
+  "tadc4de9aca51": {
+    "en": "The game did not open in VanaCore. You can switch this profile back to Ashita.",
+    "ja": "VanaCore でゲームが起動しませんでした。このプロファイルは Ashita に戻せます。"
+  },
+  "tb068b35a1600": {
+    "en": "Downloading VanaCore · {0:0} of {1:0} MB",
+    "ja": "VanaCore をダウンロード中 · {0:0} / {1:0} MB"
+  },
+  "te3a802dee9bf": {
+    "en": "Installing VanaCore…",
+    "ja": "VanaCore をインストール中…"
+  },
+  "t846a9dbd3a9c": {
+    "en": "Starting the game in VanaCore…",
+    "ja": "VanaCore でゲームを起動中…"
+  },
+  "tf126994fae5c": {
+    "en": "Saved. This profile plays with VanaCore.",
+    "ja": "保存しました。このプロファイルは VanaCore で起動します。"
+  },
+  "tfccca910ae92": {
+    "en": "VanaCore was not installed. This profile plays with Ashita.",
+    "ja": "VanaCore はインストールされませんでした。このプロファイルは Ashita で起動します。"
+  },
+  "t4aebc059b2bb": {
+    "en": "VanaCore is downloading. Wait for it to finish, or press Cancel.",
+    "ja": "VanaCore をダウンロード中です。完了を待つか、「キャンセル」を押してください。"
+  },
+  "ted7499c9f97f": {
+    "en": "Remove VanaCore, with its settings and any addons you put in it? Profiles that play with it go back to Ashita.",
+    "ja": "VanaCore を、設定や追加したアドオンとともに削除しますか？VanaCore を使うプロファイルは Ashita に戻ります。"
+  },
+  "t265bddbbbe19": {
+    "en": "VanaCore removed. Every profile plays with Ashita.",
+    "ja": "VanaCore を削除しました。すべてのプロファイルは Ashita で起動します。"
+  },
+  "tfbe51d1da6e4": {
+    "en": "Some files in the VanaCore folder are in use, so the game cannot start yet. Close the game if it is open, then press Play again.",
+    "ja": "VanaCore フォルダーのファイルが使用中のため、まだゲームを起動できません。ゲームが開いている場合は終了してから、もう一度プレイを押してください。"
   }
 }

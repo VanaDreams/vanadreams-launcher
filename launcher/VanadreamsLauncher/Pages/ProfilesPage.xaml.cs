@@ -16,7 +16,7 @@ namespace Vanadreams.Pages
         public double Opacity => Profile.IsExample ? 0.45 : 1.0;
     }
 
-    public partial class ProfilesPage : UserControl
+    public partial class ProfilesPage : UserControl, IBusyPage
     {
         private readonly MainWindow _win;
         private readonly List<ProfileRow> _rows = new List<ProfileRow>();
@@ -46,6 +46,7 @@ namespace Vanadreams.Pages
             var enabled = p != null;
             Form.IsEnabled = enabled;
             Note.Text = "";
+            ShowClient(p);
             if (!enabled) return;
             NameBox.Text = p.Name;
             ServerBox.Text = p.Command.Server;
@@ -68,6 +69,78 @@ namespace Vanadreams.Pages
                 var bf = Path.IsPathRooted(p.BootFile) ? p.BootFile : Path.Combine(App.State.AshitaRoot, p.BootFile);
                 if (!File.Exists(bf)) Note.Text = UiText.T("Boot file not found. Run Setup or browse to xiloader.");
             }
+        }
+
+        private System.Threading.CancellationTokenSource _downloading;
+
+        private static VanaCoreRelease OfferedVanaCore()
+        {
+            var release = App.State.Catalog?.VanaCore;
+            return release != null && release.Enabled ? release : null;
+        }
+
+        /// <summary>"Play with": for a Vanadreams profile, while the catalogue offers VanaCore.</summary>
+        private void ShowClient(Profile p)
+        {
+            var offered = p != null && p.IsVanadreams && !p.IsExample && OfferedVanaCore() != null;
+            ClientLabel.Visibility = ClientRow.Visibility = offered ? Visibility.Visible : Visibility.Collapsed;
+            ClientBox.SelectedIndex = p != null && p.UsesVanaCore ? 1 : 0;
+            RemoveVanaCore.Visibility = VanaCore.InstalledVersion(VanaCore.Root) != null ? Visibility.Visible : Visibility.Collapsed;
+        }
+
+        public bool CanLeave()
+        {
+            if (_downloading == null) return true;
+            Note.Text = UiText.T("VanaCore is downloading. Wait for it to finish, or press Cancel.");
+            return false;
+        }
+
+        private void CancelDownload_Click(object sender, RoutedEventArgs e) => _downloading?.Cancel();
+
+        /// <summary>The first time VanaCore is picked: say what it is, then fetch it. False leaves the profile on Ashita.</summary>
+        private async System.Threading.Tasks.Task<bool> InstallVanaCoreAsync(VanaCoreRelease release)
+        {
+            if (VanaCore.InstalledVersion(VanaCore.Root) != null) return true;   // Play brings an older one up to date
+            if (MessageBox.Show(UiText.T(VanaCore.FirstTime) + UiText.T("\n\nDownload it now?"), UiText.T("VanaCore (beta)"),
+                    MessageBoxButton.OKCancel, MessageBoxImage.Information) != MessageBoxResult.OK) return false;
+            var source = _downloading = new System.Threading.CancellationTokenSource();
+            List.IsEnabled = Form.IsEnabled = SaveButton.IsEnabled = false;
+            DownloadPanel.Visibility = Visibility.Visible;
+            DownloadBar.Value = 0;
+            Note.Text = UiText.F("Downloading VanaCore · {0:0} of {1:0} MB", 0, release.Size / 1048576.0);
+            var progress = new Progress<DownloadProgress>(d =>
+            {
+                if (_downloading != source) return;
+                DownloadBar.Value = 100 * d.Fraction;
+                Note.Text = d.Fraction < 1 ? UiText.F("Downloading VanaCore · {0:0} of {1:0} MB", d.Done / 1048576.0, release.Size / 1048576.0)
+                                           : UiText.T("Installing VanaCore…");
+            });
+            try
+            {
+                await VanaCore.InstallAsync(App.State.Downloader, App.State.Settings.DownloadsFolder, VanaCore.Root, release, progress, source.Token);
+                return true;
+            }
+            finally
+            {
+                _downloading = null;
+                DownloadPanel.Visibility = Visibility.Collapsed;
+                List.IsEnabled = Form.IsEnabled = SaveButton.IsEnabled = true;
+            }
+        }
+
+        private void RemoveVanaCore_Click(object sender, RoutedEventArgs e)
+        {
+            if (MessageBox.Show(UiText.T("Remove VanaCore, with its settings and any addons you put in it? Profiles that play with it go back to Ashita."),
+                    UiText.T("Remove VanaCore"), MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes) return;
+            try
+            {
+                VanaCore.Remove(VanaCore.Root);
+                foreach (var p in App.State.Profiles.LoadAll().Where(p => p.UsesVanaCore)) { p.Client = "ashita"; p.Save(); }
+                Reload(Current?.Id);
+                Note.Text = UiText.T("VanaCore removed. Every profile plays with Ashita.");
+                App.State.Notify();
+            }
+            catch (Exception ex) { Log.Error("remove VanaCore", ex); Note.Text = ex.Message; }
         }
 
         /// <summary>One row of the Menu scale box. Scale 0 is a menu size typed on an older launcher, kept as it is.</summary>
@@ -157,7 +230,7 @@ namespace Vanadreams.Pages
             Note.Text = c.IsTailscale ? UiText.T("Over Tailscale: needs Tailscale running and the Vanadreams server shared with you. Press Save.") : UiText.T("Back to the public address. Press Save.");
         }
 
-        private void Save_Click(object sender, RoutedEventArgs e)
+        private async void Save_Click(object sender, RoutedEventArgs e)
         {
             var p = Current;
             if (p == null) return;
@@ -190,6 +263,9 @@ namespace Vanadreams.Pages
             p.BackgroundHeight = int.TryParse(BgHBox.Text, out bh) && bh > 0 ? bh : -1;
             p.AutoClose = AutoCloseBox.IsChecked == true;
             p.RunAsAdmin = AdminBox.IsChecked == true;
+            var release = ClientRow.Visibility == Visibility.Visible && p.IsVanadreams ? OfferedVanaCore() : null;
+            var wantsVanaCore = release != null && ClientBox.SelectedIndex == 1;
+            if (release != null && !wantsVanaCore) p.Client = "ashita";
             p.Save();
             App.State.Credentials.Set(p.Id, UserBox.Text.Trim(), PassBox.Password);
             App.State.Settings.LastProfile = p.Id;
@@ -199,6 +275,25 @@ namespace Vanadreams.Pages
             Note.Text = !string.IsNullOrWhiteSpace(picked) && !GameRegistration.HasGame(GameRegistration.RootOf(picked))
                 ? UiText.T("Saved, but there is no game in that folder: pick FINAL FANTASY XI, with PlayOnlineViewer beside it.")
                 : UiText.T("Saved.");
+            App.State.Notify();
+            if (wantsVanaCore && !(p.UsesVanaCore && VanaCore.InstalledVersion(VanaCore.Root) != null)) await UseVanaCoreAsync(p.Id, release);
+        }
+
+        /// <summary>The rest of the form is saved by now, so a download that is cancelled or fails loses nothing else.</summary>
+        private async System.Threading.Tasks.Task UseVanaCoreAsync(string id, VanaCoreRelease release)
+        {
+            var p = Current;
+            if (p == null || p.Id != id) return;
+            string failed = null;
+            var ready = false;
+            try { ready = await InstallVanaCoreAsync(release); }
+            catch (OperationCanceledException) { }
+            catch (Exception ex) { Log.Error("install VanaCore", ex); failed = ex is InvalidDataException || ex is System.Net.Http.HttpRequestException ? UiText.T(VanaCore.WrongFile) : ex.Message; }
+            p.Client = ready ? VanaCore.ClientId : "ashita";
+            p.Save();
+            Reload(id);
+            if (ready && Note.Text.Length == 0) Note.Text = UiText.T("Saved. This profile plays with VanaCore.");
+            else if (!ready) Note.Text = failed ?? UiText.T("VanaCore was not installed. This profile plays with Ashita.");
             App.State.Notify();
         }
 
@@ -231,6 +326,7 @@ namespace Vanadreams.Pages
             var store = App.State.Profiles;
             if (store.Exists(id)) { Note.Text = id + UiText.T(" already exists."); return; }
             var copy = Profile.Load(sourcePath).DuplicateTo(store.PathFor(id), id);
+            if (copy.Client != "ashita") { copy.Client = "ashita"; copy.Save(); }   // every new profile starts on Ashita
             if (retail)
             {
                 // Registration may currently point to a private server. Select retail explicitly.

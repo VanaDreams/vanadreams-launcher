@@ -18,7 +18,7 @@
 
 addon.name    = 'meritfix';
 addon.author  = 'Vanadreams';
-addon.version = '0.1.0';
+addon.version = '0.1.1';
 addon.desc    = 'Shows merit points past 127 in the game\'s own merit lines.';
 
 require('common');
@@ -81,7 +81,8 @@ local function write(addr, bytes)
     local ok, prot = ashita.memory.unprotect(addr, #bytes);
     if not ok then return false; end
     ashita.memory.write_array(addr, bytes);
-    ashita.memory.protect(addr, #bytes, prot);
+    -- Ashita hands back the old protection to restore; VanaCore keeps it itself and hands back nothing
+    if prot ~= nil then ashita.memory.protect(addr, #bytes, prot); end
     return true;
 end
 
