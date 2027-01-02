@@ -11,37 +11,6 @@ using System.Threading.Tasks;
 
 namespace Vanadreams.Services
 {
-    /// <summary>The one VanaCore version the catalogue names, and whether players are offered it ("vanacore" in catalog.json).</summary>
-    public sealed class VanaCoreRelease
-    {
-        /// <summary>Only VanaCore's own release page; the hash then says it is the exact file that was tried.</summary>
-        public const string OfficialReleases = "https://github.com/CatsAndBoats/VanaCore/releases/download/";
-
-        public bool Enabled { get; set; }
-        public string Version { get; set; }
-        public string Url { get; set; }
-        public string Sha256 { get; set; }
-        public long Size { get; set; }
-
-        /// <summary>The catalogue's entry, or null when it is missing or not complete enough to install from.</summary>
-        public static VanaCoreRelease Parse(Dictionary<string, object> d)
-        {
-            if (d == null) return null;
-            var r = new VanaCoreRelease
-            {
-                Enabled = Json.Bool(d, "enabled"),
-                Version = (Json.Str(d, "version") ?? "").Trim(),
-                Url = (Json.Str(d, "url") ?? "").Trim(),
-                Sha256 = (Json.Str(d, "sha256") ?? "").Trim(),
-                Size = Json.Long(d, "size"),
-            };
-            var usable = r.Version.Length > 0 && r.Version.All(c => char.IsLetterOrDigit(c) || c == '.' || c == '-') &&
-                         r.Url.StartsWith(OfficialReleases, StringComparison.Ordinal) &&
-                         r.Sha256.Length == 64 && r.Sha256.All(Uri.IsHexDigit) && r.Size > 0;
-            return usable ? r : null;
-        }
-    }
-
     public enum VanaCoreOutcome { GameOpened, LoginRefused, ServerUnreachable, GameFiles, DidNotOpen }
 
     /// <summary>
@@ -55,6 +24,8 @@ namespace Vanadreams.Services
     public static class VanaCore
     {
         public const string ClientId = "vanacore";
+        /// <summary>Only VanaCore's own release page; the hash then says it is the exact file that was tried.</summary>
+        public const string OfficialReleases = "https://github.com/CatsAndBoats/VanaCore/releases/download/";
         private const string VersionFile = ".vanadreams-version";
         private const string FolderName = "VanaCore";
 
@@ -100,15 +71,15 @@ namespace Vanadreams.Services
         /// Put this release in VanaCore's folder, unless it is there already. The download is checked against the
         /// catalogue before anything is unpacked. The player's settings, addons and boot script stay as they are.
         /// </summary>
-        public static async Task InstallAsync(Downloader downloader, string downloadsFolder, string root, VanaCoreRelease release,
+        public static async Task InstallAsync(Downloader downloader, string downloadsFolder, string root, ClientRelease release,
             IProgress<DownloadProgress> progress = null, CancellationToken ct = default(CancellationToken))
         {
             if (InstalledVersion(root) == release.Version) return;
             var zip = Path.Combine(downloadsFolder, "VanaCore-" + release.Version + ".zip");
-            if (!await Task.Run(() => Matches(zip, release)).ConfigureAwait(false))
+            if (!await Task.Run(() => release.Matches(zip)).ConfigureAwait(false))
             {
                 await downloader.DownloadFileAsync(release.Url, zip, progress, "VanaCore " + release.Version, release.Size, ct).ConfigureAwait(false);
-                if (!await Task.Run(() => Matches(zip, release)).ConfigureAwait(false))
+                if (!await Task.Run(() => release.Matches(zip)).ConfigureAwait(false))
                 {
                     File.Delete(zip);
                     throw new InvalidDataException(UiText.T(WrongFile));
@@ -119,10 +90,6 @@ namespace Vanadreams.Services
             try { File.Delete(zip); } catch (Exception ex) { Log.Warn("VanaCore download not cleared: " + ex.Message); }
             Log.Info("VanaCore " + release.Version + " installed in " + root);
         }
-
-        private static bool Matches(string file, VanaCoreRelease release) =>
-            File.Exists(file) && new FileInfo(file).Length == release.Size &&
-            string.Equals(ClientInstall.Sha256Of(file), release.Sha256, StringComparison.OrdinalIgnoreCase);
 
         /// <summary>Unpack beside the folder first, so a full disk or a broken zip never leaves half a VanaCore behind.</summary>
         public static void Unpack(string zip, string root, string version)

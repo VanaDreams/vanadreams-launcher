@@ -141,9 +141,10 @@ namespace Vanadreams.Pages
                 .ThenBy(s => s.Name, StringComparer.OrdinalIgnoreCase).ToList();
             List.ItemsSource = null; List.ItemsSource = sections;
             RefreshCount();
-            if (state.CurrentProfile()?.UsesVanaCore == true && state.Catalog.VanaCore?.Enabled == true)
+            var client = OtherClient.For(state.CurrentProfile());
+            if (client?.Offered(state.Catalog) != null)
             {
-                Footer.Text = UiText.T(VanaCore.OwnAddons);
+                Footer.Text = UiText.T(client.OwnAddons);
                 Footer.Foreground = (Brush)FindResource("GoldSoft");
             }
             var sel = _rows.FirstOrDefault(r => r.Item.Id == selectedId) ?? _rows.FirstOrDefault(r => !r.IsSwitcher) ?? _rows.FirstOrDefault();

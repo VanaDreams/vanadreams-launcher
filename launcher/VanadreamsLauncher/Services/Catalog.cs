@@ -136,7 +136,9 @@ namespace Vanadreams.Services
         public Dictionary<string, string> BlockedAddons { get; } = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 
         /// <summary>"vanacore": the VanaCore version players can pick, or null when the catalogue offers none.</summary>
-        public VanaCoreRelease VanaCore { get; private set; }
+        public ClientRelease VanaCore { get; private set; }
+        /// <summary>"vanaclient": the same for VanaClient.</summary>
+        public ClientRelease VanaClient { get; private set; }
 
         public CatalogItem Find(string id) => Items.FirstOrDefault(i => string.Equals(i.Id, id, StringComparison.OrdinalIgnoreCase));
 
@@ -176,7 +178,8 @@ namespace Vanadreams.Services
             if (moved != null)
                 foreach (var kv in moved)
                     if (kv.Value is string to) cat.MovedServers[kv.Key] = to;
-            cat.VanaCore = VanaCoreRelease.Parse(Json.Obj(root.ContainsKey("vanacore") ? root["vanacore"] : null));
+            cat.VanaCore = ClientRelease.Parse(Json.Obj(root.ContainsKey("vanacore") ? root["vanacore"] : null), Services.VanaCore.OfficialReleases);
+            cat.VanaClient = ClientRelease.Parse(Json.Obj(root.ContainsKey("vanaclient") ? root["vanaclient"] : null), Services.VanaClient.OfficialReleases);
             foreach (var o in Json.List(root.ContainsKey("blockedAddons") ? root["blockedAddons"] : null))
             {
                 var b = Json.Obj(o);

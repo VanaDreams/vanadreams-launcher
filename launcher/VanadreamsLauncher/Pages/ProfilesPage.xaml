@@ -83,13 +83,10 @@
                     </Grid.RowDefinitions>
                     <TextBlock Text="{lang:Text Key=tdcd1d5223f73}" Style="{StaticResource Muted}" VerticalAlignment="Center"/>
                     <TextBox Grid.Column="1" x:Name="NameBox" VerticalAlignment="Center"/>
-                    <!-- only for a Vanadreams profile, and only while the catalogue offers VanaCore -->
+                    <!-- only for a Vanadreams profile, and only while the catalogue offers another client; the code fills the list -->
                     <TextBlock Grid.Row="1" x:Name="ClientLabel" Text="{lang:Text Key=t8a4a62dd74d7}" Style="{StaticResource Muted}" VerticalAlignment="Center"/>
                     <StackPanel Grid.Row="1" Grid.Column="1" x:Name="ClientRow" Orientation="Horizontal" Height="32">
-                        <ComboBox x:Name="ClientBox" MinWidth="170" FontSize="14" VerticalAlignment="Center" ToolTip="{lang:Text Key=t058a895a898e}">
-                            <ComboBoxItem Content="Ashita"/>
-                            <ComboBoxItem Content="{lang:Text Key=t81fc653255cc}"/>
-                        </ComboBox>
+                        <ComboBox x:Name="ClientBox" MinWidth="170" FontSize="14" VerticalAlignment="Center" ToolTip="{lang:Text Key=t058a895a898e}"/>
                     </StackPanel>
                     <TextBlock Grid.Row="2" Text="{lang:Text Key=t8be89710b2f1}" Style="{StaticResource Muted}" VerticalAlignment="Center"/>
                     <Grid Grid.Row="2" Grid.Column="1">
@@ -137,8 +134,7 @@
                         </CheckBox>
                         <CheckBox x:Name="AdminBox" Content="{lang:Text Key=tfe9ae39c8769}" VerticalAlignment="Center" Margin="0,0,0,4"
                                   ToolTip="{lang:Text Key=t76649a3d515a}"/>
-                        <Button x:Name="RemoveVanaCore" Style="{StaticResource GhostButton}" Content="{lang:Text Key=t5b5ce0ea6c45}" FontSize="12.5" Padding="10,1" Margin="0,2,0,0"
-                                Click="RemoveVanaCore_Click"/>
+                        <WrapPanel x:Name="RemoveButtons"/>
                     </WrapPanel>
                 </Grid>
                 <DockPanel Grid.Row="2" Margin="0,6,0,0">

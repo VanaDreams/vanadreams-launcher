@@ -1,0 +1,16 @@
+{
+  "server": "vanadreams.online",
+  "username": "someone",
+  "remember_password": false,
+  "saved_password": "",
+  "trust_computer": false,
+  "trust_token": "",
+  "game_dir": "C:\\Data\\VanaClient\\profiles\\Ferrin\\game",
+  "tool": {
+    "0034": 1,
+    "0001": 1600,
+    "0002": 900,
+    "0037": 1600,
+    "0038": 900
+  }
+}

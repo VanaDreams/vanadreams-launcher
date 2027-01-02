@@ -17,7 +17,7 @@ namespace Vanadreams.Services
         public string Rule { get; set; }        // AddonGuard.NpcCollision | AddonGuard.AutoWeaponskill | AddonGuard.ByName
         public string Reason { get; set; }
         public bool IsProfile { get; set; }
-        public string BoxPath { get; set; }     // where it goes under blocked-addons\, for a find in VanaCore's folder; null for Ashita's
+        public string BoxPath { get; set; }     // where it goes under blocked-addons\, for a find in another client's folder; null for Ashita's
         public string MovedTo { get; set; }     // where Quarantine put it; null when it could not be moved
     }
 
@@ -154,6 +154,18 @@ namespace Vanadreams.Services
             return found;
         }
 
+        /// <summary>The same rules over each profile's mods in VanaClient's folder.</summary>
+        public static List<BlockedAddon> ScanVanaClient(string root, IReadOnlyDictionary<string, string> extraNames = null)
+        {
+            var found = new List<BlockedAddon>();
+            var profiles = Path.Combine(root ?? "", "profiles");
+            if (string.IsNullOrWhiteSpace(root) || !Directory.Exists(profiles)) return found;
+            var names = NamesWith(extraNames);
+            foreach (var profile in SafeDirs(profiles)) ScanAddons(Path.Combine(profile, "mods"), names, found);
+            foreach (var b in found) b.BoxPath = b.Path.Substring(root.TrimEnd('\\').Length + 1);
+            return found;
+        }
+
         private static Dictionary<string, string> NamesWith(IReadOnlyDictionary<string, string> extraNames)
         {
             var names = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
@@ -247,11 +259,10 @@ namespace Vanadreams.Services
         }
 
         /// <summary>What to tell the player when something could not be moved and Play is stopped, or null.</summary>
-        public static string StuckSentence(IList<BlockedAddon> stuck)
+        public static string StuckSentence(IList<BlockedAddon> stuck, OtherClient client = null)
         {
             if (stuck == null || stuck.Count == 0) return null;
-            if (stuck[0].BoxPath != null)
-                return UiText.T("Some files in the VanaCore folder are in use, so the game cannot start yet. Close the game if it is open, then press Play again.");
+            if (client != null) return UiText.T(client.InUse);
             return UiText.T("Some files in the Ashita folder are in use, so the game cannot start yet. Close the game if it is open, and any program showing the Ashita folder, then press Play again.");
         }
 

@@ -2964,12 +2964,84 @@
     "en": "Remove VanaCore, with its settings and any addons you put in it? Profiles that play with it go back to Ashita.",
     "ja": "VanaCore を、設定や追加したアドオンとともに削除しますか？VanaCore を使うプロファイルは Ashita に戻ります。"
   },
-  "t265bddbbbe19": {
-    "en": "VanaCore removed. Every profile plays with Ashita.",
-    "ja": "VanaCore を削除しました。すべてのプロファイルは Ashita で起動します。"
-  },
   "tfbe51d1da6e4": {
     "en": "Some files in the VanaCore folder are in use, so the game cannot start yet. Close the game if it is open, then press Play again.",
     "ja": "VanaCore フォルダーのファイルが使用中のため、まだゲームを起動できません。ゲームが開いている場合は終了してから、もう一度プレイを押してください。"
+  },
+  "tf3bfa576d99c": {
+    "en": "VanaClient (beta)",
+    "ja": "VanaClient（ベータ版）"
+  },
+  "tf4869178d9d1": {
+    "en": "VanaClient is a beta. It is a new game program with its own addons, so Ashita addons and some Vanadreams looks don't work in it. It is a 60 MB download. Ashita stays installed.",
+    "ja": "VanaClient はベータ版です。専用のアドオンを使う新しいゲームプログラムのため、Ashita のアドオンと一部の Vanadreams の外見は使えません。ダウンロードは 60 MB です。Ashita はそのまま残ります。"
+  },
+  "tbfdb6c28ac39": {
+    "en": "VanaClient didn't download correctly, so it was not installed. Try again.",
+    "ja": "VanaClient を正しくダウンロードできなかったため、インストールしませんでした。もう一度お試しください。"
+  },
+  "t97b4f5c320fb": {
+    "en": "VanaClient is switched off for now, so this profile plays with Ashita.",
+    "ja": "VanaClient は現在利用できないため、このプロファイルは Ashita で起動します。"
+  },
+  "t1da87de9f535": {
+    "en": "VanaClient is still running. Close it, then try again.",
+    "ja": "VanaClient がまだ実行中です。終了してから、もう一度お試しください。"
+  },
+  "t363fe937722a": {
+    "en": "Downloading VanaClient · {0:0} of {1:0} MB",
+    "ja": "VanaClient をダウンロード中 · {0:0} / {1:0} MB"
+  },
+  "t80965e806969": {
+    "en": "Installing VanaClient…",
+    "ja": "VanaClient をインストール中…"
+  },
+  "t8c454c139d07": {
+    "en": "VanaClient is downloading. Wait for it to finish, or press Cancel.",
+    "ja": "VanaClient をダウンロード中です。完了を待つか、「キャンセル」を押してください。"
+  },
+  "t2f9743fa5483": {
+    "en": "Saved. This profile plays with VanaClient.",
+    "ja": "保存しました。このプロファイルは VanaClient で起動します。"
+  },
+  "t9f87eaf0fde8": {
+    "en": "VanaClient was not installed. This profile plays with Ashita.",
+    "ja": "VanaClient はインストールされませんでした。このプロファイルは Ashita で起動します。"
+  },
+  "tc210444b35b5": {
+    "en": "Remove VanaClient",
+    "ja": "VanaClient を削除"
+  },
+  "t72d38819fba8": {
+    "en": "Remove VanaClient, with its settings, macros and addons? Profiles that play with it go back to Ashita.",
+    "ja": "VanaClient を、設定、マクロ、アドオンとともに削除しますか？VanaClient を使うプロファイルは Ashita に戻ります。"
+  },
+  "t54f03eaf4f7c": {
+    "en": "VanaClient removed. Its profiles play with Ashita.",
+    "ja": "VanaClient を削除しました。使っていたプロファイルは Ashita で起動します。"
+  },
+  "t2af4048cfba5": {
+    "en": "VanaCore removed. Its profiles play with Ashita.",
+    "ja": "VanaCore を削除しました。使っていたプロファイルは Ashita で起動します。"
+  },
+  "td0350bd960fe": {
+    "en": "This profile plays with VanaClient, which has its own addons. Choose them in the game, under Settings, Mods. The list here is for Ashita.",
+    "ja": "このプロファイルは VanaClient で起動し、専用のアドオンを使います。ゲーム内の Settings の Mods で選んでください。この一覧は Ashita 用です。"
+  },
+  "t77cdbb1396d7": {
+    "en": "Some files in the VanaClient folder are in use, so the game cannot start yet. Close the game if it is open, then press Play again.",
+    "ja": "VanaClient フォルダーのファイルが使用中のため、まだゲームを起動できません。ゲームが開いている場合は終了してから、もう一度プレイを押してください。"
+  },
+  "t05bd30226cd7": {
+    "en": "Starting VanaClient… Type your password there to log in.",
+    "ja": "VanaClient を起動中… VanaClient の画面でパスワードを入力してログインしてください。"
+  },
+  "tfbbaf19c655d": {
+    "en": "VanaClient could not open the game files. Use Install game to check them.",
+    "ja": "VanaClient がゲームファイルを開けませんでした。「ゲームをインストール」で確認してください。"
+  },
+  "t4a8129dbf8b3": {
+    "en": "VanaClient did not open. You can switch this profile back to Ashita.",
+    "ja": "VanaClient が起動しませんでした。このプロファイルは Ashita に戻せます。"
   }
 }
