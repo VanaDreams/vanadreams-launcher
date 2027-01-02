@@ -253,12 +253,12 @@ namespace Vanadreams.Services
 
         // ---- what the player is told (Seeder contract, "What the player sees") ----
 
-        public const string FirstTime = "VanaCore is a beta with newer graphics. It is a 110 MB download and has its own addons. Ashita stays installed.";
+        public const string FirstTime = "VanaCore is a beta with newer graphics. It is a 110 MB download. It has its own addons, and some of ours work in it too. Ashita stays installed.";
         public const string WrongFile = "VanaCore didn't download correctly, so it was not installed. Try again.";
         public const string SwitchedOff = "VanaCore is switched off for now, so this profile plays with Ashita.";
         public const string CloseFirst = "VanaCore is still running. Close the game, then try again.";
         public const string NeedsLogin = "VanaCore needs your username and password. Type them in, then press Play again.";
-        public const string OwnAddons = "This profile plays with VanaCore, which has its own addons. Type /vana in the game to choose them. The list here is for Ashita.";
+        public const string OwnAddons = "This profile plays with VanaCore. From this list it loads {0}, when they are ticked. Type /vana in the game for its own addons.";
 
         public static string Sentence(VanaCoreOutcome outcome)
         {

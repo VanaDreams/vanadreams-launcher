@@ -174,6 +174,68 @@ namespace Vanadreams.Tests
             Assert.ThrowsException<InvalidOperationException>(() => VanaCore.Remove(Path.Combine(_dir, "downloads")));
         }
 
+        private static Catalog Addons() => Catalog.Parse(@"{ ""schema"": 1, ""items"": [
+            { ""id"": ""one"", ""kind"": ""addon"", ""load"": ""/addon load one"", ""vanacore"": true, ""source"": { ""type"": ""repo-folder"" } },
+            { ""id"": ""two"", ""kind"": ""addon"", ""load"": ""/addon load two"", ""vanacore"": true, ""source"": { ""type"": ""repo-folder"" } },
+            { ""id"": ""untried"", ""kind"": ""addon"", ""load"": ""/addon load untried"", ""source"": { ""type"": ""repo-folder"" } } ] }");
+
+        [TestMethod]
+        public void Ticked_addons_that_were_tried_go_to_VanaCore_and_are_kept_up_to_date()
+        {
+            var ashita = Path.Combine(_dir, "ashita");
+            var root = Path.Combine(_dir, "VanaCore");
+            var there = Path.Combine(root, @"addons\ashita\one");
+            foreach (var name in new[] { "one", "two", "untried" }) Put(@"ashita\addons\" + name + @"\" + name + ".lua", "1");
+            Put(@"ashita\addons\one\old.lua", "1");
+            RepoSync.WriteManifest(Path.Combine(ashita, @"addons\one"), new[] { "one.lua", "old.lua" });
+            Put(@"ashita\addons\one\players.txt", "theirs");
+            var boot = Put(@"VanaCore\scripts\boot.txt", "# mine\n/addon load freecam vanacore");
+
+            VanaCoreAddons.Apply(root, ashita, Addons(), new[] { "one", "untried" });
+            Assert.AreEqual("# mine\n/addon load freecam vanacore\r\n/addon load one ashita\r\n", File.ReadAllText(boot));
+            Assert.AreEqual("1", File.ReadAllText(Path.Combine(there, "one.lua")));
+            Assert.IsFalse(File.Exists(Path.Combine(there, "players.txt")));
+            Assert.IsFalse(Directory.Exists(Path.Combine(root, @"addons\ashita\two")));
+            Assert.IsFalse(Directory.Exists(Path.Combine(root, @"addons\ashita\untried")));
+
+            Put(@"ashita\addons\one\one.lua", "2");
+            File.Delete(Path.Combine(ashita, @"addons\one\old.lua"));
+            RepoSync.WriteManifest(Path.Combine(ashita, @"addons\one"), new[] { "one.lua" });
+            Put(@"VanaCore\addons\ashita\one\settings.lua", "set in VanaCore");
+            VanaCoreAddons.Apply(root, ashita, Addons(), new[] { "one" });
+            Assert.AreEqual("2", File.ReadAllText(Path.Combine(there, "one.lua")));
+            Assert.IsFalse(File.Exists(Path.Combine(there, "old.lua")));
+            Assert.AreEqual("set in VanaCore", File.ReadAllText(Path.Combine(there, "settings.lua")));
+        }
+
+        [TestMethod]
+        public void VanaCores_start_list_follows_new_ticks_and_leaves_the_players_choices()
+        {
+            var ashita = Path.Combine(_dir, "ashita");
+            var root = Path.Combine(_dir, "VanaCore");
+            foreach (var name in new[] { "one", "two" }) Put(@"ashita\addons\" + name + @"\" + name + ".lua", "1");
+            var boot = Put(@"VanaCore\scripts\boot.txt", "# caf\u00e9\r\n//addon load two ashita\r\n");
+
+            VanaCoreAddons.Apply(root, ashita, Addons(), new string[0]);
+            Assert.AreEqual("# caf\u00e9\r\n//addon load two ashita\r\n", File.ReadAllText(boot), "a line the player made stays without a tick");
+
+            VanaCoreAddons.Apply(root, ashita, Addons(), new[] { "one", "two" });
+            Assert.AreEqual("# caf\u00e9\r\n//addon load two ashita\r\n/addon load one ashita\r\n", File.ReadAllText(boot));
+
+            File.WriteAllText(boot, "# caf\u00e9\r\n");   // both switched off in the game
+            VanaCoreAddons.Apply(root, ashita, Addons(), new[] { "one", "two" });
+            Assert.AreEqual("# caf\u00e9\r\n", File.ReadAllText(boot));
+
+            VanaCoreAddons.Apply(root, ashita, Addons(), new[] { "two" });
+            VanaCoreAddons.Apply(root, ashita, Addons(), new[] { "one", "two" });
+            Assert.AreEqual("# caf\u00e9\r\n/addon load one ashita\r\n", File.ReadAllText(boot), "ticked again");
+
+            VanaCoreAddons.Apply(root, ashita, Addons(), new string[0]);
+            Assert.AreEqual("# caf\u00e9\r\n", File.ReadAllText(boot));
+            Assert.IsTrue(File.Exists(Path.Combine(root, @"addons\ashita\one\one.lua")), "unticking only stops it loading");
+            Assert.AreEqual("/addon load b ashita\r\n# a\r\n", VanaCoreAddons.RemoveLine("/addon load a b ashita\r\n# a\r\n", "A"));
+        }
+
         [TestMethod]
         public void Banned_addons_are_found_in_each_of_VanaCores_folders_and_moved_out()
         {

@@ -2896,9 +2896,9 @@
     "en": "What opens the game for this profile. Each one keeps its own addons and settings.",
     "ja": "このプロファイルでゲームを起動するクライアントです。アドオンと設定はそれぞれ別に保存されます。"
   },
-  "t599b0b563d96": {
-    "en": "VanaCore is a beta with newer graphics. It is a 110 MB download and has its own addons. Ashita stays installed.",
-    "ja": "VanaCore は新しいグラフィックに対応したベータ版です。ダウンロードは 110 MB で、専用のアドオンを使います。Ashita はそのまま残ります。"
+  "tf804e521b340": {
+    "en": "VanaCore is a beta with newer graphics. It is a 110 MB download. It has its own addons, and some of ours work in it too. Ashita stays installed.",
+    "ja": "VanaCore は新しいグラフィックを備えたベータ版です。ダウンロードは 110 MB です。専用のアドオンがあり、Vanadreams のアドオンも一部使えます。Ashita はそのまま残ります。"
   },
   "t86a3e74f4937": {
     "en": "\n\nDownload it now?",
@@ -2920,9 +2920,9 @@
     "en": "VanaCore needs your username and password. Type them in, then press Play again.",
     "ja": "VanaCore にはユーザー名とパスワードが必要です。入力してから、もう一度プレイを押してください。"
   },
-  "t234240310cc2": {
-    "en": "This profile plays with VanaCore, which has its own addons. Type /vana in the game to choose them. The list here is for Ashita.",
-    "ja": "このプロファイルは VanaCore で起動し、専用のアドオンを使います。ゲーム内で /vana と入力して選んでください。この一覧は Ashita 用です。"
+  "t78996d9e3718": {
+    "en": "This profile plays with VanaCore. From this list it loads {0}, when they are ticked. Type /vana in the game for its own addons.",
+    "ja": "このプロファイルは VanaCore で起動します。この一覧からは、チェックの付いた {0} が読み込まれます。VanaCore 専用のアドオンは、ゲーム内で /vana と入力して選んでください。"
   },
   "td057972f1d55": {
     "en": "The server did not accept that name and password.",
@@ -3047,5 +3047,13 @@
   "t4a8129dbf8b3": {
     "en": "VanaClient did not open. You can switch this profile back to Ashita.",
     "ja": "VanaClient が起動しませんでした。このプロファイルは Ashita に戻せます。"
+  },
+  "tf59e86a11949": {
+    "en": "\nAlso loads in VanaCore",
+    "ja": "\nVanaCore でも読み込まれます"
+  },
+  "t4bc1a105acda": {
+    "en": "\nNot for VanaCore",
+    "ja": "\nVanaCore では使えません"
   }
 }

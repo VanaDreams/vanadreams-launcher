@@ -37,6 +37,7 @@ namespace Vanadreams.Services
         public List<string> Conflicts { get; set; } = new List<string>();   // ids this item gives way to while they are enabled
         public string HeldBack { get; set; }        // why this item is never written to the startup script, however it is ticked
         public bool OnByDefault { get; set; }       // installed and ticked for the player once, without being asked; theirs to untick after
+        public bool InVanaCore { get; set; }        // "vanacore": tried there, so a tick also loads it in VanaCore (VanaCoreAddons)
         public List<FileEdit> FileEdits { get; set; } = new List<FileEdit>();   // text changes made to its files while it is ticked
         public string V3Name { get; set; }
         public string V3Carry { get; set; }
@@ -207,6 +208,7 @@ namespace Vanadreams.Services
                     Conflicts = Json.Strings(d, "conflicts"),
                     HeldBack = Json.Str(d, "heldBack"),
                     OnByDefault = Json.Bool(d, "onByDefault"),
+                    InVanaCore = Json.Bool(d, "vanacore"),
                 };
                 foreach (var fe in Json.List(d.ContainsKey("fileEdits") ? d["fileEdits"] : null))
                 {

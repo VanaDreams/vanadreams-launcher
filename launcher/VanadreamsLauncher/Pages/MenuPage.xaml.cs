@@ -481,6 +481,15 @@ namespace Vanadreams.Pages
             // Casper2 and auto-weaponskill addons are not allowed on Vanadreams; move them out, silently, before the game can load them (Services\AddonGuard.cs)
             if (client != null)
             {
+                if (client.Id == VanaCore.ClientId)
+                {
+                    try
+                    {
+                        var ticks = state.Settings.EnabledAddons.ToList();
+                        await System.Threading.Tasks.Task.Run(() => VanaCoreAddons.Apply(VanaCore.Root, state.AshitaRoot, state.Catalog, ticks));
+                    }
+                    catch (Exception ex) { Log.Warn("VanaCore addons on play: " + ex.Message); }
+                }
                 if (!AddonsAreAllowed(state, client) || (!_profile.Command.Hairpin && !await ServerAnswers(state))) return;
                 if (!IsLoaded || _profile != launchProfile) return;
                 if (root == null || !GameRegistration.HasGame(root))

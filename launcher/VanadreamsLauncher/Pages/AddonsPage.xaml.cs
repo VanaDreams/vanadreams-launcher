@@ -144,7 +144,7 @@ namespace Vanadreams.Pages
             var client = OtherClient.For(state.CurrentProfile());
             if (client?.Offered(state.Catalog) != null)
             {
-                Footer.Text = UiText.T(client.OwnAddons);
+                Footer.Text = UiText.F(client.OwnAddons, string.Join(", ", VanaCoreAddons.Offered(state.Catalog).Select(i => i.Name)));
                 Footer.Foreground = (Brush)FindResource("GoldSoft");
             }
             var sel = _rows.FirstOrDefault(r => r.Item.Id == selectedId) ?? _rows.FirstOrDefault(r => !r.IsSwitcher) ?? _rows.FirstOrDefault();
@@ -209,6 +209,8 @@ namespace Vanadreams.Pages
                 ItemState.Text += Environment.NewLine + AddonActions.Startup(row.Installed, row.Enabled,
                     row.BlockedBy != null || !string.IsNullOrEmpty(i.HeldBack));
             ItemState.Text += string.IsNullOrEmpty(i.Load) ? "" : UiText.T("\nLoads as ") + (i.LoadKind == LoadKind.PolPlugin ? UiText.T("POL plugin ") + i.LoadName + UiText.T(" (boot ini)") : i.Load);
+            if (i.HasV4 && OtherClient.For(App.State.CurrentProfile())?.Id == VanaCore.ClientId)
+                ItemState.Text += UiText.T(VanaCoreAddons.Offered(App.State.Catalog).Contains(i) ? "\nAlso loads in VanaCore" : "\nNot for VanaCore");
             if (row.BlockedBy != null)
             {
                 ItemState.Text += UiText.T("\nUnticked and greyed out while ") + row.BlockedBy.Name + UiText.T(" is ticked: ") + row.BlockedBy.Name + UiText.T(" does its job, and the two cannot load together.");
