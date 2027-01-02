@@ -2,6 +2,12 @@
   "_about": "Vana'News on the launcher's Play page. Newest first. The launcher shows the first 8 and caches the last copy it fetched.",
   "items": [
     {
+      "date": "2027-01-01",
+      "by": "VanaDreams",
+      "title": "Play with VanaCore (beta)",
+      "body": "Launcher 0.2.83 adds a second way to play, with newer graphics. On Profiles, set Play with to VanaCore (beta) and press Save. It is a 110 MB download with its own addons; type /vana in the game for its menu. Ashita stays installed, and you can switch back at any time. MeritFix 0.1.1 works in both."
+    },
+    {
       "date": "2026-12-19",
       "by": "VanaDreams",
       "title": "VanaFish 0.1.5",
