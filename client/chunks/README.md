@@ -26,3 +26,8 @@ play.
 (one event file, and the English and Japanese text). Built by `tools/vanadreams/magian_menu/build_magian.py` in the
 server repo, and kept in step with that repo's `scripts/globals/magian_data.lua` and `magian_menu.lua`: build it again
 when a trial changes there. With an older server, retail's windows play.
+
+`30260904_1/vanadreams-auction-01.zip`: buy orders in the auction house's own menus, and chat messages of up to 450
+characters. Both change `FFXiMain.dll`, so it is built once with both, on top of the hair pack's copy (see
+`client/auction-pack/README.md` and `client/chat-pack/README.md`). `vanadreams-auction-looks-01.zip` is the same menu file
+for the upgraded graphics. The server must have both features before these ship.
